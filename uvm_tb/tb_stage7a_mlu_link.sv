@@ -75,6 +75,7 @@ module tb_stage7a_mlu_link (
     .link_rx_flit_i   (c2c_link_flit),
     .err_inject_crc_i (pcs_err_inject),
     .rx_valid_o       (pcs_rx_valid),
+    .rx_ready_i       (1'b1),
     .rx_flit_o        (pcs_rx_flit),
     .ack_valid_o      (pcs_ack_valid),
     .ack_seq_o        (pcs_ack_seq),

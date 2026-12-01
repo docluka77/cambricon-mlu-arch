@@ -327,6 +327,7 @@ module mlu_4chip_oam_node #(
         .link_rx_flit_i   (pcs_link_flit[g]),
         .err_inject_crc_i (link_err_inject_i[g]),
         .rx_valid_o       (pcs_rx_valid[g]),
+        .rx_ready_i       (1'b1),
         .rx_flit_o        (pcs_rx_flit[g]),
         .ack_valid_o      (link_ack_valid_o[g]),
         .ack_seq_o        (pcs_ack_seq[g]),

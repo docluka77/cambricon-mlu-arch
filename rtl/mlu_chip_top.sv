@@ -203,7 +203,8 @@ module mlu_chip_top #(
   );
 
   mlu_c2c_serdes_pcs #(
-    .REPLAY_DEPTH (8)
+    .REPLAY_DEPTH (8),
+    .RX_CAN_STALL (1'b1)
   ) u_c2c_serdes_pcs (
     .clk              (clk_i),
     .rst_n            (rst_ni),
@@ -215,6 +216,7 @@ module mlu_chip_top #(
     .link_rx_valid_i  (c2c_rx_valid_i),
     .link_rx_flit_i   (c2c_rx_flit_i),
     .err_inject_crc_i (c2c_err_inject_crc_i),
+    .rx_ready_i       (router_in_ready[4]),
     .rx_valid_o       (pcs_rx_valid),
     .rx_flit_o        (pcs_rx_flit),
     .ack_valid_o      (c2c_ack_valid_o),
@@ -227,7 +229,7 @@ module mlu_chip_top #(
     .retransmit_cnt_o (c2c_retransmit_cnt_o)
   );
 
-  wire _unused_ok = &{1'b0, router_in_ready[4:1], router_out_valid[3:1],
+  wire _unused_ok = &{1'b0, router_in_ready[3:1], router_out_valid[3:1],
                       router_out_flit[1], router_out_flit[2], router_out_flit[3],
                       router_vc1_prio_cnt};
 

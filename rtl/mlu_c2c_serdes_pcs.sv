@@ -9,7 +9,8 @@
 `include "mlu_pkg.sv"
 
 module mlu_c2c_serdes_pcs #(
-  parameter int unsigned REPLAY_DEPTH = 8
+  parameter int unsigned REPLAY_DEPTH = 8,
+  parameter bit RX_CAN_STALL = 1'b0
 ) (
   input  logic         clk,
   input  logic         rst_n,
@@ -44,7 +45,8 @@ module mlu_c2c_serdes_pcs #(
 
   // Link Reliability & RAS Telemetry Counters
   output logic [31:0]  crc_err_cnt_o,
-  output logic [31:0]  retransmit_cnt_o
+  output logic [31:0]  retransmit_cnt_o,
+  input  logic         rx_ready_i // Used when RX_CAN_STALL is enabled
 );
 
   localparam int unsigned BUF_IDX_W = $clog2(REPLAY_DEPTH);
@@ -116,25 +118,16 @@ module mlu_c2c_serdes_pcs #(
     rx_crc_ok         = (rx_calc_crc16 == rx_flit_s.crc16_or_cmd);
     rx_seq_ok         = (rx_flit_s.pkt_seq == rx_exp_seq_q);
 
-    rx_valid_o   = 1'b0;
-    rx_flit_o    = '0;
-    ack_valid_o  = 1'b0;
-    ack_seq_o    = rx_exp_seq_q;
-    nack_valid_o = 1'b0;
-    nack_seq_o   = rx_exp_seq_q;
-
-    if (link_rx_valid_i) begin
-      if (rx_crc_ok && rx_seq_ok) begin
-        rx_valid_o  = 1'b1;
-        rx_flit_o   = rx_flit_s;
-        ack_valid_o = 1'b1;
-        ack_seq_o   = rx_exp_seq_q;
-      end else begin
-        nack_valid_o = 1'b1;
-        nack_seq_o   = rx_exp_seq_q;
-      end
-    end
   end
+
+  // Present the validated flit independently of downstream ready. The peer
+  // retries the current sequence if it cannot enter the router this cycle.
+  assign rx_valid_o   = link_rx_valid_i && rx_crc_ok && rx_seq_ok;
+  assign rx_flit_o    = rx_valid_o ? rx_flit_s : '0;
+  assign ack_valid_o  = rx_valid_o && (!RX_CAN_STALL || rx_ready_i);
+  assign nack_valid_o = link_rx_valid_i && !ack_valid_o;
+  assign ack_seq_o    = rx_exp_seq_q;
+  assign nack_seq_o   = rx_exp_seq_q;
 
   // ---------------------------------------------------------------------------
   // 4. Sequential State: Replay Buffer, Go-Back-N FSM & Telemetry Counters
@@ -174,9 +167,9 @@ module mlu_c2c_serdes_pcs #(
 
       // RX Expected Sequence & Error Counter Updates
       if (link_rx_valid_i) begin
-        if (rx_crc_ok && rx_seq_ok) begin
+        if (ack_valid_o) begin
           rx_exp_seq_q <= rx_exp_seq_q + 5'd1;
-        end else begin
+        end else if (!rx_crc_ok || !rx_seq_ok) begin
           crc_err_cnt_o <= crc_err_cnt_o + 32'd1;
         end
       end

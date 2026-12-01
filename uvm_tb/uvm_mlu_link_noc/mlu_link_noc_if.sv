@@ -74,6 +74,7 @@ module mlu_link_noc_dut_wrap (mlu_link_noc_if bus);
     .link_rx_flit_i   (bus.link_tx_flit_o),
     .err_inject_crc_i (bus.err_inject_crc_i),
     .rx_valid_o       (bus.rx_valid_o),
+    .rx_ready_i       (1'b1),
     .rx_flit_o        (bus.rx_flit_o),
     .ack_valid_o      (bus.ack_valid_o),
     .ack_seq_o        (bus.ack_seq_o),

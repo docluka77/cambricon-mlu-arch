@@ -119,6 +119,7 @@ module mlu_link_noc_pcs_formal (
     .link_rx_flit_i   (link_tx_flit),
     .err_inject_crc_i (err_inject_crc_i),
     .rx_valid_o       (pcs_rx_valid_o),
+    .rx_ready_i       (1'b1),
     .rx_flit_o        (pcs_rx_flit),
     .ack_valid_o      (pcs_ack_valid_o),
     .ack_seq_o        (pcs_ack_seq),
