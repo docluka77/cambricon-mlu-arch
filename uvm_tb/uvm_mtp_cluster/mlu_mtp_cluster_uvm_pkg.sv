@@ -326,6 +326,16 @@ package mlu_mtp_cluster_uvm_pkg;
         end else if (cyc == 528 || cyc == 529) begin
           item.err_inject_bank = 3'd0;
           item.err_inject_mask = 72'h00_0000_0000_0000_0003; // 2-bit DED
+        end else if (cyc >= 535 && cyc <= 544) begin
+          item.err_inject_bank = 3'd0;
+          item.err_inject_mask = 72'h00_0000_0000_0000_0003;
+          // Dispatch a bank-zero read while both fault bits are asserted.
+          if (cyc == 535) begin
+            item.ipu_inst_valid = 4'b0001;
+            item.ipu_inst[0] = make_bang_inst(OP_BANG_MATMUL, ENG_TFU_MAT, PREC_INT8, SPARSE_DENSE,
+                                             MEM_SPACE_NRAM, MEM_SPACE_NRAM, 4'b0000, 8'h51,
+                                             32'h0000_0200, 32'h0000_0000, 16'h0000, 16'h0004);
+          end
         end else if (cyc == 550) begin
           item.ipu_inst_valid = 4'b1111; // All 4 IPUs simultaneous barrier #3
           for (int i = 0; i < 4; i++) begin
