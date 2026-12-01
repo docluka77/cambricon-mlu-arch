@@ -97,19 +97,6 @@ module mlu_4chip_oam_node #(
   logic [NUM_CHIPS-1:0][63:0]   ar_acc_q;
   logic [NUM_CHIPS-1:0][63:0]   ar_pipe_q;
   logic                         ar_link_stall;
-  logic                         unicast_active_q;
-  logic                         unicast_en;
-
-  assign unicast_en = unicast_active_q || (|chip_tx_valid_i);
-
-  always_ff @(posedge clk_i or negedge rst_ni) begin
-    if (!rst_ni) begin
-      unicast_active_q <= 1'b0;
-    end else if (|chip_tx_valid_i) begin
-      unicast_active_q <= 1'b1;
-    end
-  end
-
   // Stall collective step by 1 cycle if any C2C link has a transient CRC fault
   // or is actively retransmitting from its Go-Back-N replay buffer
   assign ar_link_stall    = (|link_err_inject_i) || (| (~pcs_tx_ready));
@@ -196,92 +183,120 @@ module mlu_4chip_oam_node #(
   // ---------------------------------------------------------------------------
   // 6. Bidirectional MLU-Link Ring + Diagonal Butterfly Topology Interconnect
   // ---------------------------------------------------------------------------
-  always_comb begin
-    for (int c = 0; c < NUM_CHIPS; c++) begin
-      // Port 0: Local Chip Injection & Ejection
-      rtr_in_valid[c][0]  = chip_tx_valid_i[c];
-      rtr_in_flit[c][0]   = chip_tx_flit_i[c];
-      chip_tx_ready_o[c]  = rtr_in_ready[c][0];
-
-      chip_rx_valid_o[c]  = rtr_out_valid[c][0];
-      chip_rx_flit_o[c]   = rtr_out_flit[c][0];
-      rtr_out_ready[c][0] = chip_rx_ready_i[c];
-
-      // Unused Input Port 2 tied low
-      rtr_in_valid[c][2]  = 1'b0;
-      rtr_in_flit[c][2]   = 128'd0;
-
-      // Port 3: Diagonal Butterfly Link (Chip 0 <-> Chip 2, Chip 1 <-> Chip 3)
-      rtr_in_valid[c][3]  = rtr_out_valid[c ^ 2][3];
-      rtr_in_flit[c][3]   = {rtr_out_flit[c ^ 2][3][127:121], 2'b00, rtr_out_flit[c ^ 2][3][118:0]};
-      rtr_out_ready[c][3] = 1'b1;
-    end
-
-    // Counter-Clockwise South Links (3 -> 2 -> 1 -> 0)
-    rtr_in_valid[0][1]  = rtr_out_valid[1][2];
-    rtr_in_flit[0][1]   = rtr_out_flit[1][2];
-    rtr_out_ready[1][2] = 1'b1;
-
-    rtr_in_valid[1][1]  = rtr_out_valid[2][2];
-    rtr_in_flit[1][1]   = rtr_out_flit[2][2];
-    rtr_out_ready[2][2] = 1'b1;
-
-    rtr_in_valid[2][1]  = rtr_out_valid[3][2] && (rtr_out_flit[3][2][120:117] != 4'd0);
-    rtr_in_flit[2][1]   = rtr_out_flit[3][2];
-    rtr_out_ready[3][2] = pcs_tx_ready[3];
-
-    rtr_in_valid[3][1]  = 1'b0;
-    rtr_in_flit[3][1]   = 128'd0;
-    rtr_out_ready[0][2] = 1'b1;
-
-    // Clockwise C2C SerDes PCS Ring Links (0 -> 1 -> 2 -> 3 -> 0)
-    for (int c = 0; c < 3; c++) begin
-      rtr_out_ready[c][1] = pcs_tx_ready[c];
-      rtr_out_ready[c][4] = pcs_tx_ready[c];
-      if (rtr_out_valid[c][1]) begin
-        pcs_tx_valid[c] = 1'b1;
-        pcs_tx_flit[c]  = rtr_out_flit[c][1];
-      end else if (rtr_out_valid[c][4]) begin
-        pcs_tx_valid[c] = 1'b1;
-        pcs_tx_flit[c]  = {rtr_out_flit[c][4][127:121], 2'b00, rtr_out_flit[c][4][118:0]};
-      end else if (ar_busy_q) begin
-        pcs_tx_valid[c] = 1'b1;
-        pcs_tx_flit[c]  = {2'b00, 1'b1, 4'(c), 4'((c + 1) & 3), 5'd0, 16'h0039, AR_MAGIC_ADDR, 60'd0, ar_pipe_q[c][3:0]};
-      end else begin
-        pcs_tx_valid[c] = 1'b0;
-        pcs_tx_flit[c]  = 128'd0;
-      end
-    end
-
-    rtr_out_ready[3][1] = 1'b1;
-    rtr_out_ready[3][4] = pcs_tx_ready[3];
-    if (rtr_out_valid[3][2] && (rtr_out_flit[3][2][120:117] == 4'd0)) begin
-      pcs_tx_valid[3] = 1'b1;
-      pcs_tx_flit[3]  = rtr_out_flit[3][2];
-    end else if (rtr_out_valid[3][4]) begin
-      pcs_tx_valid[3] = 1'b1;
-      pcs_tx_flit[3]  = {rtr_out_flit[3][4][127:121], 2'b00, rtr_out_flit[3][4][118:0]};
-    end else if (ar_busy_q) begin
-      pcs_tx_valid[3] = 1'b1;
-      pcs_tx_flit[3]  = {2'b00, 1'b1, 4'd3, 4'd0, 5'd0, 16'h0039, AR_MAGIC_ADDR, 60'd0, ar_pipe_q[3][3:0]};
-    end else begin
-      pcs_tx_valid[3] = 1'b0;
-      pcs_tx_flit[3]  = 128'd0;
-    end
-
-    // Downstream C2C SerDes RX feeds Router Port 4 of Chip (c+1)%4
-    for (int c = 0; c < NUM_CHIPS; c++) begin
-      rtr_in_valid[(c + 1) & 3][4] = unicast_en && pcs_rx_valid[c] && (pcs_rx_flit[c][95:64] != AR_MAGIC_ADDR);
-      rtr_in_flit[(c + 1) & 3][4]  = unicast_en ? pcs_rx_flit[c] : 128'd0;
-    end
-  end
-
-  // ---------------------------------------------------------------------------
-  // 7. Per-Chip Router & C2C SerDes PCS Slice Instantiations
-  // ---------------------------------------------------------------------------
   genvar g;
   generate
     for (g = 0; g < NUM_CHIPS; g++) begin : gen_oam_chip_slice
+      localparam int NEXT = (g + 1) % NUM_CHIPS;
+      localparam int DIAG = g ^ 2;
+      localparam int RING_PORT = (g == 3) ? 2 : 1;
+      logic ring_valid, west_valid, select_west, fifo_space, grant_tx;
+      logic packet_open_q, packet_west_q;
+      logic prefer_west_q, replay_unicast_q;
+      logic [127:0] ring_flit, west_flit;
+      logic ring_is_wrap;
+
+      assign rtr_in_valid[g][0] = chip_tx_valid_i[g];
+      assign rtr_in_flit[g][0] = chip_tx_flit_i[g];
+      assign chip_tx_ready_o[g] = rtr_in_ready[g][0];
+      assign rtr_in_valid[g][2] = 1'b0;
+      assign rtr_in_flit[g][2] = '0;
+
+      mlu_oam_flit_fifo ejection (
+        .clk(clk_i), .rst_n(rst_ni),
+        .in_valid(rtr_out_valid[g][0]), .in_ready(rtr_out_ready[g][0]), .in_data(rtr_out_flit[g][0]),
+        .out_valid(chip_rx_valid_o[g]), .out_ready(chip_rx_ready_i[g]), .out_data(chip_rx_flit_o[g])
+      );
+      mlu_oam_flit_fifo diagonal (
+        .clk(clk_i), .rst_n(rst_ni),
+        .in_valid(rtr_out_valid[g][3]), .in_ready(rtr_out_ready[g][3]),
+        .in_data({rtr_out_flit[g][3][127:121], 2'b00, rtr_out_flit[g][3][118:0]}),
+        .out_valid(rtr_in_valid[DIAG][3]), .out_ready(rtr_in_ready[DIAG][3]), .out_data(rtr_in_flit[DIAG][3])
+      );
+
+      assign ring_flit = rtr_out_flit[g][RING_PORT];
+      assign west_flit = {rtr_out_flit[g][4][127:121], 2'b00, rtr_out_flit[g][4][118:0]};
+      if (g == 3) begin : wrap_route
+        // Body and tail routing follows the header, independently for each VC.
+        logic [1:0] wrap_q;
+        assign ring_is_wrap = (ring_flit[127:126] == mlu_pkg::FLIT_HEAD ||
+                               ring_flit[127:126] == mlu_pkg::FLIT_HEAD_TAIL)
+                            ? ring_flit[120:117] == 0 : wrap_q[ring_flit[125]];
+        always_ff @(posedge clk_i or negedge rst_ni) begin
+          if (!rst_ni) wrap_q <= '0;
+          else if (rtr_out_valid[g][2] && rtr_out_ready[g][2] &&
+                   ring_flit[127:126] == mlu_pkg::FLIT_HEAD)
+            wrap_q[ring_flit[125]] <= ring_is_wrap;
+        end
+      end else begin : normal_ring_route
+        assign ring_is_wrap = 1'b1;
+      end
+
+      // Two router outputs merge into one receiver input. Retain the source
+      // of the packet until its tail is accepted. The receiver has one
+      // physical ingress FIFO ahead of its virtual channels.
+      assign ring_valid = rtr_out_valid[g][RING_PORT] && ring_is_wrap &&
+                          (!packet_open_q || !packet_west_q);
+      assign west_valid = rtr_out_valid[g][4] &&
+                          (!packet_open_q || packet_west_q);
+      assign select_west = west_valid && (!ring_valid || prefer_west_q);
+      assign grant_tx = pcs_tx_ready[g] && fifo_space;
+      assign rtr_out_ready[g][4] = grant_tx && select_west;
+      if (g < 3) begin : ring_router_port
+        assign rtr_out_ready[g][1] = grant_tx && ring_valid && !select_west;
+      end else begin : last_router_port
+        assign rtr_out_ready[g][1] = 1'b0;
+        assign rtr_in_valid[g][1] = 1'b0;
+        assign rtr_in_flit[g][1] = '0;
+      end
+
+      if (g > 0) begin : south_link
+        logic south_ready;
+        wire use_south = (g != 3) || !ring_is_wrap;
+        mlu_oam_flit_fifo south (
+          .clk(clk_i), .rst_n(rst_ni),
+          .in_valid(rtr_out_valid[g][2] && use_south), .in_ready(south_ready), .in_data(rtr_out_flit[g][2]),
+          .out_valid(rtr_in_valid[g-1][1]), .out_ready(rtr_in_ready[g-1][1]), .out_data(rtr_in_flit[g-1][1])
+        );
+        assign rtr_out_ready[g][2] = use_south ? south_ready : (grant_tx && ring_valid && !select_west);
+      end else begin : first_south_port
+        assign rtr_out_ready[g][2] = 1'b0;
+      end
+
+      // Loopback RX has no ready pin. Reserve space before TX; a NACK leaves
+      // that slot free for the replay, which excludes new TX transfers.
+      wire unicast_tx = ring_valid || select_west;
+      assign pcs_tx_valid[g] = unicast_tx ? fifo_space : ar_busy_q;
+      assign pcs_tx_flit[g] = select_west ? west_flit : ring_valid ? ring_flit :
+        {2'b00, 1'b1, 4'(g), 4'(NEXT), 5'd0, 16'h0039, AR_MAGIC_ADDR, 60'd0, ar_pipe_q[g][3:0]};
+      // Preserve the traffic class of a NACKed frame independently of its payload or address.
+      always_ff @(posedge clk_i or negedge rst_ni) begin
+        if (!rst_ni) begin
+          packet_open_q <= '0;
+          packet_west_q <= '0;
+          prefer_west_q <= 1'b0;
+          replay_unicast_q <= 1'b0;
+        end else if (pcs_tx_valid[g] && pcs_tx_ready[g]) begin
+          replay_unicast_q <= unicast_tx;
+          if (unicast_tx) begin
+            prefer_west_q <= !select_west;
+            case (pcs_tx_flit[g][127:126])
+              mlu_pkg::FLIT_HEAD: begin
+                packet_open_q <= 1'b1;
+                packet_west_q <= select_west;
+              end
+              mlu_pkg::FLIT_TAIL: packet_open_q <= 1'b0;
+              default: ;
+            endcase
+          end
+        end
+      end
+      mlu_oam_flit_fifo serdes_rx (
+        .clk(clk_i), .rst_n(rst_ni),
+        .in_valid(pcs_rx_valid[g] && (pcs_tx_ready[g] ? unicast_tx : replay_unicast_q)),
+        .in_ready(fifo_space), .in_data(pcs_rx_flit[g]),
+        .out_valid(rtr_in_valid[NEXT][4]), .out_ready(rtr_in_ready[NEXT][4]), .out_data(rtr_in_flit[NEXT][4])
+      );
+
       mlu_link_noc_router #(
         .ROUTER_ID (4'(g))
       ) u_router (
@@ -332,10 +347,41 @@ module mlu_4chip_oam_node #(
   assign total_retransmits_o  = pcs_retransmit_cnt[0] + pcs_retransmit_cnt[1] +
                                 pcs_retransmit_cnt[2] + pcs_retransmit_cnt[3];
 
-  wire _unused_ok = &{1'b0, rtr_in_ready[0][4:1], rtr_in_ready[1][4:1],
-                      rtr_in_ready[2][4:1], rtr_in_ready[3][4:1],
-                      rtr_out_valid[0][2], rtr_out_flit[0][2],
-                      rtr_out_valid[3][1], rtr_out_flit[3][1],
-                      rtr_vc1_cnt, pcs_ack_seq};
+  wire _unused_ok = &{1'b0, rtr_vc1_cnt, pcs_ack_seq};
 
 endmodule : mlu_4chip_oam_node
+
+// Two slots sustain one transfer per clock in steady state and break ready
+// feedback around the ring. Full links apply backpressure until a slot frees.
+module mlu_oam_flit_fifo (
+  input logic clk, rst_n,
+  input logic in_valid, output logic in_ready, input logic [127:0] in_data,
+  output logic out_valid, input logic out_ready, output logic [127:0] out_data
+);
+  logic [127:0] data [2];
+  logic head_q, tail_q;
+  logic [1:0] count_q;
+  wire push = in_valid && in_ready;
+  wire pop = out_valid && out_ready;
+  assign in_ready = count_q < 2;
+  assign out_valid = count_q != 0;
+  assign out_data = data[head_q];
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      head_q <= 0;
+      tail_q <= 0;
+      count_q <= 0;
+    end else begin
+      if (push) begin
+        data[tail_q] <= in_data;
+        tail_q <= !tail_q;
+      end
+      if (pop) head_q <= !head_q;
+      case ({push,pop})
+        2'b10: count_q <= count_q + 1'b1;
+        2'b01: count_q <= count_q - 1'b1;
+        default: ;
+      endcase
+    end
+  end
+endmodule

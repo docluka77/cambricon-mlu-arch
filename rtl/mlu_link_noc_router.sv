@@ -108,14 +108,10 @@ module mlu_link_noc_router #(
   always_comb begin
     logic [2:0]  lp;
     logic [2:0]  ip_idx;
-    logic [2:0]  gp;
     logic [63:0] sum_payload;
 
-    vc0_pop     = '0;
-    vc1_pop     = '0;
     lp          = 3'd0;
     ip_idx      = 3'd0;
-    gp          = 3'd0;
     sum_payload = 64'd0;
 
     for (int op = 0; op < NUM_PORTS; op++) begin
@@ -134,7 +130,6 @@ module mlu_link_noc_router #(
             out_grant_in_p[op] = lock_in_p_q[op];
             out_grant_vc[op]   = 1'b1;
             out_flit_s[op]     = vc1_flit_q[lp];
-            if (out_ready_i[op]) vc1_pop[lp] = 1'b1;
           end
         end else begin
           if (vc0_valid_q[lp]) begin
@@ -142,7 +137,6 @@ module mlu_link_noc_router #(
             out_grant_in_p[op] = lock_in_p_q[op];
             out_grant_vc[op]   = 1'b0;
             out_flit_s[op]     = vc0_flit_q[lp];
-            if (out_ready_i[op]) vc0_pop[lp] = 1'b1;
           end
         end
       end else begin
@@ -173,7 +167,6 @@ module mlu_link_noc_router #(
 
         // Handle Pop and Optional In-Router Hardware AllReduce Combining
         if (out_grant_v[op]) begin
-          gp = out_grant_in_p[op];
           if (out_grant_vc[op] && allreduce_en_i &&
               (out_flit_s[op][127:126] == mlu_pkg::FLIT_HEAD_TAIL)) begin
             sum_payload = 64'd0;
@@ -182,19 +175,32 @@ module mlu_link_noc_router #(
                   (vc1_flit_q[ip][127:126] == mlu_pkg::FLIT_HEAD_TAIL)) begin
                 out_ar_combine[op][ip] = 1'b1;
                 sum_payload = sum_payload + vc1_flit_q[ip][63:0];
-                if (out_ready_i[op]) vc1_pop[ip] = 1'b1;
               end
             end
             out_flit_s[op][63:0] = sum_payload;
-          end else if (out_ready_i[op]) begin
-            if (out_grant_vc[op]) vc1_pop[gp] = 1'b1;
-            else                  vc0_pop[gp] = 1'b1;
           end
         end
       end
 
       out_valid_o[op] = out_grant_v[op];
       out_flit_o[op]  = out_flit_s[op];
+    end
+  end
+
+  // Arbitration observes buffered requests only. Downstream ready commits
+  // the winning inputs separately, including every VC1 participant in a sum.
+  always_comb begin
+    vc0_pop = '0;
+    vc1_pop = '0;
+    for (int op = 0; op < NUM_PORTS; op++) begin
+      if (out_grant_v[op] && out_ready_i[op]) begin
+        if (|out_ar_combine[op])
+          vc1_pop |= out_ar_combine[op];
+        else if (out_grant_vc[op])
+          vc1_pop[out_grant_in_p[op]] = 1'b1;
+        else
+          vc0_pop[out_grant_in_p[op]] = 1'b1;
+      end
     end
   end
 

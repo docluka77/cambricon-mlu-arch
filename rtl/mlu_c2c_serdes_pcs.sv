@@ -160,7 +160,9 @@ module mlu_c2c_serdes_pcs #(
       // Go-Back-N Replay State Machine
       if (replay_active_q) begin
         retransmit_cnt_o <= retransmit_cnt_o + 32'd1;
-        if ((replay_curr_seq_q + 5'd1) == tx_seq_q) begin
+        if (replay_trigger_i) begin
+          replay_curr_seq_q <= replay_seq_i;
+        end else if ((replay_curr_seq_q + 5'd1) == tx_seq_q) begin
           replay_active_q <= 1'b0;
         end else begin
           replay_curr_seq_q <= replay_curr_seq_q + 5'd1;
