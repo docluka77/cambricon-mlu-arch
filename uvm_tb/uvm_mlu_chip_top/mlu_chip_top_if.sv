@@ -84,12 +84,13 @@ interface mlu_chip_top_if (input logic clk);
   logic [31:0]        c2c_retransmit_cnt;
 endinterface : mlu_chip_top_if
 
-module mlu_chip_top_dut_wrap (mlu_chip_top_if bus);
+module mlu_chip_top_dut_wrap #(parameter bit INJECT_MPU_SRAM = 0) (mlu_chip_top_if bus);
   import mlu_pkg::*;
 
   mlu_chip_top #(
     .CHIP_CLUSTER_ID (4'd0),
-    .NUM_IPUS        (4)
+    .NUM_IPUS        (4),
+    .INJECT_MPU_SRAM (INJECT_MPU_SRAM)
   ) u_chip_top (
     .clk_i                      (bus.clk),
     .rst_ni                     (bus.rst_n),

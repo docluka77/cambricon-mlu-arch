@@ -14,7 +14,9 @@
 
 module mlu_chip_top #(
   parameter logic [3:0]  CHIP_CLUSTER_ID = 4'd0,
-  parameter int unsigned NUM_IPUS        = 4
+  parameter int unsigned NUM_IPUS        = 4,
+  // Select the diagnostic injection target at elaboration: IPU0 (0) or shared MPU SRAM (1).
+  parameter bit INJECT_MPU_SRAM = 1'b0
 ) (
   input  logic                         clk_i,
   input  logic                         rst_ni,
@@ -113,7 +115,8 @@ module mlu_chip_top #(
   // ---------------------------------------------------------------------------
   mlu_mtp_cluster #(
     .CLUSTER_ID (CHIP_CLUSTER_ID),
-    .NUM_IPUS   (NUM_IPUS)
+    .NUM_IPUS   (NUM_IPUS),
+    .INJECT_MPU_SRAM (INJECT_MPU_SRAM)
   ) u_mtp_cluster (
     .clk_i                        (clk_i),
     .rst_ni                       (rst_ni),

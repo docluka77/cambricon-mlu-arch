@@ -11,7 +11,9 @@
 
 module mlu_mtp_cluster #(
   parameter logic [3:0]  CLUSTER_ID = 4'd0,
-  parameter int unsigned NUM_IPUS   = 4
+  parameter int unsigned NUM_IPUS   = 4,
+  // Select the diagnostic injection target at elaboration: IPU0 (0) or shared MPU SRAM (1).
+  parameter bit INJECT_MPU_SRAM = 1'b0
 ) (
   input  logic                         clk_i,
   input  logic                         rst_ni,
@@ -149,7 +151,7 @@ module mlu_mtp_cluster #(
         .cluster_sync_req_o   (ipu_sync_req[g]),
         .cluster_sync_ack_i   (ipu_sync_ack[g]),
         .err_inject_bank_i    (err_inject_bank_i),
-        .err_inject_mask_i    ((g == 0) ? err_inject_mask_i : 72'd0),
+        .err_inject_mask_i    ((g == 0 && !INJECT_MPU_SRAM) ? err_inject_mask_i : 72'd0),
         .core_sec_err_o       (ipu_sec_err[g]),
         .core_ded_err_o       (ipu_ded_err[g]),
         .core_busy_o          (ipu_busy[g]),
@@ -201,7 +203,7 @@ module mlu_mtp_cluster #(
     .noc_rx_ready_o       (noc_rx_ready_o),
     .noc_rx_flit_i        (noc_rx_flit_i),
     .err_inject_bank_i    (err_inject_bank_i),
-    .err_inject_mask_i    (72'd0),
+    .err_inject_mask_i    (INJECT_MPU_SRAM ? err_inject_mask_i : 72'd0),
     .mpu_sec_err_o        (mpu_sec_err),
     .mpu_ded_err_o        (mpu_ded_err),
     .bcast_beats_cnt_o    (mpu_bcast_beats_cnt),
