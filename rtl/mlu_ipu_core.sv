@@ -420,18 +420,22 @@ module mlu_ipu_core #(
   // 9. NRAM, WRAM, Cluster Shared SRAM, & GDRAM Data-Path Routing
   // ---------------------------------------------------------------------------
   logic [6:0] tfu_row_cnt_q;
+  logic       tfu_fetch_issued, tfu_fetch_valid_q;
+  logic [6:0] tfu_read_row;
   logic [2:0] mfu_nram_rd_bank_q;
   logic       mfu_nram_rd_pend_q;
 
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
       tfu_row_cnt_q      <= 7'd0;
+      tfu_fetch_valid_q  <= 1'b0;
       mfu_nram_rd_bank_q <= 3'd0;
       mfu_nram_rd_pend_q <= 1'b0;
     end else begin
+      tfu_fetch_valid_q <= tfu_fetch_issued && (&nram_req_grant[3:0]);
       if (eng_cmd_valid[0] && eng_cmd_ready[0]) begin
         tfu_row_cnt_q <= eng_cmd_inst[38:32];
-      end else if (tfu_busy && tfu_stream_ready) begin
+      end else if (tfu_stream_valid && tfu_stream_ready) begin
         tfu_row_cnt_q <= tfu_row_cnt_q + 7'd1;
       end
       mfu_nram_rd_pend_q <= mfu_rd_req_valid &&
@@ -442,9 +446,15 @@ module mlu_ipu_core #(
     end
   end
 
-  assign wram_tfu_rd_en       = tfu_busy;
-  assign wram_tfu_rd_addr     = tfu_row_cnt_q;
-  assign tfu_stream_valid     = tfu_busy;
+  // Dispatch prefetches the first synchronous SRAM row. Advance only when the
+  // TFU consumes both operands and retry any cycle lost to another NRAM client.
+  wire tfu_launch = eng_cmd_valid[0] && eng_cmd_ready[0];
+  assign tfu_read_row = tfu_launch ? eng_cmd_inst[38:32] :
+                        tfu_row_cnt_q + 7'(tfu_stream_ready && tfu_stream_valid);
+  assign wram_tfu_rd_en   = tfu_fetch_issued;
+  assign wram_tfu_rd_addr = tfu_read_row;
+  assign tfu_stream_valid = tfu_fetch_valid_q && wram_tfu_weight_valid &&
+                            (&nram_resp_valid[3:0]);
   assign tfu_nram_act         = {nram_resp_rdata[3], nram_resp_rdata[2],
                                  nram_resp_rdata[1], nram_resp_rdata[0]};
   assign tfu_wram_wt          = wram_tfu_weight_vec;
@@ -463,6 +473,7 @@ module mlu_ipu_core #(
 
   // NRAM 8-Bank Request Multiplexer (TFU / VFU / MFU / MPU Broadcast)
   always_comb begin
+    tfu_fetch_issued = 1'b0;
     for (int b = 0; b < 8; b++) begin
       nram_req_valid[b] = 1'b0;
       nram_req_we[b]    = 1'b0;
@@ -508,11 +519,12 @@ module mlu_ipu_core #(
       nram_req_valid[mfu_rd_req_addr[5:3]] = 1'b1;
       nram_req_we[mfu_rd_req_addr[5:3]]    = 1'b0;
       nram_req_addr[mfu_rd_req_addr[5:3]]  = mfu_rd_req_addr[12:3];
-    end else if (tfu_busy || vfu_busy) begin
+    end else if (tfu_launch || tfu_stream_ready || vfu_busy) begin
+      tfu_fetch_issued = tfu_launch || tfu_stream_ready;
       for (int b = 0; b < 4; b++) begin
         nram_req_valid[b] = 1'b1;
         nram_req_we[b]    = 1'b0;
-        nram_req_addr[b]  = {tfu_row_cnt_q, b[2:0]};
+        nram_req_addr[b]  = {tfu_fetch_issued ? tfu_read_row : tfu_row_cnt_q, b[2:0]};
       end
     end
   end

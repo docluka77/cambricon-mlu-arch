@@ -40,7 +40,7 @@ def simulate(entry):
     number, row, build, coverage, pass_tag, runtime = entry
     test, seed = row[:2]
     flags = shlex.split(row[2]) if len(row) >= 3 else []
-    flags = [arg.replace("{work}", str(build)) for arg in flags]
+    flags = [arg.replace("{work}", str(build)).replace("{suite}", str(HERE / build.name)) for arg in flags]
     case = build / ("%02d_%s_%s" % (number, test, seed))
     case.mkdir()
     command = [str(build / "simv"), "+UVM_TESTNAME=" + test, "+ntb_random_seed=" + seed,
