@@ -305,3 +305,7 @@ make audit
 ## 9. License | 开源协议
 
 Released under the [Apache License 2.0](LICENSE). For academic research, architecture benchmarking, and hardware verification education.
+
+## VCS/UVM regression
+
+[MPU and chip-level VCS/UVM regression](uvm_tb/vcs/README.md)

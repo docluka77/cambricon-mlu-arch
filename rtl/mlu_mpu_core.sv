@@ -132,10 +132,36 @@ module mlu_mpu_core #(
   // ---------------------------------------------------------------------------
   // 2. Shared SRAM DMA Multiplexer (NoC RX / AllReduce Read / External DMA)
   // ---------------------------------------------------------------------------
-  assign noc_rx_ready_o = 1'b1;
+  logic issue_reduce_read, reduce_read_q, hold_valid_q, ext_read_q;
+  logic [63:0] hold_data_q;
+  // The SRAM returns one cycle after grant. A stalled response consumes
+  // the output slot until the NoC accepts it; do not issue a successor.
+  assign issue_reduce_read = state_q == MPU_ALLREDUCE &&
+                             (!noc_tx_valid_o || (noc_tx_ready_i && beats_rem_q > 1));
+  always_ff @(posedge clk_i or negedge rst_ni) begin
+    if (!rst_ni) begin
+      reduce_read_q <= 1'b0;
+      ext_read_q <= 1'b0;
+      hold_valid_q <= 1'b0;
+      hold_data_q <= '0;
+    end else begin
+      reduce_read_q <= issue_reduce_read && !noc_rx_valid_i && sram_dma_grant;
+      ext_read_q <= ext_dma_grant_o && !ext_dma_we_i;
+      if (reduce_read_q && sram_dma_rvalid && !noc_tx_ready_i) begin
+        hold_valid_q <= 1'b1;
+        hold_data_q <= sram_dma_rdata;
+      end else if (noc_tx_ready_i) begin
+        hold_valid_q <= 1'b0;
+      end
+    end
+  end
+
+  // Broadcast owns the SRAM port. Keep an incoming packet in the router
+  // until its write can actually reach the DMA port.
+  assign noc_rx_ready_o = (state_q != MPU_BCAST);
   assign sram_dma_valid = noc_rx_valid_i |
-                          (state_q == MPU_ALLREDUCE) |
-                          ext_dma_valid_i;
+                          issue_reduce_read |
+                          (ext_dma_valid_i && state_q != MPU_ALLREDUCE);
   assign sram_dma_we    = noc_rx_valid_i ? 1'b1 :
                           ((state_q == MPU_ALLREDUCE) ? 1'b0 : ext_dma_we_i);
   assign sram_dma_addr  = noc_rx_valid_i ? noc_rx_flit_i[74:64] :
@@ -144,12 +170,12 @@ module mlu_mpu_core #(
 
   assign ext_dma_grant_o  = sram_dma_grant & ~noc_rx_valid_i & (state_q != MPU_ALLREDUCE);
   assign ext_dma_rdata_o  = sram_dma_rdata;
-  assign ext_dma_rvalid_o = sram_dma_rvalid & (state_q != MPU_ALLREDUCE);
+  assign ext_dma_rvalid_o = sram_dma_rvalid & ext_read_q;
 
   assign sram_bcast_en      = (state_q == MPU_BCAST);
   assign sram_bcast_addr    = src_addr_q;
-  assign sram_atomic_add_en = (state_q == MPU_ALLREDUCE) ||
-                              (noc_rx_valid_i && noc_rx_flit_i[125]);
+  // A concurrent outgoing collective must preserve ordinary VC0 write semantics.
+  assign sram_atomic_add_en = noc_rx_valid_i && noc_rx_flit_i[125];
 
   // ---------------------------------------------------------------------------
   // 3. MPU Collective Command FSM & Outgoing MLU-Link NoC Flit Generator
@@ -170,10 +196,10 @@ module mlu_mpu_core #(
     tx_flit_s.pkt_seq      = pkt_seq_q;
     tx_flit_s.crc16_or_cmd = {10'd0, mlu_pkg::OP_MPU_ALLREDUCE};
     tx_flit_s.addr         = {21'd0, dst_addr_q};
-    tx_flit_s.payload      = sram_dma_rdata;
+    tx_flit_s.payload      = hold_valid_q ? hold_data_q : sram_dma_rdata;
   end
 
-  assign noc_tx_valid_o = (state_q == MPU_ALLREDUCE) && sram_dma_rvalid;
+  assign noc_tx_valid_o = (state_q == MPU_ALLREDUCE) && (hold_valid_q || (reduce_read_q && sram_dma_rvalid));
   assign noc_tx_flit_o  = tx_flit_s;
 
   always_ff @(posedge clk_i or negedge rst_ni) begin
@@ -218,10 +244,10 @@ module mlu_mpu_core #(
           end
         end
         MPU_ALLREDUCE: begin
-          if (sram_dma_grant && !noc_rx_valid_i && noc_tx_ready_i) begin
+          if (issue_reduce_read && sram_dma_grant && !noc_rx_valid_i) begin
             src_addr_q           <= src_addr_q + 11'd1;
           end
-          if (sram_dma_rvalid && noc_tx_ready_i) begin
+          if (noc_tx_valid_o && noc_tx_ready_i) begin
             allreduce_flit_cnt_o <= allreduce_flit_cnt_o + 32'd1;
             pkt_seq_q            <= pkt_seq_q + 5'd1;
             dst_addr_q           <= dst_addr_q + 11'd1;

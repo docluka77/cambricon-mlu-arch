@@ -1,0 +1,11 @@
++incdir+uvm_tb/vcs/mlu_oam_node_arch
++incdir+rtl
++incdir+sram_ip
++incdir+uvm_tb/uvm_4chip_allreduce
+rtl/mlu_pkg.sv
+rtl/mlu_link_noc_router.sv
+rtl/mlu_c2c_serdes_pcs.sv
+rtl/mlu_4chip_oam_node.sv
+uvm_tb/uvm_4chip_allreduce/mlu_4chip_allreduce_if.sv
+uvm_tb/vcs/mlu_oam_node_arch/tb.sv
+uvm_tb/vcs/mlu_oam_stall_trace/trace.sv

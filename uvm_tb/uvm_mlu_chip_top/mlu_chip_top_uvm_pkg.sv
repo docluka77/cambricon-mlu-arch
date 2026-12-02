@@ -797,6 +797,8 @@ package mlu_chip_top_uvm_pkg;
     endfunction
   endclass : mlu_chip_top_test
 
+`include "collective_rows_test.svh"
+
 endpackage : mlu_chip_top_uvm_pkg
 
 `endif // MLU_CHIP_TOP_UVM_PKG_SV

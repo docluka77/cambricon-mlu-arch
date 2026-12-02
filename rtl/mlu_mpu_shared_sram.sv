@@ -126,21 +126,32 @@ module mlu_mpu_shared_sram #(
   logic [NUM_BANKS-1:0][ROW_ADDR_W-1:0] bank_scrub_addr;
   logic [NUM_BANKS-1:0]                 bank_pwr_ready;
 
+  // The accumulator and the SRAM must use the same physical row mapping.
+`ifdef SYNTH_SRAM_DEPTH
+  localparam int unsigned ATOMIC_ROWS = `SYNTH_SRAM_DEPTH;
+`else
+  localparam int unsigned ATOMIC_ROWS = BANK_DEPTH;
+`endif
+  localparam int unsigned ATOMIC_ROW_W = $clog2(ATOMIC_ROWS);
+
   genvar b;
   generate
     for (b = 0; b < NUM_BANKS; b++) begin : gen_shared_sram_banks
       logic [ECC_W-1:0]  bank_err_mask;
-      logic [DATA_W-1:0] atomic_acc_cache [0:15];
+      logic [DATA_W-1:0] atomic_acc_cache [0:ATOMIC_ROWS-1];
+      logic dma_atomic_write;
+      assign dma_atomic_write = atomic_add_en_i && dma_req_grant_o && dma_req_we_i &&
+                                dma_req_addr_i[ADDR_W-1:ROW_ADDR_W] == BANK_SEL_W'(b);
 
       assign bank_err_mask = (err_inject_bank_i == BANK_SEL_W'(b)) ? err_inject_mask_i : '0;
 
-      assign bank_eff_wdata[b] = atomic_add_en_i ?
-                                 (atomic_acc_cache[bank_req_row[b][3:0]] + bank_req_wdata_raw[b]) :
+      assign bank_eff_wdata[b] = dma_atomic_write ?
+                                 (atomic_acc_cache[bank_req_row[b][ATOMIC_ROW_W-1:0]] + bank_req_wdata_raw[b]) :
                                  bank_req_wdata_raw[b];
 
       always_ff @(posedge clk) begin
         if (bank_req_en[b] && bank_req_we[b]) begin
-          atomic_acc_cache[bank_req_row[b][3:0]] <= bank_eff_wdata[b];
+          atomic_acc_cache[bank_req_row[b][ATOMIC_ROW_W-1:0]] <= bank_eff_wdata[b];
         end
       end
 

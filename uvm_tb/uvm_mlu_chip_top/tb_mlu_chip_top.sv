@@ -22,6 +22,7 @@ module tb_mlu_chip_top;
 
   initial begin
     uvm_config_db#(virtual mlu_chip_top_if)::set(null, "uvm_test_top.env.agent.*", "vif", bus);
+    uvm_config_db#(virtual mlu_chip_top_if)::set(null,"uvm_test_top","vif",bus);
     run_test("mlu_chip_top_test");
   end
 

@@ -1,0 +1,11 @@
+chip_mem_test	401	+MODE=addresses
+chip_mem_test	402	+MODE=walking
+chip_mem_test	410	+MODE=ecc +BANK=0
+chip_mem_test	411	+MODE=ecc +BANK=1
+chip_mem_test	412	+MODE=ecc +BANK=2
+chip_mem_test	413	+MODE=ecc +BANK=3
+chip_mem_test	414	+MODE=ecc +BANK=4
+chip_mem_test	415	+MODE=ecc +BANK=5
+chip_mem_test	416	+MODE=ecc +BANK=6
+chip_mem_test	417	+MODE=ecc +BANK=7
+chip_mem_test	430	+MODE=addresses +CHECKER_FLIP	EXPECTED_FAIL	HOST_DATA

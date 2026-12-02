@@ -1,0 +1,2 @@
+chip_link_test	1361	+MODE=crc
+chip_link_test	1362	+MODE=stall

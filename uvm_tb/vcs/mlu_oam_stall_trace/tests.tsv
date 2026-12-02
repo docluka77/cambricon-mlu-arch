@@ -1,0 +1,5 @@
+node_arch_test	801	+MODE=burst +DST=1 +WAY=3 +STALL=0
+node_arch_test	802	+MODE=burst +DST=1 +WAY=3 +STALL=1
+node_arch_test	803	+MODE=burst +DST=2 +WAY=2 +STALL=1
+node_arch_test	804	+MODE=burst +DST=3 +WAY=0 +STALL=1
+node_arch_test	805	+MODE=burst +DST=0 +WAY=0 +STALL=1
