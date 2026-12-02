@@ -12,3 +12,13 @@ Run from the repository root with Synopsys VCS and its bundled UVM 1.2 configure
 python3 -B uvm_tb/vcs/run.py mpu_tx_hold mlu_bcast_receive collective_rows_test --out build/vcs_directed --jobs 2
 python3 -B uvm_tb/vcs/run.py mlu_link_pins mlu_chip_memory_arch mlu_chip_mpu_pin mlu_chip_cell_fault mlu_pcs_replay_window mlu_oam_stall_trace mlu_oam_packets --out build/vcs_extended --jobs 2 --coverage
 ```
+
+## Vector and special-function operators
+
+`vfu_operators` exercises VADD, Q8.8 VMUL, online Softmax, RoPE, RMSNorm, SwiGLU and dynamic INT4/INT8 quantization. Python generates the fixed-point expectations, including the piecewise approximations and stage-specific rounding. The scoreboard checks eight lane results and the completion tag for each command, as well as Softmax state and quantization statistics when valid. The 8,200-block constant Softmax stream crosses the old intermediate-product overflow threshold.
+
+`digits_int8` also runs these instructions through chip 0's IPU 0 host interface. See its README for the operand layout.
+
+```sh
+python3 -B uvm_tb/vcs/run.py vfu_operators digits_int8 --out build/operator_checks
+```

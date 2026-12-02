@@ -107,6 +107,21 @@ module mlu_ipu_core #(
   logic [255:0]     tfu_result_data;
   logic             tfu_result_valid;
 
+  // A vector occupies four consecutive NRAM words (A low/high, B low/high).
+  // The first two words at dst_addr receive the eight-lane result.
+  typedef enum logic [2:0] {
+    VEC_IDLE, VEC_FETCH, VEC_ISSUE, VEC_EXEC, VEC_WRITE
+  } vec_state_e;
+  vec_state_e       vec_state_q;
+  mlu_pkg::mlu_inst_t vec_cmd_q;
+  logic [127:0]     vec_lut_q, vec_result_q;
+  logic [255:0]     vec_operands_q;
+  logic [3:0]       vec_read_mask_q, vec_resp_mask_q;
+  logic [1:0]       vec_write_mask_q;
+  logic             vec_read_selected, vec_write_selected, vec_unit_ready;
+  logic [3:0]       vec_read_grants, vec_missing;
+  logic [1:0]       vec_write_grants;
+
   // VFU Wires
   logic             vfu_busy;
   logic [127:0]     vfu_vec_a;
@@ -258,15 +273,73 @@ module mlu_ipu_core #(
   // ---------------------------------------------------------------------------
   // 5. Vector & Special Function Unit (VFU/SFU) — 8-Lane Pipeline
   // ---------------------------------------------------------------------------
+  assign eng_cmd_ready[1] = (vec_state_q == VEC_IDLE);
+  assign vfu_busy = (vec_state_q != VEC_IDLE);
+  assign vec_read_grants = vec_read_selected ? nram_req_grant[3:0] : 4'b0;
+  assign vec_write_grants = vec_write_selected ? nram_req_grant[1:0] : 2'b0;
+  assign vec_missing = vec_resp_mask_q & ~nram_resp_valid[3:0];
+
+  always_ff @(posedge clk_i or negedge rst_ni) begin
+    if (!rst_ni) begin
+      vec_state_q       <= VEC_IDLE;
+      vec_cmd_q         <= '0;
+      vec_lut_q         <= '0;
+      vec_operands_q    <= '0;
+      vec_result_q      <= '0;
+      vec_read_mask_q   <= '0;
+      vec_resp_mask_q   <= '0;
+      vec_write_mask_q  <= '0;
+      eng_done_valid[1] <= 1'b0;
+      eng_done_tag[1]   <= '0;
+    end else begin
+      eng_done_valid[1] <= 1'b0;
+      vec_resp_mask_q   <= vec_read_grants;
+      case (vec_state_q)
+        VEC_IDLE: if (eng_cmd_valid[1]) begin
+          vec_cmd_q       <= eng_cmd_inst;
+          vec_lut_q       <= vfu_cos_sin_lut_i;
+          vec_read_mask_q <= 4'b1111;
+          vec_state_q     <= VEC_FETCH;
+        end
+        VEC_FETCH: begin
+          // Responses belong only to lanes granted to this command one cycle ago.
+          vec_read_mask_q <= (vec_read_mask_q & ~vec_read_grants) | vec_missing;
+          for (int b = 0; b < 4; b++) begin
+            if (vec_resp_mask_q[b] && nram_resp_valid[b])
+              vec_operands_q[b*64 +: 64] <= nram_resp_rdata[b];
+          end
+          if (!(|vec_read_mask_q) && !(|vec_missing))
+            vec_state_q <= VEC_ISSUE;
+        end
+        VEC_ISSUE: if (vec_unit_ready)
+          vec_state_q <= VEC_EXEC;
+        VEC_EXEC: if (vfu_vec_out_valid) begin
+          vec_result_q     <= vfu_vec_out;
+          vec_write_mask_q <= 2'b11;
+          vec_state_q      <= VEC_WRITE;
+        end
+        VEC_WRITE: begin
+          vec_write_mask_q <= vec_write_mask_q & ~vec_write_grants;
+          if ((vec_write_mask_q & ~vec_write_grants) == 2'b00) begin
+            eng_done_valid[1] <= 1'b1;
+            eng_done_tag[1]   <= vec_cmd_q.tag_id;
+            vec_state_q       <= VEC_IDLE;
+          end
+        end
+        default: vec_state_q <= VEC_IDLE;
+      endcase
+    end
+  end
+
   mlu_vfu_sfu_pipe u_vfu_sfu_pipe (
     .clk_i           (clk_i),
     .rst_ni          (rst_ni),
-    .cmd_valid_i     (eng_cmd_valid[1]),
-    .cmd_ready_o     (eng_cmd_ready[1]),
-    .cmd_inst_i      (eng_cmd_inst),
-    .vec_a_i         (vfu_vec_a),
-    .vec_b_i         (vfu_vec_b),
-    .cos_sin_lut_i   (vfu_cos_sin_lut_i),
+    .cmd_valid_i     (vec_state_q == VEC_ISSUE),
+    .cmd_ready_o     (vec_unit_ready),
+    .cmd_inst_i      (vec_cmd_q),
+    .vec_a_i         (vec_operands_q[127:0]),
+    .vec_b_i         (vec_operands_q[255:128]),
+    .cos_sin_lut_i   (vec_lut_q),
     .vec_out_o       (vfu_vec_out),
     .vec_out_valid_o (vfu_vec_out_valid),
     .softmax_sum_o   (vfu_softmax_sum),
@@ -275,9 +348,9 @@ module mlu_ipu_core #(
     .min_val_o       (vfu_min_val),
     .max_val_o       (vfu_max_val),
     .dyn_scale_o     (vfu_dyn_scale),
-    .vfu_busy_o      (vfu_busy),
-    .done_valid_o    (eng_done_valid[1]),
-    .done_tag_o      (eng_done_tag[1])
+    .vfu_busy_o      (),
+    .done_valid_o    (),
+    .done_tag_o      ()
   );
 
   // ---------------------------------------------------------------------------
@@ -474,6 +547,8 @@ module mlu_ipu_core #(
   // NRAM 8-Bank Request Multiplexer (TFU / VFU / MFU / MPU Broadcast)
   always_comb begin
     tfu_fetch_issued = 1'b0;
+    vec_read_selected = 1'b0;
+    vec_write_selected = 1'b0;
     for (int b = 0; b < 8; b++) begin
       nram_req_valid[b] = 1'b0;
       nram_req_we[b]    = 1'b0;
@@ -495,13 +570,6 @@ module mlu_ipu_core #(
         nram_req_addr[b]  = {tfu_row_cnt_q, b[2:0]};
         nram_req_wdata[b] = tfu_result_data[b*64 +: 64];
       end
-    end else if (vfu_vec_out_valid) begin
-      nram_req_valid[0] = 1'b1;
-      nram_req_we[0]    = 1'b1;
-      nram_req_wdata[0] = vfu_vec_out[63:0];
-      nram_req_valid[1] = 1'b1;
-      nram_req_we[1]    = 1'b1;
-      nram_req_wdata[1] = vfu_vec_out[127:64];
     end else if (eng_done_valid[4]) begin
       nram_req_valid[2] = 1'b1;
       nram_req_we[2]    = 1'b1;
@@ -519,12 +587,26 @@ module mlu_ipu_core #(
       nram_req_valid[mfu_rd_req_addr[5:3]] = 1'b1;
       nram_req_we[mfu_rd_req_addr[5:3]]    = 1'b0;
       nram_req_addr[mfu_rd_req_addr[5:3]]  = mfu_rd_req_addr[12:3];
-    end else if (tfu_launch || tfu_stream_ready || vfu_busy) begin
+    end else if (vec_state_q == VEC_WRITE) begin
+      vec_write_selected = 1'b1;
+      for (int b = 0; b < 2; b++) begin
+        nram_req_valid[b] = vec_write_mask_q[b];
+        nram_req_we[b]    = 1'b1;
+        nram_req_addr[b]  = vec_cmd_q.dst_addr[12:3] + 10'(b);
+        nram_req_wdata[b] = vec_result_q[b*64 +: 64];
+      end
+    end else if (tfu_launch || tfu_stream_ready) begin
       tfu_fetch_issued = tfu_launch || tfu_stream_ready;
       for (int b = 0; b < 4; b++) begin
         nram_req_valid[b] = 1'b1;
         nram_req_we[b]    = 1'b0;
-        nram_req_addr[b]  = {tfu_fetch_issued ? tfu_read_row : tfu_row_cnt_q, b[2:0]};
+        nram_req_addr[b]  = {tfu_read_row, b[2:0]};
+      end
+    end else if (vec_state_q == VEC_FETCH) begin
+      vec_read_selected = 1'b1;
+      for (int b = 0; b < 4; b++) begin
+        nram_req_valid[b] = vec_read_mask_q[b];
+        nram_req_addr[b]  = vec_cmd_q.src0_addr[12:3] + 10'(b);
       end
     end
   end

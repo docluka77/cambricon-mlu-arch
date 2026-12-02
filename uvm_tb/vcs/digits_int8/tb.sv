@@ -83,6 +83,62 @@ package cam_model_pkg;
    phase.drop_objection(this);
   endtask
  endclass
+ // Exercise the architectural instruction and memory interfaces with the same
+ // fixed-point reference vectors used to qualify the standalone execution unit.
+ class chip_vectors_test extends digits_test;
+  `uvm_component_utils(chip_vectors_test)
+  function new(string name,uvm_component parent);
+   super.new(name,parent);
+  endfunction
+
+  task run_phase(uvm_phase phase);
+   string path;
+   int fd,fields,mode,number,src_byte,dst_byte,failures;
+   logic [7:0] vector_tag;
+   logic [127:0] inst,a,b,lut,expected,observed;
+   logic [63:0] stats,unused;
+   logic [15:0] old_max;
+   logic [31:0] denom;
+   mlu_inst_t cmd;
+   phase.raise_objection(this);
+   if (!uvm_config_db#(virtual mlu_chip_top_if)::get(this,"","bus",v) ||
+       !$value$plusargs("VECTORS=%s",path)) `uvm_fatal("CFG","missing bus or vectors")
+   fd=$fopen(path,"r");
+   if (!fd) `uvm_fatal("INPUT",path)
+   v.rst_n=0; repeat (4) @(negedge v.clk); v.rst_n=1; @(negedge v.clk);
+   while (1) begin
+    fields=$fscanf(fd,"%h %h %h %h %h %h %h %h %h %h",mode,vector_tag,inst,a,b,lut,expected,stats,old_max,denom);
+    if (fields!=10) break;
+    src_byte=(2+(number%5))*64; dst_byte=(9+(number%7))*64;
+    if ($test$plusargs("BANK_OFFSETS")) begin
+     src_byte+=8*(number%8); dst_byte+=8*((number+3)%8);
+    end
+    for (int word=0;word<4;word++) begin
+     host(1,20+word,word<2 ? a[64*(word%2)+:64] : b[64*(word%2)+:64],unused);
+    end
+    dma(MEM_SPACE_SRAM,MEM_SPACE_NRAM,20*8,src_byte,4);
+    // Complement of the expected value detects missing or partial writeback.
+    for (int word=0;word<2;word++) host(1,40+word,~expected[word*64+:64],unused);
+    dma(MEM_SPACE_SRAM,MEM_SPACE_NRAM,40*8,dst_byte,2);
+    cmd=inst; cmd.engine=ENG_VFU_VEC; cmd.src_space=MEM_SPACE_NRAM; cmd.dst_space=MEM_SPACE_NRAM;
+    cmd.src0_addr=src_byte; cmd.dst_addr=dst_byte; cmd.len_or_dims=1;
+    v.vfu_cos_sin_lut=lut;
+    issue(cmd);
+    dma(MEM_SPACE_NRAM,MEM_SPACE_SRAM,dst_byte,44*8,2);
+    for (int word=0;word<2;word++) host(0,44+word,0,observed[word*64+:64]);
+    if ($test$plusargs("FLIP") && number==7) expected[96]=~expected[96];
+    if (observed!==expected) begin
+     if (failures<4) `uvm_error("CHIP_VECTOR",$sformatf("command=%0d op=%0d src=%h dst=%h want=%h got=%h",number,mode,cmd.src0_addr,cmd.dst_addr,expected,observed))
+     failures++;
+    end
+    number++;
+   end
+   $fclose(fd);
+   if (number!=32 || failures) `uvm_fatal("CHIP_VECTOR_COUNT",$sformatf("vectors=%0d failures=%0d",number,failures))
+   `uvm_info("CAM_DIGITS",$sformatf("chip VFU host-read vectors=%0d lanes=%0d",number,8*number),UVM_NONE)
+   phase.drop_objection(this);
+  endtask
+ endclass
 endpackage
 module cam_model_top;
  import uvm_pkg::*;import cam_model_pkg::*;bit clk;always #5 clk=~clk;

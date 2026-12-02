@@ -208,6 +208,7 @@ module mlu_vfu_sfu_pipe (
   logic signed [15:0] comb_m_new;
   logic [15:0]        comb_old_exp;
   logic [127:0]       comb_exp_lane;
+  logic [47:0]        old_sum_product;
   logic [31:0]        comb_l_scaled;
   logic [31:0]        comb_l_new;
   logic [31:0]        comb_sq_sum;
@@ -239,7 +240,9 @@ module mlu_vfu_sfu_pipe (
     comb_dyn_scale = calc_dyn_scale(comb_absmax, prec_q);
     comb_m_new     = (cont_mode_q && ($signed(softmax_max_o) > comb_max)) ? $signed(softmax_max_o) : comb_max;
     comb_old_exp   = pwl_exp_q88(sext16(softmax_max_o) - sext16(comb_m_new));
-    comb_l_scaled  = cont_mode_q ? ((softmax_sum_o * {16'd0, comb_old_exp}) >> 8) : 32'd0;
+    // Keep the Q8 fractional bits until after multiplying the running sum.
+    old_sum_product = softmax_sum_o * comb_old_exp;
+    comb_l_scaled   = cont_mode_q ? old_sum_product[39:8] : 32'd0;
     comb_l_new     = comb_l_scaled;
 
     for (int i = 0; i < 8; i++) begin

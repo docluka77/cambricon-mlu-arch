@@ -1,0 +1,2 @@
+vfu_operators_test	80137	+VECTORS={work}/vectors.txt
+vfu_operators_test	80138	+VECTORS={work}/vectors.txt +FLIP	EXPECTED_FAIL	VFU_VALUE

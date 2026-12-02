@@ -1,1 +1,4 @@
 digits_test	1701	+CASES={suite}/cases.txt
+chip_vectors_test	8150	+VECTORS={work}/vectors.txt
+chip_vectors_test	8151	+VECTORS={work}/vectors.txt +FLIP	EXPECTED_FAIL	CHIP_VECTOR
+chip_vectors_test	8152	+VECTORS={work}/vectors.txt +BANK_OFFSETS

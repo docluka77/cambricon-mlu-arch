@@ -11,3 +11,7 @@ Run from the repository root with VCS configured.
 ```sh
 python3 -B uvm_tb/vcs/run.py digits_int8 --out build/digits_vcs
 ```
+
+## Host-visible BANG vector instructions
+
+The `chip_vectors_test` cases load two 128-bit operands into four consecutive 64-bit NRAM words at the instruction's byte-addressed `src0_addr`. Operand A occupies the first two words and B the next two. The test issues a single-vector instruction, copies the two result words from `dst_addr` back to shared SRAM, and checks both through the host read port. The destination is prefilled with the complement of the expected value. Separate cases use row-aligned addresses and varying eight-byte bank offsets, including transfers across row boundaries. The 32 instructions cover all seven VFU opcodes, both quantization precisions and a four-block Softmax continuation. A one-bit change in the expected host result qualifies the checker.
