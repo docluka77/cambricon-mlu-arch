@@ -10,7 +10,8 @@ interface operator_if(input logic clk);
   task automatic exercise();
     string path;
     int fd,fields,n,op,bad;
-    int counts[8];
+    int counts[8], failures[8], delta, peak[8], expected_count, tolerance, den_error;
+    bit library_mode, math_mode, value_error, state_error;
     logic [7:0] etag;
     logic [127:0] inst,va,vb,vl,exp_vec;
     logic [63:0] stats;
@@ -18,6 +19,9 @@ interface operator_if(input logic clk);
     logic [31:0] den_exp;
     if (!$value$plusargs("VECTORS=%s",path)) `uvm_fatal("INPUT","missing vector path")
     fd=$fopen(path,"r"); if (!fd) `uvm_fatal("INPUT",path)
+    library_mode=$test$plusargs("TORCH_LIBRARY");
+    math_mode=$test$plusargs("TORCH_MATH");
+    expected_count=math_mode ? 512 : (library_mode ? 1024 : 10248);
     rst_n=0; vi=0; cmd=0; a=0; b=0; rot=0;
     repeat (3) @(negedge clk);
     rst_n=1;
@@ -33,16 +37,35 @@ interface operator_if(input logic clk);
       if ({vo,done}!==2'b00) `uvm_fatal("EARLY","early completion")
       @(posedge clk); #1;
       if ($test$plusargs("FLIP") && n==1) exp_vec[77]=~exp_vec[77];
-      if ({vo,done,tag,result}!=={2'b11,etag,exp_vec} ||
-          (op>=6 && {scale,am,hi,lo}!==stats) || (op==2 && {smmax,den}!=={max_exp,den_exp})) begin
+      value_error=(result!==exp_vec);
+      if ((library_mode && op==4) || math_mode) begin
+        tolerance=op==2 ? 12 : (op==5 ? 21 : 3);
+        value_error=$isunknown(result);
+        for (int j=0; j<8; j++) begin
+          delta=int'($signed(result[j*16+:16]))-int'($signed(exp_vec[j*16+:16]));
+          if (delta<0) delta=-delta;
+          if (delta>peak[op]) peak[op]=delta;
+          if (delta>tolerance) value_error=1;
+        end
+      end
+      state_error=op==2 && {smmax,den}!=={max_exp,den_exp};
+      if (math_mode && op==2) begin
+        den_error=int'(den)-int'(den_exp);
+        // Up to seven nonmaximal exp approximations, each within 20 Q8 units.
+        state_error=$isunknown(den) || smmax!==max_exp || den_error>140 || den_error< -140;
+      end
+      if ({vo,done,tag}!=={2'b11,etag} || value_error ||
+          (op>=6 && {scale,am,hi,lo}!==stats) || state_error) begin
         if (bad<5) `uvm_error("VFU_VALUE",$sformatf("cmd=%0d op=%0d want=%h got=%h denominator want=%0d got=%0d",n,op,exp_vec,result,den_exp,den))
-        bad++;
+        failures[op]++; bad++;
       end
       counts[op]++; n++; @(negedge clk);
     end
     $fclose(fd);
-    foreach (counts[i]) $display("VFU_CHECK mode=%0d commands=%0d",i,counts[i]);
-    if (n!=10248 || bad) `uvm_fatal("VFU_SUMMARY",$sformatf("commands=%0d failures=%0d",n,bad))
+    foreach (counts[i]) $display("VFU_CHECK mode=%0d commands=%0d failures=%0d",i,counts[i],failures[i]);
+    if (library_mode) $display("RMS_PEAK_LSB %0d",peak[4]);
+    if (math_mode) $display("ACTIVATION_PEAK_LSB softmax=%0d swiglu=%0d",peak[2],peak[5]);
+    if (n!=expected_count || bad) `uvm_fatal("VFU_SUMMARY",$sformatf("commands=%0d failures=%0d",n,bad))
     `uvm_info("NEW_UVM_PASS",$sformatf("commands=%0d lane_results=%0d",n,n*8),UVM_LOW)
   endtask
 endinterface

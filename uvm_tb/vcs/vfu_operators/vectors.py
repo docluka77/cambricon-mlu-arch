@@ -12,7 +12,7 @@ def clamp(x, lo, hi):
     return min(hi, max(lo, x))
 
 from itertools import islice
-from math import cos, sin, tau
+from math import cos, sin, sqrt, tau
 
 
 def exp_q8(d):
@@ -34,12 +34,14 @@ def gate_q8(x):
 
 
 def rms_gain(a):
-    variance=sum(min(32767,abs(x))**2//256 for x in a)//8+1
-    bounds=[16,64,128,192,320,512,768,1280,2560,5120,10240]
-    seeds=[1448,724,418,324,256,202,162,128,96,68,48,32]
-    seed=seeds[sum(variance>=k for k in bounds)]
-    term=768-variance*seed**2//65536
-    return max(1,seed*max(8,term)//512)
+    variance = sum(x*x for x in a)//8 + 256
+    half_exp = (variance.bit_length()-1-16)//2
+    mantissa = variance >> (2*half_exp) if half_exp >= 0 else variance << (-2*half_exp)
+    index, frac = divmod(mantissa-65536, 4096)
+    left = round(65536/sqrt(1+index/16))
+    right = round(65536/sqrt(1+(index+1)/16))
+    gain = left-((left-right)*frac+2048)//4096
+    return (gain + 2**(half_exp-1)) >> half_exp if half_exp > 0 else gain << -half_exp
 
 
 def vectors():
@@ -79,10 +81,10 @@ def vectors():
                 out.extend([(x*c-y*s)//256,(x*s+y*c)//256])
         elif op==4:
             gain=rms_gain(a)
-            out=[(x*gain//256)*y//256 for x,y in zip(a,b)]
+            out=[(x*gain//65536)*y//256 for x,y in zip(a,b)]
         elif op==5: out=[(x*gate_q8(x)//256)*y//256 for x,y in zip(a,b)]
         else:
-            hi,lo=max(a),min(a); am=min(32767,max(map(abs,a)))
+            hi,lo=max(a),min(a); am=max(map(abs,a))
             pos=7 if op==6 else 127
             sc=max(1,am//pos)
             out=[clamp((-1 if x<0 else 1)*(abs(x)//sc),-pos-1,pos) for x in a]

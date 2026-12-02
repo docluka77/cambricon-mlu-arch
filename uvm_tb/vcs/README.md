@@ -22,3 +22,18 @@ python3 -B uvm_tb/vcs/run.py mlu_link_pins mlu_chip_memory_arch mlu_chip_mpu_pin
 ```sh
 python3 -B uvm_tb/vcs/run.py vfu_operators digits_int8 --out build/operator_checks
 ```
+
+## External operator library regression
+
+The CPU oracle uses PyTorch 2.4.1, int64 tensor arithmetic for fixed-point contracts and float64 kernels for the mathematical comparisons. Each software seed covers all seven VFU opcodes plus both quantization precisions. It checks Q8.8 arithmetic, complex rotation using quantized coefficients, all-equal Softmax, SiLU gates at -32/0/+32 and unsigned absolute magnitudes bit for bit. RMSNorm uses epsilon 1/256 and gamma in [-1,1] with a three-output-code acceptance limit.
+
+Two additional seeded sweeps compare nonuniform eight-lane Softmax and SwiGLU directly against PyTorch over Q8.8 input logits or gates in [-8,8]. The explicit output-error limits are 12 codes for Softmax and 21 for SwiGLU with unit-bounded up projections. The Softmax denominator must be within 140 Q8 codes, and the exact maximum and completion tag are also checked. The simulator logs measured maximum output errors. The `vfu_operators` and `vfu_dpi` suites separately check the implemented fixed-point algorithms bit for bit, including registered control flow. The long Softmax continuation is in `vfu_operators`.
+
+The tested Python dependencies are listed in `uvm_tb/vcs/torch_vfu/requirements.txt`. The following example runs three reproducible batches from the repository root. Each batch uses two different CPU seeds. Use an unused output directory for each run. The build directory retains the generated vectors and software seed/version receipt alongside the VCS logs.
+
+```sh
+set -e
+for seed in 41327 41329 41331; do
+  OPLIB_SEED="$seed" python3 -B uvm_tb/vcs/run.py torch_vfu --out "build/torch_vfu-$seed" --jobs 1
+done
+```

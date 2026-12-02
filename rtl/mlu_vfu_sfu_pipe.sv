@@ -8,7 +8,7 @@
 //              - OP_BANG_VMUL       : 8-lane Q8.8 fixed-point vector multiplication
 //              - OP_BANG_SOFTMAX    : FlashAttention Online Safe Softmax (Max + PWL Exp + Norm)
 //              - OP_BANG_ROPE       : Rotary Position Embedding (4x Complex Pair Rotation)
-//              - OP_BANG_RMSNORM    : Root-Mean-Square LayerNorm (LUT + Newton-Raphson Rsqrt)
+//              - OP_BANG_RMSNORM    : Root-Mean-Square LayerNorm (normalized inverse-root interpolation)
 //              - OP_BANG_SWIGLU     : Fused SiLU(Gate) * Up-Projection Activation
 //              - OP_BANG_QUANT_STAT : Cambricon-Q Dynamic Min/Max/AbsMax & Scale Analyzer
 // =============================================================================
@@ -66,15 +66,7 @@ module mlu_vfu_sfu_pipe (
   endfunction
 
   function automatic logic [15:0] abs_s16(input logic [15:0] xi);
-    logic [15:0] neg_xi;
-    neg_xi = ~xi + 16'd1;
-    if (xi == 16'h8000) begin
-      abs_s16 = 16'd32767;
-    end else if (xi[15]) begin
-      abs_s16 = neg_xi;
-    end else begin
-      abs_s16 = xi;
-    end
+    return xi[15] ? (~xi + 16'd1) : xi;
   endfunction
 
   // 6-Segment Piecewise-Linear Approximation of exp(d) for d <= 0 in Q8.8
@@ -119,37 +111,78 @@ module mlu_vfu_sfu_pipe (
     pwl_sigmoid_q88 = sat_s16((g32 < $signed(32'd0)) ? ($signed(32'd256) - pos_sig) : pos_sig);
   endfunction
 
-  // Fast LUT Seed + 1-Iteration Newton-Raphson Reciprocal Square Root in Q8.8
-  function automatic logic signed [15:0] rsqrt_lut_nr_q88(input logic [31:0] var_q88);
-    logic [31:0] v_safe;
-    logic [31:0] y0;
-    logic [63:0] v_y0_sq;
-    logic [63:0] term;
-    logic [63:0] y1;
-    v_safe = (var_q88 == 32'd0) ? 32'd1 : var_q88;
-    if      (v_safe < 32'd16)    y0 = 32'd1448;
-    else if (v_safe < 32'd64)    y0 = 32'd724;
-    else if (v_safe < 32'd128)   y0 = 32'd418;
-    else if (v_safe < 32'd192)   y0 = 32'd324;
-    else if (v_safe < 32'd320)   y0 = 32'd256;
-    else if (v_safe < 32'd512)   y0 = 32'd202;
-    else if (v_safe < 32'd768)   y0 = 32'd162;
-    else if (v_safe < 32'd1280)  y0 = 32'd128;
-    else if (v_safe < 32'd2560)  y0 = 32'd96;
-    else if (v_safe < 32'd5120)  y0 = 32'd68;
-    else if (v_safe < 32'd10240) y0 = 32'd48;
-    else                         y0 = 32'd32;
-
-    v_y0_sq = ({32'd0, v_safe} * {32'd0, y0} * {32'd0, y0}) >> 16;
-    term    = (v_y0_sq >= 64'd760) ? 64'd8 : (64'd768 - v_y0_sq);
-    y1      = ({32'd0, y0} * term) >> 9;
-    if (y1 == 64'd0) begin
-      rsqrt_lut_nr_q88 = $signed(16'd1);
-    end else if (y1 > 64'd32767) begin
-      rsqrt_lut_nr_q88 = $signed(16'd32767);
-    end else begin
-      rsqrt_lut_nr_q88 = $signed(y1[15:0]);
-    end
+  // Normalize the Q16.16 mean square to [1,4). Each ROM entry contains the
+  // Q16 inverse-root value at the left endpoint and its drop over 1/16.
+  // The fixed epsilon bounds the output gain to [0,16] in unsigned Q5.16.
+  function automatic logic [20:0] rms_gain_q16(input logic [31:0] variance_q16);
+    int msb, half_exp;
+    logic [31:0] mantissa;
+    logic [5:0] interval;
+    logic [28:0] coefficients;
+    logic [23:0] interpolation;
+    logic [20:0] base_gain;
+    msb = 0;
+    for (int i=0; i<31; i++)
+      if (variance_q16[i]) msb = i;
+    half_exp = (msb-16) >>> 1;
+    mantissa = (half_exp < 0) ? (variance_q16 << (-2*half_exp))
+                              : (variance_q16 >> (2*half_exp));
+    interval = 6'((mantissa >> 12) - 16);
+    case (interval)
+        6'd0: coefficients = {17'd65536,12'd1957};
+        6'd1: coefficients = {17'd63579,12'd1791};
+        6'd2: coefficients = {17'd61788,12'd1648};
+        6'd3: coefficients = {17'd60140,12'd1523};
+        6'd4: coefficients = {17'd58617,12'd1412};
+        6'd5: coefficients = {17'd57205,12'd1316};
+        6'd6: coefficients = {17'd55889,12'd1228};
+        6'd7: coefficients = {17'd54661,12'd1151};
+        6'd8: coefficients = {17'd53510,12'd1081};
+        6'd9: coefficients = {17'd52429,12'd1018};
+        6'd10: coefficients = {17'd51411,12'd961};
+        6'd11: coefficients = {17'd50450,12'd909};
+        6'd12: coefficients = {17'd49541,12'd862};
+        6'd13: coefficients = {17'd48679,12'd818};
+        6'd14: coefficients = {17'd47861,12'd779};
+        6'd15: coefficients = {17'd47082,12'd741};
+        6'd16: coefficients = {17'd46341,12'd708};
+        6'd17: coefficients = {17'd45633,12'd676};
+        6'd18: coefficients = {17'd44957,12'd647};
+        6'd19: coefficients = {17'd44310,12'd619};
+        6'd20: coefficients = {17'd43691,12'd595};
+        6'd21: coefficients = {17'd43096,12'd571};
+        6'd22: coefficients = {17'd42525,12'd548};
+        6'd23: coefficients = {17'd41977,12'd528};
+        6'd24: coefficients = {17'd41449,12'd509};
+        6'd25: coefficients = {17'd40940,12'd490};
+        6'd26: coefficients = {17'd40450,12'd473};
+        6'd27: coefficients = {17'd39977,12'd457};
+        6'd28: coefficients = {17'd39520,12'd442};
+        6'd29: coefficients = {17'd39078,12'd427};
+        6'd30: coefficients = {17'd38651,12'd413};
+        6'd31: coefficients = {17'd38238,12'd401};
+        6'd32: coefficients = {17'd37837,12'd388};
+        6'd33: coefficients = {17'd37449,12'd376};
+        6'd34: coefficients = {17'd37073,12'd365};
+        6'd35: coefficients = {17'd36708,12'd355};
+        6'd36: coefficients = {17'd36353,12'd345};
+        6'd37: coefficients = {17'd36008,12'd335};
+        6'd38: coefficients = {17'd35673,12'd326};
+        6'd39: coefficients = {17'd35347,12'd317};
+        6'd40: coefficients = {17'd35030,12'd308};
+        6'd41: coefficients = {17'd34722,12'd301};
+        6'd42: coefficients = {17'd34421,12'd293};
+        6'd43: coefficients = {17'd34128,12'd285};
+        6'd44: coefficients = {17'd33843,12'd279};
+        6'd45: coefficients = {17'd33564,12'd272};
+        6'd46: coefficients = {17'd33292,12'd265};
+        6'd47: coefficients = {17'd33027,12'd259};
+        default: coefficients = {17'd32768,12'd0};
+    endcase
+    interpolation = coefficients[11:0] * mantissa[11:0] + 24'd2048;
+    base_gain = {4'b0,coefficients[28:12]} - {9'b0,interpolation[23:12]};
+    if (half_exp <= 0) return base_gain << (-half_exp);
+    return (base_gain + (21'd1 << (half_exp-1))) >> half_exp;
   endfunction
 
   function automatic logic [15:0] calc_dyn_scale(
@@ -193,7 +226,7 @@ module mlu_vfu_sfu_pipe (
   logic signed [15:0]   s1_m_new_q;
   logic [31:0]          s1_l_new_q;
   logic [127:0]         s1_exp_q;
-  logic signed [15:0]   s1_rsqrt_q;
+  logic [20:0]          s1_rsqrt_q;
 
   assign cmd_ready_o = (state_q == VFU_IDLE);
   assign vfu_busy_o  = (state_q != VFU_IDLE);
@@ -211,15 +244,15 @@ module mlu_vfu_sfu_pipe (
   logic [47:0]        old_sum_product;
   logic [31:0]        comb_l_scaled;
   logic [31:0]        comb_l_new;
-  logic [31:0]        comb_sq_sum;
+  logic [33:0]        comb_sq_sum;
   logic [31:0]        comb_mean_sq;
-  logic signed [15:0] comb_rsqrt;
+  logic [20:0]        comb_rsqrt;
 
   always_comb begin
     comb_max       = $signed(a_q[15:0]);
     comb_min       = $signed(a_q[15:0]);
     comb_absmax    = 16'd0;
-    comb_sq_sum    = 32'd0;
+    comb_sq_sum    = 34'd0;
     comb_dyn_scale = 16'd1;
     comb_m_new     = $signed(a_q[15:0]);
     comb_old_exp   = 16'd256;
@@ -227,14 +260,13 @@ module mlu_vfu_sfu_pipe (
     comb_l_scaled  = 32'd0;
     comb_l_new     = 32'd1;
     comb_mean_sq   = 32'd1;
-    comb_rsqrt     = $signed(16'd256);
+    comb_rsqrt     = 21'd65536;
 
     for (int i = 0; i < 8; i++) begin
       if ($signed(a_q[(i*16) +: 16]) > comb_max) comb_max = $signed(a_q[(i*16) +: 16]);
       if ($signed(a_q[(i*16) +: 16]) < comb_min) comb_min = $signed(a_q[(i*16) +: 16]);
       if (abs_s16(a_q[(i*16) +: 16]) > comb_absmax) comb_absmax = abs_s16(a_q[(i*16) +: 16]);
-      comb_sq_sum = comb_sq_sum + (({16'd0, abs_s16(a_q[(i*16) +: 16])} *
-                                    {16'd0, abs_s16(a_q[(i*16) +: 16])}) >> 8);
+      comb_sq_sum = comb_sq_sum + (abs_s16(a_q[(i*16) +: 16]) * abs_s16(a_q[(i*16) +: 16]));
     end
 
     comb_dyn_scale = calc_dyn_scale(comb_absmax, prec_q);
@@ -251,8 +283,8 @@ module mlu_vfu_sfu_pipe (
     end
     if (comb_l_new == 32'd0) comb_l_new = 32'd1;
 
-    comb_mean_sq = (comb_sq_sum >> 3) + 32'd1;
-    comb_rsqrt   = rsqrt_lut_nr_q88(comb_mean_sq);
+    comb_mean_sq = 32'(comb_sq_sum >> 3) + 32'd256; // epsilon = 1/256
+    comb_rsqrt   = rms_gain_q16(comb_mean_sq);
   end
 
   // ---------------------------------------------------------------------------
@@ -266,13 +298,14 @@ module mlu_vfu_sfu_pipe (
     input logic [127:0]         vlut,
     input logic [127:0]         vexp,
     input logic [31:0]          l_denom,
-    input logic signed [15:0]   rsqrt_v,
+    input logic [20:0]          rsqrt_v,
     input logic [15:0]          dscale_v
   );
     logic [127:0]       res;
     logic [31:0]        denom_safe;
     logic signed [31:0] sc_safe;
     logic [31:0]        p_val;
+    logic signed [37:0] norm_product;
     logic signed [31:0] nx;
     logic signed [31:0] silu_v;
     logic signed [31:0] qv;
@@ -280,6 +313,7 @@ module mlu_vfu_sfu_pipe (
     denom_safe = (l_denom == 32'd0) ? 32'd1 : l_denom;
     sc_safe    = (dscale_v == 16'd0) ? $signed(32'd1) : $signed({16'd0, dscale_v});
     p_val      = 32'd0;
+    norm_product = '0;
     nx         = $signed(32'd0);
     silu_v     = $signed(32'd0);
     qv         = $signed(32'd0);
@@ -309,7 +343,8 @@ module mlu_vfu_sfu_pipe (
       end
       mlu_pkg::OP_BANG_RMSNORM: begin
         for (int i = 0; i < 8; i++) begin
-          nx                = (sext16(va[(i*16) +: 16]) * sext16(rsqrt_v)) >>> 8;
+          norm_product      = $signed(va[(i*16) +: 16]) * $signed({1'b0,rsqrt_v});
+          nx                = 32'(norm_product >>> 16);
           res[(i*16) +: 16] = sat_s16((nx * sext16(vb[(i*16) +: 16])) >>> 8);
         end
       end
@@ -368,7 +403,7 @@ module mlu_vfu_sfu_pipe (
       s1_m_new_q      <= $signed(16'h8000);
       s1_l_new_q      <= 32'd0;
       s1_exp_q        <= '0;
-      s1_rsqrt_q      <= $signed(16'd256);
+      s1_rsqrt_q      <= 21'd65536;
       vec_out_o       <= 128'd0;
       vec_out_valid_o <= 1'b0;
       softmax_sum_o   <= 32'd0;

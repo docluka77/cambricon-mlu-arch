@@ -1,0 +1,4 @@
+vfu_operators_test	41327	+VECTORS={work}/torch0.txt +TORCH_LIBRARY
+vfu_operators_test	41328	+VECTORS={work}/torch1.txt +TORCH_LIBRARY
+vfu_operators_test	41329	+VECTORS={work}/math0.txt +TORCH_MATH
+vfu_operators_test	41330	+VECTORS={work}/math1.txt +TORCH_MATH

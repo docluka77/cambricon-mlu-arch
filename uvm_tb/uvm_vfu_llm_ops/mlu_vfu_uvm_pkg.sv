@@ -119,7 +119,7 @@ package mlu_vfu_uvm_pkg;
           item.vec_b       = {16'h7FFF, 16'h8000, 16'h0100, 16'h0100, 16'h0180, 16'h0180, 16'h0000, 16'h0100};
           item.cos_sin_lut = {16'h0080, 16'h00DD, 16'h00DD, 16'h0080, 16'hFF00, 16'h0000, 16'h0000, 16'h0100};
         end else if (t < 98) begin
-          // Sweep all 12 Q8.8 variance buckets of rsqrt_lut_nr_q88:
+          // Sweep twelve input amplitudes across the inverse-root exponent range:
           // v_safe = ((x*x) >> 8) + 1 across [<16, <64, <128, <192, <320, <512, <768, <1280, <2560, <5120, <10240, >=10240]
           logic [15:0] rms_lut_x[12] = '{
             16'd16,  16'd96,  16'd160, 16'd200, 16'd256,  16'd320,

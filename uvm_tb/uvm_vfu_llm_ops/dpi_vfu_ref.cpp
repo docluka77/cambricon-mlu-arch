@@ -5,6 +5,7 @@
 //              covering all 7 BANG Vector & LLM SFU opcodes.
 // =============================================================================
 #include <cstdint>
+#include <cmath>
 #include <algorithm>
 
 namespace {
@@ -32,7 +33,6 @@ inline uint16_t sat_s16(int32_t val) {
 }
 
 inline uint16_t abs_s16(uint16_t xi) {
-  if (xi == 0x8000) return 32767;
   if (xi & 0x8000) return static_cast<uint16_t>((~xi + 1u) & 0xFFFFu);
   return xi;
 }
@@ -74,28 +74,18 @@ inline uint16_t pwl_sigmoid_q88(uint16_t g_q88) {
   return sat_s16((g32 < 0) ? (256 - pos_sig) : pos_sig);
 }
 
-inline uint16_t rsqrt_lut_nr_q88(uint32_t var_q88) {
-  uint32_t v_safe = (var_q88 == 0u) ? 1u : var_q88;
-  uint32_t y0 = 32u;
-  if      (v_safe < 16u)    y0 = 1448u;
-  else if (v_safe < 64u)    y0 = 724u;
-  else if (v_safe < 128u)   y0 = 418u;
-  else if (v_safe < 192u)   y0 = 324u;
-  else if (v_safe < 320u)   y0 = 256u;
-  else if (v_safe < 512u)   y0 = 202u;
-  else if (v_safe < 768u)   y0 = 162u;
-  else if (v_safe < 1280u)  y0 = 128u;
-  else if (v_safe < 2560u)  y0 = 96u;
-  else if (v_safe < 5120u)  y0 = 68u;
-  else if (v_safe < 10240u) y0 = 48u;
-  else                      y0 = 32u;
-
-  uint64_t v_y0_sq = (static_cast<uint64_t>(v_safe) * y0 * y0) >> 16;
-  uint64_t term    = (v_y0_sq >= 760ULL) ? 8ULL : (768ULL - v_y0_sq);
-  uint64_t y1      = (static_cast<uint64_t>(y0) * term) >> 9;
-  if (y1 == 0ULL) return 1u;
-  if (y1 > 32767ULL) return 32767u;
-  return static_cast<uint16_t>(y1 & 0xFFFFu);
+inline uint32_t rms_gain_q16(uint32_t variance) {
+  int exponent = std::ilogb(static_cast<double>(variance)) - 16;
+  int half = static_cast<int>(std::floor(exponent / 2.0));
+  uint32_t mantissa = half < 0 ? variance << (-2 * half) : variance >> (2 * half);
+  uint32_t index = (mantissa - 65536u) >> 12;
+  uint32_t fraction = mantissa & 4095u;
+  auto point = [](uint32_t i) {
+    return static_cast<uint32_t>(std::lround(65536.0 / std::sqrt(1.0 + i / 16.0)));
+  };
+  uint32_t left = point(index);
+  uint32_t gain = left - (((left - point(index + 1u)) * fraction + 2048u) >> 12);
+  return half <= 0 ? gain << -half : (gain + (1u << (half - 1))) >> half;
 }
 
 inline uint16_t calc_dyn_scale(uint16_t absmax_v, uint32_t prec_v) {
@@ -151,7 +141,7 @@ void dpi_vfu_ref_exec(
   int16_t  comb_max    = static_cast<int16_t>(va[0]);
   int16_t  comb_min    = static_cast<int16_t>(va[0]);
   uint16_t comb_absmax = 0u;
-  uint32_t comb_sq_sum = 0u;
+  uint64_t comb_sq_sum = 0u;
 
   for (int i = 0; i < 8; i++) {
     int16_t sv = static_cast<int16_t>(va[i]);
@@ -159,14 +149,14 @@ void dpi_vfu_ref_exec(
     if (sv < comb_min) comb_min = sv;
     uint16_t av = abs_s16(va[i]);
     if (av > comb_absmax) comb_absmax = av;
-    comb_sq_sum += (static_cast<uint32_t>(av) * static_cast<uint32_t>(av)) >> 8;
+    comb_sq_sum += static_cast<uint64_t>(av) * av;
   }
 
   uint16_t comb_dyn_scale = calc_dyn_scale(comb_absmax, prec);
   int16_t  old_max_s      = static_cast<int16_t>(g_softmax_max);
   int16_t  comb_m_new     = ((cont_mode & 1u) && (old_max_s > comb_max)) ? old_max_s : comb_max;
   uint16_t comb_old_exp   = pwl_exp_q88(sext16(g_softmax_max) - sext16(static_cast<uint16_t>(comb_m_new)));
-  uint32_t comb_l_scaled  = (cont_mode & 1u) ? ((g_softmax_sum * static_cast<uint32_t>(comb_old_exp)) >> 8) : 0u;
+  uint32_t comb_l_scaled  = (cont_mode & 1u) ? ((static_cast<uint64_t>(g_softmax_sum) * comb_old_exp) >> 8) : 0u;
   uint32_t comb_l_new     = comb_l_scaled;
 
   for (int i = 0; i < 8; i++) {
@@ -175,8 +165,8 @@ void dpi_vfu_ref_exec(
   }
   if (comb_l_new == 0u) comb_l_new = 1u;
 
-  uint32_t comb_mean_sq = (comb_sq_sum >> 3) + 1u;
-  uint16_t comb_rsqrt   = rsqrt_lut_nr_q88(comb_mean_sq);
+  uint32_t comb_mean_sq = static_cast<uint32_t>(comb_sq_sum >> 3) + 256u;
+  uint32_t comb_rsqrt   = rms_gain_q16(comb_mean_sq);
 
   uint32_t denom_safe = (comb_l_new == 0u) ? 1u : comb_l_new;
   int32_t  sc_safe    = (comb_dyn_scale == 0u) ? 1 : static_cast<int32_t>(comb_dyn_scale);
@@ -206,7 +196,7 @@ void dpi_vfu_ref_exec(
       break;
     case 0x24: // OP_BANG_RMSNORM
       for (int i = 0; i < 8; i++) {
-        int32_t nx = (sext16(va[i]) * sext16(comb_rsqrt)) >> 8;
+        int32_t nx = static_cast<int32_t>((static_cast<int64_t>(sext16(va[i])) * comb_rsqrt) >> 16);
         res[i]     = sat_s16((nx * sext16(vb[i])) >> 8);
       }
       break;
