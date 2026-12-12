@@ -1,0 +1,5 @@
+score_test	8780	+CASES={suite}/../digits_int8/cases.txt
+score_test	8781	+CASES={suite}/../digits_int8/cases.txt +STRESS
+score_test	8782	+CASES={suite}/../digits_int8/cases.txt +STRESS +BAD_SCORE	EXPECTED_FAIL	SCORE_REMOTE
+score_test	8783	+CASES={suite}/../digits_int8/cases.txt +BAD_AGE	EXPECTED_FAIL	SCORE_DIRECT
+score_test	8784	+CASES={suite}/../digits_int8/cases.txt +STRESS +RECOVER
