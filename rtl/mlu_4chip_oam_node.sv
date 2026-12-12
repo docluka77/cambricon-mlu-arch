@@ -247,9 +247,19 @@ module mlu_4chip_oam_node #(
       wire [127:0] candidate = select_west ? west_flit : ring_flit;
       wire terminal = candidate[127:125]==0 && (candidate[63:32]==32'h53434f52 ||
                       candidate[63:32]==32'h4d495353 || candidate[63:32]==32'h43414e43);
-      wire discard=isolated_o[g] && !packet_open_q && terminal && (ring_valid || select_west);
+      wire retry_pending,force_reset;
+      wire [127:0] retry_data;
+      wire discard=!retry_pending && isolated_o[g] && !packet_open_q && terminal && (ring_valid || select_west);
       if(LINK_GUARD) begin : protect
-        mlu_link_guard guard(.clk(clk_i),.rst_n(rst_ni),.down_i(link_down_i[g]),
+        // Keep packet ownership and the RX FIFO across PCS reset.
+        // A NACKed header, body or tail takes priority over fresh input.
+        mlu_packet_retry checkpoint(
+          .clk(clk_i),.rst_n(rst_ni),.down_i(link_down_i[g]),.reset_i(pcs_reset_o[g]),
+          .accepted_i(grant_tx && !discard && (ring_valid || select_west) &&
+                      (!terminal || packet_open_q)),
+          .ack_i(link_ack_valid_o[g]),.data_i(candidate),
+          .pending_o(retry_pending),.force_reset_o(force_reset),.saved_o(retry_data));
+        mlu_link_guard guard(.clk(clk_i),.rst_n(rst_ni),.down_i(link_down_i[g] || force_reset),
             .locked_i(link_locked_i[g]),.blocked_i(!pcs_ready[g] && replay_unicast_q),
             .usable_o(usable[g]),.isolated_o(isolated_o[g]),.reset_o(pcs_reset_o[g]),
             .recoveries_o(recoveries_o[g]));
@@ -257,11 +267,12 @@ module mlu_4chip_oam_node #(
           if(!rst_ni) discards_o[g]<=0;
           else if(discard) discards_o[g]<=discards_o[g]+1'b1;
       end else begin : bypass_guard
+        assign retry_pending=0;assign force_reset=0;assign retry_data=0;
         assign usable[g]=1;
         assign isolated_o[g]=0;assign pcs_reset_o[g]=0;
         assign recoveries_o[g]=0;assign discards_o[g]=0;
       end
-      assign pcs_tx_ready[g]=usable[g] && pcs_ready[g];
+      assign pcs_tx_ready[g]=usable[g] && pcs_ready[g] && !retry_pending;
       assign grant_tx = discard || (pcs_tx_ready[g] && fifo_space);
       assign rtr_out_ready[g][4] = grant_tx && select_west;
       if (g < 3) begin : ring_router_port
@@ -288,8 +299,8 @@ module mlu_4chip_oam_node #(
       // Loopback RX has no ready pin. Reserve space before TX; a NACK leaves
       // that slot free for the replay, which excludes new TX transfers.
       wire unicast_tx = ring_valid || select_west;
-      assign pcs_tx_valid[g] = usable[g] && (unicast_tx ? fifo_space : ar_busy_q);
-      assign pcs_tx_flit[g] = select_west ? west_flit : ring_valid ? ring_flit :
+      assign pcs_tx_valid[g] = usable[g] && ((retry_pending || unicast_tx) ? fifo_space : ar_busy_q);
+      assign pcs_tx_flit[g] = retry_pending ? retry_data : select_west ? west_flit : ring_valid ? ring_flit :
         {2'b00, 1'b1, 4'(g), 4'(NEXT), 5'd0, 16'h0039, AR_MAGIC_ADDR, 60'd0, ar_pipe_q[g][3:0]};
       // Preserve the traffic class of a NACKed frame independently of its payload or address.
       always_ff @(posedge clk_i or negedge rst_ni) begin
@@ -345,7 +356,7 @@ module mlu_4chip_oam_node #(
           if(!rst_ni) begin pcs_crc_err_cnt[g]<=0;pcs_retransmit_cnt[g]<=0;end
           else begin
             if(link_nack_valid_o[g]) pcs_crc_err_cnt[g]<=pcs_crc_err_cnt[g]+1'b1;
-            if(pcs_link_valid[g] && usable[g] && !pcs_ready[g])
+            if(pcs_link_valid[g] && usable[g] && (!pcs_ready[g] || retry_pending))
               pcs_retransmit_cnt[g]<=pcs_retransmit_cnt[g]+1'b1;
           end
       end else begin : direct_counts

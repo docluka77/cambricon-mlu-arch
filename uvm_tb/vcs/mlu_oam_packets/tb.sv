@@ -1,5 +1,6 @@
 `timescale 1ns/1ps
 `include "uvm_macros.svh"
+
 package packet_tests;
   import uvm_pkg::*;
   class packet_test extends node_tests::node_arch_test;
@@ -50,6 +51,9 @@ package packet_tests;
       end
       if(total_in!=384 || total!=384 || received[start_src]!=192 || received[second_src]!=192 || gap!=24)
         `uvm_fatal("DRAIN",$sformatf("in=%0d out=%0d",total_in,total))
+`ifdef MLU_PACKET_CUT
+      if(!cut_status::resumed) `uvm_fatal("CUT","cut did not resume")
+`endif
       `uvm_info("NEW_UVM_PASS",$sformatf("start=%0d merge=%0d dst=%0d packets=96 flits=%0d",start_src,second_src,dst,total),UVM_NONE)
       phase.drop_objection(this);
     endtask

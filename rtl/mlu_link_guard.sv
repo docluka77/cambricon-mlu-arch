@@ -31,3 +31,27 @@ module mlu_link_guard #(
         endcase
     end
 endmodule
+
+// The PCS loopback has same-cycle ACK/NACK and one active replay.
+// Preserve a rejected non-discardable flit outside the local PCS reset.
+// Even a one-cycle outage can consume the internal replay without ACK.
+// In that case hold the guard down until reset realigns both sequences.
+module mlu_packet_retry(
+    input logic clk,rst_n,down_i,reset_i,accepted_i,ack_i,
+    input logic [127:0] data_i,
+    output logic pending_o,force_reset_o,
+    output logic [127:0] saved_o
+);
+    always_ff @(posedge clk or negedge rst_n) begin
+        if(!rst_n) begin
+            pending_o<=0;force_reset_o<=0;saved_o<=0;
+        end else begin
+            if(accepted_i && !ack_i) begin
+                saved_o<=data_i;
+                pending_o<=1;
+            end else if(ack_i) pending_o<=0;
+            if(reset_i || ack_i) force_reset_o<=0;
+            else if(pending_o && down_i) force_reset_o<=1;
+        end
+    end
+endmodule
