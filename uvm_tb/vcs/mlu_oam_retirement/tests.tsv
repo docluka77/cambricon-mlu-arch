@@ -1,0 +1,5 @@
+node_arch_test	87600	+MODE=pressure +DST=0
+node_arch_test	87601	+MODE=pressure +DST=3
+node_arch_test	87602	+MODE=pressure +DST=2 +FLIP_LEDGER	EXPECTED_FAIL	ENDPOINT_DATA
+node_arch_test	87603	+MODE=pressure +DST=1
+node_arch_test	87604	+MODE=pressure +DST=2

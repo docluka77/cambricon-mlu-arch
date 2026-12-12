@@ -97,6 +97,66 @@ package node_tests;
       if(sent!=4 || received!=sent) `uvm_fatal("BURST_LOSS",$sformatf("src=0 dst=%0d aperture=%0d stall=%b accepted=%0d received=%0d",dst,way,stall,sent,received))
       packets+=received;
     endtask
+    // Keep a source's offer stable until the pin handshake. Each source
+    // owns a tag space; the order between different sources is unconstrained.
+    task pressure(int dst);
+      int sent[4], done[4], born[4][512];
+      int blocked, held, max_age, drained, pending[4], max_wait;
+      bit wait_rx;
+      logic [127:0] saved, got, want;
+      for (int cycle=0;cycle<50000;cycle++) begin
+        @(negedge v.clk);
+        v.chip_rx_ready='1;
+        v.chip_rx_ready[dst]=(cycle%211>=83) && ($urandom_range(4)!=0);
+        for (int s=0;s<4;s++) begin
+          v.chip_tx_valid[s]=(sent[s]<512);
+          v.chip_tx_flit[s]=flit(s,dst,0,0,32'h5a000000+sent[s],
+             {8'hc7,8'(s),16'(sent[s]),32'(sent[s]*7349+s)});
+        end
+        @(posedge v.clk);
+        if ($isunknown({v.chip_tx_ready,v.chip_rx_valid})) `uvm_fatal("ENDPOINT_X","unknown handshake")
+        for (int s=0;s<4;s++) begin
+          if(v.chip_tx_valid[s] && v.chip_tx_ready[s]) begin
+            born[s][sent[s]]=cycle; sent[s]++;
+            if(pending[s]>max_wait) max_wait=pending[s];
+            pending[s]=0;
+          end else if(v.chip_tx_valid[s]) begin
+            blocked++; pending[s]++;
+            if(pending[s]>512) `uvm_fatal("ENDPOINT_STARVED","source admission stalled")
+          end
+          if(done[s]<sent[s] && cycle-born[s][done[s]]>512)
+            `uvm_fatal("ENDPOINT_LATE","accepted request timed out")
+        end
+        if ((v.chip_rx_valid & ~(4'b1<<dst))!==0) `uvm_fatal("ENDPOINT_ROUTE","unexpected destination")
+        got=v.chip_rx_flit[dst];
+        if(wait_rx && (!v.chip_rx_valid[dst] || got!==saved))
+          `uvm_fatal("ENDPOINT_STABLE","stalled response changed")
+        wait_rx=v.chip_rx_valid[dst] && !v.chip_rx_ready[dst];
+        saved=got;
+        if (wait_rx) held++;
+        if(v.chip_rx_valid[dst] && v.chip_rx_ready[dst]) begin
+          int s,age;
+          if ($isunknown(got[55:48])) `uvm_fatal("ENDPOINT_X","unknown source")
+          s=got[55:48];
+          if (s>=4 || sent[s]<=done[s]) `uvm_fatal("ENDPOINT_ID","unexpected transaction")
+          want=flit(s,dst,0,0,32'h5a000000+done[s],
+                  {8'hc7,8'(s),16'(done[s]),32'(done[s]*7349+s)});
+          if($test$plusargs("FLIP_LEDGER") && packets==2) want[68]^=1;
+          if({got[127:117],got[95:0]}!=={want[127:117],want[95:0]})
+            `uvm_fatal("ENDPOINT_DATA",$sformatf("s=%0d idx=%0d got=%h want=%h",s,done[s],got,want))
+          age=cycle-born[s][done[s]];
+          if(age>max_age) max_age=age;
+          done[s]++;packets++;
+        end
+        if(packets==2048) drained++;
+        if(drained>64) break;
+      end
+      for(int s=0;s<4;s++)
+        if(sent[s]!=512 || done[s]!=512) `uvm_fatal("ENDPOINT_LOSS",$sformatf("source=%0d sent=%0d done=%0d",s,sent[s],done[s]))
+      if(!held || !blocked || drained<=64) `uvm_fatal("ENDPOINT_COVER","missing pressure or drain")
+      `uvm_info("ENDPOINT_STATS",$sformatf("dst=%0d accepted=%0d retired=%0d blocked=%0d held=%0d max_age=%0d max_wait=%0d",
+                 dst,2048,packets,blocked,held,max_age,max_wait),UVM_NONE)
+    endtask
     task run_phase(uvm_phase phase);
       string mode;
       operands_t w;
@@ -129,6 +189,9 @@ package node_tests;
           route_one(s,s^2,2,b,pol); route_one(s,(s+1)%4,3,b,pol);
         end
         if(packets!=4608) `uvm_fatal("COUNT","route sweep")
+      end else if(mode=="pressure") begin
+        if (!$value$plusargs("DST=%d",dst) || dst<0 || dst>3) `uvm_fatal("CONFIG","DST")
+        pressure(dst);
       end else if(mode=="burst") begin
         int stall;
         if(!$value$plusargs("DST=%d",dst) || !$value$plusargs("WAY=%d",way) || !$value$plusargs("STALL=%d",stall)) `uvm_fatal("CONFIG","burst parameters")
