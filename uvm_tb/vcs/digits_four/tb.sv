@@ -29,7 +29,7 @@ package four_pkg;
         bit [3:0] seen[90],miss[90],cancel[90];
         logic [31:0] stamp[90];
         logic [63:0] w,x[90];
-        bit faults,loss;
+        bit faults,loss,outage;
         bit [3:0] expired[90];
         int attempts[90][4];
         function new(string name,uvm_component parent);super.new(name,parent);endfunction
@@ -164,7 +164,9 @@ package four_pkg;
             string path;
             phase.raise_objection(this);
             faults=$test$plusargs("FAULTS");
+            outage=$test$plusargs("OUTAGE");
             loss=$test$plusargs("LOSS");
+            if(outage) for(int n=64;n<=75;n++) expired[n][2]=1;
             if(loss) begin expired[38]=2;expired[52]=9;end
             if(!$value$plusargs("CASES=%s",path)) `uvm_fatal("FOUR_CASE","path")
             fd=$fopen(path,"r");
@@ -192,12 +194,18 @@ package four_pkg;
             repeat(96) @(negedge f.clk);
             for(int s=0;s<4;s++) if(agent[s].v.total_retired_insts!==274 || sent[s]!=90 || nrecv[s]!=90 || start[s]!=90)
                 `uvm_fatal("FOUR_CHIP","incomplete shard")
-            if(issued!=90 || total!=360 || retired!=90 || errors!=((faults?3:0)+(loss?2:0)) || peak!=8 || !stalls ||
+            if(issued!=90 || total!=360 || retired!=90 || errors!=((faults?3:0)+(loss?2:0)+(outage?12:0)) || peak!=8 || !stalls ||
               !skew || !f.crc || f.crc!==f.replays)
                 `uvm_fatal("FOUR_COUNT",$sformatf("crc=%0d replay=%0d skew=%0d peak=%0d",f.crc,f.replays,skew,peak))
+            if(outage) begin
+                for(int n=64;n<=75;n++) if(attempts[n][2]!=3)
+                    `uvm_fatal("OUTAGE_ATTEMPTS","missing original or retry")
+                for(int n=76;n<90;n++) if(attempts[n][2]!=1)
+                    `uvm_fatal("OUTAGE_RECOVERY","peer did not resume promptly")
+            end
             if(loss) begin
                 if(attempts[12][2]!=2 || attempts[38][1]!=3 || attempts[52][0]!=3 || attempts[52][3]!=3 ||
-                   f.timeouts!==3 || f.stale!==1 || !f.late_sent || f.retry_count!==7)
+                   f.timeouts!==(outage?15:3) || f.stale!==1 || !f.late_sent || f.retry_count!==(outage?31:7))
                     `uvm_fatal("RETRY_TOTAL",$sformatf("retry=%0d timeout=%0d stale=%0d late=%b",f.retry_count,f.timeouts,f.stale,f.late_sent))
                 `uvm_info("LOSS_CHECK",$sformatf("retry=%0d timeout=%0d stale=%0d",f.retry_count,f.timeouts,f.stale),UVM_NONE)
             end
@@ -233,15 +241,15 @@ module four_top;
         .link_err_inject_i(f.inject),.total_crc_errs_o(f.crc),.total_retransmits_o(f.replays));
     // Drop packets after the PCS links. Preserve one old response and
     // force it back into the receiver after tag slot reuse.
-    bit loss,once,pending;
+    bit loss,once,pending,outage;
     logic [127:0] delayed;
     wire [15:0] idx=raw[3][95:80];
     wire [3:0] sid=raw[3][124:121];
     wire transient_loss=idx==12 && sid==2 && !once;
-    wire discard=loss && ((idx==38 && sid==1) || (idx==52 && (sid==0 || sid==3)) || transient_loss);
+    wire discard=(outage && sid==2 && idx>=64 && idx<=75) || loss && ((idx==38 && sid==1) || (idx==52 && (sid==0 || sid==3)) || transient_loss);
     wire rx_ok;
     assign raw_r[3]=rx_ok && !pending;
-    initial loss=$test$plusargs("LOSS");
+    initial begin loss=$test$plusargs("LOSS");outage=$test$plusargs("OUTAGE");end
     always @(posedge clk) begin
         if(!f.rst_n) begin once<=0;pending<=0;f.late_sent<=0;end
         else begin

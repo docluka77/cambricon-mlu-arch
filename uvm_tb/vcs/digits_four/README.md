@@ -72,3 +72,10 @@ The bounded test uses shorter counters and arbitrary signed data. It
 checks the original transfer and two retry cycles, success or expiration,
 then both a duplicate and a stale packet with the previous generation.
 Both cover statements must be reached in the 20-step trace.
+
+Seed 8795 extends 8794 with a complete destination-side blackout of
+chip 2 packets for samples 64 through 75. The loss lasts beyond the
+eight available credits. All twelve samples must return only chip 2's
+missing bit, each with exactly two retries. Samples 76 through 89
+must then retire their correct integer scores without further chip 2
+retries. No reset or software queue flush separates these phases.
