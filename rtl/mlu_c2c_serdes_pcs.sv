@@ -78,7 +78,23 @@ module mlu_c2c_serdes_pcs #(
   logic [BUF_IDX_W-1:0]   tx_buf_wr_idx;
   logic [BUF_IDX_W-1:0]   replay_rd_idx;
 
+  // The five-bit sequence must uniquely identify every resident entry.
+  // Do not gate ready with NACK: OAM feeds the RX result back in this cycle.
+  if (REPLAY_DEPTH < 2 || REPLAY_DEPTH > 16 ||
+      (REPLAY_DEPTH & (REPLAY_DEPTH-1)) != 0) begin : g_bad_depth
+    initial $fatal(1, "REPLAY_DEPTH must be 2, 4, 8 or 16");
+  end
+  logic [BUF_IDX_W:0] resident_q;
+  logic [4:0] age;
+  logic accept_new, replay_hit, save_oldest, saved_q;
+  logic [127:0] oldest_q;
   assign tx_ready_o    = !replay_active_q;
+  assign accept_new    = tx_valid_i && tx_ready_o;
+  assign age           = tx_seq_q - replay_seq_i;
+  // Age zero is legal only on immediate feedback for a new transfer.
+  assign replay_hit    = replay_trigger_i &&
+                         ((age == 0) ? accept_new : (age <= 5'(resident_q)));
+  assign save_oldest   = replay_hit && accept_new && (age == 5'(REPLAY_DEPTH));
   assign tx_buf_wr_idx = tx_seq_q[BUF_IDX_W-1:0];
   assign replay_rd_idx = replay_curr_seq_q[BUF_IDX_W-1:0];
 
@@ -90,7 +106,7 @@ module mlu_c2c_serdes_pcs #(
 
     if (replay_active_q) begin
       link_tx_valid_o = 1'b1;
-      link_tx_flit_o  = replay_buf_q[replay_rd_idx];
+      link_tx_flit_o  = saved_q ? oldest_q : replay_buf_q[replay_rd_idx];
     end else if (tx_valid_i && tx_ready_o) begin
       link_tx_valid_o = 1'b1;
       link_tx_flit_o  = tx_flit_formed;
@@ -134,6 +150,8 @@ module mlu_c2c_serdes_pcs #(
   // ---------------------------------------------------------------------------
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
+      resident_q        <= '0;
+      saved_q           <= 1'b0;
       tx_seq_q          <= 5'd0;
       replay_active_q   <= 1'b0;
       replay_curr_seq_q <= 5'd0;
@@ -145,7 +163,13 @@ module mlu_c2c_serdes_pcs #(
       end
     end else begin
       // Normal TX Storage into Circular Replay Buffer
-      if (!replay_active_q && tx_valid_i && tx_ready_o) begin
+      // Capture the oldest flit before a simultaneous ring overwrite.
+      // Only the first replay cycle needs this bypass.
+      saved_q <= save_oldest;
+      if (save_oldest) oldest_q <= replay_buf_q[tx_buf_wr_idx];
+      if (accept_new) begin
+        if (resident_q < (BUF_IDX_W+1)'(REPLAY_DEPTH))
+          resident_q <= resident_q + 1'b1;
         replay_buf_q[tx_buf_wr_idx] <= tx_flit_formed;
         tx_seq_q                    <= tx_seq_q + 5'd1;
       end
@@ -153,14 +177,14 @@ module mlu_c2c_serdes_pcs #(
       // Go-Back-N Replay State Machine
       if (replay_active_q) begin
         retransmit_cnt_o <= retransmit_cnt_o + 32'd1;
-        if (replay_trigger_i) begin
+        if (replay_hit) begin
           replay_curr_seq_q <= replay_seq_i;
         end else if ((replay_curr_seq_q + 5'd1) == tx_seq_q) begin
           replay_active_q <= 1'b0;
         end else begin
           replay_curr_seq_q <= replay_curr_seq_q + 5'd1;
         end
-      end else if (replay_trigger_i) begin
+      end else if (replay_hit) begin
         replay_active_q   <= 1'b1;
         replay_curr_seq_q <= replay_seq_i;
       end

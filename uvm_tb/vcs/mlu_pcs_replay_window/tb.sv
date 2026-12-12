@@ -5,6 +5,41 @@ package replay_tests;
   class replay_window_test extends pcs_tests::pcs_wire_test;
     `uvm_component_utils(replay_window_test)
     function new(string name,uvm_component parent);super.new(name,parent);endfunction
+    // Exercise an empty request, same-cycle loopback, and the alias between
+    // a newly accepted flit and the oldest resident flit on a full ring.
+    task edge_cases();
+      bit [127:0] frames[9];
+      v.trigger=1; v.replay_seq=31;
+      @(negedge v.clk); v.trigger=0; #1;
+      if ({v.txr,v.wv,v.retrans} !== {2'b10,32'd0})
+        `uvm_fatal("EMPTY","empty ring generated a replay")
+      for (int i=0;i<=8;i++) begin
+        @(negedge v.clk);
+        v.trigger=(i==0 || i==8); v.replay_seq=0;
+        v.txv=1; v.tx={$urandom,$urandom,$urandom,$urandom}; #1;
+        frames[i]=v.tx;
+        frames[i][116:112]=5'(i);
+        frames[i][111:96]=crc({frames[i][127:112],frames[i][95:0]});
+        if ({v.txr,v.wv,v.wire_flit} !== {2'b11,frames[i]})
+          `uvm_fatal("OVERLAP","TX was lost during feedback")
+        if(i==0) begin
+          @(negedge v.clk); v.trigger=0; v.txv=0; #1;
+          if ({v.txr,v.wv,v.wire_flit} !== {2'b01,frames[0]})
+            `uvm_fatal("BYPASS","immediate NACK was lost")
+        end
+      end
+      for (int i=0;i<=8;i++) begin
+        @(negedge v.clk); v.txv=0; v.trigger=(i==2 || i==8);
+        v.replay_seq=(i==2)?0:31; #1;
+        if ({v.txr,v.wv,v.wire_flit} !== {2'b01,frames[i]})
+          `uvm_fatal("EVICT",$sformatf("wrong replay frame %0d",i))
+      end
+      @(negedge v.clk); v.trigger=1; v.replay_seq=0;
+      @(negedge v.clk); v.trigger=0; #1;
+      if ({v.txr,v.wv,v.retrans} !== {2'b10,32'd10})
+        `uvm_fatal("STALE","stale/future sequence restarted replay")
+      v.rst_n=0; repeat(2) @(negedge v.clk); v.rst_n=1;
+    endtask
     task run_phase(uvm_phase phase);
       bit [127:0] bank[32],word;
       int first,n,expected,sent,requests,cycles;
@@ -13,6 +48,7 @@ package replay_tests;
       if(!uvm_config_db#(virtual pcs_if)::get(this,"","vif",v)) `uvm_fatal("CONFIG","no PCS bus")
       v.rst_n=0;v.txv=0;v.inv=0;v.in_flit=0;v.trigger=0;v.replay_seq=0;
       repeat(3) @(negedge v.clk);v.rst_n=1;
+      edge_cases();
       for(int round=0;round<10;round++) begin
         // Rotate the eight-entry physical buffer across the five-bit sequence wrap.
         n=(round==0)?34:9;
