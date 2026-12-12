@@ -79,3 +79,27 @@ eight available credits. All twelve samples must return only chip 2's
 missing bit, each with exactly two retries. Samples 76 through 89
 must then retire their correct integer scores without further chip 2
 retries. No reset or software queue flush separates these phases.
+
+## Sender link loss and local PCS recovery
+
+Enable LINK_GUARD on the four-chip node and supply synchronous link_down_i
+and link_locked_i per transmitter. The default leaves existing users in
+bypass. A reported outage stops transmission immediately. A 16-cycle
+outage or replay stall isolates the transmitter. During isolation only
+recognized, standalone score, missing or cancellation flits can drain.
+The existing end-to-end retry and expiration machinery owns recovery.
+Unrelated payloads and open packets stay backpressured. This test does
+not establish recovery of arbitrary multi-flit packets or model analog
+link training.
+
+Run the digits_four suite with the normal VCS driver. Seed 8796 takes
+link zero down on sample 32. It holds the outage through 36 discarded
+attempts, then removes lock once during retraining. Other links must
+keep delivering packets. New admissions pause at sample 44 until the
+local guard sees eight consecutive locked cycles. Checks include 90
+ordered outcomes, 12 source-specific failures, two retries per affected
+sample, one local recovery and no stale result. No chip reset is issued.
+From the repository root, run bash formal/link_guard/run.sh with a fresh
+output directory for a 20-step bounded check using three-cycle counters
+and arbitrary down, backpressure and lock signals. Covers exercise a
+flap during training and two separate recoveries.

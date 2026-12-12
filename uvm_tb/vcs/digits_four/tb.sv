@@ -11,6 +11,8 @@ interface four_if(input logic clk);
     logic [3:0] wire_v,wire_r;
     logic [3:0][127:0] wire_data;
     logic recovery_fault,late_sent;
+    logic [3:0] down,locked,isolated,reset_pcs;
+    logic [3:0][31:0] retrain,discards;
 endinterface
 package four_pkg;
     import uvm_pkg::*;
@@ -29,7 +31,8 @@ package four_pkg;
         bit [3:0] seen[90],miss[90],cancel[90];
         logic [31:0] stamp[90];
         logic [63:0] w,x[90];
-        bit faults,loss,outage;
+        bit faults,loss,outage,link_fail;
+        int peer_progress,reset_time,stall_time;
         bit [3:0] expired[90];
         int attempts[90][4];
         function new(string name,uvm_component parent);super.new(name,parent);endfunction
@@ -86,6 +89,12 @@ package four_pkg;
                 if(cycle>35000 || f.fault!==0 || f.recovery_fault!==0 || f.bridge_err!==0 ||
                   $isunknown({f.tx,f.txr,f.rx,f.rxr,f.valid,f.space}) || |f.rx[2:0])
                     `uvm_fatal("FOUR_STATUS",$sformatf("cycle=%0d fault=%b tx=%h rx=%h issued=%0d retired=%0d",cycle,f.fault,f.tx,f.rx,issued,retired))
+                if(link_fail) begin
+                    if(|f.reset_pcs[3:1] || |f.isolated[3:1] || |f.retrain[3:1])
+                        `uvm_fatal("LINK_SPREAD","healthy link disturbed")
+                    if(f.reset_pcs[0]) reset_time++;
+                    if(f.down[0] && !f.isolated[0]) stall_time++;
+                end
                 if(f.offer && f.space) begin
                     if(issued>=90 || f.tag!==stamp[issued]) `uvm_fatal("FOUR_TAG","unexpected reservation")
                     born[issued]=cycle;issued++;
@@ -142,6 +151,7 @@ package four_pkg;
                         `uvm_fatal("FOUR_SOURCE",$sformatf("chip=%0d row=%0d got=%h",s,n,packet))
                     if(expired[n][s] && (cycle-born[n]<1201 || cycle-born[n]>1202))
                         `uvm_fatal("RETRY_AGE","terminal MISS at incorrect clock")
+                    if(link_fail && s!=0 && f.reset_pcs[0]) peer_progress++;
                     if(n>retired && seen[retired]!=15) skew++;
                     seen[n][s]=1;total++;nrecv[s]++;
                 end
@@ -152,10 +162,10 @@ package four_pkg;
         endtask
         task host_control();
             forever begin
-                f.offer=issued<90;
+                f.offer=issued<90 && !(link_fail && issued==44 && !f.retrain[0]);
                 f.tag=issued<90 ? stamp[issued] : 0;
                 f.take=cycle%1019>=493 && $urandom_range(4)!=0;
-                for(int s=0;s<4;s++) f.inject[s]=(cycle+7*s)%31<9;
+                for(int s=0;s<4;s++) f.inject[s]=(cycle+7*s)%31<9 && !(link_fail && s==0);
                 @(negedge f.clk);
             end
         endtask
@@ -166,6 +176,8 @@ package four_pkg;
             faults=$test$plusargs("FAULTS");
             outage=$test$plusargs("OUTAGE");
             loss=$test$plusargs("LOSS");
+            link_fail=$test$plusargs("LINK_FAIL");
+            if(link_fail) for(int n=32;n<=43;n++) expired[n][0]=1;
             if(outage) for(int n=64;n<=75;n++) expired[n][2]=1;
             if(loss) begin expired[38]=2;expired[52]=9;end
             if(!$value$plusargs("CASES=%s",path)) `uvm_fatal("FOUR_CASE","path")
@@ -194,9 +206,16 @@ package four_pkg;
             repeat(96) @(negedge f.clk);
             for(int s=0;s<4;s++) if(agent[s].v.total_retired_insts!==274 || sent[s]!=90 || nrecv[s]!=90 || start[s]!=90)
                 `uvm_fatal("FOUR_CHIP","incomplete shard")
-            if(issued!=90 || total!=360 || retired!=90 || errors!=((faults?3:0)+(loss?2:0)+(outage?12:0)) || peak!=8 || !stalls ||
+            if(issued!=90 || total!=360 || retired!=90 || errors!=((faults?3:0)+(loss?2:0)+(outage?12:0)+(link_fail?12:0)) || peak!=8 || !stalls ||
               !skew || !f.crc || f.crc!==f.replays)
                 `uvm_fatal("FOUR_COUNT",$sformatf("crc=%0d replay=%0d skew=%0d peak=%0d",f.crc,f.replays,skew,peak))
+            if(link_fail) begin
+                if(f.retrain[0]!=1 || f.discards[0]!=36 || f.timeouts!=12 || f.retry_count!=24 ||
+                   f.isolated || f.stale || peer_progress<30 || stall_time<16 || reset_time<1200)
+                    `uvm_fatal("LINK_RECOVERY",$sformatf("recover=%0d drops=%0d timeout=%0d retry=%0d peer=%0d stall=%0d reset=%0d stale=%0d",
+                        f.retrain[0],f.discards[0],f.timeouts,f.retry_count,peer_progress,stall_time,reset_time,f.stale))
+                `uvm_info("LINK_OK",$sformatf("local_reset_cycles=%0d backpressure=%0d peers=%0d drops=%0d",reset_time,stall_time,peer_progress,f.discards[0]),UVM_NONE)
+            end
             if(outage) begin
                 for(int n=64;n<=75;n++) if(attempts[n][2]!=3)
                     `uvm_fatal("OUTAGE_ATTEMPTS","missing original or retry")
@@ -234,7 +253,27 @@ module four_top;
     assign raw_r[2:0]=3'b111;
     assign f.rxr[2:0]=raw_r[2:0];
     assign f.rx[2:0]=raw_v[2:0];
-    mlu_4chip_oam_node node(.clk_i(clk),.rst_ni(f.rst_n),
+    // Fail physical PCS 0 before sample 32 enters the first router.
+    // Resume after all twelve errors have retired. Pause only the next
+    // reservation during lock qualification so no packet is misclassified.
+    bit fail_link;
+    initial fail_link=$test$plusargs("LINK_FAIL");
+    int train;
+    always @(negedge clk) begin
+        if(!f.rst_n) begin f.down=0;f.locked=15;train=0;end
+        else if(fail_link) begin
+            if(f.wire_v[0] && f.wire_data[0][95:80]==32) begin f.down[0]=1;f.locked[0]=0;end
+            if(f.down[0] && train==0 && f.discards[0]>=36) begin f.down[0]=0;train=1;end
+            if(train>0 && train<=14) begin
+                f.locked[0]=train!=5;
+                if(train<=13 && !f.isolated[0]) `uvm_fatal("LINK_LOCK","premature recovery")
+                train++;
+            end
+        end
+    end
+    mlu_4chip_oam_node #(.LINK_GUARD(1)) node(
+        .link_down_i(f.down),.link_locked_i(f.locked),.isolated_o(f.isolated),
+        .pcs_reset_o(f.reset_pcs),.recoveries_o(f.retrain),.discards_o(f.discards),.clk_i(clk),.rst_ni(f.rst_n),
         .allreduce_start_i(1'b0),.allreduce_mode_i(1'b0),.local_grad_i('0),
         .chip_tx_valid_i(f.wire_v),.chip_tx_ready_o(f.wire_r),.chip_tx_flit_i(f.wire_data),
         .chip_rx_valid_o(raw_v),.chip_rx_ready_i(raw_r),.chip_rx_flit_o(raw),

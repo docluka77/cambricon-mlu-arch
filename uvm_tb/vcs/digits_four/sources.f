@@ -21,6 +21,7 @@ rtl/mlu_c2c_serdes_pcs.sv
 rtl/mlu_chip_top.sv
 uvm_tb/uvm_mlu_chip_top/mlu_chip_top_if.sv
 uvm_tb/vcs/digits_int8/tb.sv
+rtl/mlu_link_guard.sv
 rtl/mlu_4chip_oam_node.sv
 rtl/mlu_sram_score_tx.sv
 rtl/mlu_oam_score_join.sv
