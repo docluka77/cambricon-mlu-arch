@@ -7,7 +7,10 @@ interface four_if(input logic clk);
     logic [3:0] miss,canceled,drop_resp,cancel,avail,bridge_err,tx,txr,rx,rxr,inject;
     logic [3:0][31:0] stamp;
     logic [3:0][127:0] pkt,got;
-    logic [31:0] crc,replays;
+    logic [31:0] crc,replays,retry_count,timeouts,stale;
+    logic [3:0] wire_v,wire_r;
+    logic [3:0][127:0] wire_data;
+    logic recovery_fault,late_sent;
 endinterface
 package four_pkg;
     import uvm_pkg::*;
@@ -26,7 +29,9 @@ package four_pkg;
         bit [3:0] seen[90],miss[90],cancel[90];
         logic [31:0] stamp[90];
         logic [63:0] w,x[90];
-        bit faults;
+        bit faults,loss;
+        bit [3:0] expired[90];
+        int attempts[90][4];
         function new(string name,uvm_component parent);super.new(name,parent);endfunction
         function void build_phase(uvm_phase phase);
             super.build_phase(phase);
@@ -78,7 +83,7 @@ package four_pkg;
             forever begin
                 @(posedge f.clk);
                 cycle++;
-                if(cycle>35000 || f.fault!==0 || f.bridge_err!==0 ||
+                if(cycle>35000 || f.fault!==0 || f.recovery_fault!==0 || f.bridge_err!==0 ||
                   $isunknown({f.tx,f.txr,f.rx,f.rxr,f.valid,f.space}) || |f.rx[2:0])
                     `uvm_fatal("FOUR_STATUS",$sformatf("cycle=%0d fault=%b tx=%h rx=%h issued=%0d retired=%0d",cycle,f.fault,f.tx,f.rx,issued,retired))
                 if(f.offer && f.space) begin
@@ -90,6 +95,13 @@ package four_pkg;
                         if(!f.avail[s] || start[s]>=issued || f.stamp[s]!==stamp[start[s]])
                             `uvm_fatal("FOUR_SRAM","read tag mismatch")
                         start[s]++;
+                    end
+                    if(f.wire_v[s] && f.wire_r[s]) begin
+                        int n;
+                        n=f.wire_data[s][95:80];
+                        if(n>=issued || n>=sent[s] || f.wire_data[s]!=={3'd0,4'(s),4'd3,21'd0,stamp[n],body(n,s)})
+                            `uvm_fatal("RETRY_WORD","bad original or replayed payload")
+                        if(++attempts[n][s]>3) `uvm_fatal("RETRY_LIMIT","too many retries")
                     end
                     if(f.tx[s]) begin
                         int n;
@@ -108,14 +120,14 @@ package four_pkg;
                     int n;
                     logic signed [33:0] want;
                     n=retired;
-                    want=(|miss[n] || |cancel[n])?0:gold[n];
+                    want=(|(miss[n]|expired[n]) || |cancel[n])?0:gold[n];
                     if($test$plusargs("BAD_RESULT") && n==35) want[16]^=1;
-                    if(f.ret!==stamp[n] || f.score!==want || f.miss!==miss[n] || f.canceled!==cancel[n] ||
-                       (!(|miss[n] || |cancel[n]) && ((f.score>=0)!=label[n])))
+                    if(f.ret!==stamp[n] || f.score!==want || f.miss!==(miss[n]|expired[n]) || f.canceled!==cancel[n] ||
+                       (!(|(miss[n]|expired[n]) || |cancel[n]) && ((f.score>=0)!=label[n])))
                         `uvm_fatal("FOUR_SUM",$sformatf("sample=%0d tag=%h score=%0d want=%0d",n,f.ret,f.score,want))
                     if(f.take) begin
                         if(cycle-born[n]>age) age=cycle-born[n];
-                        if(|miss[n] || |cancel[n]) errors++;
+                        if(|(miss[n]|expired[n]) || |cancel[n]) errors++;
                         retired++;
                     end else stalls++;
                 end
@@ -126,8 +138,10 @@ package four_pkg;
                     packet=f.got[3];s=packet[124:121];n=packet[95:80];
                     if($test$plusargs("BAD_OWNER") && total==70) s^=1;
                     if($isunknown(packet) || s>=4 || n>=issued || n<retired || n>=sent[s] || seen[n][s] ||
-                       packet[127:117]!=={3'd0,4'(s),4'd3} || packet[95:0]!=={stamp[n],body(n,s)})
+                       packet[127:117]!=={3'd0,4'(s),4'd3} || packet[95:0]!=={stamp[n],(expired[n][s]?64'h4d495353_00000000:body(n,s))})
                         `uvm_fatal("FOUR_SOURCE",$sformatf("chip=%0d row=%0d got=%h",s,n,packet))
+                    if(expired[n][s] && (cycle-born[n]<1201 || cycle-born[n]>1202))
+                        `uvm_fatal("RETRY_AGE","terminal MISS at incorrect clock")
                     if(n>retired && seen[retired]!=15) skew++;
                     seen[n][s]=1;total++;nrecv[s]++;
                 end
@@ -150,6 +164,8 @@ package four_pkg;
             string path;
             phase.raise_objection(this);
             faults=$test$plusargs("FAULTS");
+            loss=$test$plusargs("LOSS");
+            if(loss) begin expired[38]=2;expired[52]=9;end
             if(!$value$plusargs("CASES=%s",path)) `uvm_fatal("FOUR_CASE","path")
             fd=$fopen(path,"r");
             if(!fd || $fscanf(fd,"%h %d",w,bias)!=2) `uvm_fatal("FOUR_CASE","weights")
@@ -176,9 +192,15 @@ package four_pkg;
             repeat(96) @(negedge f.clk);
             for(int s=0;s<4;s++) if(agent[s].v.total_retired_insts!==274 || sent[s]!=90 || nrecv[s]!=90 || start[s]!=90)
                 `uvm_fatal("FOUR_CHIP","incomplete shard")
-            if(issued!=90 || total!=360 || retired!=90 || errors!=(faults?3:0) || peak!=8 || !stalls ||
+            if(issued!=90 || total!=360 || retired!=90 || errors!=((faults?3:0)+(loss?2:0)) || peak!=8 || !stalls ||
               !skew || !f.crc || f.crc!==f.replays)
                 `uvm_fatal("FOUR_COUNT",$sformatf("crc=%0d replay=%0d skew=%0d peak=%0d",f.crc,f.replays,skew,peak))
+            if(loss) begin
+                if(attempts[12][2]!=2 || attempts[38][1]!=3 || attempts[52][0]!=3 || attempts[52][3]!=3 ||
+                   f.timeouts!==3 || f.stale!==1 || !f.late_sent || f.retry_count!==7)
+                    `uvm_fatal("RETRY_TOTAL",$sformatf("retry=%0d timeout=%0d stale=%0d late=%b",f.retry_count,f.timeouts,f.stale,f.late_sent))
+                `uvm_info("LOSS_CHECK",$sformatf("retry=%0d timeout=%0d stale=%0d",f.retry_count,f.timeouts,f.stale),UVM_NONE)
+            end
             `uvm_info("NEW_UVM_PASS",$sformatf("samples=%0d shards=%0d instructions=1096 retired=%0d errors=%0d peak=%0d reordered=%0d stalls=%0d max_age=%0d crc=%0d replay=%0d cycles=%0d",issued,total,retired,errors,peak,skew,stalls,age,f.crc,f.replays,cycle),UVM_NONE)
             phase.drop_objection(this);
         endtask
@@ -199,12 +221,45 @@ module four_top;
             .tx_flit_o(f.pkt[s]),.fault_o(f.bridge_err[s]));
         initial uvm_config_db#(virtual mlu_chip_top_if)::set(null,"*",$sformatf("chip%0d",s),bus[s]);
     end
-    assign f.rxr[2:0]='1;
+    wire [3:0] raw_v,raw_r;
+    wire [3:0][127:0] raw;
+    assign raw_r[2:0]=3'b111;
+    assign f.rxr[2:0]=raw_r[2:0];
+    assign f.rx[2:0]=raw_v[2:0];
     mlu_4chip_oam_node node(.clk_i(clk),.rst_ni(f.rst_n),
         .allreduce_start_i(1'b0),.allreduce_mode_i(1'b0),.local_grad_i('0),
-        .chip_tx_valid_i(f.tx),.chip_tx_ready_o(f.txr),.chip_tx_flit_i(f.pkt),
-        .chip_rx_valid_o(f.rx),.chip_rx_ready_i(f.rxr),.chip_rx_flit_o(f.got),
+        .chip_tx_valid_i(f.wire_v),.chip_tx_ready_o(f.wire_r),.chip_tx_flit_i(f.wire_data),
+        .chip_rx_valid_o(raw_v),.chip_rx_ready_i(raw_r),.chip_rx_flit_o(raw),
         .link_err_inject_i(f.inject),.total_crc_errs_o(f.crc),.total_retransmits_o(f.replays));
+    // Drop packets after the PCS links. Preserve one old response and
+    // force it back into the receiver after tag slot reuse.
+    bit loss,once,pending;
+    logic [127:0] delayed;
+    wire [15:0] idx=raw[3][95:80];
+    wire [3:0] sid=raw[3][124:121];
+    wire transient_loss=idx==12 && sid==2 && !once;
+    wire discard=loss && ((idx==38 && sid==1) || (idx==52 && (sid==0 || sid==3)) || transient_loss);
+    wire rx_ok;
+    assign raw_r[3]=rx_ok && !pending;
+    initial loss=$test$plusargs("LOSS");
+    always @(posedge clk) begin
+        if(!f.rst_n) begin once<=0;pending<=0;f.late_sent<=0;end
+        else begin
+            if(raw_v[3] && raw_r[3] && discard) begin
+                if(transient_loss) once<=1;
+                if(idx==38) delayed<=raw[3];
+            end
+            if(loss && f.valid && f.take && f.ret[31:16]==48) pending<=1;
+            if(pending && rx_ok) begin pending<=0;f.late_sent<=1;end
+        end
+    end
+    mlu_oam_recovery recovery(.clk(clk),.rst_n(f.rst_n),.reserve_i(f.offer && f.space),
+        .pop_i(f.valid && f.take),.tag_i(f.tag),
+        .tx_valid_i(f.tx),.tx_ready_o(f.txr),.tx_data_i(f.pkt),
+        .link_valid_o(f.wire_v),.link_ready_i(f.wire_r),.link_data_o(f.wire_data),
+        .rx_valid_i(pending || (raw_v[3] && !discard)),.rx_ready_o(rx_ok),.rx_data_i(pending?delayed:raw[3]),
+        .out_valid_o(f.rx[3]),.out_ready_i(f.rxr[3]),.out_data_o(f.got[3]),
+        .replay_o(f.retry_count),.timeout_o(f.timeouts),.stale_o(f.stale),.fault_o(f.recovery_fault));
     mlu_oam_score_join fanin(.clk(clk),.rst_n(f.rst_n),.reserve_i(f.offer),.tag_i(f.tag),.space_o(f.space),
         .rx_valid_i(f.rx[3]),.rx_ready_o(f.rxr[3]),.rx_i(f.got[3]),.valid_o(f.valid),
         .ready_i(f.take),.tag_o(f.ret),.score_o(f.score),.missing_o(f.miss),.canceled_o(f.canceled),.fault_o(f.fault));
