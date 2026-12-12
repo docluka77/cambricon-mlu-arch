@@ -1,8 +1,8 @@
-// Attach to the synchronous host read port and to OAM injection port 0.
+// Attach to the synchronous host read port and to OAM injection port SOURCE.
 // The host gates the actual score read on reserve_ready_o, then asserts
 // read_grant_i only for that accepted read. One registered response can
 // wait indefinitely for the OAM router. Ordinary host writes may overlap.
-module mlu_sram_score_tx (
+module mlu_sram_score_tx #(parameter logic [3:0] SOURCE=4'd0) (
     input logic clk, rst_n,
     output logic reserve_ready_o,
     input logic read_grant_i,
@@ -35,7 +35,7 @@ module mlu_sram_score_tx (
                 tx_valid_o<=1;
                 // A synchronous missing response must not wedge the queue
                 // or allow a stale response to overwrite this transaction.
-                tx_flit_o<={mlu_pkg::FLIT_HEAD_TAIL,1'b0,4'd0,2'b0,dst_q,21'b0,
+                tx_flit_o<={mlu_pkg::FLIT_HEAD_TAIL,1'b0,SOURCE,2'b0,dst_q,21'b0,
                             tag_q,cancel_i ? 32'h43414e43 : !rvalid_i ? 32'h4d495353 : 32'h53434f52,
                             (cancel_i || !rvalid_i) ? 32'b0 : rdata_i[31:0]};
             end

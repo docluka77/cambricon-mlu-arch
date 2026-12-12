@@ -1,0 +1,4 @@
+four_test	8790	+CASES={suite}/../digits_int8/cases.txt
+four_test	8791	+CASES={suite}/../digits_int8/cases.txt +FAULTS
+four_test	8792	+CASES={suite}/../digits_int8/cases.txt +BAD_RESULT	EXPECTED_FAIL	FOUR_SUM
+four_test	8793	+CASES={suite}/../digits_int8/cases.txt +BAD_OWNER	EXPECTED_FAIL	FOUR_SOURCE

@@ -1,0 +1,215 @@
+`timescale 1ns/1ps
+`include "uvm_macros.svh"
+interface four_if(input logic clk);
+    logic rst_n,offer,space,take,valid,fault;
+    logic [31:0] tag,ret;
+    logic signed [33:0] score;
+    logic [3:0] miss,canceled,drop_resp,cancel,avail,bridge_err,tx,txr,rx,rxr,inject;
+    logic [3:0][31:0] stamp;
+    logic [3:0][127:0] pkt,got;
+    logic [31:0] crc,replays;
+endinterface
+package four_pkg;
+    import uvm_pkg::*;
+    import mlu_pkg::*;
+    import cam_model_pkg::*;
+    class shard_driver extends digits_test;
+        function new(string name,uvm_component parent);super.new(name,parent);endfunction
+        task run_phase(uvm_phase phase);endtask
+    endclass
+    class four_test extends uvm_test;
+        `uvm_component_utils(four_test)
+        virtual four_if f;
+        shard_driver agent[4];
+        int cycle,issued,retired,sent[4],nrecv[4],rtime[90],born[90],start[4],total,stalls,peak,skew,age,errors;
+        int partial[90][4],gold[90],label[90],bias;
+        bit [3:0] seen[90],miss[90],cancel[90];
+        logic [31:0] stamp[90];
+        logic [63:0] w,x[90];
+        bit faults;
+        function new(string name,uvm_component parent);super.new(name,parent);endfunction
+        function void build_phase(uvm_phase phase);
+            super.build_phase(phase);
+            for(int s=0;s<4;s++) begin
+                agent[s]=new($sformatf("chip%0d",s),this);
+                if(!uvm_config_db#(virtual mlu_chip_top_if)::get(this,"",$sformatf("chip%0d",s),agent[s].v))
+                    `uvm_fatal("FOUR_CONFIG","chip bus")
+            end
+            if(!uvm_config_db#(virtual four_if)::get(this,"","link",f)) `uvm_fatal("FOUR_CONFIG","link")
+        endfunction
+        task run_chip(int s);
+            logic [63:0] unused,wb,weights,features;
+            shard_driver a;
+            a=agent[s];
+            wb=0;wb[7:0]=bias/64;wb[15:8]=bias%64;
+            weights=0;weights[15:0]=w[16*s+:16];
+            for(int bank=0;bank<4;bank++) begin
+                a.host(1,8+bank,bank==0?weights:(bank==1 && s==0)?wb:64'd0,unused);
+                a.dma(MEM_SPACE_SRAM,MEM_SPACE_WRAM,(8+bank)*8,bank*1024,1);
+            end
+            a.v.wram_ping_pong_sel=1;
+            for(int n=0;n<90;n++) begin
+                while(issued<=n) @(negedge f.clk);
+                repeat((s*3+n*7)%5) @(negedge f.clk);
+                if((s+n)%19==3) repeat(48) @(negedge f.clk);
+                features=0;features[15:0]=x[n][16*s+:16];
+                for(int bank=0;bank<4;bank++)
+                    a.host(1,20+bank,bank==0?features:(bank==1 && s==0)?64'h0140:64'd0,unused);
+                a.dma(MEM_SPACE_SRAM,MEM_SPACE_NRAM,160,0,4);
+                a.host(1,40,64'hbadbadbadbadbadb,unused);
+                a.matmul();
+                a.dma(MEM_SPACE_NRAM,MEM_SPACE_SRAM,64,320,1);
+                while(!f.avail[s]) @(negedge f.clk);
+                f.stamp[s]=stamp[n];
+                a.host(0,40,0,unused);
+                f.drop_resp[s]=miss[n][s];f.cancel[s]=cancel[n][s];
+                @(negedge f.clk);
+                f.drop_resp[s]=0;f.cancel[s]=0;
+            end
+        endtask
+        function logic [63:0] body(int n,int s);
+            if(cancel[n][s]) return 64'h43414e43_00000000;
+            if(miss[n][s]) return 64'h4d495353_00000000;
+            return {32'h53434f52,partial[n][s]};
+        endfunction
+        task check_bus();
+            logic [73:0] saved;
+            bit held;
+            forever begin
+                @(posedge f.clk);
+                cycle++;
+                if(cycle>35000 || f.fault!==0 || f.bridge_err!==0 ||
+                  $isunknown({f.tx,f.txr,f.rx,f.rxr,f.valid,f.space}) || |f.rx[2:0])
+                    `uvm_fatal("FOUR_STATUS",$sformatf("cycle=%0d fault=%b tx=%h rx=%h issued=%0d retired=%0d",cycle,f.fault,f.tx,f.rx,issued,retired))
+                if(f.offer && f.space) begin
+                    if(issued>=90 || f.tag!==stamp[issued]) `uvm_fatal("FOUR_TAG","unexpected reservation")
+                    born[issued]=cycle;issued++;
+                end
+                for(int s=0;s<4;s++) begin
+                    if(agent[s].v.ext_sram_valid && agent[s].v.ext_sram_grant && !agent[s].v.ext_sram_we) begin
+                        if(!f.avail[s] || start[s]>=issued || f.stamp[s]!==stamp[start[s]])
+                            `uvm_fatal("FOUR_SRAM","read tag mismatch")
+                        start[s]++;
+                    end
+                    if(f.tx[s]) begin
+                        int n;
+                        n=sent[s];
+                        if(n>=start[s] || f.pkt[s]!=={3'd0,4'(s),4'd3,21'd0,stamp[n],body(n,s)})
+                            `uvm_fatal("FOUR_PARTIAL",$sformatf("chip=%0d row=%0d got=%h want=%h",s,n,f.pkt[s],body(n,s)))
+                        if(f.txr[s]) sent[s]++;
+                    end
+                end
+                // Predict the first visible clock using the last accepted
+                // shard from the preceding edge, irrespective of host ready.
+                if(f.valid!==(retired<issued && seen[retired]==15))
+                    `uvm_fatal("FOUR_TIME","early or late join")
+                if(held && {f.ret,f.score,f.miss,f.canceled}!==saved) `uvm_fatal("FOUR_STABLE","result changed")
+                if(f.valid) begin
+                    int n;
+                    logic signed [33:0] want;
+                    n=retired;
+                    want=(|miss[n] || |cancel[n])?0:gold[n];
+                    if($test$plusargs("BAD_RESULT") && n==35) want[16]^=1;
+                    if(f.ret!==stamp[n] || f.score!==want || f.miss!==miss[n] || f.canceled!==cancel[n] ||
+                       (!(|miss[n] || |cancel[n]) && ((f.score>=0)!=label[n])))
+                        `uvm_fatal("FOUR_SUM",$sformatf("sample=%0d tag=%h score=%0d want=%0d",n,f.ret,f.score,want))
+                    if(f.take) begin
+                        if(cycle-born[n]>age) age=cycle-born[n];
+                        if(|miss[n] || |cancel[n]) errors++;
+                        retired++;
+                    end else stalls++;
+                end
+                held=f.valid && !f.take;saved={f.ret,f.score,f.miss,f.canceled};
+                if(f.rx[3] && f.rxr[3]) begin
+                    int s,n;
+                    logic [127:0] packet;
+                    packet=f.got[3];s=packet[124:121];n=packet[95:80];
+                    if($test$plusargs("BAD_OWNER") && total==70) s^=1;
+                    if($isunknown(packet) || s>=4 || n>=issued || n<retired || n>=sent[s] || seen[n][s] ||
+                       packet[127:117]!=={3'd0,4'(s),4'd3} || packet[95:0]!=={stamp[n],body(n,s)})
+                        `uvm_fatal("FOUR_SOURCE",$sformatf("chip=%0d row=%0d got=%h",s,n,packet))
+                    if(n>retired && seen[retired]!=15) skew++;
+                    seen[n][s]=1;total++;nrecv[s]++;
+                end
+                if(issued-retired>peak) peak=issued-retired;
+                if(issued-retired>8 || (issued>retired && cycle-born[retired]>4500))
+                    `uvm_fatal("FOUR_DEADLINE","credit or latency bound")
+            end
+        endtask
+        task host_control();
+            forever begin
+                f.offer=issued<90;
+                f.tag=issued<90 ? stamp[issued] : 0;
+                f.take=cycle%1019>=493 && $urandom_range(4)!=0;
+                for(int s=0;s<4;s++) f.inject[s]=(cycle+7*s)%31<9;
+                @(negedge f.clk);
+            end
+        endtask
+        task run_phase(uvm_phase phase);
+            int id,fd;
+            string path;
+            phase.raise_objection(this);
+            faults=$test$plusargs("FAULTS");
+            if(!$value$plusargs("CASES=%s",path)) `uvm_fatal("FOUR_CASE","path")
+            fd=$fopen(path,"r");
+            if(!fd || $fscanf(fd,"%h %d",w,bias)!=2) `uvm_fatal("FOUR_CASE","weights")
+            for(int n=0;n<90;n++) begin
+                int sum;
+                sum=0;
+                if($fscanf(fd,"%d %h %d %d",id,x[n],gold[n],label[n])!=4) `uvm_fatal("FOUR_CASE","data")
+                stamp[n]={16'(n),16'(id)};
+                for(int s=0;s<4;s++) begin
+                    partial[n][s]=(s==0)?bias:0;
+                    for(int k=s*2;k<s*2+2;k++) partial[n][s]+=$signed(x[n][k*8+:8])*$signed(w[k*8+:8]);
+                    sum+=partial[n][s];
+                end
+                if(sum!=gold[n]) `uvm_fatal("FOUR_REF","split integer sum")
+            end
+            if(faults) begin miss[21]=2;cancel[41]=4;miss[58]=8;cancel[58]=1;end
+            $fclose(fd);
+            f.rst_n=0;f.stamp=0;f.drop_resp=0;f.cancel=0;f.offer=0;f.inject=0;f.take=0;f.tag=0;
+            repeat(6) @(negedge f.clk);
+            f.rst_n=1;for(int s=0;s<4;s++) agent[s].v.rst_n=1;
+            fork check_bus();host_control(); join_none
+            fork run_chip(0);run_chip(1);run_chip(2);run_chip(3);join
+            while(retired<90) @(negedge f.clk);
+            repeat(96) @(negedge f.clk);
+            for(int s=0;s<4;s++) if(agent[s].v.total_retired_insts!==274 || sent[s]!=90 || nrecv[s]!=90 || start[s]!=90)
+                `uvm_fatal("FOUR_CHIP","incomplete shard")
+            if(issued!=90 || total!=360 || retired!=90 || errors!=(faults?3:0) || peak!=8 || !stalls ||
+              !skew || !f.crc || f.crc!==f.replays)
+                `uvm_fatal("FOUR_COUNT",$sformatf("crc=%0d replay=%0d skew=%0d peak=%0d",f.crc,f.replays,skew,peak))
+            `uvm_info("NEW_UVM_PASS",$sformatf("samples=%0d shards=%0d instructions=1096 retired=%0d errors=%0d peak=%0d reordered=%0d stalls=%0d max_age=%0d crc=%0d replay=%0d cycles=%0d",issued,total,retired,errors,peak,skew,stalls,age,f.crc,f.replays,cycle),UVM_NONE)
+            phase.drop_objection(this);
+        endtask
+    endclass
+endpackage
+module four_top;
+    import uvm_pkg::*;import four_pkg::*;
+    bit clk; always #5 clk=~clk;
+    four_if f(clk);
+    mlu_chip_top_if bus[4](clk);
+    for(genvar s=0;s<4;s++) begin : chip
+        mlu_chip_top_dut_wrap dut(bus[s]);
+        mlu_sram_score_tx #(.SOURCE(4'(s))) send_score(.clk(clk),.rst_n(f.rst_n),
+            .reserve_ready_o(f.avail[s]),.sample_i(f.stamp[s]),.dst_i(2'd3),
+            .read_grant_i(bus[s].ext_sram_valid && bus[s].ext_sram_grant && !bus[s].ext_sram_we),
+            .rvalid_i(bus[s].ext_sram_rvalid && !f.drop_resp[s]),.cancel_i(f.cancel[s]),
+            .rdata_i(bus[s].ext_sram_rdata),.tx_valid_o(f.tx[s]),.tx_ready_i(f.txr[s]),
+            .tx_flit_o(f.pkt[s]),.fault_o(f.bridge_err[s]));
+        initial uvm_config_db#(virtual mlu_chip_top_if)::set(null,"*",$sformatf("chip%0d",s),bus[s]);
+    end
+    assign f.rxr[2:0]='1;
+    mlu_4chip_oam_node node(.clk_i(clk),.rst_ni(f.rst_n),
+        .allreduce_start_i(1'b0),.allreduce_mode_i(1'b0),.local_grad_i('0),
+        .chip_tx_valid_i(f.tx),.chip_tx_ready_o(f.txr),.chip_tx_flit_i(f.pkt),
+        .chip_rx_valid_o(f.rx),.chip_rx_ready_i(f.rxr),.chip_rx_flit_o(f.got),
+        .link_err_inject_i(f.inject),.total_crc_errs_o(f.crc),.total_retransmits_o(f.replays));
+    mlu_oam_score_join fanin(.clk(clk),.rst_n(f.rst_n),.reserve_i(f.offer),.tag_i(f.tag),.space_o(f.space),
+        .rx_valid_i(f.rx[3]),.rx_ready_o(f.rxr[3]),.rx_i(f.got[3]),.valid_o(f.valid),
+        .ready_i(f.take),.tag_o(f.ret),.score_o(f.score),.missing_o(f.miss),.canceled_o(f.canceled),.fault_o(f.fault));
+    initial begin
+        uvm_config_db#(virtual four_if)::set(null,"*","link",f);
+        #0;run_test();
+    end
+endmodule
