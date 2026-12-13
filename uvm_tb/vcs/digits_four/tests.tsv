@@ -7,3 +7,6 @@ four_test	8792	+CASES={suite}/../digits_int8/cases.txt +BAD_RESULT	EXPECTED_FAIL
 four_test	8793	+CASES={suite}/../digits_int8/cases.txt +BAD_OWNER	EXPECTED_FAIL	FOUR_SOURCE
 four_test	8800	+CASES={suite}/../digits_int8/cases.txt +RECEIPT_LOSS
 four_test	8801	+CASES={suite}/../digits_int8/cases.txt +PCS_LOSS
+four_test	8810	+CASES={suite}/../digits_int8/cases.txt +WINDOW
+four_test	8811	+CASES={suite}/../digits_int8/cases.txt +WINDOW +FAULTS +LOSS +OUTAGE
+four_test	8812	+CASES={suite}/../digits_int8/cases.txt +WINDOW +RECEIPT_LOSS

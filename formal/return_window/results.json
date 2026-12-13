@@ -1,0 +1,77 @@
+{
+  "8810": {
+    "return_window": {
+      "returns": 360,
+      "peak": 8,
+      "data_loss": 298,
+      "ack_loss": 123,
+      "duplicate": 305,
+      "stale": 209,
+      "reordered": 141
+    },
+    "reduction": {
+      "samples": 90,
+      "shards": 360,
+      "instructions": 1096,
+      "retired": 90,
+      "errors": 0,
+      "peak": 8,
+      "reordered": 14,
+      "stalls": 2443,
+      "max_age": 786,
+      "crc": 442,
+      "replay": 442,
+      "cycles": 4870
+    }
+  },
+  "8811": {
+    "return_window": {
+      "returns": 360,
+      "peak": 8,
+      "data_loss": 210,
+      "ack_loss": 101,
+      "duplicate": 196,
+      "stale": 116,
+      "reordered": 77
+    },
+    "reduction": {
+      "samples": 90,
+      "shards": 360,
+      "instructions": 1096,
+      "retired": 90,
+      "errors": 17,
+      "peak": 8,
+      "reordered": 112,
+      "stalls": 1785,
+      "max_age": 1575,
+      "crc": 524,
+      "replay": 524,
+      "cycles": 7417
+    }
+  },
+  "8812": {
+    "return_window": {
+      "returns": 360,
+      "peak": 8,
+      "data_loss": 300,
+      "ack_loss": 122,
+      "duplicate": 303,
+      "stale": 209,
+      "reordered": 142
+    },
+    "reduction": {
+      "samples": 90,
+      "shards": 360,
+      "instructions": 1096,
+      "retired": 90,
+      "errors": 0,
+      "peak": 8,
+      "reordered": 14,
+      "stalls": 2439,
+      "max_age": 785,
+      "crc": 483,
+      "replay": 483,
+      "cycles": 4870
+    }
+  }
+}

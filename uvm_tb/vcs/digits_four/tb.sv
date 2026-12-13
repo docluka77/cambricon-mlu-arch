@@ -14,6 +14,11 @@ interface four_if(input logic clk);
     logic [31:0] lost_receipts;
     logic [3:0] ack_drop,duplicates;
     int lost_link,filtered;
+    logic room;
+    logic [7:0] occupied;
+    logic [3:0] deliver,accept,sent,erased,repeat_word,stale_ack;
+    logic [3:0][73:0] returned;
+    int erased_ack,returned_late;
     logic [3:0] down,locked,isolated,reset_pcs;
     logic [3:0][31:0] retrain,discards;
 endinterface
@@ -167,9 +172,40 @@ package four_pkg;
             forever begin
                 f.offer=issued<90 && !(link_fail && issued==44 && !f.retrain[0]);
                 f.tag=issued<90 ? stamp[issued] : 0;
-                f.take=cycle%1019>=493 && $urandom_range(4)!=0;
+                f.take=cycle%1019>=493 && $urandom_range(4)!=0 && (!$test$plusargs("WINDOW") || f.room);
                 for(int s=0;s<4;s++) f.inject[s]=(cycle+7*s)%31<9 && !(link_fail && s==0);
                 @(negedge f.clk);
+            end
+        endtask
+        int received,duplicates,losses,occupancy,old_acks;
+        bit [3:0] delivered[90];
+        task window_check();
+            bit [3:0] blocked;
+            logic [3:0][73:0] held;
+            forever begin
+                @(posedge f.clk);
+                if(!f.rst_n) continue;
+                if($isunknown({f.deliver,f.occupied,f.sent,f.repeat_word})) `uvm_fatal("WINDOW_X","unknown state")
+                if($countones(f.occupied)>occupancy) occupancy=$countones(f.occupied);
+                losses+=$countones(f.sent & f.erased);
+                duplicates+=$countones(f.repeat_word);
+                old_acks+=$countones(f.stale_ack);
+                for(int d=0;d<4;d++) begin
+                    int n;
+                    logic signed [33:0] expected;
+                    if(blocked[d] && (!f.deliver[d] || held[d]!==f.returned[d]))
+                        `uvm_fatal("WINDOW_STALL","result changed under pressure")
+                    blocked[d]=f.deliver[d] && !f.accept[d];
+                    held[d]=f.returned[d];
+                    if(f.deliver[d] && f.accept[d]) begin
+                        n=f.returned[d][73:58];
+                        if(n>=90 || n>=retired || delivered[n][d]) `uvm_fatal("WINDOW_DUP","duplicate or unknown tag")
+                        expected=(|(miss[n]|expired[n]) || |cancel[n]) ? 0 : gold[n];
+                        if(f.returned[d]!=={stamp[n],expected,(miss[n]|expired[n]),cancel[n]})
+                            `uvm_fatal("WINDOW_DATA","wrong collective result or status")
+                        delivered[n][d]=1;received++;
+                    end
+                end
             end
         endtask
         task run_phase(uvm_phase phase);
@@ -204,9 +240,16 @@ package four_pkg;
             repeat(6) @(negedge f.clk);
             f.rst_n=1;for(int s=0;s<4;s++) agent[s].v.rst_n=1;
             fork check_bus();host_control(); join_none
+            if($test$plusargs("WINDOW")) fork window_check(); join_none
             fork run_chip(0);run_chip(1);run_chip(2);run_chip(3);join
             while(retired<90) @(negedge f.clk);
-            repeat(96) @(negedge f.clk);
+            if($test$plusargs("WINDOW")) begin
+                repeat(300) @(negedge f.clk);
+                if(received!=360 || |f.occupied || |f.deliver || !losses || !duplicates ||
+                    !old_acks || !f.erased_ack || !f.returned_late || occupancy<2)
+                    `uvm_fatal("WINDOW_COUNT",$sformatf("got=%0d peak=%0d loss=%0d dup=%0d stale=%0d",received,occupancy,losses,duplicates,old_acks))
+                `uvm_info("WINDOW_OK",$sformatf("returns=%0d peak=%0d data_loss=%0d ack_loss=%0d duplicate=%0d stale=%0d reordered=%0d",received,occupancy,losses,f.erased_ack,duplicates,old_acks,f.returned_late),UVM_NONE)
+            end else repeat(96) @(negedge f.clk);
             for(int s=0;s<4;s++) if(agent[s].v.total_retired_insts!==274 || sent[s]!=90 || nrecv[s]!=90 || start[s]!=90)
                 `uvm_fatal("FOUR_CHIP","incomplete shard")
             if(issued!=90 || total!=360 || retired!=90 || errors!=((faults?3:0)+(loss?2:0)+(outage?12:0)+(link_fail?12:0)) || peak!=8 || !stalls ||
@@ -351,6 +394,48 @@ module four_top;
         .rx_valid_i(pending || (raw_v[3] && !discard)),.rx_ready_o(rx_ok),.rx_data_i(pending?delayed:raw[3]),
         .out_valid_o(f.rx[3]),.out_ready_i(f.rxr[3]),.out_data_o(f.got[3]),
         .replay_o(f.retry_count),.timeout_o(f.timeouts),.stale_o(f.stale),.fault_o(f.recovery_fault));
+    bit window_on;
+    initial window_on=$test$plusargs("WINDOW");
+    wire [3:0] receipt;
+    wire [31:0] echo;
+    logic [3:0] ack,transport;
+    logic [3:0][31:0] receipt_tag;
+    int elapsed;
+    mlu_collective_window scatter(.clk(clk),.rst_n(f.rst_n),
+        .valid_i(window_on && f.valid && f.take),.ready_o(f.room),
+        .result_i({f.ret,f.score,f.miss,f.canceled}),.transport_ready_i(transport),
+        .ready_i(f.accept),.erase_i(f.erased),.valid_o(f.deliver),.result_o(f.returned),
+        .sent_o(f.sent),.duplicate_o(f.repeat_word),.receipt_o(receipt),.receipt_tag_o(echo),
+        .ack_i(ack),.ack_tag_i(receipt_tag),.stale_o(f.stale_ack),.active_o(f.occupied));
+    // Receipt slots model return latency independent of the forward path.
+    // LIFO service deliberately reorders tags. An old generation is also
+    // injected with identical low bits to exercise full-width matching.
+    logic [31:0] pending_ack[4][$];
+    always @(posedge clk) begin
+        if(!f.rst_n) begin
+            elapsed=0;ack<=0;f.accept<=0;transport<=0;f.erased<=0;
+            f.erased_ack=0;f.returned_late=0;
+            for(int d=0;d<4;d++) pending_ack[d].delete();
+        end else if(window_on) begin
+            elapsed++;
+            for(int d=0;d<4;d++) begin
+                transport[d]<=(elapsed+3*d)%17!=0;
+                f.accept[d]<=(elapsed+5*d)%13>3;
+                f.erased[d]<=((elapsed+3*d)%11==0 || (d==1 && elapsed%1019>=490 && elapsed%1019<551));
+                ack[d]<=0;
+                if(receipt[d]) begin
+                    if((elapsed+d)%5==0) f.erased_ack++;
+                    else pending_ack[d].push_back(echo);
+                end
+                if(elapsed%23==0 && receipt[d]) begin
+                    ack[d]<=1;receipt_tag[d]<=echo^32'h80000000;
+                end else if(pending_ack[d].size() && elapsed%71>=24) begin
+                    if(pending_ack[d].size()>1 && pending_ack[d][0]!=pending_ack[d][$]) f.returned_late++;
+                    ack[d]<=1;receipt_tag[d]<=pending_ack[d].pop_back();
+                end
+            end
+        end
+    end
     mlu_oam_score_join fanin(.clk(clk),.rst_n(f.rst_n),.reserve_i(f.offer),.tag_i(f.tag),.space_o(f.space),
         .rx_valid_i(f.rx[3]),.rx_ready_o(f.rxr[3]),.rx_i(f.got[3]),.valid_o(f.valid),
         .ready_i(f.take),.tag_o(f.ret),.score_o(f.score),.missing_o(f.miss),.canceled_o(f.canceled),.fault_o(f.fault));

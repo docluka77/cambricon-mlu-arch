@@ -26,4 +26,5 @@ rtl/mlu_4chip_oam_node.sv
 rtl/mlu_sram_score_tx.sv
 rtl/mlu_oam_score_join.sv
 rtl/mlu_oam_recovery.sv
+rtl/mlu_collective_window.sv
 uvm_tb/vcs/digits_four/tb.sv
