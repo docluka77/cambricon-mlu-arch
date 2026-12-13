@@ -1,0 +1,5 @@
+dma_test	8901	+CASES={suite}/../digits_int8/cases.txt +MODE=0
+dma_test	8902	+CASES={suite}/../digits_int8/cases.txt +MODE=1
+dma_test	8903	+CASES={suite}/../digits_int8/cases.txt +MODE=2
+dma_test	8904	+CASES={suite}/../digits_int8/cases.txt +MODE=2
+dma_test	8905	+CASES={suite}/../digits_int8/cases.txt +MODE=1 +BAD_INPUT	EXPECTED_FAIL	SHARD

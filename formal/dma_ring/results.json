@@ -1,0 +1,103 @@
+{
+  "cm2": [
+    {
+      "seed": 8901,
+      "verdict": "PASS",
+      "jobs": 32,
+      "flits": 1536,
+      "two": 768,
+      "full": 9665,
+      "crc": 0,
+      "down": 0,
+      "lost": 0,
+      "replay": 0,
+      "dup": 0,
+      "stall": 139,
+      "cycles": 10668
+    },
+    {
+      "seed": 8902,
+      "verdict": "PASS",
+      "jobs": 32,
+      "flits": 1536,
+      "two": 4832,
+      "full": 11615,
+      "crc": 32,
+      "down": 128,
+      "lost": 64,
+      "replay": 1088,
+      "dup": 64,
+      "stall": 147,
+      "cycles": 12820
+    },
+    {
+      "seed": 8903,
+      "verdict": "PASS",
+      "jobs": 32,
+      "flits": 1536,
+      "two": 9564,
+      "full": 13875,
+      "crc": 568,
+      "down": 658,
+      "lost": 409,
+      "replay": 2654,
+      "dup": 274,
+      "stall": 142,
+      "cycles": 15329
+    },
+    {
+      "seed": 8904,
+      "verdict": "PASS",
+      "jobs": 32,
+      "flits": 1536,
+      "two": 9431,
+      "full": 13839,
+      "crc": 559,
+      "down": 652,
+      "lost": 390,
+      "replay": 2585,
+      "dup": 248,
+      "stall": 144,
+      "cycles": 15274
+    },
+    {
+      "seed": 8905,
+      "verdict": "EXPECTED_FAIL"
+    }
+  ],
+  "oldring": [
+    {
+      "seed": 8820,
+      "verdict": "PASS"
+    },
+    {
+      "seed": 8821,
+      "verdict": "PASS"
+    },
+    {
+      "seed": 8822,
+      "verdict": "PASS"
+    },
+    {
+      "seed": 8823,
+      "verdict": "PASS"
+    },
+    {
+      "seed": 8824,
+      "verdict": "EXPECTED_FAIL"
+    }
+  ],
+  "bmc_depths": {
+    "edge": 19,
+    "rank": 30,
+    "command": 26
+  },
+  "cover": "passed",
+  "yosys_check": "passed",
+  "sha256": {
+    "rtl/mlu_pcs_ring.sv": "41d42e9ae0a490a030936a69bdab6aab171bd80f48e2b4d28e4cf5ab4cf7b991",
+    "rtl/mlu_dma_allreduce.sv": "a53049c264938b581c86b989326a1d1ecdcb056efe73c97192f3e27cace10e47",
+    "uvm_tb/vcs/dma_ring/tb.sv": "e80326a47dfe382ec9fc28e637847e5e89d1c8ee4c5252acc7acfdcaf9e92f14",
+    "uvm_tb/vcs/digits_int8/cases.txt": "5e110ef6e8589eebc289b887307ef8fc053922416270177bf40de5ae9ea4ef72"
+  }
+}
