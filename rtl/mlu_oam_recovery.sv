@@ -3,7 +3,8 @@
 // Tags include a generation and must not be reused while old packets can
 // exist. Retry traffic shares the original OAM injection ports.
 module mlu_oam_recovery #(
-    parameter int RETRY=80, LIMIT=2, DEADLINE=1200
+    parameter int RETRY=80, LIMIT=2, DEADLINE=1200,
+    parameter bit ACK_ERASURE=0
 )(
     input logic clk,rst_n,reserve_i,pop_i,
     input logic [31:0] tag_i,
@@ -20,13 +21,15 @@ module mlu_oam_recovery #(
     input logic out_ready_i,
     output logic [127:0] out_data_o,
     output logic [31:0] replay_o,timeout_o,stale_o,
-    output logic fault_o
+    output logic fault_o,
+    // Fault on the score receipt return channel, after consumer accept.
+    input logic drop_receipt_i
 );
     localparam int TW=$clog2(DEADLINE+1), RW=$clog2(RETRY+1), NW=$clog2(LIMIT+2);
     logic [2:0] rd,wr;
     logic [7:0] active;
     logic [31:0] tags[8];
-    logic [3:0] done[8],sent[8];
+    logic [3:0] done[8],sent[8],confirmed[8];
     logic [TW-1:0] age[8];
     logic [RW-1:0] wait_count[8][4];
     logic [NW-1:0] tries[8][4];
@@ -46,7 +49,7 @@ module mlu_oam_recovery #(
             original[s]=0;retry_slot[s]=0;found[s]=0;retry_select[s]=0;
             for(int i=0;i<8;i++) if(active[i]) begin
                 if(tags[i]==tx_data_i[s][95:64]) begin found[s]=1;original[s]=3'(i);end
-                if(sent[i][s] && !done[i][s] && age[i]<DEADLINE &&
+                if(sent[i][s] && !confirmed[i][s] && age[i]<DEADLINE &&
                    wait_count[i][s]==RETRY && tries[i][s]<LIMIT) begin
                     retry_select[s]=1;retry_slot[s]=3'(i);
                 end
@@ -82,7 +85,7 @@ module mlu_oam_recovery #(
             replay_o<=replay_o+replay_count;
             for(int i=0;i<8;i++) if(active[i]) begin
                 if(age[i]<DEADLINE) age[i]<=age[i]+1'b1;
-                for(int s=0;s<4;s++) if(sent[i][s] && !done[i][s] && wait_count[i][s]<RETRY)
+                for(int s=0;s<4;s++) if(sent[i][s] && !confirmed[i][s] && wait_count[i][s]<RETRY)
                     wait_count[i][s]<=wait_count[i][s]+1'b1;
             end
             if(pop_i) begin
@@ -92,7 +95,7 @@ module mlu_oam_recovery #(
             if(reserve_i) begin
                 if(active[wr] && !pop_i) fault_o<=1;
                 active[wr]<=1;tags[wr]<=tag_i;age[wr]<=0;
-                sent[wr]<=0;done[wr]<=0;wr<=wr+1'b1;
+                sent[wr]<=0;done[wr]<=0;confirmed[wr]<=0;wr<=wr+1'b1;
             end
             for(int s=0;s<4;s++) begin
                 if(link_valid_o[s]) begin
@@ -112,11 +115,23 @@ module mlu_oam_recovery #(
             end
             if(out_valid_o && out_ready_i) begin
                 done[target][source]<=1;
-                if(expire) timeout_o<=timeout_o+1;
+                if(expire) begin
+                    confirmed[target][source]<=1;
+                    timeout_o<=timeout_o+1;
+                end
             end
             if(rx_valid_i && rx_ready_o) begin
                 if(malformed) fault_o<=1;
-                else if(!out_valid_o) stale_o<=stale_o+1;
+                else begin
+                    // Host pop releases the entire old generation. Never
+                    // write back its ACK during simultaneous slot reuse.
+                    if(matched && !(pop_i && target==rd) &&
+                       (!ACK_ERASURE || !drop_receipt_i))
+                        confirmed[target][source]<=1;
+                    // Receiver commit is irreversible. An identical retry
+                    // regenerates the receipt without a second join.
+                    if(!out_valid_o) stale_o<=stale_o+1;
+                end
             end
         end
     end

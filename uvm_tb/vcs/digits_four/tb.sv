@@ -11,6 +11,9 @@ interface four_if(input logic clk);
     logic [3:0] wire_v,wire_r;
     logic [3:0][127:0] wire_data;
     logic recovery_fault,late_sent;
+    logic [31:0] lost_receipts;
+    logic [3:0] ack_drop,duplicates;
+    int lost_link,filtered;
     logic [3:0] down,locked,isolated,reset_pcs;
     logic [3:0][31:0] retrain,discards;
 endinterface
@@ -207,8 +210,20 @@ package four_pkg;
             for(int s=0;s<4;s++) if(agent[s].v.total_retired_insts!==274 || sent[s]!=90 || nrecv[s]!=90 || start[s]!=90)
                 `uvm_fatal("FOUR_CHIP","incomplete shard")
             if(issued!=90 || total!=360 || retired!=90 || errors!=((faults?3:0)+(loss?2:0)+(outage?12:0)+(link_fail?12:0)) || peak!=8 || !stalls ||
-              !skew || !f.crc || f.crc!==f.replays)
+              !skew || !f.crc || f.crc+f.filtered!==f.replays)
                 `uvm_fatal("FOUR_COUNT",$sformatf("crc=%0d replay=%0d skew=%0d peak=%0d",f.crc,f.replays,skew,peak))
+            if($test$plusargs("RECEIPT_LOSS")) begin
+                for(int n=0;n<2;n++) for(int s=0;s<4;s++)
+                    if(attempts[n][s]!=n+2) `uvm_fatal("RECEIPT_RETRY","wrong attempt count")
+                if(f.timeouts || f.lost_receipts!=12 || f.retry_count!=12 || f.stale!=12)
+                    `uvm_fatal("RECEIPT_COUNT",$sformatf("lost=%0d replay=%0d dup=%0d",f.lost_receipts,f.retry_count,f.stale))
+                `uvm_info("RECEIPT_OK","12 lost receipts, 12 duplicates filtered",UVM_NONE)
+            end
+            if($test$plusargs("PCS_LOSS")) begin
+                if(f.lost_link<10 || f.filtered!=f.lost_link || f.stale || f.retry_count)
+                    `uvm_fatal("LINK_DUP",$sformatf("lost=%0d filtered=%0d",f.lost_link,f.filtered))
+                `uvm_info("PCS_OK",$sformatf("lost=%0d filtered=%0d",f.lost_link,f.filtered),UVM_NONE)
+            end
             if(link_fail) begin
                 if(f.retrain[0]!=1 || f.discards[0]!=36 || f.timeouts!=12 || f.retry_count!=24 ||
                    f.isolated || f.stale || peer_progress<30 || stall_time<16 || reset_time<1200)
@@ -271,7 +286,25 @@ module four_top;
             end
         end
     end
-    mlu_4chip_oam_node #(.LINK_GUARD(1)) node(
+    bit lose_pcs,lose_receipt;
+    int tick;
+    initial begin
+        lose_pcs=$test$plusargs("PCS_LOSS");
+        lose_receipt=$test$plusargs("RECEIPT_LOSS");
+    end
+    always @(negedge clk) begin
+        if(!f.rst_n) tick=0; else tick++;
+        for(int s=0;s<4;s++) f.ack_drop[s]=lose_pcs && (tick+3*s)%11<3;
+    end
+    always @(posedge clk) begin
+        if(!f.rst_n) begin f.lost_link<=0;f.filtered<=0;end
+        else begin
+            f.lost_link<=f.lost_link+$countones(node.pcs_rx_valid & f.ack_drop);
+            f.filtered<=f.filtered+$countones(f.duplicates);
+        end
+    end
+    mlu_4chip_oam_node #(.LINK_GUARD(1),.ACK_ERASURE(1)) node(
+        .drop_ack_i(f.ack_drop),.duplicate_o(f.duplicates),
         .link_down_i(f.down),.link_locked_i(f.locked),.isolated_o(f.isolated),
         .pcs_reset_o(f.reset_pcs),.recoveries_o(f.retrain),.discards_o(f.discards),.clk_i(clk),.rst_ni(f.rst_n),
         .allreduce_start_i(1'b0),.allreduce_mode_i(1'b0),.local_grad_i('0),
@@ -300,7 +333,18 @@ module four_top;
             if(pending && rx_ok) begin pending<=0;f.late_sent<=1;end
         end
     end
-    mlu_oam_recovery recovery(.clk(clk),.rst_n(f.rst_n),.reserve_i(f.offer && f.space),
+    int copies[2][4];
+    wire reject=lose_receipt && idx<2 && sid<4 && copies[idx[0]][sid[1:0]]<=idx;
+    always @(posedge clk) begin
+        if(!f.rst_n) begin
+            f.lost_receipts<=0;
+            for(int n=0;n<2;n++) for(int s=0;s<4;s++) copies[n][s]<=0;
+        end else if(raw_v[3] && raw_r[3] && !discard && idx<2 && sid<4) begin
+            copies[idx[0]][sid[1:0]]<=copies[idx[0]][sid[1:0]]+1;
+            if(reject) f.lost_receipts<=f.lost_receipts+1;
+        end
+    end
+    mlu_oam_recovery #(.ACK_ERASURE(1)) recovery(.drop_receipt_i(reject),.clk(clk),.rst_n(f.rst_n),.reserve_i(f.offer && f.space),
         .pop_i(f.valid && f.take),.tag_i(f.tag),
         .tx_valid_i(f.tx),.tx_ready_o(f.txr),.tx_data_i(f.pkt),
         .link_valid_o(f.wire_v),.link_ready_i(f.wire_r),.link_data_o(f.wire_data),

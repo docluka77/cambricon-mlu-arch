@@ -55,3 +55,23 @@ module mlu_packet_retry(
         end
     end
 endmodule
+
+// Stop-and-wait delivery phase is independent of the re-encoded PCS
+// sequence. Local PCS reset must never clear either side of this pair.
+// One outstanding unicast per link, no reordering on the ACK return path.
+module mlu_delivery_phase(
+    input logic clk,rst_n,rx_good_i,ack_lost_i,
+    output logic accept_o,duplicate_o,ack_o
+);
+    logic send_phase,recv_phase;
+    assign accept_o=rx_good_i && send_phase==recv_phase;
+    assign duplicate_o=rx_good_i && send_phase!=recv_phase;
+    assign ack_o=rx_good_i && !ack_lost_i;
+    always_ff @(posedge clk or negedge rst_n) begin
+        if(!rst_n) begin send_phase<=0;recv_phase<=0;end
+        else begin
+            if(ack_o) send_phase<=!send_phase;
+            if(accept_o) recv_phase<=!recv_phase;
+        end
+    end
+endmodule

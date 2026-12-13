@@ -14,7 +14,8 @@
 module mlu_4chip_oam_node #(
   parameter int unsigned NUM_CHIPS        = 4,
   parameter int unsigned PCS_REPLAY_DEPTH = 8,
-  parameter bit LINK_GUARD = 0
+  parameter bit LINK_GUARD = 0,
+  parameter bit ACK_ERASURE = 0
 ) (
   input  logic                         clk_i,
   input  logic                         rst_ni,
@@ -59,8 +60,11 @@ module mlu_4chip_oam_node #(
   output logic [31:0]                  collective_completed_cnt_o,
   input logic [NUM_CHIPS-1:0] link_down_i,link_locked_i,
   output logic [NUM_CHIPS-1:0] isolated_o,pcs_reset_o,
-  output logic [NUM_CHIPS-1:0][31:0] recoveries_o,discards_o
+  output logic [NUM_CHIPS-1:0][31:0] recoveries_o,discards_o,
+  input logic [NUM_CHIPS-1:0] drop_ack_i,
+  output logic [NUM_CHIPS-1:0] duplicate_o
 );
+  if(ACK_ERASURE && !LINK_GUARD) initial $fatal(1,"ACK erasures require a retained replay slot");
 
   localparam logic [31:0] AR_MAGIC_ADDR = 32'hA11E_D0CE;
 
@@ -249,6 +253,19 @@ module mlu_4chip_oam_node #(
                       candidate[63:32]==32'h4d495353 || candidate[63:32]==32'h43414e43);
       wire retry_pending,force_reset;
       wire [127:0] retry_data;
+      wire raw_ack,deliver,receipt;
+      wire unicast_tx = ring_valid || select_west;
+      wire data_rx=pcs_rx_valid[g] && (pcs_tx_ready[g] ? unicast_tx : replay_unicast_q);
+      if(ACK_ERASURE) begin : qualify
+        mlu_delivery_phase phase(.clk(clk_i),.rst_n(rst_ni),.rx_good_i(data_rx),
+            .ack_lost_i(drop_ack_i[g]),.accept_o(deliver),
+            .duplicate_o(duplicate_o[g]),.ack_o(receipt));
+      end else begin : transparent
+        assign deliver=data_rx;
+        assign duplicate_o[g]=0;
+        assign receipt=data_rx;
+      end
+      assign link_ack_valid_o[g]=data_rx ? receipt : raw_ack;
       wire discard=!retry_pending && isolated_o[g] && !packet_open_q && terminal && (ring_valid || select_west);
       if(LINK_GUARD) begin : protect
         // Keep packet ownership and the RX FIFO across PCS reset.
@@ -256,7 +273,7 @@ module mlu_4chip_oam_node #(
         mlu_packet_retry checkpoint(
           .clk(clk_i),.rst_n(rst_ni),.down_i(link_down_i[g]),.reset_i(pcs_reset_o[g]),
           .accepted_i(grant_tx && !discard && (ring_valid || select_west) &&
-                      (!terminal || packet_open_q)),
+                      (ACK_ERASURE || !terminal || packet_open_q)),
           .ack_i(link_ack_valid_o[g]),.data_i(candidate),
           .pending_o(retry_pending),.force_reset_o(force_reset),.saved_o(retry_data));
         mlu_link_guard guard(.clk(clk_i),.rst_n(rst_ni),.down_i(link_down_i[g] || force_reset),
@@ -298,7 +315,6 @@ module mlu_4chip_oam_node #(
 
       // Loopback RX has no ready pin. Reserve space before TX; a NACK leaves
       // that slot free for the replay, which excludes new TX transfers.
-      wire unicast_tx = ring_valid || select_west;
       assign pcs_tx_valid[g] = usable[g] && ((retry_pending || unicast_tx) ? fifo_space : ar_busy_q);
       assign pcs_tx_flit[g] = retry_pending ? retry_data : select_west ? west_flit : ring_valid ? ring_flit :
         {2'b00, 1'b1, 4'(g), 4'(NEXT), 5'd0, 16'h0039, AR_MAGIC_ADDR, 60'd0, ar_pipe_q[g][3:0]};
@@ -326,7 +342,7 @@ module mlu_4chip_oam_node #(
       end
       mlu_oam_flit_fifo serdes_rx (
         .clk(clk_i), .rst_n(rst_ni),
-        .in_valid(pcs_rx_valid[g] && (pcs_tx_ready[g] ? unicast_tx : replay_unicast_q)),
+        .in_valid(deliver),
         .in_ready(fifo_space), .in_data(pcs_rx_flit[g]),
         .out_valid(rtr_in_valid[NEXT][4]), .out_ready(rtr_in_ready[NEXT][4]), .out_data(rtr_in_flit[NEXT][4])
       );
@@ -379,7 +395,7 @@ module mlu_4chip_oam_node #(
         .rx_valid_o       (pcs_rx_valid[g]),
         .rx_ready_i       (1'b1),
         .rx_flit_o        (pcs_rx_flit[g]),
-        .ack_valid_o      (link_ack_valid_o[g]),
+        .ack_valid_o      (raw_ack),
         .ack_seq_o        (pcs_ack_seq[g]),
         .nack_valid_o     (link_nack_valid_o[g]),
         .nack_seq_o       (pcs_nack_seq[g]),
