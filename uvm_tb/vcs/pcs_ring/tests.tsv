@@ -1,0 +1,5 @@
+ring_test	8820	+CASES={suite}/../digits_int8/cases.txt +MODE=0
+ring_test	8821	+CASES={suite}/../digits_int8/cases.txt +MODE=1
+ring_test	8822	+CASES={suite}/../digits_int8/cases.txt +MODE=2
+ring_test	8823	+CASES={suite}/../digits_int8/cases.txt +MODE=2
+ring_test	8824	+CASES={suite}/../digits_int8/cases.txt +MODE=1 +BAD_SHARD	EXPECTED_FAIL	RING_HOP
