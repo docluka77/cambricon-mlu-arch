@@ -1,0 +1,5 @@
+pair_test	8911	+CASES={suite}/../digits_int8/cases.txt +MODE=0
+pair_test	8912	+CASES={suite}/../digits_int8/cases.txt +MODE=1
+pair_test	8913	+CASES={suite}/../digits_int8/cases.txt +MODE=2
+pair_test	8914	+CASES={suite}/../digits_int8/cases.txt +MODE=3
+pair_test	8915	+CASES={suite}/../digits_int8/cases.txt +MODE=1 +BAD_INPUT	EXPECTED_FAIL	SHARD
