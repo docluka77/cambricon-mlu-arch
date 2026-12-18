@@ -1,0 +1,4 @@
+ms_test	9201	+CASES={suite}/../digits_int8/cases.txt +MODE=0 +JOBS=64 +BURST=1
+ms_test	9202	+CASES={suite}/../digits_int8/cases.txt +MODE=2 +JOBS=64 +BURST=1
+ms_test	9203	+CASES={suite}/../digits_int8/cases.txt +MODE=3 +JOBS=80 +BURST=1
+ms_test	9204	+CASES={suite}/../digits_int8/cases.txt +MODE=1 +JOBS=16 +BAD_INPUT	EXPECTED_FAIL	SHARD

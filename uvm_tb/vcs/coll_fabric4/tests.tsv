@@ -1,0 +1,5 @@
+coll_test	9401	+MODE=0
+coll_test	9402	+MODE=1
+coll_test	9403	+MODE=2
+coll_test	9404	+MODE=3
+coll_test	9405	+MODE=1 +BAD_INPUT	EXPECTED_FAIL	DATA
