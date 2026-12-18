@@ -366,6 +366,88 @@ module mlu_vfu_sfu_pipe (
           end
         end
       end
+      mlu_pkg::OP_BANG_VSUB: begin
+        for (int i = 0; i < 8; i++)
+          res[(i*16) +: 16] = sat_s16(sext16(va[(i*16) +: 16]) - sext16(vb[(i*16) +: 16]));
+      end
+      mlu_pkg::OP_BANG_VRELU: begin
+        for (int i = 0; i < 8; i++) begin
+          logic signed [31:0] xv;
+          xv = sext16(va[(i*16) +: 16]);
+          res[(i*16) +: 16] = (xv < $signed(32'd0)) ? 16'd0 : sat_s16(xv);
+        end
+      end
+      mlu_pkg::OP_BANG_VMAX: begin
+        for (int i = 0; i < 8; i++) begin
+          logic signed [31:0] av, bv;
+          av = sext16(va[(i*16) +: 16]);
+          bv = sext16(vb[(i*16) +: 16]);
+          res[(i*16) +: 16] = (av >= bv) ? va[(i*16) +: 16] : vb[(i*16) +: 16];
+        end
+      end
+      mlu_pkg::OP_BANG_VREQUANT: begin
+        // 4x INT32 acc in va + 4x INT32 bias in vb -> mult=vlut[15:0], shift=vlut[20:16], relu=vlut[24]
+        // Output packs: [63:0]=4x Q8.8/INT16, [95:64]=4x INT8, [111:96]=4x INT4
+        logic [15:0] rq_mult;
+        logic [4:0]  rq_sh;
+        logic        rq_relu;
+        rq_mult = (vlut[15:0] == 16'd0) ? 16'd1 : vlut[15:0];
+        rq_sh   = vlut[20:16];
+        rq_relu = vlut[24];
+        for (int i = 0; i < 4; i++) begin
+          logic signed [31:0] acc_b;
+          logic signed [63:0] prod64, rnd64, sh64;
+          acc_b = $signed(va[(i*32) +: 32]) + $signed(vb[(i*32) +: 32]);
+          if (rq_relu && (acc_b < 32'sd0)) acc_b = 32'sd0;
+          prod64 = $signed({{32{acc_b[31]}}, acc_b}) * $signed({48'd0, rq_mult});
+          rnd64  = (rq_sh > 5'd0) ? (prod64 + ($signed(64'd1) <<< (rq_sh - 5'd1))) : prod64;
+          sh64   = rnd64 >>> rq_sh;
+          // 16-bit Q8.8 / INT16 lane
+          if (sh64 > 64'sd32767)       res[(i*16) +: 16] = 16'h7FFF;
+          else if (sh64 < -64'sd32768) res[(i*16) +: 16] = 16'h8000;
+          else                         res[(i*16) +: 16] = sh64[15:0];
+          // 8-bit INT8 lane
+          if (sh64 > 64'sd127)         res[(64 + i*8) +: 8] = 8'h7F;
+          else if (sh64 < -64'sd128)   res[(64 + i*8) +: 8] = 8'h80;
+          else                         res[(64 + i*8) +: 8] = sh64[7:0];
+          // 4-bit INT4 lane
+          if (sh64 > 64'sd7)           res[(96 + i*4) +: 4] = 4'h7;
+          else if (sh64 < -64'sd8)     res[(96 + i*4) +: 4] = 4'h8;
+          else                         res[(96 + i*4) +: 4] = sh64[3:0];
+        end
+      end
+      mlu_pkg::OP_BANG_VCONV_Q2I8: begin
+        // 8x Q8.8 INT16 in va -> 8x INT8 in [63:0] & 8x INT4 in [95:64]
+        logic [15:0] q_mult;
+        logic [4:0]  q_sh;
+        q_mult = (vlut[15:0] == 16'd0) ? 16'd1 : vlut[15:0];
+        q_sh   = vlut[20:16];
+        for (int i = 0; i < 8; i++) begin
+          logic signed [47:0] p48, r48, s48;
+          p48 = $signed({{32{va[i*16+15]}}, va[(i*16) +: 16]}) * $signed({32'd0, q_mult});
+          r48 = (q_sh > 5'd0) ? (p48 + ($signed(48'd1) <<< (q_sh - 5'd1))) : p48;
+          s48 = r48 >>> q_sh;
+          if (s48 > 48'sd127)        res[(i*8) +: 8] = 8'h7F;
+          else if (s48 < -48'sd128)  res[(i*8) +: 8] = 8'h80;
+          else                       res[(i*8) +: 8] = s48[7:0];
+          if (s48 > 48'sd7)          res[(64 + i*4) +: 4] = 4'h7;
+          else if (s48 < -48'sd8)    res[(64 + i*4) +: 4] = 4'h8;
+          else                       res[(64 + i*4) +: 4] = s48[3:0];
+        end
+      end
+      mlu_pkg::OP_BANG_VCONV_I82Q: begin
+        // 8x INT8 in va[63:0] -> 8x Q8.8 INT16 in [127:0] via (x * mult) >>> shift
+        logic [15:0] d_mult;
+        logic [4:0]  d_sh;
+        d_mult = (vlut[15:0] == 16'd0) ? 16'd256 : vlut[15:0];
+        d_sh   = vlut[20:16];
+        for (int i = 0; i < 8; i++) begin
+          logic signed [31:0] xi, prod32;
+          xi     = $signed({{24{va[i*8+7]}}, va[(i*8) +: 8]});
+          prod32 = (xi * $signed({16'd0, d_mult})) >>> d_sh;
+          res[(i*16) +: 16] = sat_s16(prod32);
+        end
+      end
       default: res = va;
     endcase
     calc_s2_vec = res;

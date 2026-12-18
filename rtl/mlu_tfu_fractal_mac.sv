@@ -57,10 +57,17 @@ module mlu_tfu_fractal_mac (
   logic [7:0]                tag_q;
   logic [15:0]               beats_rem_q;
   logic [3:0]                beat_idx_q;
+  logic [2:0]                tile_oc_q;
+  logic [7:0]                tile_kb_q;
+  logic [7:0]                tile_k_beats_q;
   logic [7:0][31:0]          acc_tile_q;
 
   mlu_pkg::mlu_inst_t cmd_inst_dec;
   assign cmd_inst_dec   = cmd_inst_i;
+  wire [7:0] tile_noc_w = (cmd_inst_dec.len_or_dims[15:8] == 8'd0) ? 8'd1 :
+                          (cmd_inst_dec.len_or_dims[15:8] > 8'd8)  ? 8'd8 :
+                          cmd_inst_dec.len_or_dims[15:8];
+  wire [7:0] tile_kb_w  = (cmd_inst_dec.len_or_dims[7:0] == 8'd0) ? 8'd1 : cmd_inst_dec.len_or_dims[7:0];
   assign cmd_ready_o    = (state_q == TFU_IDLE);
   assign stream_ready_o = (state_q == TFU_STREAM);
   assign tfu_busy_o     = (state_q != TFU_IDLE);
@@ -285,6 +292,9 @@ module mlu_tfu_fractal_mac (
       tag_q           <= 8'd0;
       beats_rem_q     <= 16'd0;
       beat_idx_q      <= 4'd0;
+      tile_oc_q       <= 3'd0;
+      tile_kb_q       <= 8'd0;
+      tile_k_beats_q  <= 8'd1;
       for (int c = 0; c < 8; c++) begin
         acc_tile_q[c] <= 32'sd0;
       end
@@ -298,10 +308,21 @@ module mlu_tfu_fractal_mac (
             prec_q      <= cmd_inst_dec.prec;
             sparse_q    <= cmd_inst_dec.sparse_mode;
             tag_q       <= cmd_inst_dec.tag_id;
-            beats_rem_q <= (cmd_inst_dec.len_or_dims == 16'd0) ? 16'd1 : cmd_inst_dec.len_or_dims;
             beat_idx_q  <= 4'd0;
-            for (int c = 0; c < 8; c++) begin
-              acc_tile_q[c] <= 32'sd0;
+            tile_oc_q   <= 3'd0;
+            tile_kb_q   <= 8'd0;
+            if (cmd_inst_dec.opcode == mlu_pkg::OP_BANG_GEMM_TILE) begin
+              tile_k_beats_q <= tile_kb_w;
+              beats_rem_q    <= {8'd0, tile_noc_w} * {8'd0, tile_kb_w};
+              if (!cmd_inst_dec.src1_or_strd[15]) begin
+                for (int c = 0; c < 8; c++) acc_tile_q[c] <= 32'sd0;
+              end
+            end else begin
+              tile_k_beats_q <= 8'd1;
+              beats_rem_q    <= (cmd_inst_dec.len_or_dims == 16'd0) ? 16'd1 : cmd_inst_dec.len_or_dims;
+              for (int c = 0; c < 8; c++) begin
+                acc_tile_q[c] <= 32'sd0;
+              end
             end
             state_q     <= TFU_STREAM;
           end
@@ -312,13 +333,25 @@ module mlu_tfu_fractal_mac (
             if (block_is_zero) begin
               zero_skip_cnt_o <= zero_skip_cnt_o + 32'd1;
             end else begin
-              acc_tile_q[0] <= acc_tile_q[0] + dot_prod_comb;
-              if (beat_idx_q[2:0] != 3'd0) begin
-                acc_tile_q[beat_idx_q[2:0]] <= acc_tile_q[beat_idx_q[2:0]] + dot_prod_comb;
+              if (op_q == mlu_pkg::OP_BANG_GEMM_TILE) begin
+                acc_tile_q[tile_oc_q] <= acc_tile_q[tile_oc_q] + dot_prod_comb;
+              end else begin
+                acc_tile_q[0] <= acc_tile_q[0] + dot_prod_comb;
+                if (beat_idx_q[2:0] != 3'd0) begin
+                  acc_tile_q[beat_idx_q[2:0]] <= acc_tile_q[beat_idx_q[2:0]] + dot_prod_comb;
+                end
               end
               total_mac_ops_o <= total_mac_ops_o + mac_ops_beat;
             end
 
+            if (op_q == mlu_pkg::OP_BANG_GEMM_TILE) begin
+              if ((tile_kb_q + 8'd1) >= tile_k_beats_q) begin
+                tile_kb_q <= 8'd0;
+                tile_oc_q <= tile_oc_q + 3'd1;
+              end else begin
+                tile_kb_q <= tile_kb_q + 8'd1;
+              end
+            end
             beat_idx_q <= beat_idx_q + 4'd1;
             if (beats_rem_q <= 16'd1) begin
               state_q <= TFU_WB;

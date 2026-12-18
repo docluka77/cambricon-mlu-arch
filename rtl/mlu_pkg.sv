@@ -87,11 +87,16 @@ package mlu_pkg;
     OP_SYNC_IPU         = 6'h01, // Wait for local IPU queues (TFU/VFU/MFU) to drain
     OP_SYNC_CLUSTER     = 6'h02, // Hardware Union-Task Barrier across all 4 IPUs + 1 MPU
     OP_PWR_GATE_CFG     = 6'h03, // Dynamic Clock/Power Gating Hint for Idle Engines
+    OP_LOOP_BEGIN       = 6'h04, // Hardware Scalar Loop Begin (Command Processor)
+    OP_LOOP_END         = 6'h05, // Hardware Scalar Loop End / Branch Back
+    OP_SET_CFG          = 6'h06, // Dynamic CSR Config (WRAM Ping-Pong / VFU LUT / Scale)
+    OP_HALT             = 6'h07, // End-of-Program Drain & Host Completion Interrupt
     // Tensor Function Unit Opcodes (ENG_TFU_MAT: __bang_mlp / __bang_conv / __bang_matmul)
     OP_BANG_MATMUL      = 6'h10, // Dense NRAM x WRAM -> NRAM Matrix Multiply-Accumulate
     OP_BANG_CONV2D      = 6'h11, // Implicit Im2Col Convolution on NRAM x WRAM
     OP_BANG_SPARSE_MM   = 6'h12, // Cambricon-S/X 2:4 & Block-Sparse Matrix Multiply
     OP_BANG_QUANT_MM    = 6'h13, // Cambricon-Q Bit-Split & Statistical Quantized MatMul
+    OP_BANG_GEMM_TILE   = 6'h14, // Tiled Multi-Channel GEMM (num_oc x k_beats, acc_keep, explicit dst)
     // Vector & Special Function Unit Opcodes (ENG_VFU_VEC: __bang_*)
     OP_BANG_VADD        = 6'h20, // Elementwise Vector Addition
     OP_BANG_VMUL        = 6'h21, // Elementwise Vector Multiplication
@@ -100,6 +105,12 @@ package mlu_pkg;
     OP_BANG_RMSNORM     = 6'h24, // Root-Mean-Square Layer Normalization (Variance + Rsqrt)
     OP_BANG_SWIGLU      = 6'h25, // Fused SiLU(Gate) * Up-Projection Activation
     OP_BANG_QUANT_STAT  = 6'h26, // Cambricon-Q Dynamic Min/Max/AbsMax & Scale/ZeroPoint
+    OP_BANG_VSUB        = 6'h27, // Elementwise Saturating Q8.8/INT16 Vector Subtraction
+    OP_BANG_VRELU       = 6'h28, // Elementwise ReLU Activation (with optional upper clamp)
+    OP_BANG_VMAX        = 6'h29, // Elementwise Vector Maximum (MaxPool2D / Reductions)
+    OP_BANG_VREQUANT    = 6'h2A, // 4x INT32 + Bias + ReLU + Mult/Shift -> Q8.8 + INT8 + INT4
+    OP_BANG_VCONV_Q2I8  = 6'h2B, // 8x Q8.8 -> 8x INT8 (+ 8x INT4) Quantization Pack
+    OP_BANG_VCONV_I82Q  = 6'h2C, // 8x INT8 -> 8x Q8.8 Unpack / Dequantize
     // Memory Function Unit DMA Opcodes (ENG_MFU_DMA: __memcpy_async)
     OP_BANG_MEMCPY_1D   = 6'h30, // Contiguous 1D DMA Transfer (Any Space -> Any Space)
     OP_BANG_MEMCPY_2D   = 6'h31, // 2D Strided Tensor Tile Transfer (src_stride, dst_stride)

@@ -493,39 +493,94 @@ module mlu_ipu_core #(
   // 9. NRAM, WRAM, Cluster Shared SRAM, & GDRAM Data-Path Routing
   // ---------------------------------------------------------------------------
   logic [6:0] tfu_row_cnt_q;
+  logic       tfu_is_tile_q;
+  logic [6:0] tfu_src0_base_q, tfu_dst_row_q, tfu_wram_base_q;
+  logic [6:0] tfu_k_beats_q, tfu_kb_q, tfu_wram_off_q;
   logic       tfu_fetch_issued, tfu_fetch_valid_q;
-  logic [6:0] tfu_read_row;
+  logic [6:0] tfu_read_row, tfu_wram_read_row;
   logic [2:0] mfu_nram_rd_bank_q;
   logic       mfu_nram_rd_pend_q;
+  // Multi-IPU Shared SRAM grant retry registers (fixes concurrent IPU SRAM contention)
+  logic       sram_rd_retry_q, sram_wr_retry_q;
+  logic [10:0] sram_rd_retry_addr_q, sram_wr_retry_addr_q;
+  logic [63:0] sram_wr_retry_data_q;
+
+  wire mfu_sram_rd = mfu_rd_req_valid && (mfu_rd_req_space == mlu_pkg::MEM_SPACE_SRAM);
+  wire mfu_sram_wr = mfu_wr_req_valid && (mfu_wr_req_space == mlu_pkg::MEM_SPACE_SRAM);
+  wire tfu_launch      = eng_cmd_valid[0] && eng_cmd_ready[0];
+  wire tfu_launch_tile = (eng_cmd_inst[127:122] == mlu_pkg::OP_BANG_GEMM_TILE);
+  wire [6:0] tfu_launch_kb = (eng_cmd_inst[6:0] == 7'd0) ? 7'd1 : eng_cmd_inst[6:0];
+  wire [6:0] tfu_next_kb   = ((tfu_kb_q + 7'd1) >= tfu_k_beats_q) ? 7'd0 : (tfu_kb_q + 7'd1);
+  wire [6:0] tfu_next_woff = tfu_wram_off_q + 7'd1;
 
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
       tfu_row_cnt_q      <= 7'd0;
+      tfu_is_tile_q      <= 1'b0;
+      tfu_src0_base_q    <= 7'd0;
+      tfu_dst_row_q      <= 7'd0;
+      tfu_wram_base_q    <= 7'd0;
+      tfu_k_beats_q      <= 7'd1;
+      tfu_kb_q           <= 7'd0;
+      tfu_wram_off_q     <= 7'd0;
       tfu_fetch_valid_q  <= 1'b0;
       mfu_nram_rd_bank_q <= 3'd0;
       mfu_nram_rd_pend_q <= 1'b0;
+      sram_rd_retry_q    <= 1'b0;
+      sram_wr_retry_q    <= 1'b0;
+      sram_rd_retry_addr_q <= 11'd0;
+      sram_wr_retry_addr_q <= 11'd0;
+      sram_wr_retry_data_q <= 64'd0;
     end else begin
       tfu_fetch_valid_q <= tfu_fetch_issued && (&nram_req_grant[3:0]);
-      if (eng_cmd_valid[0] && eng_cmd_ready[0]) begin
-        tfu_row_cnt_q <= eng_cmd_inst[38:32];
+      if (tfu_launch) begin
+        tfu_row_cnt_q   <= eng_cmd_inst[38:32];
+        tfu_is_tile_q   <= tfu_launch_tile;
+        tfu_src0_base_q <= eng_cmd_inst[44:38];
+        tfu_dst_row_q   <= eng_cmd_inst[76:70];
+        tfu_wram_base_q <= eng_cmd_inst[22:16];
+        tfu_k_beats_q   <= tfu_launch_kb;
+        tfu_kb_q        <= 7'd0;
+        tfu_wram_off_q  <= 7'd0;
       end else if (tfu_stream_valid && tfu_stream_ready) begin
-        tfu_row_cnt_q <= tfu_row_cnt_q + 7'd1;
+        tfu_row_cnt_q  <= tfu_row_cnt_q + 7'd1;
+        if (tfu_is_tile_q) begin
+          tfu_kb_q       <= tfu_next_kb;
+          tfu_wram_off_q <= tfu_next_woff;
+        end
       end
       mfu_nram_rd_pend_q <= mfu_rd_req_valid &&
                             (mfu_rd_req_space == mlu_pkg::MEM_SPACE_NRAM);
       if (mfu_rd_req_valid) begin
         mfu_nram_rd_bank_q <= mfu_rd_req_addr[5:3];
       end
+      // Shared SRAM retry latches when another IPU won the cluster SRAM arbiter
+      if (sram_wr_retry_q) begin
+        if (sram_req_grant_i) sram_wr_retry_q <= 1'b0;
+      end else if (mfu_sram_wr && !sram_req_grant_i) begin
+        sram_wr_retry_q      <= 1'b1;
+        sram_wr_retry_addr_q <= mfu_wr_req_addr[13:3];
+        sram_wr_retry_data_q <= mfu_wr_req_data;
+      end
+      if (sram_rd_retry_q) begin
+        if (sram_req_grant_i && !sram_wr_retry_q) sram_rd_retry_q <= 1'b0;
+      end else if (mfu_sram_rd && !sram_req_grant_i) begin
+        sram_rd_retry_q      <= 1'b1;
+        sram_rd_retry_addr_q <= mfu_rd_req_addr[13:3];
+      end
     end
   end
 
   // Dispatch prefetches the first synchronous SRAM row. Advance only when the
   // TFU consumes both operands and retry any cycle lost to another NRAM client.
-  wire tfu_launch = eng_cmd_valid[0] && eng_cmd_ready[0];
-  assign tfu_read_row = tfu_launch ? eng_cmd_inst[38:32] :
-                        tfu_row_cnt_q + 7'(tfu_stream_ready && tfu_stream_valid);
+  assign tfu_read_row = tfu_launch ? (tfu_launch_tile ? eng_cmd_inst[44:38] : eng_cmd_inst[38:32]) :
+                        tfu_is_tile_q ? (tfu_src0_base_q + ((tfu_stream_ready && tfu_stream_valid) ? tfu_next_kb : tfu_kb_q)) :
+                        (tfu_row_cnt_q + 7'(tfu_stream_ready && tfu_stream_valid));
+  assign tfu_wram_read_row = tfu_launch ? (tfu_launch_tile ? eng_cmd_inst[22:16] : eng_cmd_inst[38:32]) :
+                             tfu_is_tile_q ? (tfu_wram_base_q + ((tfu_stream_ready && tfu_stream_valid) ? tfu_next_woff : tfu_wram_off_q)) :
+                             (tfu_row_cnt_q + 7'(tfu_stream_ready && tfu_stream_valid));
   assign wram_tfu_rd_en   = tfu_fetch_issued;
-  assign wram_tfu_rd_addr = tfu_read_row;
+  assign wram_tfu_rd_addr = tfu_wram_read_row;
   assign tfu_stream_valid = tfu_fetch_valid_q && wram_tfu_weight_valid &&
                             (&nram_resp_valid[3:0]);
   assign tfu_nram_act         = {nram_resp_rdata[3], nram_resp_rdata[2],
@@ -567,7 +622,7 @@ module mlu_ipu_core #(
       for (int b = 0; b < 4; b++) begin
         nram_req_valid[b] = 1'b1;
         nram_req_we[b]    = 1'b1;
-        nram_req_addr[b]  = {tfu_row_cnt_q, b[2:0]};
+        nram_req_addr[b]  = {tfu_is_tile_q ? tfu_dst_row_q : tfu_row_cnt_q, b[2:0]};
         nram_req_wdata[b] = tfu_result_data[b*64 +: 64];
       end
     end else if (eng_done_valid[4]) begin
@@ -606,18 +661,22 @@ module mlu_ipu_core #(
       vec_read_selected = 1'b1;
       for (int b = 0; b < 4; b++) begin
         nram_req_valid[b] = vec_read_mask_q[b];
-        nram_req_addr[b]  = vec_cmd_q.src0_addr[12:3] + 10'(b);
+        if ((b >= 2) && (vec_cmd_q.src1_or_strd[15:3] != 13'd0))
+          nram_req_addr[b] = vec_cmd_q.src1_or_strd[12:3] + 10'(b - 2);
+        else
+          nram_req_addr[b] = vec_cmd_q.src0_addr[12:3] + 10'(b);
       end
     end
   end
 
-  // External Cluster Shared SRAM & GDRAM Routing
-  wire mfu_sram_rd = mfu_rd_req_valid && (mfu_rd_req_space == mlu_pkg::MEM_SPACE_SRAM);
-  wire mfu_sram_wr = mfu_wr_req_valid && (mfu_wr_req_space == mlu_pkg::MEM_SPACE_SRAM);
-  assign sram_req_valid_o = mfu_sram_rd | mfu_sram_wr;
-  assign sram_req_we_o    = mfu_sram_wr;
-  assign sram_req_addr_o  = mfu_sram_wr ? mfu_wr_req_addr[13:3] : mfu_rd_req_addr[13:3];
-  assign sram_req_wdata_o = mfu_wr_req_data;
+  // External Cluster Shared SRAM & GDRAM Routing (with multi-IPU grant retry)
+  assign sram_req_valid_o = sram_wr_retry_q | sram_rd_retry_q | mfu_sram_rd | mfu_sram_wr;
+  assign sram_req_we_o    = sram_wr_retry_q ? 1'b1 :
+                            sram_rd_retry_q ? 1'b0 : mfu_sram_wr;
+  assign sram_req_addr_o  = sram_wr_retry_q ? sram_wr_retry_addr_q :
+                            sram_rd_retry_q ? sram_rd_retry_addr_q :
+                            (mfu_sram_wr ? mfu_wr_req_addr[13:3] : mfu_rd_req_addr[13:3]);
+  assign sram_req_wdata_o = sram_wr_retry_q ? sram_wr_retry_data_q : mfu_wr_req_data;
 
   wire mfu_gdram_rd = mfu_rd_req_valid && (mfu_rd_req_space == mlu_pkg::MEM_SPACE_GDRAM);
   wire mfu_gdram_wr = mfu_wr_req_valid && (mfu_wr_req_space == mlu_pkg::MEM_SPACE_GDRAM);
@@ -632,7 +691,8 @@ module mlu_ipu_core #(
 
   assign core_sec_err_o = nram_sec_err | wram_sec_err;
   assign core_ded_err_o = nram_ded_err | wram_ded_err;
-  assign core_busy_o    = (|icu_queue_busy) | (|eng_busy_vec) | icu_hazard_stall;
+  assign core_busy_o    = (|icu_queue_busy) | (|eng_busy_vec) | icu_hazard_stall |
+                          sram_wr_retry_q | sram_rd_retry_q;
 
   wire _unused_ok = &{1'b0, CORE_ID, CLUSTER_ID, sram_req_grant_i, mpu_bcast_addr_i[10:9],
                       icu_hazard_stall_cnt, eng_clk_en, sram_slp, sram_dslp, sram_wake_ready,
