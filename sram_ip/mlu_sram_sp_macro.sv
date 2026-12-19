@@ -284,7 +284,11 @@ module mlu_sram_sp_macro #(
   localparam int unsigned PHYS_DEPTH  = DEPTH;
   localparam int unsigned PHYS_ADDR_W = ADDR_W;
 `endif
+`ifndef USE_REAL_SG13_SRAM
+`ifndef USE_REAL_SG13_SRAM_3CORNER
   logic [ECC_W-1:0]  mem_array     [0:PHYS_DEPTH-1];
+`endif
+`endif
   logic [ECC_W-1:0]  sram_rd_word_q;
   logic [ECC_W-1:0]  spare_row_q;
   logic              hit_spare_row;
@@ -319,6 +323,111 @@ module mlu_sram_sp_macro #(
     .ded_err_o         (ded_err_o)
   );
 
+`ifdef USE_REAL_SG13_SRAM
+  // Real IHP SG13G2 130nm Hard SRAM Macros (2048x64 Data + 4096x8 SECDED ECC)
+  wire        sg13_men = eff_en && !hit_spare_row;
+  wire        sg13_wen = eff_we && !hit_spare_row;
+  wire        sg13_ren = eff_en && !eff_we && !hit_spare_row;
+  wire [10:0] sg13_a11 = {{(11-PHYS_ADDR_W){1'b0}}, eff_addr[PHYS_ADDR_W-1:0]};
+  wire [11:0] sg13_a12 = {1'b0, sg13_a11};
+  wire [63:0] sg13_d64_out;
+  wire [7:0]  sg13_ecc8_out;
+
+  RM_IHPSG13_1P_2048x64_c2_bm_bist u_sg13_data_macro (
+    .A_CLK       (clk),
+    .A_MEN       (sg13_men),
+    .A_WEN       (sg13_wen),
+    .A_REN       (sg13_ren),
+    .A_ADDR      (sg13_a11),
+    .A_DIN       (enc_codeword[63:0]),
+    .A_DLY       (1'b1),
+    .A_DOUT      (sg13_d64_out),
+    .A_BM        (64'hFFFF_FFFF_FFFF_FFFF),
+    .A_BIST_CLK  (1'b0),
+    .A_BIST_EN   (1'b0),
+    .A_BIST_MEN  (1'b0),
+    .A_BIST_WEN  (1'b0),
+    .A_BIST_REN  (1'b0),
+    .A_BIST_ADDR (11'd0),
+    .A_BIST_DIN  (64'd0),
+    .A_BIST_BM   (64'd0)
+  );
+
+  RM_IHPSG13_1P_4096x8_c3_bm_bist u_sg13_ecc_macro (
+    .A_CLK       (clk),
+    .A_MEN       (sg13_men),
+    .A_WEN       (sg13_wen),
+    .A_REN       (sg13_ren),
+    .A_ADDR      (sg13_a12),
+    .A_DIN       (enc_codeword[71:64]),
+    .A_DLY       (1'b1),
+    .A_DOUT      (sg13_ecc8_out),
+    .A_BM        (8'hFF),
+    .A_BIST_CLK  (1'b0),
+    .A_BIST_EN   (1'b0),
+    .A_BIST_MEN  (1'b0),
+    .A_BIST_WEN  (1'b0),
+    .A_BIST_REN  (1'b0),
+    .A_BIST_ADDR (12'd0),
+    .A_BIST_DIN  (8'd0),
+    .A_BIST_BM   (8'd0)
+  );
+
+  assign sram_rd_word_q = {sg13_ecc8_out, sg13_d64_out};
+`elsif USE_REAL_SG13_SRAM_3CORNER
+  // 3-Corner (SS/TT/FF) Qualified Real IHP SG13G2 Hard SRAM Macros:
+  // 2x RM_IHPSG13_1P_8192x32_c4 (64-bit data) + 1x RM_IHPSG13_1P_4096x16_c3_bm_bist (8-bit ECC)
+  wire        sg13_men = eff_en && !hit_spare_row;
+  wire        sg13_wen = eff_we && !hit_spare_row;
+  wire        sg13_ren = eff_en && !eff_we && !hit_spare_row;
+  wire [12:0] sg13_a13 = {{(13-PHYS_ADDR_W){1'b0}}, eff_addr[PHYS_ADDR_W-1:0]};
+  wire [31:0] sg13_lo_out, sg13_hi_out;
+  wire [15:0] sg13_ecc16_out;
+
+  RM_IHPSG13_1P_8192x32_c4 u_sg13_data_lo (
+    .A_CLK  (clk),
+    .A_MEN  (sg13_men),
+    .A_WEN  (sg13_wen),
+    .A_REN  (sg13_ren),
+    .A_ADDR (sg13_a13),
+    .A_DIN  (enc_codeword[31:0]),
+    .A_DLY  (1'b1),
+    .A_DOUT (sg13_lo_out)
+  );
+
+  RM_IHPSG13_1P_8192x32_c4 u_sg13_data_hi (
+    .A_CLK  (clk),
+    .A_MEN  (sg13_men),
+    .A_WEN  (sg13_wen),
+    .A_REN  (sg13_ren),
+    .A_ADDR (sg13_a13),
+    .A_DIN  (enc_codeword[63:32]),
+    .A_DLY  (1'b1),
+    .A_DOUT (sg13_hi_out)
+  );
+
+  RM_IHPSG13_1P_4096x16_c3_bm_bist u_sg13_ecc_macro (
+    .A_CLK       (clk),
+    .A_MEN       (sg13_men),
+    .A_WEN       (sg13_wen),
+    .A_REN       (sg13_ren),
+    .A_ADDR      (sg13_a13[11:0]),
+    .A_DIN       ({8'd0, enc_codeword[71:64]}),
+    .A_DLY       (1'b1),
+    .A_DOUT      (sg13_ecc16_out),
+    .A_BM        (16'h00FF),
+    .A_BIST_CLK  (1'b0),
+    .A_BIST_EN   (1'b0),
+    .A_BIST_MEN  (1'b0),
+    .A_BIST_WEN  (1'b0),
+    .A_BIST_REN  (1'b0),
+    .A_BIST_ADDR (12'd0),
+    .A_BIST_DIN  (16'd0),
+    .A_BIST_BM   (16'd0)
+  );
+
+  assign sram_rd_word_q = {sg13_ecc16_out[7:0], sg13_hi_out, sg13_lo_out};
+`else
   always_ff @(posedge clk) begin
     if (eff_en) begin
       if (eff_we && !hit_spare_row) begin
@@ -327,6 +436,7 @@ module mlu_sram_sp_macro #(
       sram_rd_word_q <= mem_array[eff_addr[PHYS_ADDR_W-1:0]];
     end
   end
+`endif
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
