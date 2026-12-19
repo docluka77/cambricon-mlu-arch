@@ -23,11 +23,21 @@ module tx_lifecycle_check(
   input logic [1:0]  retire_slot
 );
   logic init = 1'b1;
-
   wire        admit_ready, commit_allow, dup_suppress, stale_reject, wb_allow, retire_ok, fault;
   wire [1:0]  admit_slot, admit_epoch;
   wire [3:0]  slot_active, slot_committed, slot_ack_pending, slot_fenced;
   wire [31:0] tot_admit, tot_commit, tot_wb, tot_ret, tot_dup, tot_stale, tot_fence, tot_wrap;
+
+  logic [3:0] prev_fenced;
+  logic [31:0] prev_count;
+  wire [3:0] entered_fence = slot_fenced & ~prev_fenced;
+  wire [31:0] new_fences = {31'd0, entered_fence[0]} + {31'd0, entered_fence[1]}
+                         + {31'd0, entered_fence[2]} + {31'd0, entered_fence[3]};
+  always @(posedge clk) begin
+    prev_fenced <= init ? '0 : slot_fenced;
+    prev_count <= init ? '0 : tot_fence;
+  end
+
 
   mlu_tx_lifecycle_tracker #(
     .NUM_SLOTS       (4),
@@ -94,6 +104,8 @@ module tx_lifecycle_check(
       end
     end else begin
       assert (!fault);
+      assert (tot_fence - prev_count == new_fences);
+      cover (new_fences >= 2);
       assert (slot_active == sh_active);
 
       // RX classification must be a strict disjoint partition

@@ -178,6 +178,23 @@ module mlu_tx_lifecycle_tracker #(
   // ---------------------------------------------------------------------------
   // 3. Sequential Lifecycle State Transitions & Epoch Generation Maintenance
   // ---------------------------------------------------------------------------
+  // Compute and transport deadlines can coincide across different slots.
+  // Derive both the state transition and the count from one event bitmap.
+  logic [NUM_SLOTS-1:0] fence_event;
+  localparam int FENCE_W = $clog2(NUM_SLOTS + 1);
+  logic [FENCE_W-1:0] fence_inc;
+  always_comb begin
+    fence_inc = '0;
+    for (int i = 0; i < NUM_SLOTS; i++) begin
+      fence_event[i] = (age_q[i] >= AGE_W'(DEADLINE_CYCLES)) && (
+        ((state_q[i] == TX_COMPUTING) &&
+          !(compute_done_valid_i && compute_done_slot_i == SLOT_W'(i))) ||
+        (((state_q[i] == TX_INFLIGHT) || (state_q[i] == TX_RETRYING)) && !(&next_bmap[i]))
+      );
+      fence_inc = fence_inc + FENCE_W'(fence_event[i]);
+    end
+  end
+
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
       alloc_ptr_q        <= '0;
@@ -200,6 +217,7 @@ module mlu_tx_lifecycle_tracker #(
       end
     end else begin
       // Update telemetry for RX events
+      timeout_fenced_o <= timeout_fenced_o + 32'(fence_inc);
       if (commit_allow_o) total_commits_o  <= total_commits_o  + 32'd1;
       if (dup_suppress_o) dup_suppressed_o <= dup_suppressed_o + 32'd1;
       if (stale_reject_o) stale_rejected_o <= stale_rejected_o + 32'd1;
@@ -222,9 +240,8 @@ module mlu_tx_lifecycle_tracker #(
             if (compute_done_valid_i && (compute_done_slot_i == SLOT_W'(i))) begin
               state_q[i] <= TX_INFLIGHT;
               age_q[i]   <= '0;
-            end else if (age_q[i] >= AGE_W'(DEADLINE_CYCLES)) begin
+            end else if (fence_event[i]) begin
               state_q[i]       <= TX_FENCED;
-              timeout_fenced_o <= timeout_fenced_o + 32'd1;
             end else begin
               age_q[i] <= age_q[i] + 1'b1;
             end
@@ -238,10 +255,9 @@ module mlu_tx_lifecycle_tracker #(
             if (&next_bmap[i]) begin
               // All flits committed exactly once -> transition to COMMITTED
               state_q[i] <= TX_COMMITTED;
-            end else if (age_q[i] >= AGE_W'(DEADLINE_CYCLES)) begin
+            end else if (fence_event[i]) begin
               // Deadline expired -> fence slot so no late side effects can land
               state_q[i]       <= TX_FENCED;
-              timeout_fenced_o <= timeout_fenced_o + 32'd1;
             end else begin
               age_q[i] <= age_q[i] + 1'b1;
               if (retry_event_i[i]) state_q[i] <= TX_RETRYING;
