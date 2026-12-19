@@ -1,3 +1,4 @@
+/* verilator lint_off DECLFILENAME */
 // Four rank, eight element signed AllReduce. Each rank owns its private
 // partials. Only the validated predecessor stream can modify them.
 module mlu_ring_rank #(parameter int R=0, parameter bit WINDOW=0)(
@@ -34,6 +35,7 @@ module mlu_ring_rank #(parameter int R=0, parameter bit WINDOW=0)(
                    24'h52494e,step,rd,sums_o[rd]};
     wire header_ok=in_i[127:117]=={got[0]?2'b11:2'b01,1'b1,PREV,SELF}
         && in_i[95:34]=={tag,24'h52494e,step,wr};
+    wire _unused_pcs_seq_crc = &{1'b0, in_i[116:96]};
     always_ff @(posedge clk or negedge rst_n) begin
         if(!rst_n) begin
             busy<=0;waiting<=0;done_o<=0;fault_o<=0;
@@ -96,6 +98,8 @@ module mlu_ring_edge(
             else age<=age+1'b1;
         end
     end
+    logic [31:0] _unused_re_crc, _unused_re_ret;
+    wire _unused_re_cnts = &{1'b0, _unused_re_crc, _unused_re_ret};
     mlu_c2c_serdes_pcs #(.RX_CAN_STALL(1)) pcs(
         .clk(clk),.rst_n(rst_n),.tx_valid_i(tx_i),.tx_ready_o(tx_ready),.tx_flit_i(word_i),
         .link_tx_valid_o(wire_o),.link_tx_flit_o(frame),
@@ -103,8 +107,9 @@ module mlu_ring_edge(
         .rx_valid_o(valid),.rx_ready_i(ready_i),.rx_flit_o(word_o),
         .ack_valid_o(ack),.ack_seq_o(ack_seq),.nack_valid_o(nack),.nack_seq_o(nack_seq),
         .replay_trigger_i(replay),.replay_seq_i(timeout_hit ? saved : seq),
-        .crc_err_cnt_o(),.retransmit_cnt_o());
+        .crc_err_cnt_o(_unused_re_crc),.retransmit_cnt_o(_unused_re_ret));
 endmodule
+/* verilator lint_on DECLFILENAME */
 
 module mlu_pcs_ring #(parameter bit WINDOW=0)(
     input logic clk,rst_n,valid_i,
@@ -154,6 +159,7 @@ module mlu_pcs_ring #(parameter bit WINDOW=0)(
     end
 endmodule
 
+/* verilator lint_off DECLFILENAME */
 // Registered cumulative feedback, at most two unconfirmed flits per hop.
 // Every ACK or NACK names the receiver's next expected sequence. Retire
 // that contiguous prefix one credit at a time. Feedback may be erased,
@@ -193,10 +199,12 @@ module mlu_window_edge(
             reply_valid<=feedback;
             if(feedback) reply_seq<=ack ? ack_id+5'd1 : nack_id;
             if(reply_valid) confirmed<=reply_seq;
-            if(!used || acked_o || rewind) timer<=0;
+            if(!(|used) || acked_o || rewind) timer<=0;
             else if(timer!=7) timer<=timer+1'b1;
         end
     end
+    logic [31:0] _unused_we_crc, _unused_we_ret;
+    wire _unused_we_cnts = &{1'b0, _unused_we_crc, _unused_we_ret};
     mlu_c2c_serdes_pcs #(.RX_CAN_STALL(1)) pcs(
         .clk(clk),.rst_n(rst_n),.tx_valid_i(send),.tx_ready_o(tx_ready),.tx_flit_i(word_i),
         .link_tx_valid_o(wire_o),.link_tx_flit_o(frame),
@@ -204,5 +212,6 @@ module mlu_window_edge(
         .rx_valid_o(accepted),.rx_ready_i(ready_i),.rx_flit_o(word_o),
         .ack_valid_o(ack),.ack_seq_o(ack_id),.nack_valid_o(nack),.nack_seq_o(nack_id),
         .replay_trigger_i(rewind),.replay_seq_i(base),
-        .crc_err_cnt_o(),.retransmit_cnt_o());
+        .crc_err_cnt_o(_unused_we_crc),.retransmit_cnt_o(_unused_we_ret));
 endmodule
+/* verilator lint_on DECLFILENAME */

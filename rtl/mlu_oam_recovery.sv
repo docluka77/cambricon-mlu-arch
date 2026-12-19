@@ -49,8 +49,8 @@ module mlu_oam_recovery #(
             original[s]=0;retry_slot[s]=0;found[s]=0;retry_select[s]=0;
             for(int i=0;i<8;i++) if(active[i]) begin
                 if(tags[i]==tx_data_i[s][95:64]) begin found[s]=1;original[s]=3'(i);end
-                if(sent[i][s] && !confirmed[i][s] && age[i]<DEADLINE &&
-                   wait_count[i][s]==RETRY && tries[i][s]<LIMIT) begin
+                if(sent[i][s] && !confirmed[i][s] && age[i]<TW'(DEADLINE) &&
+                   wait_count[i][s]==RW'(RETRY) && tries[i][s]<NW'(LIMIT)) begin
                     retry_select[s]=1;retry_slot[s]=3'(i);
                 end
             end
@@ -64,7 +64,7 @@ module mlu_oam_recovery #(
         for(int i=0;i<8;i++) if(active[i] && tags[i]==rx_data_i[95:64]) begin
             target=3'(i);matched=1;
         end
-        for(int i=0;i<8;i++) if(active[i] && age[i]==DEADLINE) begin
+        for(int i=0;i<8;i++) if(active[i] && age[i]==TW'(DEADLINE)) begin
             for(int s=0;s<4;s++) if(!done[i][s]) begin
                 expire=1;target=3'(i);source=2'(s);
             end
@@ -82,10 +82,10 @@ module mlu_oam_recovery #(
             active<=0;rd<=0;wr<=0;fault_o<=0;link_valid_o<=0;
             replay_o<=0;timeout_o<=0;stale_o<=0;retry_pending<=0;
         end else begin
-            replay_o<=replay_o+replay_count;
+            replay_o<=replay_o+{29'd0,replay_count};
             for(int i=0;i<8;i++) if(active[i]) begin
-                if(age[i]<DEADLINE) age[i]<=age[i]+1'b1;
-                for(int s=0;s<4;s++) if(sent[i][s] && !confirmed[i][s] && wait_count[i][s]<RETRY)
+                if(age[i]<TW'(DEADLINE)) age[i]<=age[i]+1'b1;
+                for(int s=0;s<4;s++) if(sent[i][s] && !confirmed[i][s] && wait_count[i][s]<RW'(RETRY))
                     wait_count[i][s]<=wait_count[i][s]+1'b1;
             end
             if(pop_i) begin

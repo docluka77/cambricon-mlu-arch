@@ -1,7 +1,7 @@
 # Stage 9 Formal Verification Summary — Cambricon Siyuan 590 / 690 (MLUarch05 / MLUarch06)
 
 ## 1. Executive Summary
-All 4 formal verification suites for the Cambricon Siyuan 590/690 Memory Subsystem, BANG ICU Scoreboard, and PMU Dynamic Clock/Power Gate Controller have been mathematically proven (`SUCCESS! ... Q.E.D.`, zero falsified assertions) using **Yosys 0.60** built-in SAT & Sequential Bounded Model Checking (`sat -verify -prove-asserts -set-assumes`) on `ict-eda-9`.
+All 4 formal verification suites for the Cambricon Siyuan 590/690 Memory Subsystem, BANG ICU Scoreboard, and PMU Dynamic Clock/Power Gate Controller have been mathematically proven (`SUCCESS! ... Q.E.D.`, zero falsified assertions) using **Yosys 0.60** built-in SAT & Sequential Bounded Model Checking (`sat -verify -prove-asserts -set-assumes`).
 
 | Proof Suite | Formal Wrapper | Yosys Script | Proof Mode | SAT Variables | SAT Clauses | CPU Time | Peak Mem | Status |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Master 20-Stage Quantitative Regression & Literature/Patent Parity Auditor
-Supports both full-disk workstation runs (ict-eda-9) and fresh GitHub clones.
+Master Quantitative Regression & Literature/Patent Parity Auditor
+Supports both full-disk EDA workstations and fresh GitHub clones.
 """
 import os
 import re
@@ -10,10 +10,9 @@ import shutil
 import subprocess
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_VROOT = "/nfs/share/home/chenpei/verisegue_agent_v0/agent_v26/runs/uvm_gate0_20261104_221700/toolchain/verilator-5.054"
-if os.path.exists(DEFAULT_VROOT):
-    os.environ["VERILATOR_ROOT"] = DEFAULT_VROOT
-    VERILATOR = os.path.join(DEFAULT_VROOT, "bin", "verilator")
+VROOT = os.environ.get("VERILATOR_ROOT", "")
+if VROOT and os.path.exists(os.path.join(VROOT, "bin", "verilator")):
+    VERILATOR = os.path.join(VROOT, "bin", "verilator")
 else:
     VERILATOR = shutil.which("verilator") or "verilator"
 
@@ -35,7 +34,41 @@ RTL_MODULES = [
     ("mlu_mpu_core", ["sram_ip/mlu_sram_secded_ecc.sv", "sram_ip/mlu_sram_sp_macro.sv", "rtl/mlu_mpu_shared_sram.sv", "rtl/mlu_mpu_core.sv"]),
     ("mlu_mtp_cluster", ["sram_ip/mlu_sram_secded_ecc.sv", "sram_ip/mlu_sram_sp_macro.sv", "rtl/mlu_nram_banked_scratchpad.sv", "rtl/mlu_wram_weight_buffer.sv", "rtl/mlu_mpu_shared_sram.sv", "rtl/mlu_bang_icu.sv", "rtl/mlu_pmu_clock_gate.sv", "rtl/mlu_tfu_fractal_mac.sv", "rtl/mlu_vfu_sfu_pipe.sv", "rtl/mlu_mfu_dma_engine.sv", "rtl/mlu_cambricon_llm_flash_kv.sv", "rtl/mlu_ipu_core.sv", "rtl/mlu_mpu_core.sv", "rtl/mlu_mtp_cluster.sv"]),
     ("mlu_chip_top", ["sram_ip/mlu_sram_secded_ecc.sv", "sram_ip/mlu_sram_sp_macro.sv", "rtl/mlu_nram_banked_scratchpad.sv", "rtl/mlu_wram_weight_buffer.sv", "rtl/mlu_mpu_shared_sram.sv", "rtl/mlu_bang_icu.sv", "rtl/mlu_pmu_clock_gate.sv", "rtl/mlu_tfu_fractal_mac.sv", "rtl/mlu_vfu_sfu_pipe.sv", "rtl/mlu_mfu_dma_engine.sv", "rtl/mlu_cambricon_llm_flash_kv.sv", "rtl/mlu_ipu_core.sv", "rtl/mlu_mpu_core.sv", "rtl/mlu_mtp_cluster.sv", "rtl/mlu_link_noc_router.sv", "rtl/mlu_c2c_serdes_pcs.sv", "rtl/mlu_chip_top.sv"]),
-    ("mlu_4chip_oam_node", ["rtl/mlu_link_noc_router.sv", "rtl/mlu_c2c_serdes_pcs.sv", "rtl/mlu_4chip_oam_node.sv"]),
+    ("mlu_4chip_oam_node", ["rtl/mlu_pkg.sv", "rtl/mlu_link_guard.sv", "rtl/mlu_link_noc_router.sv", "rtl/mlu_c2c_serdes_pcs.sv", "rtl/mlu_4chip_oam_node.sv"]),
+]
+
+_CORE_SRAM = ["rtl/mlu_pkg.sv", "sram_ip/mlu_sram_secded_ecc.sv", "sram_ip/mlu_sram_sp_macro.sv"]
+_IPU_DEPS = _CORE_SRAM + [
+    "rtl/mlu_nram_banked_scratchpad.sv", "rtl/mlu_wram_weight_buffer.sv",
+    "rtl/mlu_bang_icu.sv", "rtl/mlu_pmu_clock_gate.sv",
+    "rtl/mlu_tfu_fractal_mac.sv", "rtl/mlu_vfu_sfu_pipe.sv",
+    "rtl/mlu_mfu_dma_engine.sv", "rtl/mlu_cambricon_llm_flash_kv.sv", "rtl/mlu_ipu_core.sv",
+]
+_CHIP_DEPS = _IPU_DEPS + [
+    "rtl/mlu_mpu_shared_sram.sv", "rtl/mlu_mpu_core.sv", "rtl/mlu_mtp_cluster.sv",
+    "rtl/mlu_link_noc_router.sv", "rtl/mlu_c2c_serdes_pcs.sv", "rtl/mlu_chip_top.sv",
+]
+_PCS_RING = ["rtl/mlu_pkg.sv", "rtl/mlu_c2c_serdes_pcs.sv", "rtl/mlu_pcs_ring.sv"]
+
+RTL_MODULES_ALL = [
+    ("mlu_reset_sync", ["rtl/mlu_reset_sync.sv"]),
+    ("mlu_icg_cell", ["rtl/mlu_icg_cell.sv"]),
+] + RTL_MODULES + [
+    ("mlu_sram_score_tx", ["rtl/mlu_pkg.sv", "rtl/mlu_sram_score_tx.sv"]),
+    ("mlu_oam_score_join", ["rtl/mlu_pkg.sv", "rtl/mlu_oam_score_join.sv"]),
+    ("mlu_link_guard", ["rtl/mlu_pkg.sv", "rtl/mlu_link_guard.sv"]),
+    ("mlu_oam_recovery", ["rtl/mlu_pkg.sv", "rtl/mlu_oam_recovery.sv"]),
+    ("mlu_pcs_ring", _PCS_RING),
+    ("mlu_collective_window", _PCS_RING + ["rtl/mlu_collective_window.sv"]),
+    ("mlu_dma_allreduce", _PCS_RING + ["rtl/mlu_collective_window.sv", "rtl/mlu_dma_allreduce.sv"]),
+    ("mlu_dma_pair", _PCS_RING + ["rtl/mlu_collective_window.sv", "rtl/mlu_dma_allreduce.sv", "rtl/mlu_dma_pair.sv"]),
+    ("mlu_tx_lifecycle_tracker", ["rtl/mlu_tx_lifecycle_tracker.sv"]),
+    ("mlu_reliable_pcs_link", ["rtl/mlu_pkg.sv", "rtl/mlu_c2c_serdes_pcs.sv", "rtl/mlu_reliable_pcs_link.sv"]),
+    ("mlu_dma_multi_stream", ["rtl/mlu_pkg.sv", "rtl/mlu_c2c_serdes_pcs.sv", "rtl/mlu_reliable_pcs_link.sv", "rtl/mlu_tx_lifecycle_tracker.sv", "rtl/mlu_dma_multi_stream.sv"]),
+    ("mlu_collective_fabric", ["rtl/mlu_pkg.sv", "rtl/mlu_c2c_serdes_pcs.sv", "rtl/mlu_reliable_pcs_link.sv", "rtl/mlu_collective_fabric.sv"]),
+    ("mlu_cmd_processor", ["rtl/mlu_pkg.sv", "rtl/mlu_cmd_processor.sv"]),
+    ("mlu_programmable_soc", _CHIP_DEPS + ["rtl/mlu_reliable_pcs_link.sv", "rtl/mlu_collective_fabric.sv", "rtl/mlu_cmd_processor.sv", "rtl/mlu_programmable_soc.sv"]),
+    ("mlu_axi4_soc_bridge", ["rtl/mlu_reset_sync.sv", "rtl/mlu_icg_cell.sv"] + _CHIP_DEPS + ["rtl/mlu_cmd_processor.sv", "rtl/mlu_axi4_soc_bridge.sv"]),
 ]
 
 UVM_SUITES = [
@@ -166,4 +199,20 @@ def main():
     print(json.dumps(summary, indent=2))
 
 if __name__ == "__main__":
+    import sys
+    if "--lint-all" in sys.argv:
+        os.chdir(ROOT)
+        fails = 0
+        for top, files in RTL_MODULES_ALL:
+            r = subprocess.run(
+                [VERILATOR, "--lint-only", "-Wall", "-sv", "-Irtl", "-Isram_ip", "--top-module", top] + files,
+                capture_output=True, text=True,
+            )
+            if r.returncode == 0 and r.stderr.strip() == "":
+                print(f"  [PASS] {top}")
+            else:
+                print(f"  [FAIL] {top}\n{r.stderr}{r.stdout}")
+                fails += 1
+        print(f"[LINT SUMMARY] {len(RTL_MODULES_ALL) - fails}/{len(RTL_MODULES_ALL)} modules clean (0 warnings)")
+        sys.exit(0 if fails == 0 else 1)
     main()

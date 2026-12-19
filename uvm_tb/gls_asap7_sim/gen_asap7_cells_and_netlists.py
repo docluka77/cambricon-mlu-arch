@@ -3,7 +3,7 @@ import glob
 import os
 import re
 
-LIB_PATH = "/nfs/share/home/chenpei/hyr/latentcore_mla_dsa_20261103/synth/asap7_rvt_ff.lib"
+LIB_PATH = os.environ.get("ASAP7_LIB", "asap7_rvt_ff.lib")
 FF_PATH  = "formal/asap7_ff_noninv.v"
 OUT_CELLS = "uvm_tb/gls_asap7_sim/asap7_cells_sim.v"
 OUT_NETS  = "uvm_tb/gls_asap7_sim/asap7_netlists_gls.v"

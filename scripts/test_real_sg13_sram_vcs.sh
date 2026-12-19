@@ -1,9 +1,22 @@
 #!/usr/bin/env bash
-# Verify functional parity of mlu_sram_sp_macro with real IHP SG13G2 Hard SRAM Macros
-# (2x RM_IHPSG13_1P_8192x32_c4 + 1x RM_IHPSG13_1P_4096x16_c3_bm_bist) in VCS!
+# =============================================================================
+# File: scripts/test_real_sg13_sram_vcs.sh
+# Description: Verify functional parity of mlu_sram_sp_macro with real IHP
+#              SG13G2 Hard SRAM Macros (2x RM_IHPSG13_1P_8192x32_c4 +
+#              1x RM_IHPSG13_1P_4096x16_c3_bm_bist) in Synopsys VCS.
+# =============================================================================
 set -euo pipefail
-source /home/heyiran/docluka77-chip-verification/runs/cambricon_v2/env.sh
-OUT="${1:-$CAM_WORK/stage9_sram_macro_vcs_$(date +%Y%m%d_%H%M%S)}"
+
+if [ -n "${CAM_ENV_SH:-}" ] && [ -f "$CAM_ENV_SH" ]; then
+  # shellcheck disable=SC1090
+  source "$CAM_ENV_SH"
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+CAM_REPO="${CAM_REPO:-$(cd "$SCRIPT_DIR/.." && pwd)}"
+CAM_WORK="${CAM_WORK:-$CAM_REPO/build}"
+SG13_VIEWS="${SG13_VIEWS:?Set SG13_VIEWS to IHP SG13G2 views directory}"
+OUT="${1:-$CAM_WORK/sram_macro_vcs_$(date +%Y%m%d_%H%M%S)}"
 mkdir -p "$OUT"
 
 cat > "$OUT/tb_sram_sg13.sv" <<'EOF'
@@ -28,7 +41,7 @@ module tb_sram_sg13;
   logic [7:0] scrub_addr;
   logic pwr_ready;
 
-  mlu_sram_sp_macro #(.DEPTH(256), .DATA_W(64), .ECC_W(72), .BIST_DEPTH(16)) dut (
+  mlu_sram_sp_macro #(.DEPTH(256), .DATA_W(64), .ECC_W(72), .BIST_DEPTH(16), .FULL_WORD_WRITE_ONLY(1'b1)) dut (
     .clk(clk), .rst_n(rst_n),
     .req_en_i(req_en), .req_we_i(req_we), .req_addr_i(req_addr),
     .req_wdata_i(req_wdata), .req_wmask_i(req_wmask),
@@ -46,30 +59,25 @@ module tb_sram_sg13;
     err_mask = 0; bist_en = 0; repair_en = 0; repair_bad_addr = 0; scrub_en = 0;
     repeat (4) @(negedge clk);
     rst_n = 1;
-    // 1. Write 64 random 64-bit words into real IHP SG13G2 8192x32 + 4096x16 hard SRAM macros
     for (int i = 0; i < 64; i++) begin
       model[i] = {$urandom(100 + i), $urandom(200 + i)};
       @(negedge clk); req_en = 1; req_we = 1; req_addr = i[7:0]; req_wdata = model[i];
     end
     @(negedge clk); req_en = 0; req_we = 0;
-    // 2. Read back & verify 100% bit-exact with zero ECC error
     for (int i = 0; i < 64; i++) begin
       @(negedge clk); req_en = 1; req_we = 0; req_addr = i[7:0];
       @(posedge clk); #1;
       if (rdata !== model[i] || sec_err || ded_err)
         $fatal(1, "RD mismatch addr=%0d got=%h exp=%h sec=%b ded=%b", i, rdata, model[i], sec_err, ded_err);
     end
-    // 3. Inject 1-bit SECDED error -> must auto-correct and flag sec_err=1, ded_err=0!
     @(negedge clk); req_en = 1; req_we = 0; req_addr = 8'd7; err_mask = 72'h0000_0000_0000_0000_10;
     @(posedge clk); #1;
     if (rdata !== model[7] || !sec_err || ded_err)
       $fatal(1, "SEC failed got=%h exp=%h sec=%b ded=%b", rdata, model[7], sec_err, ded_err);
-    // 4. Inject 2-bit SECDED error -> must detect ded_err=1!
     @(negedge clk); req_en = 1; req_we = 0; req_addr = 8'd7; err_mask = 72'h0000_0000_0000_0000_11;
     @(posedge clk); #1;
     if (!ded_err) $fatal(1, "DED failed");
     @(negedge clk); req_en = 0; err_mask = 0;
-    // 5. Run real hardware March-C- BIST over 16 rows on real SG13G2 hard macros!
     bist_en = 1;
     repeat (400) @(negedge clk);
     if (!bist_done || bist_fail)

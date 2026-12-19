@@ -3,7 +3,7 @@ set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/uvm_tb/uvm_mfu_dma_decomp"
 RTL="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/rtl"
-TC="/nfs/share/home/chenpei/verisegue_agent_v0/agent_v26/runs/uvm_gate0_20261104_221700/toolchain"
+TC="${TOOLCHAIN_ROOT:-/opt/eda-toolchain}"
 export VERILATOR_ROOT="${TC}/verilator-5.054"
 VERILATOR="${VERILATOR_ROOT}/bin/verilator"
 VERILATOR_COV="${VERILATOR_ROOT}/bin/verilator_coverage"

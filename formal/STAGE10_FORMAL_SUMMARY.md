@@ -1,7 +1,7 @@
 # Stage 10 Formal Verification Summary — Cambricon Siyuan 590 / 690 (MLUarch05 / MLUarch06)
 
 ## 1. Executive Summary
-All 4 Stage 10 formal verification suites (covering the **TFU Fractal Multi-Precision Sparse MAC Engine**, **VFU/SFU 8-Lane Vector & LLM Special Function Pipeline**, **MFU Strided/Decompression/Transpose DMA Engine**, and **MLU-Link 5-Port Coherent NoC Router + C2C SerDes PCS**) have been mathematically proven (`SUCCESS! ... Q.E.D.`, zero falsified assertions) using **Yosys 0.60** Sequential Bounded Model Checking (`sat -verify -prove-asserts -set-assumes`) on `ict-eda-9`.
+All 4 Stage 10 formal verification suites (covering the **TFU Fractal Multi-Precision Sparse MAC Engine**, **VFU/SFU 8-Lane Vector & LLM Special Function Pipeline**, **MFU Strided/Decompression/Transpose DMA Engine**, and **MLU-Link 5-Port Coherent NoC Router + C2C SerDes PCS**) have been mathematically proven (`SUCCESS! ... Q.E.D.`, zero falsified assertions) using **Yosys 0.60** Sequential Bounded Model Checking (`sat -verify -prove-asserts -set-assumes`).
 
 | Proof Suite | Formal Wrapper | Yosys Script | Proof Mode | SAT Variables | SAT Clauses | CPU Time | Peak Mem | Status |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |

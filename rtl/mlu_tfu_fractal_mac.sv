@@ -1,15 +1,20 @@
 // =============================================================================
 // File: rtl/mlu_tfu_fractal_mac.sv
 // Project: Cambricon Siyuan 590 / 690 (MLUarch05 / MLUarch06 & Cambricon-LLM/Q/S)
-// Description: Stage 4 — Tensor Function Unit (TFU): Fractal Multi-Precision
-//              Sparse & Quantized MAC Engine. Supports INT4 (64x), INT8 (32x),
-//              FP8 E4M3/E5M2 (32x), FP16/BF16 (16x), and TF32/FP32 (8x) dot
-//              products, Cambricon-S 2:4 & 4x4 Block Sparsity, and Cambricon-Q
+// Description: Commercial-Grade Tensor Function Unit (TFU): Shared Bit-Composable
+//              Fractal Multiplier Array + Configurable Pipelined Reduction Tree.
+//              Replaces 184 unshared 32x32 multipliers with ONE shared 32-lane
+//              9b x 9b signed/unsigned mantissa/INT multiplier bank (+32 tiny
+//              4b x 4b odd-nibble multipliers for 64-lane INT4), bit-exact across
+//              INT4 (64x), INT8 (32x), FP8 E4M3/E5M2 (32x), FP16/BF16 (16x),
+//              TF32/FP32 (8x), Cambricon-S 2:4 & 4x4 Sparsity, and Cambricon-Q
 //              Statistical Quantized Matrix Multiplication (OP_BANG_QUANT_MM).
 // =============================================================================
 `include "mlu_pkg.sv"
 
-module mlu_tfu_fractal_mac (
+module mlu_tfu_fractal_mac #(
+  parameter bit PIPELINE_EN = 1'b0
+) (
   input  logic         clk_i,
   input  logic         rst_ni,
 
@@ -47,7 +52,8 @@ module mlu_tfu_fractal_mac (
   typedef enum logic [1:0] {
     TFU_IDLE   = 2'b00,
     TFU_STREAM = 2'b01,
-    TFU_WB     = 2'b10
+    TFU_DRAIN  = 2'b10,
+    TFU_WB     = 2'b11
   } tfu_state_e;
 
   tfu_state_e                state_q;
@@ -61,6 +67,14 @@ module mlu_tfu_fractal_mac (
   logic [7:0]                tile_kb_q;
   logic [7:0]                tile_k_beats_q;
   logic [7:0][31:0]          acc_tile_q;
+
+  // Stage-1 -> Stage-2 Pipeline Registers (active when PIPELINE_EN == 1)
+  logic                      p1_valid_q;
+  logic                      p1_is_zero_q;
+  logic [2:0]                p1_oc_q;
+  logic [3:0]                p1_beat_idx_q;
+  logic [31:0]               p1_mac_ops_q;
+  logic signed [31:0]        p1_pair_q [0:15];
 
   mlu_pkg::mlu_inst_t cmd_inst_dec;
   assign cmd_inst_dec   = cmd_inst_i;
@@ -78,15 +92,12 @@ module mlu_tfu_fractal_mac (
   logic [255:0] eff_act_bytes;
   logic         block_is_zero;
 
-  // In SPARSE_BLOCK_4X4 mode, bit [beat_idx_q] of wram_sparse_meta_i[15:0] is the
-  // non-zero bitmap flag for the current 4x4 block (0 = all-zero block -> skip).
   assign block_is_zero = (sparse_q == mlu_pkg::SPARSE_BLOCK_4X4) &&
                          (!wram_sparse_meta_i[{1'b0, beat_idx_q}] || (wram_wt_i == 256'd0));
 
   always_comb begin
     eff_act_bytes = nram_act_i;
     if (sparse_q == mlu_pkg::SPARSE_2_OF_4 || sparse_q == mlu_pkg::SPARSE_INDEXED) begin
-      // 16 groups of 2:4 selection across lower 16 lanes (and mirrored to upper 16 lanes)
       for (int g = 0; g < 8; g++) begin
         eff_act_bytes[(g * 16) +: 8]           = nram_act_i[({24'd0, g[2:0], wram_sparse_meta_i[(g * 4) +: 2], 3'b000}) +: 8];
         eff_act_bytes[(g * 16 + 8) +: 8]       = nram_act_i[({24'd0, g[2:0], wram_sparse_meta_i[(g * 4 + 2) +: 2], 3'b000}) +: 8];
@@ -97,145 +108,286 @@ module mlu_tfu_fractal_mac (
   end
 
   // ---------------------------------------------------------------------------
-  // 3. Multi-Precision Fractal Dot-Product Helper Functions (Q25.6 Output Scale)
+  // 3. Shared Bit-Composable Fractal Multiplier Array (32x 9b*9b + 32x 4b*4b)
+  //    Every floating/integer precision shares the exact same 32-lane 9b*9b
+  //    mantissa/INT multiplier bank (bit-exact with decode_fp8/fp16/bf16).
   // ---------------------------------------------------------------------------
-  // Decode 8-bit FP8 E4M3 (1s-4e-3m, bias=7) to signed 32-bit (scale 2^9)
-  function automatic logic signed [31:0] decode_fp8_e4m3(input logic [7:0] val);
-    logic        s;
-    logic [3:0]  e;
-    logic [2:0]  m;
-    logic [30:0] mag;
-    s = val[7];
-    e = val[6:3];
-    m = val[2:0];
-    if (e == 4'd0) begin
-      mag = {28'd0, m};
-    end else begin
-      mag = ({27'd0, 1'b1, m}) << (e - 4'd1);
-    end
-    decode_fp8_e4m3 = s ? -$signed({1'b0, mag}) : $signed({1'b0, mag});
-  endfunction
+  logic signed [8:0]  mul_a [0:31];
+  logic signed [8:0]  mul_b [0:31];
+  logic signed [17:0] mul_p [0:31];
+  logic signed [7:0]  int4_odd_p [0:31];
 
-  // Decode 8-bit FP8 E5M2 (1s-5e-2m, bias=15) to signed 32-bit
-  function automatic logic signed [31:0] decode_fp8_e5m2(input logic [7:0] val);
-    logic        s;
-    logic [4:0]  e;
-    logic [1:0]  m;
-    logic [4:0]  sh;
-    logic [30:0] mag;
-    s  = val[7];
-    e  = val[6:2];
-    m  = val[1:0];
-    sh = (e > 5'd24) ? 5'd17 : ((e > 5'd7) ? (e - 5'd7) : 5'd0);
-    if (e == 5'd0) begin
-      mag = {29'd0, m};
-    end else begin
-      mag = ({28'd0, 1'b1, m}) << sh;
-    end
-    decode_fp8_e5m2 = s ? -$signed({1'b0, mag}) : $signed({1'b0, mag});
-  endfunction
+  // Per-lane floating-point sign, shift, and saturation clamp metadata
+  logic        lane_sgn   [0:31];
+  logic [5:0]  lane_sh    [0:31];
+  logic        lane_ca    [0:15];
+  logic        lane_cb    [0:15];
+  logic [4:0]  lane_sha   [0:15];
+  logic [4:0]  lane_shb   [0:15];
+  logic [31:0] mac_ops_beat;
 
-  // Decode 16-bit FP16 (1s-5e-10m, bias=15) or BF16 (1s-8e-7m, bias=127)
-  // into signed 32-bit aligned value (scale 2^14 at exp=bias)
-  function automatic logic signed [31:0] decode_fp16_bf16(
+  // Compact FP16/BF16 field unpacker: returns {sign(1), clamp(1), shift(5), mant(8)} = 15b
+  function automatic logic [14:0] unpack_fp16_bf16(
     input logic [15:0] val,
     input logic        is_bf16
   );
-    logic        s;
-    logic [7:0]  e;
-    logic [6:0]  m;
-    logic [30:0] mag;
+    logic       s, clamp;
+    logic [7:0] e;
+    logic [6:0] m;
+    logic [4:0] sh;
+    logic [7:0] mant;
     s = val[15];
     if (is_bf16) begin
       e = val[14:7];
       m = val[6:0];
       if (e < 8'd120) begin
-        mag = 31'd0;
+        clamp = 1'b0; sh = 5'd0; mant = 8'd0;
       end else if (e >= 8'd138) begin
-        mag = 31'h3FFF_FFFF;
+        clamp = 1'b1; sh = 5'd0; mant = 8'd0;
       end else begin
-        mag = ({23'd0, 1'b1, m}) << (e - 8'd120);
+        clamp = 1'b0; sh = 5'(e - 8'd120); mant = {1'b1, m};
       end
     end else begin
       e = {3'b000, val[14:10]};
       m = val[9:3] | {6'd0, |val[2:0]};
       if (e < 8'd8) begin
-        mag = 31'd0;
+        clamp = 1'b0; sh = 5'd0; mant = 8'd0;
       end else if (e >= 8'd26) begin
-        mag = 31'h3FFF_FFFF;
+        clamp = 1'b1; sh = 5'd0; mant = 8'd0;
       end else begin
-        mag = ({23'd0, 1'b1, m}) << (e - 8'd8);
+        clamp = 1'b0; sh = 5'(e - 8'd8); mant = {1'b1, m};
       end
     end
-    decode_fp16_bf16 = s ? -$signed({1'b0, mag}) : $signed({1'b0, mag});
+    unpack_fp16_bf16 = {s, clamp, sh, mant};
   endfunction
 
-  // ---------------------------------------------------------------------------
-  // 4. Parallel Fractal MAC Tree Across All 8 Precision Modes
-  // ---------------------------------------------------------------------------
-  logic signed [31:0] dot_prod_comb;
-  logic [31:0]        mac_ops_beat;
-
+  // Operand preparation mux into ONE shared 32-lane 9b*9b fractal multiplier array
   always_comb begin
-    dot_prod_comb = 32'sd0;
-    mac_ops_beat  = 32'd32;
+    logic signed [3:0] ae, be, ao, bo;
+    logic [7:0]        a8, b8;
+    logic [4:0]        ea5, eb5, sha5, shb5;
+    logic [3:0]        ea4, eb4, ma4, mb4, sha4, shb4;
+    logic [2:0]        ma3, mb3;
+    logic [14:0]       ua, ub;
+    ae = 4'sd0; be = 4'sd0; ao = 4'sd0; bo = 4'sd0;
+    a8 = 8'd0; b8 = 8'd0;
+    ea5 = 5'd0; eb5 = 5'd0; sha5 = 5'd0; shb5 = 5'd0;
+    ea4 = 4'd0; eb4 = 4'd0; ma4 = 4'd0; mb4 = 4'd0; sha4 = 4'd0; shb4 = 4'd0;
+    ma3 = 3'd0; mb3 = 3'd0;
+    ua = 15'd0; ub = 15'd0;
+    mac_ops_beat = 32'd32;
+    for (int i = 0; i < 32; i++) begin
+      mul_a[i]      = 9'sd0;
+      mul_b[i]      = 9'sd0;
+      int4_odd_p[i] = 8'sd0;
+      lane_sgn[i]   = 1'b0;
+      lane_sh[i]    = 6'd0;
+    end
+    for (int i = 0; i < 16; i++) begin
+      lane_ca[i]  = 1'b0;
+      lane_cb[i]  = 1'b0;
+      lane_sha[i] = 5'd0;
+      lane_shb[i] = 5'd0;
+    end
+
     if (!block_is_zero) begin
       unique case (prec_q)
         mlu_pkg::PREC_INT4: begin
           mac_ops_beat = 32'd64;
-          for (int i = 0; i < 64; i++) begin
-            dot_prod_comb = dot_prod_comb +
-              ($signed({{28{eff_act_bytes[i * 4 + 3]}}, eff_act_bytes[(i * 4) +: 4]}) *
-               $signed({{28{wram_wt_i[i * 4 + 3]}}, wram_wt_i[(i * 4) +: 4]}));
+          for (int i = 0; i < 32; i++) begin
+            ae = $signed(eff_act_bytes[(i * 8) +: 4]);
+            be = $signed(wram_wt_i[(i * 8) +: 4]);
+            ao = $signed(eff_act_bytes[(i * 8 + 4) +: 4]);
+            bo = $signed(wram_wt_i[(i * 8 + 4) +: 4]);
+            mul_a[i]      = {{5{ae[3]}}, ae};
+            mul_b[i]      = {{5{be[3]}}, be};
+            int4_odd_p[i] = $signed({{4{ao[3]}}, ao}) * $signed({{4{bo[3]}}, bo});
           end
         end
+
         mlu_pkg::PREC_INT8: begin
           mac_ops_beat = 32'd32;
           for (int i = 0; i < 32; i++) begin
-            dot_prod_comb = dot_prod_comb +
-              ($signed({{24{eff_act_bytes[i * 8 + 7]}}, eff_act_bytes[(i * 8) +: 8]}) *
-               $signed({{24{wram_wt_i[i * 8 + 7]}}, wram_wt_i[(i * 8) +: 8]}));
+            a8 = eff_act_bytes[(i * 8) +: 8];
+            b8 = wram_wt_i[(i * 8) +: 8];
+            mul_a[i] = $signed({a8[7], a8});
+            mul_b[i] = $signed({b8[7], b8});
           end
         end
+
         mlu_pkg::PREC_FP8_E4M3: begin
           mac_ops_beat = 32'd32;
           for (int i = 0; i < 32; i++) begin
-            dot_prod_comb = dot_prod_comb +
-              ((decode_fp8_e4m3(eff_act_bytes[(i * 8) +: 8]) *
-                decode_fp8_e4m3(wram_wt_i[(i * 8) +: 8])) >>> 12);
+            a8   = eff_act_bytes[(i * 8) +: 8];
+            b8   = wram_wt_i[(i * 8) +: 8];
+            ea4  = a8[6:3]; eb4 = b8[6:3];
+            ma4  = (ea4 == 4'd0) ? {1'b0, a8[2:0]} : {1'b1, a8[2:0]};
+            mb4  = (eb4 == 4'd0) ? {1'b0, b8[2:0]} : {1'b1, b8[2:0]};
+            sha4 = (ea4 == 4'd0) ? 4'd0 : (ea4 - 4'd1);
+            shb4 = (eb4 == 4'd0) ? 4'd0 : (eb4 - 4'd1);
+            mul_a[i]    = $signed({5'd0, ma4});
+            mul_b[i]    = $signed({5'd0, mb4});
+            lane_sgn[i] = a8[7] ^ b8[7];
+            lane_sh[i]  = {2'd0, sha4} + {2'd0, shb4};
           end
         end
+
         mlu_pkg::PREC_FP8_E5M2: begin
           mac_ops_beat = 32'd32;
           for (int i = 0; i < 32; i++) begin
-            dot_prod_comb = dot_prod_comb +
-              ((decode_fp8_e5m2(eff_act_bytes[(i * 8) +: 8]) *
-                decode_fp8_e5m2(wram_wt_i[(i * 8) +: 8])) >>> 14);
+            a8   = eff_act_bytes[(i * 8) +: 8];
+            b8   = wram_wt_i[(i * 8) +: 8];
+            ea5  = a8[6:2]; eb5 = b8[6:2];
+            ma3  = (ea5 == 5'd0) ? {1'b0, a8[1:0]} : {1'b1, a8[1:0]};
+            mb3  = (eb5 == 5'd0) ? {1'b0, b8[1:0]} : {1'b1, b8[1:0]};
+            sha5 = (ea5 == 5'd0) ? 5'd0 : ((ea5 > 5'd24) ? 5'd17 : ((ea5 > 5'd7) ? (ea5 - 5'd7) : 5'd0));
+            shb5 = (eb5 == 5'd0) ? 5'd0 : ((eb5 > 5'd24) ? 5'd17 : ((eb5 > 5'd7) ? (eb5 - 5'd7) : 5'd0));
+            mul_a[i]    = $signed({6'd0, ma3});
+            mul_b[i]    = $signed({6'd0, mb3});
+            lane_sgn[i] = a8[7] ^ b8[7];
+            lane_sh[i]  = {1'b0, sha5} + {1'b0, shb5};
           end
         end
+
         mlu_pkg::PREC_FP16, mlu_pkg::PREC_BF16: begin
           mac_ops_beat = 32'd16;
           for (int i = 0; i < 16; i++) begin
-            dot_prod_comb = dot_prod_comb +
-              ((decode_fp16_bf16(eff_act_bytes[(i * 16) +: 16], (prec_q == mlu_pkg::PREC_BF16)) *
-                decode_fp16_bf16(wram_wt_i[(i * 16) +: 16], (prec_q == mlu_pkg::PREC_BF16))) >>> 22);
+            ua = unpack_fp16_bf16(eff_act_bytes[(i * 16) +: 16], (prec_q == mlu_pkg::PREC_BF16));
+            ub = unpack_fp16_bf16(wram_wt_i[(i * 16) +: 16],     (prec_q == mlu_pkg::PREC_BF16));
+            mul_a[i]    = $signed({1'b0, ua[7:0]});
+            mul_b[i]    = $signed({1'b0, ub[7:0]});
+            lane_sgn[i] = ua[14] ^ ub[14];
+            lane_ca[i]  = ua[13];
+            lane_cb[i]  = ub[13];
+            lane_sha[i] = ua[12:8];
+            lane_shb[i] = ub[12:8];
+            lane_sh[i]  = {1'b0, ua[12:8]} + {1'b0, ub[12:8]};
           end
         end
+
         default: begin
           mac_ops_beat = 32'd8;
           for (int i = 0; i < 8; i++) begin
-            dot_prod_comb = dot_prod_comb +
-              ((decode_fp16_bf16(eff_act_bytes[(i * 32 + 16) +: 16], 1'b1) *
-                decode_fp16_bf16(wram_wt_i[(i * 32 + 16) +: 16], 1'b1) +
-                $signed({16'd0, eff_act_bytes[(i * 32) +: 16] & wram_wt_i[(i * 32) +: 16]}) * 32'sd0) >>> 22);
+            ua = unpack_fp16_bf16(eff_act_bytes[(i * 32 + 16) +: 16], 1'b1);
+            ub = unpack_fp16_bf16(wram_wt_i[(i * 32 + 16) +: 16],     1'b1);
+            mul_a[i]    = $signed({1'b0, ua[7:0]});
+            mul_b[i]    = $signed({1'b0, ub[7:0]});
+            lane_sgn[i] = ua[14] ^ ub[14];
+            lane_ca[i]  = ua[13];
+            lane_cb[i]  = ub[13];
+            lane_sha[i] = ua[12:8];
+            lane_shb[i] = ub[12:8];
+            lane_sh[i]  = {1'b0, ua[12:8]} + {1'b0, ub[12:8]};
           end
         end
       endcase
     end
   end
 
+  // Single Shared 32-Lane 9b x 9b Signed Fractal Multiplier Array
+  always_comb begin
+    for (int i = 0; i < 32; i++) begin
+      mul_p[i] = mul_a[i] * mul_b[i];
+    end
+  end
+
+  // Exponent Alignment, Sign Application & 16-Pair Pre-Reduction
+  logic signed [31:0] lane_term [0:31];
+  logic signed [31:0] pair_sum  [0:15];
+
+  always_comb begin
+    logic [31:0]        mag32, xa32, xb32;
+    logic signed [31:0] sp32;
+    mag32 = 32'd0; xa32 = 32'd0; xb32 = 32'd0; sp32 = 32'sd0;
+    for (int i = 0; i < 32; i++) begin
+      lane_term[i] = 32'sd0;
+    end
+    for (int k = 0; k < 16; k++) begin
+      pair_sum[k] = 32'sd0;
+    end
+    if (!block_is_zero) begin
+      unique case (prec_q)
+        mlu_pkg::PREC_INT4: begin
+          for (int i = 0; i < 32; i++) begin
+            lane_term[i] = $signed({{24{mul_p[i][7]}}, mul_p[i][7:0]}) +
+                           $signed({{24{int4_odd_p[i][7]}}, int4_odd_p[i]});
+          end
+        end
+
+        mlu_pkg::PREC_INT8: begin
+          for (int i = 0; i < 32; i++) begin
+            lane_term[i] = $signed({{16{mul_p[i][15]}}, mul_p[i][15:0]});
+          end
+        end
+
+        mlu_pkg::PREC_FP8_E4M3: begin
+          for (int i = 0; i < 32; i++) begin
+            mag32        = (lane_sh[i] >= 6'd32) ? 32'd0 : ({24'd0, mul_p[i][7:0]} << lane_sh[i][4:0]);
+            sp32         = lane_sgn[i] ? -$signed(mag32) : $signed(mag32);
+            lane_term[i] = sp32 >>> 12;
+          end
+        end
+
+        mlu_pkg::PREC_FP8_E5M2: begin
+          for (int i = 0; i < 32; i++) begin
+            mag32        = (lane_sh[i] >= 6'd32) ? 32'd0 : ({26'd0, mul_p[i][5:0]} << lane_sh[i][4:0]);
+            sp32         = lane_sgn[i] ? -$signed(mag32) : $signed(mag32);
+            lane_term[i] = sp32 >>> 14;
+          end
+        end
+
+        mlu_pkg::PREC_FP16, mlu_pkg::PREC_BF16: begin
+          for (int i = 0; i < 16; i++) begin
+            xa32 = {24'd0, mul_a[i][7:0]} << lane_sha[i];
+            xb32 = {24'd0, mul_b[i][7:0]} << lane_shb[i];
+            if (lane_ca[i] && lane_cb[i])      mag32 = 32'h8000_0001;
+            else if (lane_ca[i])               mag32 = (xb32 << 30) - xb32;
+            else if (lane_cb[i])               mag32 = (xa32 << 30) - xa32;
+            else if (lane_sh[i] >= 6'd32)      mag32 = 32'd0;
+            else                               mag32 = {16'd0, mul_p[i][15:0]} << lane_sh[i][4:0];
+            sp32         = lane_sgn[i] ? -$signed(mag32) : $signed(mag32);
+            lane_term[i] = sp32 >>> 22;
+          end
+        end
+
+        default: begin
+          for (int i = 0; i < 8; i++) begin
+            xa32 = {24'd0, mul_a[i][7:0]} << lane_sha[i];
+            xb32 = {24'd0, mul_b[i][7:0]} << lane_shb[i];
+            if (lane_ca[i] && lane_cb[i])      mag32 = 32'h8000_0001;
+            else if (lane_ca[i])               mag32 = (xb32 << 30) - xb32;
+            else if (lane_cb[i])               mag32 = (xa32 << 30) - xa32;
+            else if (lane_sh[i] >= 6'd32)      mag32 = 32'd0;
+            else                               mag32 = {16'd0, mul_p[i][15:0]} << lane_sh[i][4:0];
+            sp32         = lane_sgn[i] ? -$signed(mag32) : $signed(mag32);
+            lane_term[i] = sp32 >>> 22;
+          end
+        end
+      endcase
+    end
+
+    for (int k = 0; k < 16; k++) begin
+      pair_sum[k] = lane_term[2 * k] + lane_term[2 * k + 1];
+    end
+  end
+
+  // Balanced 16-to-1 Reduction Adder Tree (feeds Stage-2 FF when PIPELINE_EN=1)
+  logic signed [31:0] tree_in  [0:15];
+  logic signed [31:0] tree_l1  [0:7];
+  logic signed [31:0] tree_l2  [0:3];
+  logic signed [31:0] tree_l3  [0:1];
+  logic signed [31:0] dot_prod_tree;
+
+  always_comb begin
+    for (int k = 0; k < 16; k++) tree_in[k] = PIPELINE_EN ? p1_pair_q[k] : pair_sum[k];
+    for (int k = 0; k < 8;  k++) tree_l1[k] = tree_in[2*k] + tree_in[2*k + 1];
+    for (int k = 0; k < 4;  k++) tree_l2[k] = tree_l1[2*k] + tree_l1[2*k + 1];
+    for (int k = 0; k < 2;  k++) tree_l3[k] = tree_l2[2*k] + tree_l2[2*k + 1];
+    dot_prod_tree = tree_l3[0] + tree_l3[1];
+  end
+
   // ---------------------------------------------------------------------------
-  // 5. Cambricon-Q Statistical Quantizer (Scale Q8.8 + Zero-Point + Saturate)
+  // 4. Cambricon-Q Statistical Quantizer (Scale Q8.8 + Zero-Point + Saturate)
   // ---------------------------------------------------------------------------
   function automatic logic signed [7:0] cambricon_q_quantize(
     input logic signed [31:0] acc_in,
@@ -257,10 +409,6 @@ module mlu_tfu_fractal_mac (
     end
   endfunction
 
-  // Output data formatting:
-  // If OP_BANG_QUANT_MM, lower 64 bits pack 8 quantized INT8 tile results and
-  // upper 192 bits hold raw 32-bit accumulators [5:0]; otherwise all 8 x 32-bit
-  // accumulators are driven on result_data_o[255:0].
   always_comb begin
     if (op_q == mlu_pkg::OP_BANG_QUANT_MM) begin
       for (int c = 0; c < 8; c++) begin
@@ -281,7 +429,7 @@ module mlu_tfu_fractal_mac (
   assign done_tag_o     = tag_q;
 
   // ---------------------------------------------------------------------------
-  // 6. Sequential Execution Pipeline & Telemetry Counters
+  // 5. Sequential Execution Pipeline & Telemetry Counters
   // ---------------------------------------------------------------------------
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
@@ -295,14 +443,36 @@ module mlu_tfu_fractal_mac (
       tile_oc_q       <= 3'd0;
       tile_kb_q       <= 8'd0;
       tile_k_beats_q  <= 8'd1;
-      for (int c = 0; c < 8; c++) begin
-        acc_tile_q[c] <= 32'sd0;
-      end
+      p1_valid_q      <= 1'b0;
+      p1_is_zero_q    <= 1'b0;
+      p1_oc_q         <= 3'd0;
+      p1_beat_idx_q   <= 4'd0;
+      p1_mac_ops_q    <= 32'd0;
+      for (int k = 0; k < 16; k++) p1_pair_q[k] <= 32'sd0;
+      for (int c = 0; c < 8;  c++) acc_tile_q[c] <= 32'sd0;
       zero_skip_cnt_o <= 32'd0;
       total_mac_ops_o <= 32'd0;
     end else begin
+      // Stage-2 Accumulation Commit (when PIPELINE_EN == 1)
+      if (PIPELINE_EN && p1_valid_q) begin
+        if (p1_is_zero_q) begin
+          zero_skip_cnt_o <= zero_skip_cnt_o + 32'd1;
+        end else begin
+          if (op_q == mlu_pkg::OP_BANG_GEMM_TILE) begin
+            acc_tile_q[p1_oc_q] <= acc_tile_q[p1_oc_q] + dot_prod_tree;
+          end else begin
+            acc_tile_q[0] <= acc_tile_q[0] + dot_prod_tree;
+            if (p1_beat_idx_q[2:0] != 3'd0) begin
+              acc_tile_q[p1_beat_idx_q[2:0]] <= acc_tile_q[p1_beat_idx_q[2:0]] + dot_prod_tree;
+            end
+          end
+          total_mac_ops_o <= total_mac_ops_o + p1_mac_ops_q;
+        end
+      end
+
       unique case (state_q)
         TFU_IDLE: begin
+          p1_valid_q <= 1'b0;
           if (cmd_valid_i) begin
             op_q        <= cmd_inst_dec.opcode;
             prec_q      <= cmd_inst_dec.prec;
@@ -320,28 +490,44 @@ module mlu_tfu_fractal_mac (
             end else begin
               tile_k_beats_q <= 8'd1;
               beats_rem_q    <= (cmd_inst_dec.len_or_dims == 16'd0) ? 16'd1 : cmd_inst_dec.len_or_dims;
-              for (int c = 0; c < 8; c++) begin
-                acc_tile_q[c] <= 32'sd0;
-              end
+              for (int c = 0; c < 8; c++) acc_tile_q[c] <= 32'sd0;
             end
-            state_q     <= TFU_STREAM;
+            state_q <= TFU_STREAM;
           end
         end
 
         TFU_STREAM: begin
           if (stream_valid_i) begin
-            if (block_is_zero) begin
-              zero_skip_cnt_o <= zero_skip_cnt_o + 32'd1;
-            end else begin
-              if (op_q == mlu_pkg::OP_BANG_GEMM_TILE) begin
-                acc_tile_q[tile_oc_q] <= acc_tile_q[tile_oc_q] + dot_prod_comb;
+            if (PIPELINE_EN) begin
+              // Single-beat block-4x4 zero-skip fast path: 1-cycle completion
+              if (block_is_zero && (beats_rem_q <= 16'd1) && !p1_valid_q) begin
+                zero_skip_cnt_o <= zero_skip_cnt_o + 32'd1;
+                p1_valid_q      <= 1'b0;
+                state_q         <= TFU_WB;
               end else begin
-                acc_tile_q[0] <= acc_tile_q[0] + dot_prod_comb;
-                if (beat_idx_q[2:0] != 3'd0) begin
-                  acc_tile_q[beat_idx_q[2:0]] <= acc_tile_q[beat_idx_q[2:0]] + dot_prod_comb;
-                end
+                p1_valid_q    <= 1'b1;
+                p1_is_zero_q  <= block_is_zero;
+                p1_oc_q       <= tile_oc_q;
+                p1_beat_idx_q <= beat_idx_q;
+                p1_mac_ops_q  <= mac_ops_beat;
+                for (int k = 0; k < 16; k++) p1_pair_q[k] <= pair_sum[k];
+                if (beats_rem_q <= 16'd1) state_q <= TFU_DRAIN;
               end
-              total_mac_ops_o <= total_mac_ops_o + mac_ops_beat;
+            end else begin
+              if (block_is_zero) begin
+                zero_skip_cnt_o <= zero_skip_cnt_o + 32'd1;
+              end else begin
+                if (op_q == mlu_pkg::OP_BANG_GEMM_TILE) begin
+                  acc_tile_q[tile_oc_q] <= acc_tile_q[tile_oc_q] + dot_prod_tree;
+                end else begin
+                  acc_tile_q[0] <= acc_tile_q[0] + dot_prod_tree;
+                  if (beat_idx_q[2:0] != 3'd0) begin
+                    acc_tile_q[beat_idx_q[2:0]] <= acc_tile_q[beat_idx_q[2:0]] + dot_prod_tree;
+                  end
+                end
+                total_mac_ops_o <= total_mac_ops_o + mac_ops_beat;
+              end
+              if (beats_rem_q <= 16'd1) state_q <= TFU_WB;
             end
 
             if (op_q == mlu_pkg::OP_BANG_GEMM_TILE) begin
@@ -353,16 +539,22 @@ module mlu_tfu_fractal_mac (
               end
             end
             beat_idx_q <= beat_idx_q + 4'd1;
-            if (beats_rem_q <= 16'd1) begin
-              state_q <= TFU_WB;
-            end else begin
+            if (beats_rem_q > 16'd1) begin
               beats_rem_q <= beats_rem_q - 16'd1;
             end
+          end else if (PIPELINE_EN) begin
+            p1_valid_q <= 1'b0;
           end
         end
 
+        TFU_DRAIN: begin
+          p1_valid_q <= 1'b0;
+          state_q    <= TFU_WB;
+        end
+
         TFU_WB: begin
-          state_q <= TFU_IDLE;
+          p1_valid_q <= 1'b0;
+          state_q    <= TFU_IDLE;
         end
 
         default: state_q <= TFU_IDLE;
@@ -370,9 +562,18 @@ module mlu_tfu_fractal_mac (
     end
   end
 
-  wire _unused_ok = &{1'b0, cmd_inst_dec.engine, cmd_inst_dec.src_space,
+  logic _unused_mul_hi;
+  always_comb begin
+    _unused_mul_hi = 1'b0;
+    for (int i = 0; i < 32; i++) begin
+      _unused_mul_hi = _unused_mul_hi ^ (^mul_p[i][17:16]);
+    end
+  end
+
+  wire _unused_ok = &{1'b0, _unused_mul_hi, cmd_inst_dec.engine, cmd_inst_dec.src_space,
                       cmd_inst_dec.dst_space, cmd_inst_dec.dep_mask,
                       cmd_inst_dec.dst_addr, cmd_inst_dec.src0_addr,
-                      cmd_inst_dec.src1_or_strd};
+                      cmd_inst_dec.src1_or_strd,
+                      p1_valid_q, p1_is_zero_q, p1_oc_q, p1_beat_idx_q, p1_mac_ops_q};
 
 endmodule : mlu_tfu_fractal_mac

@@ -3,7 +3,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 
-TC="${VERILATOR_ROOT:-/nfs/share/home/chenpei/verisegue_agent_v0/agent_v26/runs/uvm_gate0_20261104_221700/toolchain/verilator-5.054}"
+TC="${VERILATOR_ROOT:-/usr/local}"
 if [ -d "$TC/bin" ]; then
   export VERILATOR_ROOT="$TC"
   VERILATOR="$TC/bin/verilator"

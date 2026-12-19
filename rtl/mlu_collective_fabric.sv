@@ -14,6 +14,7 @@
 //                6: Barrier       (2-phase gather/release async hardware barrier)
 // =============================================================================
 
+/* verilator lint_off DECLFILENAME */
 module mlu_coll_rank #(
   parameter int unsigned R           = 0,
   parameter int unsigned NUM_RANKS   = 4,
@@ -109,6 +110,9 @@ module mlu_coll_rank #(
   logic [2:0]  tx_elem_idx, rx_elem_idx;
 
   always_comb begin
+    logic [RANK_W-1:0] tc, rc;
+    tc            = '0;
+    rc            = '0;
     tx_en_c       = 1'b0;
     rx_en_c       = 1'b0;
     tx_payload_c  = 34'd0;
@@ -152,7 +156,6 @@ module mlu_coll_rank #(
         end
 
         COLL_REDUCE_SCATTER, COLL_ALLGATHER, COLL_ALLREDUCE: begin
-          logic [RANK_W-1:0] tc, rc;
           tc = is_rs_phase ? rs_tx_chunk : ag_tx_chunk;
           rc = is_rs_phase ? rs_rx_chunk : ag_rx_chunk;
           tx_en_c       = (tx_launched_q < 4'(CHUNK_ELEMS));
@@ -396,7 +399,9 @@ module mlu_coll_rank #(
       end
     end
   end
+  wire _unused_rank_ok = &{1'b0, in_i[116:96], in_i[63:56], ag_step_5b[4:RANK_W]};
 endmodule : mlu_coll_rank
+/* verilator lint_on DECLFILENAME */
 
 module mlu_collective_fabric #(
   parameter int unsigned NUM_RANKS      = 4,
@@ -496,6 +501,8 @@ module mlu_collective_fabric #(
     );
 
     wire [1:0] link_issued, link_acked, link_rx;
+    wire [3:0] link_used_unused;
+    wire       link_stale_unused;
     assign issued[r] = link_issued[0];
     assign acked[r]  = link_acked[0];
     assign rx_o[r]   = link_rx[0];
@@ -519,14 +526,17 @@ module mlu_collective_fabric #(
       .acked_o      (link_acked),
       .received_o   (link_rx),
       .delivered_o  (delivered[r]),
-      .used_o       (),
+      .used_o       (link_used_unused),
       .wire_o       (tx_o[r]),
       .retry_o      (retry_o[r]),
       .dup_o        (dup_o[r]),
-      .stale_o      (),
+      .stale_o      (link_stale_unused),
       .crc_o        (crc_o[r]),
       .pcs_reset_o  (pcs_reset_o[r]),
       .fault_o      (link_fault[r])
     );
+
+    wire _unused_link_r = &{1'b0, link_issued[1], link_acked[1], link_rx[1],
+                            link_used_unused, link_stale_unused};
   end
 endmodule : mlu_collective_fabric

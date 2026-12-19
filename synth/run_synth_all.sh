@@ -2,9 +2,9 @@
 set -euo pipefail
 cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-YOSYS=/usr/local/bin/yosys
-LIB_ASAP7=/nfs/share/home/chenpei/hyr/latentcore_mla_dsa_20261103/synth/asap7_rvt_ff.lib
-LIB_SKY130=/nfs/share/home/chenpei/hyr/dac2027_llm_dsa_marathon/synth/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+YOSYS="${YOSYS:-yosys}"
+LIB_ASAP7="${ASAP7_LIB:?Set ASAP7_LIB=/path/to/asap7_rvt_ff.lib}"
+LIB_SKY130="${SKY130_LIB:?Set SKY130_LIB=/path/to/sky130_fd_sc_hd__tt_025C_1v80.lib}"
 
 synth_asap7() {
     local mod=$1

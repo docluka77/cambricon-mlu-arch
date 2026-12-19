@@ -1,9 +1,21 @@
 #!/usr/bin/env bash
-# Extract real RCX SPEF via IHP_rcx_patterns.rules and run 3-corner (SS/TT/FF)
-# OpenSTA signoff timing & power on all completed OpenROAD SG13G2 PnR modules!
+# =============================================================================
+# File: scripts/run_openroad_3corner_rcx.sh
+# Description: Extract OpenRCX SPEF via IHP_rcx_patterns.rules and run 3-corner
+#              (SS/TT/FF) OpenSTA signoff timing & power on all completed
+#              OpenROAD SG13G2 PnR modules.
+# =============================================================================
 set -euo pipefail
-source /home/heyiran/docluka77-chip-verification/runs/cambricon_v2/env.sh
-OR_DIR="${1:?Usage: run_openroad_3corner_rcx.sh <stage9_openroad_sg13_dir>}"
+
+if [ -n "${CAM_ENV_SH:-}" ] && [ -f "$CAM_ENV_SH" ]; then
+  # shellcheck disable=SC1090
+  source "$CAM_ENV_SH"
+fi
+
+PD_ROOT="${PD_ROOT:-/opt/openroad-pd}"
+SG13_VIEWS="${SG13_VIEWS:?Set SG13_VIEWS to IHP SG13G2 views directory}"
+SG13_CORNERS="${SG13_CORNERS:?Set SG13_CORNERS to IHP SG13G2 corners directory}"
+OR_DIR="${1:?Usage: run_openroad_3corner_rcx.sh <openroad_sg13_dir>}"
 
 for mdir in "$OR_DIR"/*/; do
   [ -d "$mdir" ] || continue
@@ -38,10 +50,10 @@ exit
 EOF
 
   docker run --rm \
-    -v /home/heyiran/docluka77-chip-verification/runs/scale64/pd:/pd:ro \
+    -v "$PD_ROOT":/pd:ro \
     -v "$SG13_VIEWS":/views:ro \
     -v "$mdir":/work \
-    ubuntu:22.04 bash -c "source /pd/env.sh && export LD_LIBRARY_PATH=/pd/compat:\$LD_LIBRARY_PATH && openroad -exit /work/rcx_and_3corner.tcl" > "$mdir/rcx.log" 2>&1
+    ubuntu:22.04 bash -c "source /pd/env.sh && export LD_LIBRARY_PATH=/pd/compat:\$LD_LIBRARY_PATH && timeout -k 10 180 openroad -exit /work/rcx_and_3corner.tcl" > "$mdir/rcx.log" 2>&1
 
   cat > "$mdir/sta_3corner_rcx.tcl" <<EOF
 foreach corner {SS TT FF} {
@@ -78,11 +90,11 @@ exit
 EOF
 
   docker run --rm \
-    -v /home/heyiran/docluka77-chip-verification/runs/scale64/pd:/pd:ro \
+    -v "$PD_ROOT":/pd:ro \
     -v "$SG13_VIEWS":/views:ro \
     -v "$SG13_CORNERS":/corners:ro \
     -v "$mdir":/work \
-    ubuntu:22.04 bash -c "source /pd/env.sh && export LD_LIBRARY_PATH=/pd/compat:\$LD_LIBRARY_PATH && sta -exit /work/sta_3corner_rcx.tcl" > "$mdir/sta_3corner_rcx.log" 2>&1
+    ubuntu:22.04 bash -c "source /pd/env.sh && export LD_LIBRARY_PATH=/pd/compat:\$LD_LIBRARY_PATH && timeout -k 10 180 sta -exit /work/sta_3corner_rcx.tcl" > "$mdir/sta_3corner_rcx.log" 2>&1
 
   echo "=== RCX 3-CORNER SUMMARY: $name ($top) ==="
   grep -E "CORNER_RCX_STA|worst slack|tns|Total " "$mdir/sta_3corner_rcx.log" || true

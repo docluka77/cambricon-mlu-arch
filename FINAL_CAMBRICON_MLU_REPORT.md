@@ -1,7 +1,10 @@
 # Cambricon Siyuan 590 / 690 (`MLUarch05` / `MLUarch06` & `Cambricon-LLM/Q/S`) End-to-End Architecture, Industrial RTL, Accellera UVM, Formal Verification & Literature/Patent Parity Report
 
+> [!NOTE]
+> **Historical Phase-0 Baseline Archive (18 Core RTL Modules)**: This report archives the initial 24-stage Verilator + Accellera UVM + Yosys ASAP7/Sky130 baseline bring-up (note that ASAP7 7nm $F_{\max}$ values in Section 2 were analytical pre-PnR estimates prior to commercial STA). For the **current 35-module Commercial RTL**, **Synopsys VCS UVM 1.2**, **Bitwuzla Formal**, **end-to-end PyTorch bit-exact AI models**, **Synopsys DC + Formality 100% EC**, and **real IHP SG13G2 hard-SRAM-macro OpenROAD PnR + OpenRCX 3-corner OpenSTA**, see [README.md](README.md) and [docs/CAMBRICON_FULLSTACK_PPA_VERIFICATION_REPORT.md](docs/CAMBRICON_FULLSTACK_PPA_VERIFICATION_REPORT.md).
+
 > [!IMPORTANT]
-> **100% Quantitative Audit & Regression Closure on `ict-eda-9` & GitHub (`https://github.com/docluka77/cambricon-mlu-arch`)**: All **24 / 24 Engineering Stages** and the **Literature / Patent / Commercial Spec & Workload Benchmark Cross-Audit** pass with **`0` cross-document discrepancies** (`results/master_audit_summary.json`, `results/benchmark_simulation_parity.json`, `results/gls_asap7_verification_summary.json`, & `results/literature_patent_parity_audit.json`):
+> **Phase-0 Quantitative Audit Snapshot on GitHub (`https://github.com/docluka77/cambricon-mlu-arch`)**: All **24 / 24 Engineering Stages** and the **Literature / Patent / Commercial Spec & Workload Benchmark Cross-Audit** pass with **`0` cross-document discrepancies** (`results/master_audit_summary.json`, `results/benchmark_simulation_parity.json`, `results/gls_asap7_verification_summary.json`, & `results/literature_patent_parity_audit.json`):
 > - **18 / 18 SystemVerilog RTL Modules + 1 Shared Package**: `0` warnings / `0` errors under Verilator 5.054 `--lint-only -Wall`, with `mlu_cambricon_llm_flash_kv` fully instantiated inside every `mlu_ipu_core` (`4x` per `mlu_mtp_cluster`).
 > - **36 / 36 Dual-Foundry Synthesized Gate-Level Netlists**: All **18 ASAP7 7nm (`*_asap7_netlist.v`)** and **18 SkyWater 130nm (`*_sky130_netlist.v`)** netlists freshly synthesized from the latest bug-fixed RTL (`synth/PPA_SUMMARY.md`).
 > - **10 / 10 Accellera IEEE 1800.2-2020 UVM Verification Suites**: `UVM_ERROR : 0`, `UVM_FATAL : 0`, `100.00%` (`150/150` bins) functional coverage, and **98.51% (`463/470` lines, 12/18 modules at `100.0%`)** unique synthesizable RTL source line coverage (`results/COVERAGE_CLOSURE_REPORT.md`).
@@ -80,7 +83,7 @@ All **18 SystemVerilog RTL modules** pass Verilator 5.054 `--lint-only -Wall` wi
 
 ## 3. Accellera IEEE 1800.2-2020 UVM Verification & Code Coverage Closure (`Stages 11–13, 18, 19`)
 
-All **10 UVM Suites** were compiled and executed on `ict-eda-9` using **Verilator 5.054** + **Accellera UVM 2020.3.1** paired with C++17 DPI-C Golden Reference Models, and merged via `verilator_coverage` into `results/merged_uvm_coverage.dat` (`60.09 MB`) and `results/COVERAGE_CLOSURE_REPORT.md`:
+All **10 UVM Suites** were compiled and executed using **Verilator 5.054** + **Accellera UVM 2020.3.1** paired with C++17 DPI-C Golden Reference Models, and merged via `verilator_coverage` into `results/merged_uvm_coverage.dat` (`60.09 MB`) and `results/COVERAGE_CLOSURE_REPORT.md`:
 
 | Suite | UVM Environment Directory | Target DUT(s) | Verified Architectural Scenarios | `UVM_ERROR` / `UVM_FATAL` | Functional Coverage | Coverage DB (`coverage.dat`) |
 |:-:|---|---|---|:---:|:---:|---:|

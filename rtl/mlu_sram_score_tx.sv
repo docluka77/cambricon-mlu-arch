@@ -41,4 +41,5 @@ module mlu_sram_score_tx #(parameter logic [3:0] SOURCE=4'd0) (
             end
         end
     end
+    wire _unused_ok = &{1'b0, rdata_i[63:32]};
 endmodule

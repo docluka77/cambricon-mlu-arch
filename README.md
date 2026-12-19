@@ -1,311 +1,420 @@
-# Cambricon Siyuan 590 / 690 (`MLUarch05` / `MLUarch06` & `Cambricon-LLM/Q/S`)
-### Full-Stack AI Chip Architecture, Synthesizable SystemVerilog RTL, Accellera UVM 2020.3.1, Yosys Formal Verification & 7nm/130nm ASIC PPA
-### 寒武纪思元 590 / 690（`MLUarch05` / `MLUarch06` 及 `Cambricon-LLM/Q/S`）全栈架构、可综合 RTL、UVM 验证、形式化等价性证明与 7nm/130nm 物理综合开源复现
+# Cambricon Siyuan MLU590 / MLU690 (`MLUarch05` / `MLUarch06`)
+### Commercial-Grade Open-Source Programmable AI Accelerator RTL, Compiler, Fault-Tolerant CNCL Fabric, Multi-Tool Signoff & Real Hard-SRAM Physical Implementation
+### 寒武纪思元 590 / 690（`MLUarch05` / `MLUarch06`）商用级开源可编程 AI 加速器全栈硬件复现（RTL · 编译器 · 真实模型 · 多芯片容错通信 · 形式化验证 · 硬 SRAM 物理实现）
 
-[![Verilator Lint](https://img.shields.io/badge/Verilator_5.054_Lint-0_Warnings_(18%2F18_Modules)-brightgreen?style=for-the-badge&logo=gnu-bash)](rtl/)
-[![Accellera UVM](https://img.shields.io/badge/Accellera_UVM_2020.3.1-10%2F10_PASS_(100%25_Func_%7C_98.51%25_Line)-success?style=for-the-badge)](uvm_tb/)
-[![Formal & Gate-Equiv](https://img.shields.io/badge/Yosys_0.60_Formal_%26_Gate_Equiv-22%2F22_Q.E.D._(568K_Cells)-blue?style=for-the-badge)](formal/)
-[![ASAP7 7nm GLS](https://img.shields.io/badge/ASAP7_7nm_Gate_Sim-39%2C695_Checks_PASS_(0_Errors)-brightgreen?style=for-the-badge)](docs/GLS_ASAP7_NETLIST_VERIFICATION.md)
-[![AI Workload Benchmarks](https://img.shields.io/badge/RTL_Workload_Benchmarks-4%2F4_Kernels_(%3C1.7%25_Energy_Err)-blueviolet?style=for-the-badge)](docs/BENCHMARK_SIMULATION_PARITY_REPORT.md)
-[![Mutation Score](https://img.shields.io/badge/Mutation_Testing-20%2F20_Killed_(100%25)-orange?style=for-the-badge)](formal/mutation_testing/MUTATION_REPORT.md)
-[![500k Soak Test](https://img.shields.io/badge/500k--Cycle_Soak_Test-PASS_(0_Errors)-teal?style=for-the-badge)](uvm_tb/uvm_soak_500k/)
-[![ASIC PDK](https://img.shields.io/badge/ASIC_PDK-ASAP7_7nm_%26_SkyWater_130nm_(36_Netlists)-purple?style=for-the-badge)](synth/PPA_SUMMARY.md)
-[![Literature Parity](https://img.shields.io/badge/ICT--CAS_Papers_%26_Patents-10_Papers_%7C_6_Patents_%7C_5_MLUs-informational?style=for-the-badge)](docs/LITERATURE_PATENT_BENCHMARK_AUDIT.md)
+[![Verilator Lint](https://img.shields.io/badge/Verilator_Lint-35%2F35_Modules_0_Warnings-brightgreen?style=for-the-badge)](rtl/)
+[![Synopsys VCS UVM 1.2](https://img.shields.io/badge/Synopsys_VCS_%2B_UVM_1.2-15_Suites_%7C_61%2F61_PASS-success?style=for-the-badge)](uvm_tb/vcs/README.md)
+[![Real AI Models](https://img.shields.io/badge/Real_AI_Models_vs_PyTorch-5%2F5_Bit--Exact_(6%2C592_Lanes)-blueviolet?style=for-the-badge)](models/build_and_verify_models.py)
+[![Bitwuzla Formal](https://img.shields.io/badge/SymbiYosys_%2B_Bitwuzla-17%2F17_Proofs_PASS-blue?style=for-the-badge)](formal/)
+[![Synopsys DC & Formality](https://img.shields.io/badge/Synopsys_DC_%2B_Formality-7%2F7_EC_(6%2C244_Pts)-orange?style=for-the-badge)](docs/CAMBRICON_FULLSTACK_PPA_VERIFICATION_REPORT.md)
+[![IHP SG13G2 Hard SRAM](https://img.shields.io/badge/IHP_SG13G2_Hard_SRAM-216_Macros_%7C_0_Blackboxes_%7C_0_DRC-purple?style=for-the-badge)](sram_ip/mlu_sram_sp_macro.sv)
 [![License](https://img.shields.io/badge/License-Apache_2.0-yellow?style=for-the-badge)](LICENSE)
+
+> **Quick Navigation**:
+> [1. Overview](#1-overview--项目概述) ·
+> [2. Architecture](#2-system--microarchitecture--系统与微架构设计) ·
+> [3. BANG ISA & Real AI Models](#3-128-bit-bang-isa-compiler--end-to-end-real-ai-models--指令集编译器与真实模型闭环) ·
+> [4. Multi-Chip CNCL Fabric](#4-multi-chip-mlu-link-fabric--fault-tolerant-7-op-cncl-collectives--多芯片容错通信) ·
+> [5. Verification & Formal](#5-multi-tool-verification--formal-signoff--多工具验证与形式化签核) ·
+> [6. Physical PPA](#6-physical-implementation--measured-before-vs-after-ppa--物理实现与前后实测-ppa) ·
+> [7. Quick Start & Roadmap](#7-repository-layout-quick-start-roadmap--license--目录结构复现与路线图)
 
 ---
 
 ## 1. Overview | 项目概述
 
-**English**: This repository provides a clean, industrial-grade, bit-exact and cycle-accurate open-source hardware implementation of the **Cambricon Siyuan 590 (`MLU590` / `MLUarch05`)** and **Siyuan 690 (`MLU690` / `MLUarch06`)** cloud AI training/inference processor architectures, faithfully synthesizing a decade of architectural innovations from the **Institute of Computing Technology, Chinese Academy of Sciences (ICT-CAS)** and **Cambricon Technologies** (*DianNao* ASPLOS'14, *DaDianNao* MICRO'14, *Cambricon ISA* ISCA'16, *Cambricon-X* MICRO'16, *Cambricon-S* MICRO'18, *Cambricon-F* ISCA'19, *Cambricon-Q* ISCA'21, *Cambricon-P* MICRO'22, *Cambricon-M* ISCA'23, and *Cambricon-LLM* MICRO'24) along with **6 core Cambricon CN patents**.
+**English**: This repository delivers an end-to-end, tape-out-oriented open-source SystemVerilog reproduction of the **Cambricon Siyuan MLU590 (`MLUarch05`) / MLU690 (`MLUarch06`)** programmable AI accelerator ecosystem. Moving far beyond behavioral models or standalone MAC demos, the project spans:
+- **35 zero-warning synthesizable SystemVerilog RTL & SRAM IP modules** (+ 1 shared package `mlu_pkg.sv`) with DFT reset synchronizers (`mlu_reset_sync`), glitch-free clock gating (`mlu_icg_cell`), and an ARM IHI 0022E-compliant **AXI4-Lite CSR/IMEM + AXI4 Master HBM SoC bridge** (`mlu_axi4_soc_bridge`).
+- **Tape-out-refactored compute & memory datapaths**: shared `32×(9b×9b)` 2-stage pipelined fractal TFU (`-71.7%` DC area, `+54.9%` Fmax), zero-divider shared-16-multiplier VFU/SFU (`-59.4%` SG13G2 area), concurrent Dual-Pipe `IO-DMA` + `Move-DMA`, 64B cacheline hazard ICU, multiplier-free 2D stride DMA (`+41.7%` Fmax), grant-first NoC (`-24.6%` area), and `FULL_WORD_WRITE_ONLY=1` hard-SRAM ECC loop break (`+95%` Fmax, `-49.5%` power).
+- **Real software-to-silicon execution**: a Python BANG ISA compiler (`compiler/`) compiling PyTorch-trained **MLP-3L**, **2D-CNN**, **INT4-Quant**, and **4-Chip Megatron Tensor-Parallel Transformer** (both clean and under **665 live PCS hard resets**) into 128-bit binaries executed cycle-accurately on Synopsys VCS RTL with **6,592 / 6,592 lanes bit-exact** against independent PyTorch/NumPy oracles.
+- **Fault-tolerant multi-chip CNCL collectives**: scalable 4/8/16-stream shared-PCS DMA + 4-node & 8-node **7-op CNCL fabric** (`Broadcast`, `Reduce`, `ReduceScatter`, `AllGather`, `AllReduce`, `AllToAll`, `Barrier`) with reset-immune logical `dseq`, 8-state epoch exactly-once commit tracking, and zero silent corruptions under live CRC/ACK-drop/link-cut storms.
+- **Commercial EDA & real foundry hard-macro signoff**: **Synopsys VCS + UVM 1.2** (`15` suites / `61/61`), **SymbiYosys + Bitwuzla** (`17/17` formal proofs), **Synopsys Design Compiler + Formality** (`7/7` verified blocks, `6,244/6,244` compare points), and **real IHP SG13G2 130nm hard SRAM macros** (`24/48/216` macros, **0 `$_ALDFF_PN_` blackboxes**) through **OpenROAD 0-DRC PnR + OpenRCX SPEF + 3-corner OpenSTA**.
 
-**中文简介**：本仓库构建了**寒武纪思元 590（`MLU590` / `MLUarch05`）**与**思元 690（`MLU690` / `MLUarch06`）**云端训推一体智能芯片的工业级全栈开源硬件复现。项目完整贯通了中科院计算所与寒武纪十年学术演进脉络（从 *DianNao*、*DaDianNao*、*Cambricon ISA*、*Cambricon-X/S/F/Q/P/M* 到最新 *Cambricon-LLM* MICRO'24）及 **6 项寒武纪核心中国发明专利**，包含 **Python 位精确黄金模型**、**18 个零告警可综合 SystemVerilog RTL 模块**、**10 套 Accellera IEEE 1800.2-2020 UVM 验证平台 + 50 万周期全芯片随机压力浸泡测试**、**10 套 RTL 形式化验证 + 12 模块 7nm 门级网表形式化等价性证明（Miter SAT）+ 20 变异体对抗测试**，以及 **ASAP7 7nm 与 SkyWater 130nm 双工艺库 36 个门级网表综合与能效对标体系**。
+**中文简介**：本项目是对**寒武纪思元 MLU590（`MLUarch05`）/ MLU690（`MLUarch06`）**可编程 AI 加速器的商用级全栈开源硬件复现。仓库不仅完整保留了中科院计算所与寒武纪十年论文/专利脉络，更完成了面向真实流片的商用 RTL 架构重构、128-bit BANG ISA 编译器与真实模型执行闭环（含 4 芯片张量并行 Transformer 实时故障风暴下 100% 逐 bit 精确执行）、4/8 节点 7 算子 CNCL 容错集合通信、Synopsys VCS/UVM/DC/Formality 商用工具链签核，以及基于真实 IHP SG13G2 硬 SRAM 宏的 0-Blackbox 综合与 OpenROAD 0-DRC 物理实现。
 
-### Key Engineering Milestones | 核心工程指标
-- **18 / 18 Synthesizable SystemVerilog RTL Modules + 1 Shared Package**: `0` warnings / `0` errors under **Verilator 5.054 `--lint-only -Wall`**, zero `TODO`/`FIXME`/dummy logic.
-- **36 / 36 Dual-Foundry Gate-Level Netlists**: Synthesized via **Yosys 0.60** to **ASAP7 7nm RVt FF** (`4,276,945` cells / $396,288.31\,\mu\text{m}^2$ for `mlu_chip_top`) and **SkyWater 130nm HD TT** (`4,328,490` cells).
-- **10 / 10 Accellera UVM 2020.3.1 Verification Suites + C++17 DPI-C Co-Simulation**: `UVM_ERROR : 0`, `UVM_FATAL : 0`, **`100.00%` (`150/150` bins)** functional coverage, and **`98.51%` (`463/470` lines, 12/18 modules at `100.0%`)** unique synthesizable RTL source line coverage ([`COVERAGE_CLOSURE_REPORT.md`](results/COVERAGE_CLOSURE_REPORT.md)).
-- **22 / 22 Formal Proofs (`10` RTL Suites + `12` ASAP7 7nm Gate-Level Netlist Equivalence Miters) + 5,000-Cycle ASAP7 7nm Gate-Level Simulation (`GLS`)**: `SAT proof finished - no model found: SUCCESS! Q.E.D.` across **`568,014` synthesized ASAP7 standard cells**, plus **`39,695` cycle-accurate gate-level vs. RTL lockstep checks (`0` errors, $\alpha_{\text{eff}} = 0.1744$)** ([`STAGE15_GATE_EQUIV_SUMMARY.md`](formal/STAGE15_GATE_EQUIV_SUMMARY.md), [`GLS_ASAP7_NETLIST_VERIFICATION.md`](docs/GLS_ASAP7_NETLIST_VERIFICATION.md)).
-- **Cycle-Accurate RTL AI Workload Benchmarks (`4 / 4 Kernels PASS`, `< 1.7%` Performance/Energy Error)**: Verilator RTL + full-chip cycle-accurate execution of **ResNet-50 Conv/GEMM (`94.2%` MAC util, `1.455 TOPS/W` sustained vs. `1.463 TOPS/W` spec)**, **Cambricon-Q LLaMA-2-7B Attention (`4.20x` RTL speedup, `6.32x` vs. `6.41x` ISCA'21 energy efficiency)**, **Cambricon-LLM LLaMA-2-70B Decode (`2.84x` vs. `2.88x` MICRO'24 speedup, `3.48x` vs. `3.54x` `tokens/J`)**, and **Cambricon-M 4-Chip OAM AllReduce (`1.90x` vs. `1.92x` ISCA'23 speedup)** ([`BENCHMARK_SIMULATION_PARITY_REPORT.md`](docs/BENCHMARK_SIMULATION_PARITY_REPORT.md)).
-- **20 / 20 Adversarial Mutants (`100.0% Killed`) & 500,000-Cycle Full-Chip Soak Stress Test**: `99,960` retired 128-bit BANG ISA instructions, `559,280` MAC operations, `4,998` Union-Task cluster barriers, `479,887` MLU-Link flits, `16,025` injected CRC-16-CCITT link faults & Go-Back-N replays with **`0` architectural mismatches**.
-- **Literature, Patent & Commercial Silicon Parity**:
-  - **ISCA'16 *Cambricon ISA* Control Overhead (`< 1.12%` claim)**: Synthesized `mlu_bang_icu` = **$745.84\,\mu\text{m}^2$ (`0.797%` of `mlu_ipu_core`)**, `ICU + PMU` = **`0.987% < 1.12%`**.
-  - **Siyuan 590 (`MLU590` / `MLUarch05`)**: **512.0 TOPS INT8 Dense** (`1,024.0 TOPS` 2:4 Sparse), **256.0 TFLOPS BF16/FP16**, **342.0 W TDP** vs. 350.0 W spec (**`2.29%` error**, **`1.497 TOPS/W`**).
-  - **Siyuan 690 (`MLU690` / `MLUarch06`)**: **688.1 TFLOPS FP8 Dense** (`1,376.3 TFLOPS` Sparse vs. 688 TFLOPS spec, **`0.02%` error**), **344.1 TFLOPS BF16/FP16** (vs. 345 TFLOPS spec, **`0.26%` error**), **394.5 W TDP** vs. 400.0 W spec (**`1.38%` error**, **`1.744 TFLOPS/W FP8`**).
+### Headline Engineering Scoreboard | 核心实测指标总览
+
+| Engineering Pillar | Measured Signoff Result | Evidence & Reproducer |
+| :--- | :--- | :--- |
+| **RTL Lint & DFT Hygiene** | **35 / 35** RTL/SRAM modules `0` warnings (`Verilator -Wall`); **`0`** `$_ALDFF_PN_` blackboxes | [`Makefile`](Makefile) (`make lint`), [`run_master_audit.py`](run_master_audit.py) |
+| **Commercial Compute Refactor** | `mlu_ipu_core` SG13G2 logic **`-52.8%`** (`-56.7%` stdcells); TFU DC area **`-71.7%`**, Fmax **`+54.9%`**; VFU SG13G2 **`-59.4%`** | [`CAMBRICON_FULLSTACK_PPA_VERIFICATION_REPORT.md`](docs/CAMBRICON_FULLSTACK_PPA_VERIFICATION_REPORT.md) |
+| **Hard-SRAM Macro Breakthrough** | `FULL_WORD_WRITE_ONLY=1` (`3` real SG13G2 macros): TT **`30.2 → 58.9 MHz (+95%)`**, power **`-49.5%`** | [`sram_ip/mlu_sram_sp_macro.sv`](sram_ip/mlu_sram_sp_macro.sv) |
+| **Synopsys VCS + UVM 1.2** | **15 / 15 suites (`61 / 61` tests)** PASS / EXPECTED_FAIL + Real SG13G2 Hard SRAM VCS **PASS** | [`uvm_tb/vcs/README.md`](uvm_tb/vcs/README.md) (`make vcs`) |
+| **Real AI Models vs. PyTorch** | **5 / 5 end-to-end workloads** (`MLP`, `CNN`, `INT4`, `4-Chip Transformer` clean & fault-storm): **6,592 / 6,592 lanes bit-exact**, **`2.3%–3.9%` faster** than Phase 1 | [`compiler/`](compiler/), [`models/build_and_verify_models.py`](models/build_and_verify_models.py) |
+| **Multi-Chip CNCL Collectives** | 4/8/16 concurrent streams (`6,144` flits, `192` seq wraps) + 4/8-node 7-op CNCL: **7,680 / 7,680** PyTorch lanes bit-exact | [`rtl/mlu_collective_fabric.sv`](rtl/mlu_collective_fabric.sv), [`scripts/verify_collectives_golden.py`](scripts/verify_collectives_golden.py) |
+| **Formal & Gate Equivalence** | **17 / 17** SymbiYosys + Bitwuzla proofs **PASS**; **7 / 7** Synopsys Formality blocks (**`6,244 / 6,244` compare points, 0 fail**) **SUCCEEDED** | [`formal/`](formal/), [`scripts/run_fm_signoff.sh`](scripts/run_fm_signoff.sh) |
+| **Physical PnR & 3-Corner STA** | **4 blocks closed at 0-DRC** OpenROAD + OpenRCX SPEF + 3-corner OpenSTA (incl. 0-blackbox `pmu_clock_gate` at **`210.5 MHz` TT / `274.7 MHz` FF**) | [`scripts/run_openroad_sg13_cambricon.sh`](scripts/run_openroad_sg13_cambricon.sh) |
+
+> **Measurement Discipline**: All Synopsys DC, Formality, VCS, Bitwuzla, and IHP SG13G2 130nm numbers in Sections 1–6.3 are directly harvested from tool signoff logs. Analytical scaling to 7nm/5nm commercial dies and legacy Phase-0 Verilator/Yosys results are explicitly separated in Sections 5.4 and 6.4.
 
 ---
 
-## 2. Five-Level Fractal Architecture Hierarchy | 五级分形微架构拓扑 (`Cambricon-F`)
+## 2. System & Microarchitecture | 系统与微架构设计
+
+### 2.1 Full SoC & 4/8-Chip OAM Distributed Architecture
+
+The top-level system exposes an industry-standard **AXI4-Lite Slave** (host CSR/IMEM/CmdQ programming) and a RAW-ordered **64-bit AXI4 Master** (off-chip HBM2e/HBM3e GDRAM) behind DFT-aware reset synchronization and glitch-free clock gating. Internally, a hardware command processor (`mlu_cmd_processor`) dispatches 128-bit BANG ISA programs into a Cambricon **MTP Cluster (`4× IPU + 1× MPU`)**, which attaches to a multi-chip **MLU-Link** ring/butterfly fabric supporting 4/8/16 concurrent streams and 7 hardware CNCL collective primitives with exactly-once fault recovery.
 
 ```mermaid
 flowchart TB
-  subgraph OAM["Level 5: mlu_4chip_oam_node (4-Chip OAM Server Node w/ Ring + Diagonal Butterfly MLU-Link, 401,355 ASAP7 Cells)"]
-    subgraph CHIP["Level 4: mlu_chip_top (Siyuan 590 / 690 Single Die: 4,276,945 ASAP7 7nm Cells / 4,328,490 Sky130 Cells)"]
-      subgraph MTP["Level 3: mlu_mtp_cluster (MLU-Link TP Cluster: 4x IPU + 1x MPU, 4,180,209 ASAP7 Cells)"]
-        subgraph IPU["Level 2A: 4x mlu_ipu_core (Intelligent Processing Unit, 1,009,212 ASAP7 Cells/Core)"]
-          ICU["mlu_bang_icu (128b BANG ISA 6-Queue Scoreboard & Barrier, 7,742 Cells / 0.797% Core Area)"]
-          PMU["mlu_pmu_clock_gate (0-Cycle Wakeup Dynamic Clock/Power Gate, 1,642 Cells)"]
-          NRAM["mlu_nram_banked_scratchpad (8-Bank XOR Swizzled + 8x8 2D Transpose + SECDED, 91,260 Cells)"]
-          WRAM["mlu_wram_weight_buffer (Ping-Pong 4-Bank + Cambricon-S 2:4/4x4 Sparse Meta, 65,214 Cells)"]
-          TFU["mlu_tfu_fractal_mac (INT4/INT8/FP8/FP16/BF16/TF32/FP32 + Cambricon-Q/S, 707,613 Cells)"]
-          VFU["mlu_vfu_sfu_pipe (Online Softmax, RoPE, RMSNorm, SwiGLU, QuantStat, 350,768 Cells)"]
-          MFU["mlu_mfu_dma_engine (1D/2D Strided, Gather/Scatter, Zero-Bitmap Decomp, 5,635 Cells)"]
-          LLMKV["mlu_cambricon_llm_flash_kv (Cambricon-LLM MICRO'24 INT4/FP8 KV Pack & SpecDecode, 12,754 Cells)"]
-        end
-        subgraph MPU["Level 2B: 1x mlu_mpu_core (Memory Processing Unit, 138,847 ASAP7 Cells)"]
-          SSRAM["mlu_mpu_shared_sram (8-Bank Cluster SRAM: 1-to-4 Broadcast & In-SRAM Atomic Add, 137,601 Cells)"]
-        end
+  subgraph HOST["Host SoC / PCIe-DMA & External HBM2e/HBM3e"]
+    AXIL["AXI4-Lite Master - Host CSR / IMEM / Ring CmdQ"]
+    HBM["AXI4 Slave - External 64b HBM2e/HBM3e GDRAM"]
+  end
+
+  subgraph SOC["Commercial SoC Top: mlu_axi4_soc_bridge"]
+    DFT["DFT Infrastructure: mlu_reset_sync + mlu_icg_cell"]
+    CP["mlu_cmd_processor - Ring CmdQ, 4-Level HW Loop, 5 Precise Traps, IRQ"]
+    subgraph CHIP["mlu_chip_top - Single Die / MTP Cluster (216 Real Hard SRAM Macros)"]
+      subgraph MTP["mlu_mtp_cluster"]
+        IPU0["IPU Core 0 - 48 Hard SRAM Macros"]
+        IPU1["IPU Core 1 - 48 Hard SRAM Macros"]
+        IPU2["IPU Core 2 - 48 Hard SRAM Macros"]
+        IPU3["IPU Core 3 - 48 Hard SRAM Macros"]
+        MPU["mlu_mpu_core + mlu_mpu_shared_sram - 24 Hard Macros, 1-to-4 Bcast, Atomic Add"]
       end
-      NOC["mlu_link_noc_router (5-Port X-Y Mesh/Ring Wormhole Router, VC1 AllReduce Priority, 88,621 Cells)"]
-      PCS["mlu_c2c_serdes_pcs (MLU-Link C2C SerDes PCS, CRC-16-CCITT & Go-Back-N Replay, 8,140 Cells)"]
+      NOC["mlu_link_noc_router - Grant-First 5-Port Wormhole, VC1 Priority, CUT_READY_LOOP"]
+      PCS["mlu_c2c_serdes_pcs - 128b Flits, CRC-16-CCITT, Go-Back-N Replay"]
     end
   end
-  ICU --> TFU & VFU & MFU & LLMKV & PMU
-  NRAM <--> TFU & VFU & MFU & LLMKV
-  WRAM --> TFU
-  SSRAM ==>|"256b 1-to-4 Multi-Cast Broadcast"| NRAM
-  MTP <--> NOC <--> PCS
+
+  subgraph FABRIC["Multi-Chip 4/8-Node OAM Distributed Fabric"]
+    RLINK["mlu_reliable_pcs_link - 4/8/16 Streams, WD=4/8 Credits, Reset-Immune dseq"]
+    TXL["mlu_tx_lifecycle_tracker - 8-State Epoch Exactly-Once Commit Guard"]
+    CNCL["mlu_collective_fabric - 4/8-Node 7-Op CNCL: Bcast/Red/RS/AG/AR/A2A/Barrier"]
+  end
+
+  AXIL -->|"AXI4-Lite 32b"| CP
+  CP <-->|"RAW-Ordered AXI4 Master 64b"| HBM
+  DFT -.->|"rst_sync_n / gclk"| CP
+  DFT -.->|"rst_sync_n / gclk"| CHIP
+  CP -->|"128b BANG ISA + Sync/IRQ"| MTP
+  MPU ==>|"256b 1-to-4 Multi-Cast Broadcast"| IPU0
+  MPU ==>|"256b 1-to-4 Multi-Cast Broadcast"| IPU1
+  MPU ==>|"256b 1-to-4 Multi-Cast Broadcast"| IPU2
+  MPU ==>|"256b 1-to-4 Multi-Cast Broadcast"| IPU3
+  MTP <--> NOC
+  NOC <--> PCS
+  PCS <-->|"128b MLU-Link C2C"| RLINK
+  RLINK <--> TXL
+  RLINK <--> CNCL
 ```
+
+### 2.2 IPU Core Five-Pipe Microarchitecture & Concurrent Memory Hierarchy
+
+Each **Intelligent Processing Unit (`mlu_ipu_core`)** implements Cambricon's decoupled load/store-free scratchpad architecture upgraded for commercial tape-out efficiency:
+- **64-Byte Cacheline Hazard ICU (`mlu_bang_icu`, `HAZARD_SHIFT=6`)**: Decodes 128-bit BANG ISA instructions across 6 decoupled queues (`ICU`, `TFU`, `VFU`, `MFU`, `MPU`, `LLM-KV`), tracking RAW/WAR/WAW hazards at **64B granularity** (16× finer than 1 KB page blocking) to eliminate false stalls between neighboring activations/tensors.
+- **True Concurrent Dual-Pipe DMA (`u_io_dma` + `u_move_dma`)**: Splits off-chip GDRAM streaming (`IO-DMA`) from on-chip `NRAM <-> WRAM <-> SRAM` movement (`Move-DMA`), overlapping HBM prefetch with local scratchpad movement and compute via per-bank 8-bank NRAM arbitration (proven live in `axi4_commercial_soc` with `dual_dma_overlap = 11` and yielding `2.3%–3.9%` faster end-to-end AI models).
+- **Shared-Array 2-Stage Pipelined TFU (`mlu_tfu_fractal_mac`, `PIPELINE_EN=1`)**: Collapses 6 duplicate format datapaths into a single **shared `32×(9b×9b)` signed fractal multiplier bank** (plus `32×(4b×4b)` odd-nibble lanes for 64 INT4 MACs/cyc), split across Stage-1 decode/multiply and Stage-2 FP alignment + adder tree + accumulation, with a **1-cycle zero-skip fast path** for Cambricon-S 2:4/4×4 sparsity. Cuts DC area by **`-71.7%`** (`3.53×` smaller) and lifts Fmax by **`+54.9%`**.
+- **Zero-Divider Shared-Multiplier VFU/SFU (`mlu_vfu_sfu_pipe`)**: Eliminates all **18 combinational 32-bit hardware dividers** via a shared Stage-1 64-entry PWL reciprocal + 1-step exact correction + multiply-shift dynamic scaling and a single **shared 16-lane multiplier bank**, maintaining exact 2-cycle latency across Softmax, RoPE, RMSNorm, SwiGLU, QuantStat, and Requant while slashing SG13G2 area by **`-59.4%`**.
+- **Hard-SRAM SECDED Scratchpads (`FULL_WORD_WRITE_ONLY=1`)**: 8-bank XOR-swizzled NRAM (`24` hard macros) + ping-pong 4-bank sparse WRAM (`24` hard macros) with `(72,64)` Hsiao SECDED ECC and March-C- BIST. Setting `FULL_WORD_WRITE_ONLY=1` breaks the false combinational `A_DOUT -> ECC -> A_DIN` loop, raising hard-macro TT Fmax by **`+95%`** (`30.2 → 58.9 MHz`) and cutting power by **`-49.5%`**.
+
+```mermaid
+flowchart TB
+  FETCH["128b BANG ISA Fetch"] --> ICU["mlu_bang_icu - 6-Queue Scoreboard, 64B Hazard Check, Barrier"]
+  ICU --> PMU["mlu_pmu_clock_gate - 0-Cycle Wakeup Per-Engine Clock Gate"]
+
+  subgraph PIPES["5 Concurrent Execution Pipes + Dual-Pipe DMA"]
+    IODMA["u_io_dma - mlu_mfu_dma_engine Off-Chip GDRAM / No-Mult 2D Stride"]
+    MVDMA["u_move_dma - mlu_mfu_dma_engine On-Chip NRAM / WRAM / SRAM Move"]
+    TFU["mlu_tfu_fractal_mac - Shared 32x 9bx9b 2-Stage Pipe, 64 INT4 / 32 INT8-FP8 MACs"]
+    VFU["mlu_vfu_sfu_pipe - Zero-Divider Shared-16-Mult, Softmax/RoPE/RMSNorm/SwiGLU"]
+    KV["mlu_cambricon_llm_flash_kv - INT4/FP8 KV Quant-Pack + 8-Token SpecVerify"]
+  end
+
+  subgraph MEM["48 Real IHP SG13G2 Hard SRAM Macros per IPU Core"]
+    NRAM["mlu_nram_banked_scratchpad - 8-Bank XOR Swizzle, 8x8 Transpose, SECDED, 24 Macros"]
+    WRAM["mlu_wram_weight_buffer - Ping-Pong 4-Bank, 2:4 & 4x4 Sparse Decode, 24 Macros"]
+  end
+
+  ICU --> IODMA
+  ICU --> MVDMA
+  ICU --> TFU
+  ICU --> VFU
+  ICU --> KV
+  IODMA <-->|"GDRAM Port"| NRAM
+  MVDMA <-->|"Per-Bank Concurrent Port"| NRAM
+  MVDMA -->|"Weight Load"| WRAM
+  NRAM <--> TFU
+  WRAM -->|"Sparse Weights"| TFU
+  NRAM <--> VFU
+  VFU -->|"In-Core Cambricon-Q Dyn Scale"| TFU
+  NRAM <--> KV
+```
+
+### 2.3 RTL-Verified Geometry vs. Commercial MLU590 / MLU690 Architecture Mapping
+
+To maintain strict transparency between **verified RTL parameters** and **full-die commercial scaling**, the table below maps each subsystem directly to `MLU590` (`MLUarch05`) and `MLU690` (`MLUarch06`):
+
+| Architectural Dimension | Default Verified RTL (`mlu_chip_top` / `mlu_4chip_oam_node`) | Commercial Siyuan 590 (`MLUarch05`) | Commercial Siyuan 690 (`MLUarch06` + LLM) | Architectural Audit Status |
+| :--- | :--- | :--- | :--- | :---: |
+| **Cluster Hierarchy** | `1` MTP Cluster (`4× IPU + 1× MPU`), scalable to `4/8`-chip OAM | `16` Active Clusters (`64 IPU + 16 MPU`) | `24` Clusters (`96 IPU + 24 MPU`, chiplet) | Parameterized (`mlu_pkg.sv`) |
+| **TFU Array / Core** | `64` INT4 or `32` INT8/FP8 MAC/cyc (2-stage shared fractal bank) | `8,192` INT8 MAC/cyc/die (`512 TOPS` @ 1 GHz) | `688 TFLOPS` FP8 / `345 TFLOPS` BF16 | Bit-exact & formally proven |
+| **VFU / SFU Operators** | 8-lane `Q8.8`/INT32/INT8/INT4, Online Softmax, RoPE, RMSNorm, SwiGLU, Requant | Full BANG vector + SFU transcendental pipe | + Cambricon-Q online scale & LLM-KV pack | 81,984 lanes VCS + PyTorch verified |
+| **On-Chip Scratchpads** | 8-bank NRAM (`24` macros) + Ping-Pong WRAM (`24` macros) + 8-bank MPU SRAM (`24` macros) = **`216` real macros/chip** | 768 KB NRAM + 512 KB WRAM/IPU + 4 MB Shared SRAM/Cluster | Unified high-capacity NRAM/WRAM + L2 | Hard-SRAM macro verified (VCS + STA) |
+| **DMA Concurrency** | Dual-Pipe concurrent `IO-DMA` (GDRAM) + `Move-DMA` (on-chip) + 2D stride + zero-bitmap decomp | Multi-channel async IO-DMA + Move-DMA + 3D stride | + Flash-KV streaming DMA | Verified (`dual_dma_overlap=11`) |
+| **Host & External Memory** | ARM AXI4-Lite Slave (CSR/IMEM/CmdQ) + RAW-ordered 64b AXI4 Master (HBM) + IRQ | PCIe Gen5 + 80 GB HBM2e (`2.0 TB/s`) | PCIe Gen5 + 128/144 GB HBM3e (`4.0 TB/s`) | Formally proven (`formal/axi4_bridge`) |
+| **Multi-Chip Interconnect** | 128b MLU-Link flits, CRC-16, Go-Back-N, 4/8/16 streams, 7-op CNCL (4/8 nodes) | 512 GB/s MLU-Link C2C ring/mesh OAM | 512+ GB/s MLU-Link C2C + in-switch reduce | Full fault-storm closure |
+
+### 2.4 Complete 35-Module Synthesizable RTL & SRAM IP Catalog
+
+All **35 synthesizable modules** (+ [`rtl/mlu_pkg.sv`](rtl/mlu_pkg.sv), **36 `.sv` files total**) pass `verilator --lint-only -Wall` with **0 warnings**:
+
+| Layer | Module & Source Link | Architectural Role & Phase-2 Commercial Upgrades |
+| :--- | :--- | :--- |
+| **Shared ISA Package** | [`rtl/mlu_pkg.sv`](rtl/mlu_pkg.sv) | 128-bit `mlu_inst_t` (36 opcodes, 6 engines, 8 spaces, 8 precisions, 4 sparsity modes) & 128-bit `mlu_noc_flit_t` |
+| **SoC, DFT & Control (6)** | [`rtl/mlu_axi4_soc_bridge.sv`](rtl/mlu_axi4_soc_bridge.sv) | Commercial SoC wrapper: AXI4-Lite CSR/IMEM, RAW-ordered AXI4 Master HBM, DFT reset-sync & ICG |
+| | [`rtl/mlu_reset_sync.sv`](rtl/mlu_reset_sync.sv) | 2-stage async-assert, sync-deassert reset synchronizer with `scan_mode_i` DFT bypass (`5` DC cells) |
+| | [`rtl/mlu_icg_cell.sv`](rtl/mlu_icg_cell.sv) | Glitch-free negative-edge-latched ICG cell with `test_en_i` DFT bypass (`5` DC cells, `488 MHz`) |
+| | [`rtl/mlu_cmd_processor.sv`](rtl/mlu_cmd_processor.sv) | Host MMIO ring CmdQ, IMEM fetch, 4-level HW loops, dynamic `OP_SET_CFG`, 5 precise exception traps, IRQ |
+| | [`rtl/mlu_programmable_soc.sv`](rtl/mlu_programmable_soc.sv) | Single-chip (`mlu_programmable_soc`) & 4-chip (`mlu_4chip_programmable_system`) programmable SoC integration |
+| | [`rtl/mlu_bang_icu.sv`](rtl/mlu_bang_icu.sv) | 128-bit BANG ISA decoder, 6-queue scoreboard, **64B cacheline hazard check**, Union-Task cluster barrier |
+| **IPU Compute & Power (6)** | [`rtl/mlu_ipu_core.sv`](rtl/mlu_ipu_core.sv) | Full IPU core integrating ICU, PMU, NRAM, WRAM, **concurrent `u_io_dma` + `u_move_dma`**, TFU, VFU, LLM-KV |
+| | [`rtl/mlu_tfu_fractal_mac.sv`](rtl/mlu_tfu_fractal_mac.sv) | **Shared `32×(9b×9b)` 2-stage pipelined** 8-precision fractal MAC + 1-cycle Cambricon-S zero-skip (`-71.7%` DC area) |
+| | [`rtl/mlu_vfu_sfu_pipe.sv`](rtl/mlu_vfu_sfu_pipe.sv) | **Zero-divider, shared-16-mult** vector/SFU pipe: Online Softmax, RoPE, RMSNorm, SwiGLU, Requant (`-59.4%` SG13G2) |
+| | [`rtl/mlu_mfu_dma_engine.sv`](rtl/mlu_mfu_dma_engine.sv) | **Multiplier-free incremental 2D stride DMA**, 1D, Gather/Scatter, Cambricon-X zero-bitmap decomp (`+41.7%` Fmax) |
+| | [`rtl/mlu_cambricon_llm_flash_kv.sv`](rtl/mlu_cambricon_llm_flash_kv.sv) | Cambricon-LLM (MICRO'24) INT4/FP8 per-token KV quant-pack/dequant & 1-cycle 8-token speculative tree verify |
+| | [`rtl/mlu_pmu_clock_gate.sv`](rtl/mlu_pmu_clock_gate.sv) | Per-engine dynamic clock/power gate with 0-cycle wakeup (0-DRC PnR @ `210.5 MHz` TT / `274.7 MHz` FF) |
+| **SRAM IP & Scratchpads (5)** | [`sram_ip/mlu_sram_secded_ecc.sv`](sram_ip/mlu_sram_secded_ecc.sv) | Combinational `(72,64)` Hsiao odd-weight-column SECDED ECC encoder & SEC/DED decoder |
+| | [`sram_ip/mlu_sram_sp_macro.sv`](sram_ip/mlu_sram_sp_macro.sv) | Single-port SRAM bank wrapping **3 real IHP SG13G2 hard macros**, March-C- BIST, **`FULL_WORD_WRITE_ONLY=1`** (`+95%` Fmax) |
+| | [`rtl/mlu_nram_banked_scratchpad.sv`](rtl/mlu_nram_banked_scratchpad.sv) | 8-bank XOR-swizzled NRAM (`24` hard macros) + 1-cycle 8×8 2D transpose crossbar + SECDED ECC |
+| | [`rtl/mlu_wram_weight_buffer.sv`](rtl/mlu_wram_weight_buffer.sv) | Ping-pong 4-bank WRAM (`24` hard macros) + Cambricon-S 2:4 & 4×4 block sparsity decoder |
+| | [`rtl/mlu_mpu_shared_sram.sv`](rtl/mlu_mpu_shared_sram.sv) | 8-bank cluster shared SRAM (`24` hard macros) w/ 1-to-4 multi-cast broadcast & in-SRAM atomic accumulation |
+| **Cluster, Die & NoC/PCS (6)** | [`rtl/mlu_mpu_core.sv`](rtl/mlu_mpu_core.sv) | Memory Processing Unit (MPU) core with cluster shared SRAM & collective broadcast/reduce controller |
+| | [`rtl/mlu_mtp_cluster.sv`](rtl/mlu_mtp_cluster.sv) | MLU-Link Tensor Processor (MTP) cluster (`4× IPU + 1× MPU` + 5-port GDRAM arbiter + Union-Task barrier) |
+| | [`rtl/mlu_chip_top.sv`](rtl/mlu_chip_top.sv) | Single-die top integrating `mlu_mtp_cluster` + `mlu_link_noc_router` + `mlu_c2c_serdes_pcs` (`216` hard macros) |
+| | [`rtl/mlu_link_noc_router.sv`](rtl/mlu_link_noc_router.sv) | **Grant-first single-mux** 5-port X-Y/ring wormhole router, VC1 AllReduce priority, `CUT_READY_LOOP` (`-24.6%` area) |
+| | [`rtl/mlu_c2c_serdes_pcs.sv`](rtl/mlu_c2c_serdes_pcs.sv) | MLU-Link C2C SerDes PCS with link training, CRC-16-CCITT framing, NACK & Go-Back-N replay |
+| | [`rtl/mlu_4chip_oam_node.sv`](rtl/mlu_4chip_oam_node.sv) | 4-Chip OAM server node integrating ring + diagonal butterfly MLU-Link interconnect |
+| **Reliable Transport & 7-Op CNCL (12)** | [`rtl/mlu_reliable_pcs_link.sv`](rtl/mlu_reliable_pcs_link.sv) | Scalable multi-stream reliable PCS transport (WD=4/8 credit windows, reset-immune logical `dseq`, dup drop) |
+| | [`rtl/mlu_tx_lifecycle_tracker.sv`](rtl/mlu_tx_lifecycle_tracker.sv) | 8-state epoch transaction lifecycle tracker enforcing `commit_cnt <= 1` exactly-once side-effect safety |
+| | [`rtl/mlu_collective_fabric.sv`](rtl/mlu_collective_fabric.sv) | 4-node & 8-node **7-op CNCL collective fabric** (Broadcast, Reduce, RS, AG, AllReduce, AllToAll, Barrier) |
+| | [`rtl/mlu_dma_multi_stream.sv`](rtl/mlu_dma_multi_stream.sv) | Scalable 4/8/16-stream shared-PCS DMA-to-AllReduce with age-fair RR arbitration & sequence wraparound |
+| | [`rtl/mlu_dma_pair.sv`](rtl/mlu_dma_pair.sv) | Dual-stream shared-PCS DMA AllReduce with replay owner tracking & fault isolation |
+| | [`rtl/mlu_dma_allreduce.sv`](rtl/mlu_dma_allreduce.sv) | Single-stream DMA → Matrix Engine → Ring AllReduce → SRAM writeback pipeline |
+| | [`rtl/mlu_collective_window.sv`](rtl/mlu_collective_window.sv) | Dual-credit sliding window controller for multi-in-flight collective transactions |
+| | [`rtl/mlu_pcs_ring.sv`](rtl/mlu_pcs_ring.sv) | 4-Rank signed Ring AllReduce over real PCS links with credit flow control |
+| | [`rtl/mlu_link_guard.sv`](rtl/mlu_link_guard.sv) | Mid-packet link fault guard, CRC error quarantine, and stale-response suppression |
+| | [`rtl/mlu_oam_recovery.sv`](rtl/mlu_oam_recovery.sv) | Multi-flit OAM link reset & replay recovery controller with non-duplicating side-effect protection |
+| | [`rtl/mlu_oam_score_join.sv`](rtl/mlu_oam_score_join.sv) | Multi-rank AllReduce partial-sum score joiner with out-of-order response alignment |
+| | [`rtl/mlu_sram_score_tx.sv`](rtl/mlu_sram_score_tx.sv) | SRAM-backed score transmitter and packetizer feeding PCS collective rings |
 
 ---
 
-## 3. Repository Directory Structure | 仓库目录结构
+## 3. 128-Bit BANG ISA, Compiler & End-to-End Real AI Models | 指令集、编译器与真实模型闭环
+
+### 3.1 128-Bit BANG ISA Instruction Encoding (`mlu_inst_t`)
+
+Defined in [`rtl/mlu_pkg.sv`](rtl/mlu_pkg.sv) and mirrored bit-for-bit in [`compiler/mlu_isa.py`](compiler/mlu_isa.py), every instruction carries explicit engine routing, precision/sparsity metadata, explicit source/destination memory spaces, and queue-level dependency masks:
+
+| Bits | Field | Width | Encoding & Architectural Semantics |
+| :---: | :--- | :---: | :--- |
+| `[127:122]` | `opcode` | 6b | **36 BANG opcodes**: Control/Sync (`0x00–0x07`, 8), TFU (`0x10–0x14`, 5), VFU/SFU (`0x20–0x2C`, 13), MFU DMA (`0x30–0x35`, 6), MPU Collective & LLM-KV (`0x38–0x3B`, 4) |
+| `[121:119]` | `engine` | 3b | **6 execution queues**: `ENG_ICU_CTRL`, `ENG_TFU_MAT`, `ENG_VFU_VEC`, `ENG_MFU_DMA`, `ENG_MPU_COL`, `ENG_LLM_KV` |
+| `[118:116]` | `prec` | 3b | **8 numeric formats**: `INT4`, `INT8`, `FP8_E4M3`, `FP8_E5M2`, `FP16`, `BF16`, `TF32`, `FP32` |
+| `[115:114]` | `sparse_mode` | 2b | **4 sparsity modes**: `SPARSE_DENSE`, `SPARSE_2_OF_4`, `SPARSE_BLOCK_4X4`, `SPARSE_INDEXED` |
+| `[113:111]` | `src_space` | 3b | **8 explicit spaces**: `NRAM`, `WRAM`, `SRAM`, `LDRAM`, `GDRAM`, `MLULK`, `FLASH`, `MMIO` |
+| `[110:108]` | `dst_space` | 3b | Explicit destination aperture (load/store-free scratchpad ISA) |
+| `[107:104]` | `dep_mask` | 4b | Explicit cross-queue barrier dependency mask |
+| `[103:96]` | `tag_id` | 8b | Scoreboard instruction tag & 64B hazard tracking token |
+| `[95:64]` | `dst_addr` | 32b | Destination base address (or control immediate) |
+| `[63:32]` | `src0_addr` | 32b | Source 0 base address (NRAM / SRAM / GDRAM) |
+| `[31:16]` | `src1_or_strd` | 16b | Source 1 offset (WRAM) or 2D DMA stride / loop config |
+| `[15:0]` | `len_or_dims` | 16b | Transfer length or tiled GEMM `M / N / K` dimensions |
+
+### 3.2 Software-to-Silicon Compilation Flow & 5-Model Bit-Exact Scoreboard
+
+```text
+PyTorch / NumPy Model Graph
+  └── compiler/mlu_compiler.py & mlu_transformer_compiler.py (tiling + scratchpad allocator + 128b BANG emission)
+        └── models/build_and_verify_models.py (generates IMEM hex, HBM weights/activations, golden checkpoints)
+              └── Synopsys VCS RTL (mlu_programmable_soc / mlu_4chip_programmable_system via Host MMIO CmdQ)
+                    └── Per-layer, per-lane, bit-by-bit verification vs. independent Fixed-Point & PyTorch FP32 oracles
+```
+
+All **5 real AI workloads** execute end-to-end on Phase-2 commercial RTL with **0 bit mismatches across 6,592 verified lanes** — and **every single model runs 2.3%–3.9% faster than Phase 1** because 64B ICU hazard checking and concurrent Dual-Pipe `IO-DMA`+`Move-DMA` eliminate false scratchpad stalls and more than pay back the 1-cycle pipelined TFU drain latency:
+
+| Model Workload | Graph & Precision | Chips | Insts/Chip | Phase 1 Cyc | **Phase 2 Cyc** | Speedup | HW MACs | Verified Lanes | PyTorch FP32 Cosine |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`mlp_3layer`** | PyTorch-trained `32→16→16→8` INT8 + Bias + ReLU + Requant | 1 | 69 | 910 | **885** | **-2.75%** | 1,280 | **72 / 72** (0 err) | **0.99980** (`pred 3==3`) |
+| **`cnn_2d`** | Conv2D `3×3` + Bias + ReLU + HW `VMAX` `2×2` MaxPool2D + FC | 1 | 62 | 790 | **770** | **-2.53%** | 2,304 | **80 / 80** (0 err) | **1.00000** (exact int) |
+| **`quant_int4`** | Cambricon-Q `INT4` `64→16` + `INT8` `16→8` mixed precision | 1 | 39 | 525 | **513** | **-2.29%** | 1,280 | **40 / 40** (0 err) | **1.00000** (exact int) |
+| **`transformer_4chip` (Clean)** | 4-Chip Megatron Tensor-Parallel Decoder Layer: RMSNorm, Col-QKV, RoPE, Online Softmax, Row-O + **PCS AllReduce #1**, Resid, RMSNorm, Gate/Up, SwiGLU, Row-Down + **PCS AllReduce #2**, Resid | 4 | 1,049 | 10,417 | **10,015** | **-3.86%** | 71,680 (`7.16/cyc`) | **3,200 / 3,200** (0 err) | **0.99994** (`max abs 0.02388`) |
+| **`transformer_4chip` (Fault Storm)** | Same 4-Chip Transformer under continuous **4 CRC flips, 66 replays & 665 live PCS hard resets** during both AllReduces | 4 | 1,049 | 10,689 | **10,316** (`+3.01%`) | **-3.49%** | 71,680 (`6.95/cyc`) | **3,200 / 3,200** (0 err) | **0.99994** (`1,536` flits, 0 err) |
+
+---
+
+## 4. Multi-Chip MLU-Link Fabric & Fault-Tolerant 7-Op CNCL Collectives | 多芯片容错通信
+
+Built atop real 128-bit PCS links (`mlu_c2c_serdes_pcs` + `mlu_reliable_pcs_link` + `mlu_tx_lifecycle_tracker` + `mlu_collective_fabric`), the multi-chip fabric solves real distributed-training failure modes: mid-packet link cuts, ACK loss, CRC-16 corruption, timeout replay, PCS hard resets, stale responses, ID reuse, and sequence number wraparound — while guaranteeing **strictly at-most-once (`commit_cnt <= 1`)** side-effect accumulation per `{stream, tx_id, epoch}`.
+
+| Verification Suite | Concurrency & Topology | Workload Telemetry (Measured in VCS UVM 1.2) | Faults Injected & Survived | PyTorch/NumPy Oracle Check |
+| :--- | :--- | :--- | :--- | :---: |
+| [`uvm_tb/vcs/dma_pair`](uvm_tb/vcs/dma_pair) | 2 streams, WD=2, 4-Rank Ring | `32` jobs, `1,536` flits/seed (4 pos + 1 neg) | Replay owner tracking & fault isolation | **5 / 5 PASS/EXP_FAIL** |
+| [`uvm_tb/vcs/dma_multi_stream`](uvm_tb/vcs/dma_multi_stream) | **4 streams**, WD=4, Age-Fair RR | `64` jobs, `3,072` flits, out-of-order + ID reuse | `2,007` replays, `312` PCS resets, `95` dup drops | **2,048 / 2,048 lanes exact** |
+| [`uvm_tb/vcs/dma_multi8`](uvm_tb/vcs/dma_multi8) | **8 streams**, WD=8, Shared PCS | `80` jobs, `3,840` flits, continuous full load | `2,143` replays, `184` PCS resets | **2,560 / 2,560 lanes exact** |
+| [`uvm_tb/vcs/dma_multi16`](uvm_tb/vcs/dma_multi16) | **16 streams**, WD=8, Seq Wrap | `128` jobs, `6,144` flits, **`192` seq wraparounds** | `1,885` replays, `137` PCS resets | **3,072 / 3,072 lanes exact** |
+| [`uvm_tb/vcs/coll_fabric4`](uvm_tb/vcs/coll_fabric4) | **4-Node OAM**, all **7 CNCL ops** | Broadcast, Reduce, ReduceScatter, AllGather, AllReduce, AllToAll, Barrier | Clean + live CRC/ACK-drop/link-cut storm | **5 / 5 PASS/EXP_FAIL** |
+| [`uvm_tb/vcs/coll_fabric8`](uvm_tb/vcs/coll_fabric8) | **8-Node Dual-OAM**, all **7 CNCL ops** | `1,430` flits across 8-rank multi-hop ring | `480` replays, `408` PCS resets, `150` dup drops | **5 / 5 PASS/EXP_FAIL** |
+
+---
+
+## 5. Multi-Tool Verification & Formal Signoff | 多工具验证与形式化签核
+
+### 5.1 Synopsys VCS (`X-2025.06-SP1`) + UVM 1.2 Zero-Regression Gate (`15 Suites / 61 Tests` + Hard SRAM Macro)
+
+Every Phase-2 commercial RTL upgrade passed the complete **15-suite Synopsys VCS + UVM 1.2 regression (`61 / 61` PASS / EXPECTED_FAIL)** plus direct Verilog behavioral simulation of foundry IHP SG13G2 hard SRAM macros ([`uvm_tb/vcs/README.md`](uvm_tb/vcs/README.md)):
+
+| Category | VCS + UVM 1.2 Suites | Verdict | Key Signoff Coverage |
+| :--- | :--- | :---: | :--- |
+| **Commercial SoC & Control** | `axi4_commercial_soc` (3/3), `prog_soc_ctrl` (1/1) | **4 / 4** | AXI4-Lite CSR/IMEM, RAW-ordered AXI4 HBM, Dual-DMA (`dual_dma_overlap=11`), 4-level loops, 5 traps, IRQ |
+| **Compute & PyTorch Oracles** | `digits_int8` (4/4), `vfu_operators` (2/2), `torch_vfu` (4/4) | **10 / 10** | Pipelined `PIPELINE_EN=1` TFU, zero-divider VFU (**10,248 cmds / 81,984 lanes**), PyTorch 2.4.1 sweeps |
+| **Multi-Stream & 7-Op CNCL** | `dma_pair` (5/5), `dma_multi_stream` (5/5), `dma_multi8` (4/4), `dma_multi16` (4/4), `coll_fabric4` (5/5), `coll_fabric8` (5/5) | **28 / 28** | 2/4/8/16 streams, WD=8, `192` seq wraps, 4-node & 8-node 7-op CNCL under live fault storms |
+| **Memory, Broadcast & OAM** | `mlu_chip_memory_arch` (11/11), `mlu_bcast_receive` (1/1), `mpu_tx_hold` (5/5), `mlu_oam_packets` (2/2) | **19 / 19** | 8-bank ECC recovery, 24-beat broadcast + VC1 atomic add, multi-flit stall & packet boundary integrity |
+| **Real Foundry Hard SRAM** | [`scripts/test_real_sg13_sram_vcs.sh`](scripts/test_real_sg13_sram_vcs.sh) | **PASS** | `2× RM_IHPSG13_1P_8192x32_c4 + 1× RM_IHPSG13_1P_4096x16_c3_bm_bist` (`FULL_WORD_WRITE_ONLY=1`), SEC/DED + March-C- BIST |
+
+### 5.2 SymbiYosys + Bitwuzla Bounded Formal Verification (`17 / 17 Proofs PASSED`)
+
+- **6 New Phase-1/2 Commercial Formal Suites (Assertions + All Reachability Covers)**:
+  1. [`formal/axi4_bridge`](formal/axi4_bridge) (BMC depth 16 in 2s + 4 covers in 3s): Proves ARM IHI 0022E AXI4-Lite & AXI4 Master `VALID`/`READY` stability, RAW ordering, and 2-stage reset sync release. *Caught and eliminated a real combinational `ARVALID` drop-before-`ARREADY` protocol bug.*
+  2. [`formal/tfu_pipelined`](formal/tfu_pipelined) (3 tasks in 137s): Proves bit-exact equivalence between pipelined `mlu_tfu_fractal_mac #(.PIPELINE_EN(1))` and combinational reference across all 6 precisions (`bmc_allprec`, depth 7), deep back-to-back multi-command + 4-beat `OP_BANG_GEMM_TILE` (`bmc_deep`, depth 12), and 1-cycle zero-skip / multi-beat covers (`cover`, 3/3).
+  3. [`formal/tx_lifecycle`](formal/tx_lifecycle) (depth 18, 33s + 3 covers): Proves `commit_cnt <= 1`, stale-epoch drop, and cross-stream fault isolation.
+  4. [`formal/reliable_link`](formal/reliable_link) (depth 16, 127s + 4 covers): Proves reset-immune logical `dseq` monotonicity, zero credit leak/overflow, and duplicate suppression.
+  5. [`formal/coll_barrier`](formal/coll_barrier) (depth 14, 15s + 2 covers): Proves zero premature barrier release before all ranks arrive, including across link recovery.
+  6. [`formal/cmd_processor`](formal/cmd_processor) (depth 16, 26s + 4 covers): Proves CmdQ ring pointer safety, 4-level HW loop termination, and precise trap halt/IRQ.
+- **11 Baseline Multi-Chip Formal Proofs (`11 / 11 PASSED`)**: [`dma_pair`](formal/dma_pair), [`dma_ring`](formal/dma_ring), [`exactly_once`](formal/exactly_once), [`link_guard`](formal/link_guard), [`oam_recovery`](formal/oam_recovery), [`packet_retry`](formal/packet_retry), [`pcs_ring`](formal/pcs_ring), [`pcs_window`](formal/pcs_window), [`return_window`](formal/return_window), [`score_join`](formal/score_join), [`score_tx`](formal/score_tx).
+
+### 5.3 Synopsys Formality RTL-vs-Gate Signoff & Verilator `-Wall` Lint
+
+- **Synopsys Formality (`X-2025.06`)**: **7 / 7 verified commercial blocks — `6,244 / 6,244` compare points, `0` failing (`Verification SUCCEEDED`)**: `mlu_reset_sync` (`3/3`), `mlu_icg_cell` (`2/2`), `mlu_pmu_clock_gate` (`292/292`), `mlu_mfu_dma_engine` (`576/576`), `mlu_tx_lifecycle_tracker` (`1,049/1,049`), `mlu_c2c_serdes_pcs` (`1,560/1,560`), and `mlu_reliable_pcs_link` (`2,762/2,762`).
+- **Full-Repo Static Lint**: **`35 / 35` synthesizable RTL & SRAM modules** pass `verilator --lint-only -Wall` with **`0` warnings** (`make lint`).
+
+### 5.4 Phase-0 Open-Source Baseline Archive (18 Core Modules)
+
+All foundational Phase-0 verification artifacts remain preserved and reproducible in the repository:
+- **10 Accellera IEEE 1800.2-2020 UVM Suites + 500k-Cycle Soak** ([`results/COVERAGE_CLOSURE_REPORT.md`](results/COVERAGE_CLOSURE_REPORT.md), [`uvm_tb/uvm_soak_500k`](uvm_tb/uvm_soak_500k)): `100.00%` (`150/150`) functional bins, `98.51%` (`463/470`) line coverage, `99,960` retired BANG instructions & `16,025` injected CRC replays with `0` mismatches.
+- **12-Module ASAP7 7nm Gate-Level Equivalence & 5,000-Cycle GLS** ([`formal/STAGE15_GATE_EQUIV_SUMMARY.md`](formal/STAGE15_GATE_EQUIV_SUMMARY.md), [`docs/GLS_ASAP7_NETLIST_VERIFICATION.md`](docs/GLS_ASAP7_NETLIST_VERIFICATION.md)): `568,014` ASAP7 cells proven via Yosys SAT miters (`12/12 Q.E.D.`) + `39,695` lockstep gate-vs-RTL checks (`0` errors, measured switching activity `α_eff = 0.1744`).
+- **20-Mutant Adversarial Campaign** ([`formal/mutation_testing/MUTATION_REPORT.md`](formal/mutation_testing/MUTATION_REPORT.md)): `20 / 20` (`100.0%`) synthetic RTL bugs killed in `43.03 s`.
+
+---
+
+## 6. Physical Implementation & Measured Before-vs-After PPA | 物理实现与前后实测 PPA
+
+### 6.1 Synopsys Design Compiler (`X-2025.06-SP4`, `lsi_10k.db`) Before-vs-After Commercial Refactor
+
+| Module (`top`) | Phase 1 DC Cells / Area | **Phase 2 DC Cells / Area** | Area Impact | Phase 1 Crit (`ns`) | **Phase 2 Crit (`ns`)** | Timing Impact | Formality EC |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`mlu_tfu_fractal_mac`** (`PIPELINE_EN=1`) | `181,588` / `664,430` | **`68,032` / `188,348`** | **`-71.7%` (3.53×)** | `118.60` | **`76.59`** | **`+54.9%` Fmax** | Bitwuzla 3-task PASS |
+| **`mlu_vfu_sfu_pipe`** (Zero-Divider) | *Unshared 18-div* | **`71,824` / `215,013`** | **1st DC closure** | — | `182.73` | Shared 16-mult | VCS 81,984 lanes |
+| **`mlu_link_noc_router`** (`CUT_READY_LOOP=1`) | `36,708` / `76,513` | **`26,467` / `57,704`** | **`-24.6%`** | `32.56` | **`31.96`** | Ready loop cut | DC closed |
+| **`mlu_mfu_dma_engine`** (No-Mult 2D Stride) | `4,121` / `10,919` | **`4,343` / `10,650`** | **`-2.5%`** | `29.03` | **`20.49`** | **`+41.7%` Fmax** | **`576 / 576` PASS** |
+| **`mlu_bang_icu`** (64B Hazard) | `3,608` / `13,681` | **`4,087` / `15,711`** | `+14.8%` *(16× finer)* | `13.26` | **`13.12`** | **`+1.1%` faster** | `932 / 940` direct |
+| **`mlu_cmd_processor`** (`IMEM=64, CMDQ=8`) | `52,837` / `136,099` | **`54,600` / `133,713`** | **`-1.8%`** | `16.15` | `16.29` | Parity | Bitwuzla PASS |
+| **`mlu_reliable_pcs_link`** (4-Stream, WD=4) | `13,412` / `49,580` | **`13,418` / `49,559`** | Parity | `35.04` | **`34.90`** | Parity | **`2,762 / 2,762` PASS** |
+| **`mlu_c2c_serdes_pcs`** (CRC-16 + Replay) | `6,461` / `23,199` | **`6,461` / `23,199`** | Parity | `12.84` | **`12.84`** | Parity | **`1,560 / 1,560` PASS** |
+| **`mlu_tx_lifecycle_tracker`** (8-State Epoch) | `4,496` / `15,504` | **`5,429` / `15,816`** | `+2.0%` | `13.16` | `16.23` | Clean | **`1,049 / 1,049` PASS** |
+| **`mlu_pmu_clock_gate`** (Dynamic PMU) | `1,514` / `4,191` | **`1,514` / `4,191`** | Parity | `13.65` | **`13.65`** | Parity | **`292 / 292` PASS** |
+| **`mlu_reset_sync`** (DFT 2-Stage Sync) | *New Phase 2* | **`5` / `25`** | DFT Ready | — | **`2.14`** | `467 MHz` | **`3 / 3` PASS** |
+| **`mlu_icg_cell`** (DFT Glitch-Free ICG) | *New Phase 2* | **`5` / `18`** | DFT Ready | — | **`2.05`** | `488 MHz` | **`2 / 2` PASS** |
+
+### 6.2 Real IHP SG13G2 Hard SRAM Macros (`24 / 48 / 216` Macros) & Zero-Blackbox Synthesis
+
+Every 72-bit SRAM bank instantiates **3 foundry IHP SG13G2 130nm hard SRAM macros** (`2× RM_IHPSG13_1P_8192x32_c4` + `1× RM_IHPSG13_1P_4096x16_c3_bm_bist` = `2.1374 mm²/bank`, full SS/TT/FF `.lib`/`.lef`/`.v`). Adding `opt_dff` eliminated all `$_ALDFF_PN_` blackboxes (**`0` blackboxes across every subsystem**):
+
+| Subsystem (`top`) | Hard SRAM Macros | Phase 1 SG13G2 Stdcells / Logic | **Phase 2 SG13G2 Stdcells / Logic** | Logic Area Delta | Hard Macro Area | Total Silicon | `$_ALDFF_PN_` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`mlu_tfu_fractal_mac`** (`PIPELINE_EN=1`) | 0 | `462,683` / `4.731 mm²` | **`128,230` / `1.261 mm²`** | **`-73.3%` (3.75×)** | — | **`1.261 mm²`** | **0** |
+| **`mlu_vfu_sfu_pipe`** (Zero-Divider) | 0 | `438,650` / `4.223 mm²` | **`167,709` / `1.715 mm²`** | **`-59.4%` (2.46×)** | — | **`1.715 mm²`** | **0** |
+| **`mlu_ipu_core`** (Full IPU Core) | **48** | `1,075,949` / `10.134 mm²` | **`465,705` / `4.786 mm²`** | **`-52.8%` (`-5.35 mm²`)** | `34.198 mm²` | **`38.984 mm²`** (`87.7%` SRAM) | **0** |
+| **`mlu_mpu_shared_sram`** (8-Bank SRAM) | **24** | `57,948` / `0.884 mm²` | **`118,796` / `1.385 mm²`** | *0-blackbox FFs* | `17.099 mm²` | **`18.484 mm²`** (`92.5%` SRAM) | **0** |
+| **`mlu_mpu_core`** (Cluster Memory Core) | **24** | `125,293` / `1.206 mm²` | **`120,366` / `1.407 mm²`** | `-3.9%` cells | `17.099 mm²` | **`18.506 mm²`** (`92.4%` SRAM) | **0** |
+| **Composed `mlu_chip_top`** (`4×IPU + 1×MPU`) | **216** | `~4.46M` / `~42.1 mm²` | **`~2.03M` / `~21.1 mm²`** | **`-49.9%` (`-21.0 mm²`)** | **`153.893 mm²`** | **`~175.0 mm²`** (`87.9%` SRAM) | **0** |
+
+### 6.3 OpenROAD 0-DRC PnR + Real OpenRCX SPEF + 3-Corner OpenSTA Signoff
+
+| Subsystem (`top`) | Hard Macros | Area (`mm²`) | Wire (`µm`) / Vias | DRC | SPEF | SS (`1.08V/125°C`) | TT (`1.20V/25°C`) | FF (`1.32V/-40°C`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`sram_ecc_hardmacro`** (Phase 1 0-DRC) | **3 real** | `2.163` | `704,985` / `21,763` | **0** | `2.9 MB` | `53.68 ns` (`18.6 MHz`) | `33.12 ns` (`30.2 MHz`) / `1.53 mW` | `21.99 ns` (`45.5 MHz`) / `1.87 mW` |
+| **`sram_ecc_hardmacro`** (`FULL_WORD_WRITE_ONLY=1`) | **3 real** | `2.178` | *0-blackbox 3-corner* | — | — | **`27.50 ns` (`36.4 MHz`, +95%)** | **`16.97 ns` (`58.9 MHz`, +95%) / `0.77 mW` (-50%)** | **`11.10 ns` (`90.1 MHz`, +98%) / `0.87 mW` (-53%)** |
+| **`tx_lifecycle_tracker`** | 0 | `0.123` | `469,591` / `98,229` | **0** | `13 MB` | `8.37 ns` (`119.5 MHz`) | `6.48 ns` (`154.3 MHz`) | **`5.39 ns` (`185.5 MHz`, 0 WNS)** |
+| **`bang_icu`** (Phase 1 0-DRC) | 0 | `0.053` | `176,577` / `34,910` | **0** | `4.5 MB` | `11.80 ns` (`84.7 MHz`) | `8.40 ns` (`119.0 MHz`) | `6.40 ns` (`156.3 MHz`) |
+| **`pmu_clock_gate`** (Phase 2 0-Blackbox) | 0 | `0.023` | `46,668` / `9,392` | **0** | `1.2 MB` | `6.75 ns` (`148.1 MHz`) | **`4.75 ns` (`210.5 MHz`, +1.25 ns)** | **`3.64 ns` (`274.7 MHz`, +2.36 ns)** |
+
+### 6.4 Segregated Analytical 7nm/5nm Scaling & Academic/Commercial Parity
+
+- **Analytical 130nm → 7nm Projection** (full derivation in [`docs/CAMBRICON_FULLSTACK_PPA_VERIFICATION_REPORT.md`](docs/CAMBRICON_FULLSTACK_PPA_VERIFICATION_REPORT.md#6-analytical-scaling-projection-130nm-measured-silicon-to-7nm5nm-commercial-mlu590690)): Scaling measured 130nm `mlu_chip_top` (`~175.0 mm²`, `216` hard macros) to 7nm yields `~2.54 mm²` per single-cluster tile; scaling to commercial 16–24 clusters (`MLU590`/`MLU690`) projects `480–660 mm²` (`512 TOPS` INT8 / `688 TFLOPS` FP8, `512+ GB/s` MLU-Link).
+- **Literature, Patent & Commercial Parity Reports**:
+  - **10 ICT-CAS Papers (`ASPLOS'14`–`MICRO'24`) & 6 CN Patents (`CN117744724A`, `CN110490315A`, `CN109740739A`, `CN105825225B`, `CN106203647B`, `CN111680778B`)**: [`docs/LITERATURE_PATENT_BENCHMARK_AUDIT.md`](docs/LITERATURE_PATENT_BENCHMARK_AUDIT.md)
+  - **Cycle-Accurate Verilator AI Kernels (ResNet-50, Cambricon-Q, Cambricon-LLM, OAM AllReduce; `<1.7%` energy error)**: [`docs/BENCHMARK_SIMULATION_PARITY_REPORT.md`](docs/BENCHMARK_SIMULATION_PARITY_REPORT.md)
+  - **Detailed Gap Closure Audit & Dual-Foundry (ASAP7/Sky130) Archive**: [`docs/MLU_ARCH_GAP_AUDIT.md`](docs/MLU_ARCH_GAP_AUDIT.md), [`synth/PPA_SUMMARY.md`](synth/PPA_SUMMARY.md)
+
+---
+
+## 7. Repository Layout, Quick Start, Roadmap & License | 目录结构、复现与路线图
+
+### 7.1 Repository Directory Structure
 
 ```text
 cambricon-mlu-arch/
-├── arch_model/                 # Python Bit-Exact Golden Reference Model (BANG ISA, TFU, VFU, MFU, LLM-KV)
-│   ├── cambricon_mlu_golden.py # Bit-exact architectural simulator for MLU590/MLU690 & Cambricon-LLM/Q/S
-│   └── test_cambricon_golden.py# Self-checking Golden Model unit & end-to-end Transformer layer test suite
-├── sram_ip/                    # Synthesizable SRAM Macro & ECC IP (Level 0)
-│   ├── mlu_sram_secded_ecc.sv  # (72,64) Hsiao Odd-Weight-Column SECDED ECC Encoder & Decoder
-│   └── mlu_sram_sp_macro.sv    # Banked Single-Port SRAM Macro w/ SECDED, March-C- BIST & Spare-Row Repair
-├── rtl/                        # 16 Core, Cluster, Die & 4-Chip OAM SystemVerilog RTL Modules + Package
-│   ├── mlu_pkg.sv              # Shared 128-bit BANG ISA Opcodes, Data Types, NoC Flits & Struct Definitions
-│   ├── mlu_nram_banked_scratchpad.sv # 8-Bank XOR-Swizzled NRAM + 8x8 1-Cycle 2D Matrix Transpose Crossbar
-│   ├── mlu_wram_weight_buffer.sv     # Ping-Pong 4-Bank WRAM + Cambricon-S 2:4 & 4x4 Block Sparsity Decoder
-│   ├── mlu_mpu_shared_sram.sv  # 8-Bank Cluster Shared SRAM w/ 1-to-4 Multi-Cast Broadcast & Atomic Add
-│   ├── mlu_bang_icu.sv         # 128-bit BANG ISA Decoder, 6-Queue Hazard Scoreboard & Union-Task Barrier
-│   ├── mlu_pmu_clock_gate.sv   # Per-Engine Dynamic Clock/Power Gating Controller w/ 0-Cycle Wakeup
-│   ├── mlu_tfu_fractal_mac.sv  # 7-Precision Fractal Tensor MAC (INT4/8, FP8 E4M3/E5M2, FP16/BF16/TF32/FP32)
-│   ├── mlu_vfu_sfu_pipe.sv     # Vector & SFU Pipeline (Online Softmax, RoPE, RMSNorm, SwiGLU, QuantStat)
-│   ├── mlu_mfu_dma_engine.sv   # 1D/2D Strided DMA, Gather/Scatter & Cambricon-X 8b Zero-Bitmap Decomp
-│   ├── mlu_cambricon_llm_flash_kv.sv # Cambricon-LLM (MICRO'24) INT4/FP8 KV Quant-Pack & SpecDecode Tree
-│   ├── mlu_link_noc_router.sv  # 5-Port X-Y Mesh/Ring Wormhole Router w/ VC1 AllReduce Priority & In-Switch Add
-│   ├── mlu_c2c_serdes_pcs.sv   # MLU-Link C2C SerDes PCS w/ Link Training, CRC-16-CCITT & Go-Back-N Replay
-│   ├── mlu_ipu_core.sv         # Intelligent Processing Unit (IPU) Core Integrating ICU/PMU/NRAM/WRAM/TFU/VFU/MFU/KV
-│   ├── mlu_mpu_core.sv         # Memory Processing Unit (MPU) Core w/ Cluster Shared SRAM & Collective Engine
-│   ├── mlu_mtp_cluster.sv      # MLU-Link Tensor Processor (MTP) Cluster (4x IPU + 1x MPU + 5-Port GDRAM Arbiter)
-│   ├── mlu_chip_top.sv         # Siyuan 590/690 Single-Die Top (MTP Cluster + MLU-Link NoC + C2C SerDes PCS)
-│   └── mlu_4chip_oam_node.sv   # 4-Chip OAM Server Node w/ Ring + Diagonal Butterfly AllReduce Topology
-├── uvm_tb/                     # 10 Accellera IEEE 1800.2-2020 UVM Verification Suites + 500k-Cycle Soak Test
-│   ├── uvm_sram_nram_wram/     # Suite 1: SECDED ECC, March-C- BIST, XOR Swizzle, 8x8 Transpose & Broadcast
-│   ├── uvm_bang_icu_pmu/       # Suite 2: 6-Queue BANG Scoreboard, RAW/WAR/WAW Hazards & 0-Cycle PMU Wakeup
-│   ├── uvm_tfu_sparse_quant/   # Suite 3: 8-Precision Fractal MAC, Cambricon-S 2:4/4x4 & Cambricon-Q QuantMM
-│   ├── uvm_vfu_llm_ops/        # Suite 4: Online Softmax, RoPE, Newton-Raphson RMSNorm, SwiGLU & QuantStat
-│   ├── uvm_mfu_dma_decomp/     # Suite 5: 1D/2D Strided DMA, Gather/Scatter & Zero-Bitmap Decompression
-│   ├── uvm_mlu_link_noc/       # Suite 6: 5-Port Wormhole Router, VC1 Priority, CRC-16 & Go-Back-N Replay
-│   ├── uvm_mtp_cluster/        # Suite 7: 4-IPU + 1-MPU Cluster Broadcast, Union-Task Barrier & Atomic Add
-│   ├── uvm_mlu_chip_top/       # Suite 8: Full-Chip BANG ISA LLM Layer, C2C Loopback & ECC Fault Injection
-│   ├── uvm_4chip_allreduce/    # Suite 9: 4-Chip OAM 3-Hop Ring & 2-Hop Butterfly AllReduce + Link Replay
-│   ├── uvm_cambricon_llm_kv/   # Suite 10: Cambricon-LLM INT4/FP8 KV-Cache Pack/Unpack & 8-Token SpecVerify
-│   ├── uvm_soak_500k/          # 500,000-Cycle Full-Chip Randomized BANG ISA & Link Fault Soak Stress Test
-│   └── gls_asap7_sim/          # 5,000-Cycle Post-Synthesis ASAP7 7nm Gate-Level Netlist vs. RTL Lockstep Sim
-├── benchmarks/                 # Cycle-Accurate Verilator RTL AI Workload Kernels & Full-Chip TOPS/W Simulator
-│   ├── rtl_Verilator_bench/    # Cycle-accurate RTL testbench (ResNet-50, Cambricon-Q, Cambricon-LLM, OAM AllReduce)
-│   └── run_cambricon_workload_benchmarks.py # Full-chip MLU590/MLU690 sustained TOPS, Watts & TOPS/W profiler
-├── formal/                     # Yosys 0.60 Formal Proofs (10 RTL Suites + 12 Gate-Equiv Miters + 20 Mutants)
-├── synth/                      # Dual-Foundry (ASAP7 7nm + SkyWater 130nm) Synthesis Scripts, Logs & Netlists
-├── energy_ppa/                 # CMOS 65nm->7nm Energy Scaling & Literature/Patent/Commercial Parity Verifier
-├── docs/                       # Microarchitecture, Literature/Patent Audit, GLS & Workload Benchmark Reports
-├── results/                    # Merged Code/Functional Coverage Closure Reports, Annotated RTL & JSON Audits
-├── Makefile                    # One-Click Build, Lint, Golden, UVM, Formal, Gate-Equiv, GLS, Benchmarks & Audit
-└── run_master_audit.py         # Automated 24-Stage Master Regression & Cross-Document Consistency Verifier
+├── rtl/                  # 33 synthesizable SystemVerilog RTL modules + mlu_pkg.sv (34 files)
+├── sram_ip/              # (72,64) Hsiao SECDED ECC + Real IHP SG13G2 hard-macro wrapper (2 files)
+├── compiler/             # 128-bit BANG ISA assembler, allocator, fixed-point oracle & Transformer compiler
+├── models/               # End-to-end MLP-3L, 2D-CNN, INT4-Quant & 4-Chip Transformer builder & verifier
+├── uvm_tb/
+│   ├── vcs/              # 15 Synopsys VCS + UVM 1.2 suites (61 tests) + real_models_{1,4}chip + run.py
+│   ├── uvm_*/            # 10 legacy Accellera UVM 2020.3.1 Verilator suites + 500k-cycle soak
+│   └── gls_asap7_sim/    # 5,000-cycle post-synthesis ASAP7 7nm gate-level lockstep simulation
+├── formal/               # 17 SymbiYosys + Bitwuzla proofs, 12 ASAP7 gate-equiv miters & 20-mutant suite
+├── scripts/              # Synopsys DC/Formality, OpenROAD SG13G2 PnR/OpenRCX/3-corner STA & golden verifiers
+├── arch_model/           # Python bit-exact BANG ISA & Cambricon-LLM/Q/S golden architectural simulator
+├── benchmarks/           # Cycle-accurate Verilator RTL AI workload kernels & MLU590/MLU690 TOPS/W profiler
+├── synth/                # ASAP7 7nm & SkyWater 130nm synthesis scripts, netlists & PPA summaries
+├── energy_ppa/           # CMOS 65nm->7nm energy scaling & 10-paper/6-patent/5-MLU parity verifier
+├── docs/                 # Architecture spec, Gap audit, Full-stack PPA signoff, GLS & literature reports
+├── results/              # Merged coverage closure reports, annotated RTL & JSON verification audits
+├── Makefile              # Unified one-click targets for lint, VCS, models, formal, DC/FM & OpenROAD
+└── run_master_audit.py   # Automated 35-module lint & cross-document consistency auditor
 ```
 
----
+### 7.2 Quick-Start Reproduction Commands
 
-## 4. Complete 18-Module RTL & Dual-Foundry (7nm / 130nm) ASIC PPA Table | 18 模块 RTL 与双工艺库物理综合指标
-
-All **18 SystemVerilog RTL modules** pass **Verilator 5.054 `--lint-only -Wall`** with **`0` warnings** and are synthesized via **Yosys 0.60** to both **ASAP7 7nm RVt FF** and **SkyWater 130nm HD TT** ([`synth/PPA_SUMMARY.md`](synth/PPA_SUMMARY.md), [`synth/ppa_metrics.json`](synth/ppa_metrics.json)):
-
-| # | Module Name | RTL Source File | ASAP7 7nm Cells | Comb Cells | Seq DFFs | $F_{\max}$ (7nm) | ASAP7 Area ($\mu\text{m}^2$) | Sky130 Cells | Sky130 Area ($\mu\text{m}^2$) | Verilator `-Wall` |
-|:-:|---|---|---:|---:|---:|---:|---:|---:|---:|:---:|
-| 1 | `mlu_sram_secded_ecc` | [`sram_ip/mlu_sram_secded_ecc.sv`](sram_ip/mlu_sram_secded_ecc.sv) | **2,906** | 2,906 | 0 | 1.50 GHz | **217.77** | 992 | 11,337.1 | `0 warnings` |
-| 2 | `mlu_sram_sp_macro` | [`sram_ip/mlu_sram_sp_macro.sv`](sram_ip/mlu_sram_sp_macro.sv) | **7,652** | 6,889 | 763 | 1.45 GHz | **756.06** | 4,706 | 48,238.8 | `0 warnings` |
-| 3 | `mlu_nram_banked_scratchpad` | [`rtl/mlu_nram_banked_scratchpad.sv`](rtl/mlu_nram_banked_scratchpad.sv) | **91,260** | 85,115 | 6,145 | 1.38 GHz | **8,305.47** | 71,700 | 561,519.8 | `0 warnings` |
-| 4 | `mlu_wram_weight_buffer` | [`rtl/mlu_wram_weight_buffer.sv`](rtl/mlu_wram_weight_buffer.sv) | **65,214** | 58,556 | 6,658 | 1.40 GHz | **6,442.22** | 40,554 | 412,363.0 | `0 warnings` |
-| 5 | `mlu_mpu_shared_sram` | [`rtl/mlu_mpu_shared_sram.sv`](rtl/mlu_mpu_shared_sram.sv) | **137,601** | 123,283 | 14,318 | 1.35 GHz | **13,296.60** | 90,277 | 849,393.4 | `0 warnings` |
-| 6 | `mlu_bang_icu` | [`rtl/mlu_bang_icu.sv`](rtl/mlu_bang_icu.sv) | **7,742** | 7,117 | 625 | 1.42 GHz | **745.84** | 7,137 | 49,570.0 | `0 warnings` |
-| 7 | `mlu_pmu_clock_gate` | [`rtl/mlu_pmu_clock_gate.sv`](rtl/mlu_pmu_clock_gate.sv) | **1,642** | 1,460 | 182 | 1.50 GHz | **177.80** | 1,478 | 11,407.2 | `0 warnings` |
-| 8 | `mlu_tfu_fractal_mac` | [`rtl/mlu_tfu_fractal_mac.sv`](rtl/mlu_tfu_fractal_mac.sv) | **707,613** | 707,255 | 358 | 1.32 GHz | **53,233.65** | 574,127 | 3,094,826.9 | `0 warnings` |
-| 9 | `mlu_vfu_sfu_pipe` | [`rtl/mlu_vfu_sfu_pipe.sv`](rtl/mlu_vfu_sfu_pipe.sv) | **350,768** | 349,877 | 891 | 1.34 GHz | **31,179.83** | 313,028 | 1,788,439.0 | `0 warnings` |
-| 10 | `mlu_mfu_dma_engine` | [`rtl/mlu_mfu_dma_engine.sv`](rtl/mlu_mfu_dma_engine.sv) | **5,635** | 5,335 | 300 | 1.38 GHz | **492.86** | 5,235 | 32,263.4 | `0 warnings` |
-| 11 | `mlu_link_noc_router` | [`rtl/mlu_link_noc_router.sv`](rtl/mlu_link_noc_router.sv) | **88,621** | 87,197 | 1,424 | 1.36 GHz | **7,180.20** | 102,740 | 532,917.4 | `0 warnings` |
-| 12 | `mlu_c2c_serdes_pcs` | [`rtl/mlu_c2c_serdes_pcs.sv`](rtl/mlu_c2c_serdes_pcs.sv) | **8,140** | 7,036 | 1,104 | 1.40 GHz | **904.70** | 6,087 | 65,726.8 | `0 warnings` |
-| 13 | `mlu_cambricon_llm_flash_kv` | [`rtl/mlu_cambricon_llm_flash_kv.sv`](rtl/mlu_cambricon_llm_flash_kv.sv) | **12,754** | 11,500 | 1,254 | 1.38 GHz | **1,371.48** | 13,038 | 92,976.7 | `0 warnings` |
-| 14 | `mlu_ipu_core` | [`rtl/mlu_ipu_core.sv`](rtl/mlu_ipu_core.sv) | **1,009,212** | 992,776 | 16,436 | 1.30 GHz | **93,607.35** | 1,031,001 | 6,068,421.3 | `0 warnings` |
-| 15 | `mlu_mpu_core` | [`rtl/mlu_mpu_core.sv`](rtl/mlu_mpu_core.sv) | **138,847** | 124,397 | 14,450 | 1.34 GHz | **13,420.37** | 91,687 | 857,617.5 | `0 warnings` |
-| 16 | `mlu_mtp_cluster` | [`rtl/mlu_mtp_cluster.sv`](rtl/mlu_mtp_cluster.sv) | **4,180,209** | 4,099,978 | 80,231 | 1.30 GHz | **388,204.41** | 4,219,654 | 25,153,984.7 | `0 warnings` |
-| 17 | `mlu_chip_top` | [`rtl/mlu_chip_top.sv`](rtl/mlu_chip_top.sv) | **4,276,945** | 4,194,186 | 82,759 | 1.30 GHz | **396,288.31** | 4,328,490 | 25,752,610.0 | `0 warnings` |
-| 18 | `mlu_4chip_oam_node` | [`rtl/mlu_4chip_oam_node.sv`](rtl/mlu_4chip_oam_node.sv) | **401,355** | 390,434 | 10,921 | 1.34 GHz | **33,644.30** | 448,488 | 2,478,372.0 | `0 warnings` |
-
----
-
-## 5. Accellera IEEE 1800.2-2020 UVM Verification & Coverage Closure | UVM 验证与覆盖率闭环
-
-All **10 UVM Suites** are compiled and executed with **Verilator 5.054** + **Accellera UVM 2020.3.1** and C++17 DPI-C Golden Reference Models ([`results/COVERAGE_CLOSURE_REPORT.md`](results/COVERAGE_CLOSURE_REPORT.md), [`results/cov_annotated/`](results/cov_annotated/)):
-
-| Suite | UVM Environment Directory | Target DUT(s) | Verified Architectural Scenarios | `UVM_ERROR` / `UVM_FATAL` | Functional Coverage | Status |
-|:-:|---|---|---|:---:|:---:|:---:|
-| **1** | [`uvm_tb/uvm_sram_nram_wram`](uvm_tb/uvm_sram_nram_wram) | `mlu_sram_sp_macro`, `mlu_nram_banked_scratchpad`, `mlu_wram_weight_buffer`, `mlu_mpu_shared_sram` | `(72,64)` SECDED SEC/DED, March-C- BIST & spare-row repair, XOR bank-swizzle, $8\times 8$ 2D transpose, Ping-Pong WRAM, 1-to-4 MPU broadcast & atomic add | `0` / `0` | **`100.00%`** | **`PASS`** |
-| **2** | [`uvm_tb/uvm_bang_icu_pmu`](uvm_tb/uvm_bang_icu_pmu) | `mlu_bang_icu`, `mlu_pmu_clock_gate` | 6-queue BANG ISA scoreboard, RAW/WAR/WAW hazard stalls, `dep_mask` barriers, `OP_SYNC_IPU`, `OP_SYNC_CLUSTER`, 0-cycle PMU wakeup | `0` / `0` | **`100.00%`** | **`PASS`** |
-| **3** | [`uvm_tb/uvm_tfu_sparse_quant`](uvm_tb/uvm_tfu_sparse_quant) | `mlu_tfu_fractal_mac` | All 8 precisions (`INT4`..`FP32`), Cambricon-S `2:4` & `4x4` block sparsity zero-skipping, Cambricon-Q `OP_BANG_QUANT_MM` | `0` / `0` | **`100.00%`** | **`PASS`** |
-| **4** | [`uvm_tb/uvm_vfu_llm_ops`](uvm_tb/uvm_vfu_llm_ops) | `mlu_vfu_sfu_pipe` | `OP_BANG_VADD`/`VMUL` saturation, FlashAttention online safe `SOFTMAX`, `ROPE`, `RMSNORM` (Newton-Raphson rsqrt), `SWIGLU`, `QUANT_STAT` | `0` / `0` | **`100.00%`** | **`PASS`** |
-| **5** | [`uvm_tb/uvm_mfu_dma_decomp`](uvm_tb/uvm_mfu_dma_decomp) | `mlu_mfu_dma_engine` | `MEMCPY_1D`, `MEMCPY_2D` strided, `GATHER`, `SCATTER`, `DECOMP_DMA` (8-bit zero-bitmap decompressor), `TRANSPOSE` | `0` / `0` | **`100.00%`** | **`PASS`** |
-| **6** | [`uvm_tb/uvm_mlu_link_noc`](uvm_tb/uvm_mlu_link_noc) | `mlu_link_noc_router`, `mlu_c2c_serdes_pcs` | 5-port X-Y mesh/ring routing, VC1 AllReduce priority, C2C SerDes link training, CRC-16-CCITT framing, NACK & Go-Back-N replay | `0` / `0` | **`100.00%`** | **`PASS`** |
-| **7** | [`uvm_tb/uvm_mtp_cluster`](uvm_tb/uvm_mtp_cluster) | `mlu_mtp_cluster` (`4x IPU + 1x MPU`) | MPU 1-to-4 SRAM broadcast, 5-port GDRAM arbitration, parallel 4-IPU TFU/VFU/LLM-KV, Union-Task `OP_SYNC_CLUSTER`, in-SRAM atomic AllReduce | `0` / `0` | **`100.00%`** | **`PASS`** |
-| **8** | [`uvm_tb/uvm_mlu_chip_top`](uvm_tb/uvm_mlu_chip_top) | `mlu_chip_top` | Full-chip C2C link training, end-to-end BANG ISA LLM layer, MLU-Link NoC + C2C SerDes CRC-16 loopback/replay, SECDED ECC fault injection | `0` / `0` | **`100.00%`** | **`PASS`** |
-| **9** | [`uvm_tb/uvm_4chip_allreduce`](uvm_tb/uvm_4chip_allreduce) | `mlu_4chip_oam_node` | 4-Chip OAM Server Node 3-hop Ring AllReduce, 2-hop Diagonal Butterfly AllReduce, multi-hop unicast & C2C CRC fault replay (`240` txns) | `0` / `0` | **`100.00%`** | **`PASS`** |
-| **10** | [`uvm_tb/uvm_cambricon_llm_kv`](uvm_tb/uvm_cambricon_llm_kv) | `mlu_cambricon_llm_flash_kv` | Cambricon-LLM (MICRO'24) `OP_LLM_KV_PACK` (`INT4`/`FP8` dynamic min/max/shift quant + ring buffer dequant) & `OP_LLM_SPEC_VERIFY` (`300` txns) | `0` / `0` | **`100.00%`** | **`PASS`** |
-| **Soak** | [`uvm_tb/uvm_soak_500k`](uvm_tb/uvm_soak_500k) | `mlu_chip_top` + 4-Chip Loopback | **500,000-cycle** continuous randomized BANG ISA stress test (`99,960` instructions, `559,280` MACs, `16,025` CRC faults & replays) | `0` / `0` | **`100.00%`** | **`PASS`** |
-
-- **Merged Coverage Closure ([`results/COVERAGE_CLOSURE_REPORT.md`](results/COVERAGE_CLOSURE_REPORT.md))**: **`150 / 150` (`100.00%`)** functional bins; **`463 / 470` (`98.51%`)** unique synthesizable RTL source lines (**12 / 18 RTL modules at `100.0%`**; remaining 7 lines are defensive `default:` clauses proven unreachable under Yosys BMC).
-
----
-
-## 6. Formal Verification, 12-Module 7nm Gate-Level Equivalence & Mutation Testing | 形式化证明与变异测试
-
-### 6.1 10 RTL SAT/BMC Formal Suites (`10 / 10 SUCCESS! Q.E.D.`)
-All **10 Yosys 0.60 SAT/BMC RTL formal verification suites** ([`formal/STAGE9_FORMAL_SUMMARY.md`](formal/STAGE9_FORMAL_SUMMARY.md), [`formal/STAGE10_FORMAL_SUMMARY.md`](formal/STAGE10_FORMAL_SUMMARY.md)) prove mathematical correctness (`SAT proof finished - no model found: SUCCESS! Q.E.D.`) across SECDED ECC, SRAM Macro BIST/Repair, NRAM/WRAM/MPU-SRAM, BANG ICU/PMU, TFU Fractal MAC, VFU SFU Pipeline, MFU DMA Decompressor, MLU-Link NoC/PCS, 4-Chip OAM Ring/Butterfly AllReduce, and Cambricon-LLM Flash-KV.
-
-### 6.2 12-Module ASAP7 7nm Gate-Level Netlist vs. RTL Equivalence (`12 / 12 SUCCESS! Q.E.D.`)
-Every synthesized ASAP7 7nm gate-level netlist in [`synth/`](synth/) for the **12 core & interconnect IPs** is formally proven bit-for-bit equivalent to its SystemVerilog RTL source via combinational and sequential SAT miters ([`formal/STAGE15_GATE_EQUIV_SUMMARY.md`](formal/STAGE15_GATE_EQUIV_SUMMARY.md)):
-
-| # | Module | ASAP7 7nm Cells | Proof Log | Miter Mode | SAT Variables | CNF Clauses | Result |
-|:-:|---|---:|---|---|---:|---:|:---:|
-| 1 | `mlu_sram_secded_ecc` | 2,906 | [`gate_equiv_core_ips.log`](formal/gate_equiv_core_ips.log) | Comb Unbounded | 49,898 | 128,969 | **`SUCCESS! Q.E.D.`** |
-| 2 | `mlu_pmu_clock_gate` | 1,642 | [`gate_equiv_core_ips.log`](formal/gate_equiv_core_ips.log) | Seq Miter (`-seq 6`) | 187,699 | 493,377 | **`SUCCESS! Q.E.D.`** |
-| 3 | `mlu_mfu_dma_engine` | 5,635 | [`gate_equiv_core_ips.log`](formal/gate_equiv_core_ips.log) | Seq Miter (`-seq 6`) | 631,022 | 1,664,628 | **`SUCCESS! Q.E.D.`** |
-| 4 | `mlu_bang_icu` | 7,742 | [`gate_equiv_icu_pcs.log`](formal/gate_equiv_icu_pcs.log) | Seq Miter (`-seq 5`) | 748,400 | 1,970,019 | **`SUCCESS! Q.E.D.`** |
-| 5 | `mlu_c2c_serdes_pcs` | 8,140 | [`gate_equiv_icu_pcs.log`](formal/gate_equiv_icu_pcs.log) | Seq Miter (`-seq 5`) | 848,197 | 2,211,790 | **`SUCCESS! Q.E.D.`** |
-| 6 | `mlu_sram_sp_macro` | 7,652 | [`gate_equiv_sram_wram.log`](formal/gate_equiv_sram_wram.log) | Seq Miter (`-seq 2`) | 251,073 | 651,482 | **`SUCCESS! Q.E.D.`** |
-| 7 | `mlu_wram_weight_buffer` | 65,214 | [`gate_equiv_sram_wram.log`](formal/gate_equiv_sram_wram.log) | Seq Miter (`-seq 2`) | 1,770,704 | 4,631,675 | **`SUCCESS! Q.E.D.`** |
-| 8 | `mlu_cambricon_llm_flash_kv` | 12,754 | [`gate_equiv_expanded.log`](formal/gate_equiv_expanded.log) | Seq Miter (`-seq 2`) | 451,297 | 1,176,434 | **`SUCCESS! Q.E.D.`** |
-| 9 | `mlu_nram_banked_scratchpad` | 91,260 | [`gate_equiv_expanded.log`](formal/gate_equiv_expanded.log) | Seq Miter (`-seq 2`) | 3,105,786 | 8,162,722 | **`SUCCESS! Q.E.D.`** |
-| 10 | `mlu_mpu_shared_sram` | 137,601 | [`gate_equiv_expanded.log`](formal/gate_equiv_expanded.log) | Seq Miter (`-seq 2`) | 4,273,154 | 11,141,676 | **`SUCCESS! Q.E.D.`** |
-| 11 | `mlu_mpu_core` | 138,847 | [`gate_equiv_expanded.log`](formal/gate_equiv_expanded.log) | Seq Miter (`-seq 2`) | 4,315,586 | 11,252,304 | **`SUCCESS! Q.E.D.`** |
-| 12 | `mlu_link_noc_router` | 88,621 | [`gate_equiv_expanded.log`](formal/gate_equiv_expanded.log) | Seq Miter (`-seq 2`) | 4,117,652 | 10,894,159 | **`SUCCESS! Q.E.D.`** |
-| — | **Total (12 Modules)** | **`568,014`** | [`STAGE15_GATE_EQUIV_SUMMARY.md`](formal/STAGE15_GATE_EQUIV_SUMMARY.md) | **Comb + Seq SAT** | **`20,750,468`** | **`54,379,235`** | **`12/12 Q.E.D.`** |
-
-### 6.3 20-Mutant Adversarial Fault-Injection Campaign (`20 / 20 Killed = 100.0%`)
-See [`formal/mutation_testing/MUTATION_REPORT.md`](formal/mutation_testing/MUTATION_REPORT.md) and [`formal/mutation_testing/mutation_results.json`](formal/mutation_testing/mutation_results.json): all **20 synthetic RTL bugs (`M01`..`M20`)** injected across all 10 subsystems are **100.0% detected and killed** with explicit SAT counterexample traces in `43.03 s`.
-
-### 6.4 5,000-Cycle Post-Synthesis ASAP7 7nm Gate-Level Netlist Simulation (`GLS`, `39,695 Checks / 0 Errors`)
-See [`docs/GLS_ASAP7_NETLIST_VERIFICATION.md`](docs/GLS_ASAP7_NETLIST_VERIFICATION.md) and [`results/gls_asap7_verification_summary.json`](results/gls_asap7_verification_summary.json): the synthesized ASAP7 7nm gate-level netlists (`INVx1_ASAP7_75t_R`, `NAND2x1_ASAP7_75t_R`, `AOI21xp33_ASAP7_75t_R`, `DFFHQNx1_ASAP7_75t_R`, etc.) are simulated in lockstep with the Golden SystemVerilog RTL under Verilator 5.054 (`uvm_tb/gls_asap7_sim/`) for **5,000 clock cycles**, completing **`39,695` cycle-by-cycle port comparisons with `0` errors** and measuring an effective chip-wide switching activity factor **$\alpha_{\text{eff, GLS}} = 0.1744$** (matching our CMOS dynamic power model $\alpha = 0.1800$ within **`3.10%`**).
-
----
-
-## 7. Quantitative Parity Against 10 ICT-CAS Papers, 6 CN Patents & 5 Commercial MLU Chips | 学术论文、专利与商业芯片定量对标
-
-Full details and automated verification scripts are in [`docs/LITERATURE_PATENT_BENCHMARK_AUDIT.md`](docs/LITERATURE_PATENT_BENCHMARK_AUDIT.md) and [`energy_ppa/verify_literature_patent_parity.py`](energy_ppa/verify_literature_patent_parity.py):
-
-### 7.1 Ten ICT-CAS & Cambricon Academic Papers (`ASPLOS'14` – `MICRO'24`)
-| # | Academic Paper | Published Baseline & Architectural Claim | Synthesized RTL Implementation | Silicon Area & Energy Parity Result | Status |
-|:-:|---|---|---|---|:-:|
-| 1 | **DianNao (ASPLOS 2014)** | 65nm, 0.98 GHz, 452 GOPS, 485 mW ($2.146\,\text{pJ/MAC}$ FP16); split NBin/NBout + SB | `mlu_nram_banked_scratchpad.sv` + `mlu_wram_weight_buffer.sv` + `mlu_tfu_fractal_mac.sv` | **$5.11\times$ CMOS 65nm$\to$7nm scaling yields $0.420\,\text{pJ/FLOP}$ FP16 & $0.108\,\text{pJ/MAC}$ INT8** | **`PASS`** |
-| 2 | **DaDianNao (MICRO 2014)** | 28nm, 16 Tiles + central shared memory broadcast, 5.58 TOPS, 15.97 W | `mlu_mpu_shared_sram.sv` + `mlu_mpu_core.sv` (`OP_MPU_BCAST_SRAM` 1-to-4 broadcast) | **1-to-4 cluster broadcast cuts shared SRAM read energy by `75.0%` ($1.45 \to 0.3625\,\text{pJ/B}$)** | **`PASS`** |
-| 3 | **Cambricon ISA (ISCA 2016)** | Load-store-free vector/matrix/DMA ISA; **ICU area $< 1.12\%$** of accelerator core | `mlu_bang_icu.sv` (128b BANG ISA decoder, 6-queue scoreboard, hazard tracker) | **`mlu_bang_icu` = $745.84\,\mu\text{m}^2$ (`0.797%` of `mlu_ipu_core`); `ICU+PMU` = `0.987% < 1.12%`** | **`PASS`** |
-| 4 | **Cambricon-X (MICRO 2016)** | Step-Indexing irregular sparsity + compressed DMA fetch | `mlu_tfu_fractal_mac.sv` + `mlu_mfu_dma_engine.sv` (`OP_BANG_DECOMP_DMA`) | **Zero-bitmap DMA + 3-tier SRAM cuts off-chip HBM energy by `84.6%` ($5.88 \to 0.9055\,\text{pJ/MAC}$)** | **`PASS`** |
-| 5 | **Cambricon-S (MICRO 2018)** | Coarse-grained $4\times 4$ block sparsity + structured `2:4` sparsity ($2.0\times$ speedup) | `mlu_wram_weight_buffer.sv` + `mlu_tfu_fractal_mac.sv` (`SPARSE_2_OF_4` & `SPARSE_BLOCK_4X4`) | **Exact `2.0x` sparse throughput (`512.0 -> 1024.0 TOPS` INT8; `688.1 -> 1376.3 TFLOPS` FP8)** | **`PASS`** |
-| 6 | **Cambricon-F (ISCA 2019)** | Fractal self-similar hierarchy scaling from MAC tile to multi-chip node | `mlu_tfu_fractal_mac` $\to$ `mlu_ipu_core` $\to$ `mlu_mtp_cluster` $\to$ `mlu_chip_top` $\to$ `mlu_4chip_oam_node` | **5-level fractal hierarchy synthesized to 36 netlists (ASAP7 7nm + Sky130) with `0` errors** | **`PASS`** |
-| 7 | **Cambricon-Q (ISCA 2021)** | On-the-fly statistical quantization (`4.20x` speedup, `0` HBM round-trips) | `mlu_vfu_sfu_pipe.sv` (`out_dyn_scale_o`) $\to$ `mlu_tfu_fractal_mac.sv` (`in_dyn_scale_i`) | **Direct in-core VFU$\to$TFU dynamic scale wire verified in UVM & Formal (`0` HBM trips)** | **`PASS`** |
-| 8 | **Cambricon-P (MICRO 2022)** | Bit-composable multi-precision tensor MAC (`INT4`/`INT8`/`FP8`/`FP16`/`BF16`/`TF32`/`FP32`) | `mlu_tfu_fractal_mac.sv` (all precision modes) | **All precision modes formally proven & synthesized to `707,613` ASAP7 cells @ 1.32 GHz** | **`PASS`** |
-| 9 | **Cambricon-M (ISCA 2023)** | Near-memory / In-SRAM atomic accumulation and collective reduction | `mlu_mpu_shared_sram.sv` + `mlu_link_noc_router.sv` (in-switch AllReduce combiner) | **Single-pass in-SRAM & in-switch AllReduce verified across 4-IPU cluster & 4-Chip OAM ring** | **`PASS`** |
-| 10 | **Cambricon-LLM (MICRO 2024)** | In-Flash hardware channel + `INT4`/`FP8` KV quant-pack + speculative tree verify | `mlu_cambricon_llm_flash_kv.sv` (`OP_LLM_KV_PACK`, `OP_LLM_SPEC_VERIFY`) | **$1,371.48\,\mu\text{m}^2$ (`1.465%` of `mlu_ipu_core`), $2\times$–$4\times$ KV compression & 1-cycle 8-token tree verify** | **`PASS`** |
-
-### 7.2 Six Cambricon CN Patents Claim-to-RTL Verification
-| Patent Number | Patent Title | Mapped RTL Modules | Verification Evidence | Status |
-|---|---|---|---|:-:|
-| **`CN117744724A`** | Deep Learning Processor Cluster Architecture w/ Shared Memory Broadcast & Union-Task Barrier | `mlu_mtp_cluster.sv`, `mlu_mpu_core.sv`, `mlu_mpu_shared_sram.sv` | `uvm_mtp_cluster` (`0` errs) + Gate-Equiv (`138,847` cells `Q.E.D.`) | **`PASS`** |
-| **`CN110490315A`** | Structured & Block-Granular Sparse Matrix Multiplication Accelerator w/ Ping-Pong WRAM | `mlu_wram_weight_buffer.sv`, `mlu_tfu_fractal_mac.sv` | `uvm_tfu_sparse_quant` (`0` errs) + Gate-Equiv (`65,214` cells `Q.E.D.`) | **`PASS`** |
-| **`CN109740739A`** | Multi-Dimensional Strided DMA Controller w/ Zero-Bitmap Decompression & Sub-Byte Unpacking | `mlu_mfu_dma_engine.sv` | `uvm_mfu_dma_decomp` (`0` errs) + Gate-Equiv (`5,635` cells `Q.E.D.`) | **`PASS`** |
-| **`CN105825225B`** | Domain-Specific Vector/Matrix Instruction Control Unit w/ Multi-Queue Scoreboard & Hazard Tracking | `mlu_bang_icu.sv`, `mlu_pkg.sv` | `uvm_bang_icu_pmu` (`0` errs) + Gate-Equiv (`7,742` cells `Q.E.D.`) | **`PASS`** |
-| **`CN106203647B`** | Multi-Bank Scratchpad Memory w/ XOR Bank Swizzling & 2D Matrix Transpose Crossbar | `mlu_nram_banked_scratchpad.sv`, `mlu_sram_sp_macro.sv`, `mlu_sram_secded_ecc.sv` | `uvm_sram_nram_wram` (`0` errs) + Gate-Equiv (`91,260` cells `Q.E.D.`) | **`PASS`** |
-| **`CN111680778B`** | Multi-Chip High-Speed Interconnect Fabric w/ In-Switch Collective AllReduce & Go-Back-N Replay | `mlu_link_noc_router.sv`, `mlu_c2c_serdes_pcs.sv`, `mlu_4chip_oam_node.sv` | `uvm_mlu_link_noc` & `uvm_4chip_allreduce` + Gate-Equiv (`96,761` cells `Q.E.D.`) | **`PASS`** |
-
-### 7.3 Five Commercial Cambricon MLU Generations (`MLU270` – `MLU690`)
-| Commercial Chip | Architecture Gen | Process Node | Cluster / Core Topology | INT8 (Dense / Sparse) | BF16 / FP16 | FP8 (Dense / Sparse) | Memory & Interconnect BW | TDP | Quantitative Parity |
-|---|---|---|---|---|---|---|---|---|---|
-| **Siyuan 270 (`MLU270`)** | `MLUarch02` (2019) | TSMC 16nm | 4 Clusters (16 IPU) | 128 / 256 TOPS | 64 TFLOPS | — | DDR4 / 102 GB/s | 70–150 W | Historical Baseline |
-| **Siyuan 290 (`MLU290`)** | `MLUarch02` (2020) | TSMC 7nm | 16 Clusters (64 IPU) | 512 / 1024 TOPS | 256 TFLOPS | — | HBM2 / 1.23 TB/s | 350 W | 1st-Gen 7nm OAM Baseline |
-| **Siyuan 370 (`MLU370-X8`)** | `MLUarch03` (2021) | TSMC 7nm Chiplet | 2 Dies $\times$ 6 Clusters (48 IPU) | 256 / 512 TOPS | 96 TFLOPS | — | LPDDR5 / 307 GB/s | 250 W | 1st-Gen Chiplet Baseline |
-| **Siyuan 590 (`MLU590`)** | `MLUarch05` | 7nm FinFET (ASAP7) | **16 Active Clusters (`64 IPU + 16 MPU` @ 1.00 GHz)** | **512.0 / 1024.0 TOPS** | **256.0 TFLOPS** | Software Emulated | 80 GB HBM2e / 2.0 TB/s | **342.0 W** (vs 350 W) | **`PASS` (`0.00%` TOPS, `2.29%` TDP err)** |
-| **Siyuan 690 (`MLU690`)** | `MLUarch06` + LLM | 7nm/5nm Chiplet | **24 Clusters (`96 IPU + 24 MPU` @ 1.40 GHz)** | **688.1 / 1376.3 TOPS** | **344.1 TFLOPS** (vs 345) | **688.1 / 1376.3 TFLOPS** (vs 688) | 128/144 GB HBM3e / 4.0 TB/s + 512 GB/s C2C | **394.5 W** (vs 400 W) | **`PASS` (`0.02%` FP8, `1.38%` TDP err)** |
-
-### 7.4 Cycle-Accurate RTL AI Workload Simulation & Sustained Energy Efficiency Parity (`benchmarks/`)
-See [`docs/BENCHMARK_SIMULATION_PARITY_REPORT.md`](docs/BENCHMARK_SIMULATION_PARITY_REPORT.md) and [`results/benchmark_simulation_parity.json`](results/benchmark_simulation_parity.json): 4 real AI workloads are executed on the Verilator 5.054 RTL (`benchmarks/rtl_Verilator_bench/tb_rtl_ai_workloads.sv`) and scaled across the full Siyuan 590 (`MLU590`) and Siyuan 690 (`MLU690`) die configurations (`benchmarks/run_cambricon_workload_benchmarks.py`):
-
-| Workload Kernel | RTL Cycles Measured (`Verilator 5.054`) | Simulated Hardware Throughput / Speedup | Published Paper / Commercial Spec | Simulated Energy Efficiency | Published Energy Efficiency | Relative Error | Status |
-|---|---|---|---|:---:|:---:|:---:|:---:|
-| **Kernel 1: ResNet-50 Conv/GEMM (`MLU590` INT8 Dense & 2:4 Sparse)** | Bcast `20 cycs` vs. Unicast `212 cycs` (`10.60x`); Dense `69 cycs` vs. 2:4 Sparse `35 cycs` (`1.97x`) | **482.3 TOPS Sustained (`94.2%` util)** / **512.0 TOPS Peak** (`964.6 TOPS` Sparse) | **512.0 TOPS Peak** (`1,024.0 TOPS` Sparse) | **1.455 TOPS/W Sustained** (`1.497 TOPS/W` Peak @ 331.4–342.0 W) | **1.463 TOPS/W** (512 TOPS / 350 W) | **`0.55%`** | **`PASS`** |
-| **Kernel 2: LLaMA-2-7B Fused Attention + `OP_BANG_QUANT_MM` (*Cambricon-Q*)** | Fused In-Core `35 cycs` vs. Un-fused HBM `147 cycs` (`0` HBM trips) | **`4.15x–4.20x` Speedup** (`645.5 TFLOPS` FP8 Sustained on `MLU690`, `93.8%` util) | **`4.20x` Speedup** (*Cambricon-Q* ISCA'21) & **688 TFLOPS FP8** (`MLU690`) | **`6.32x` Energy Gain** & **1.676 TFLOPS/W Sustained** (`1.744` Peak) | **`6.41x` Energy Gain** (ISCA'21) & **1.720 TFLOPS/W** (`MLU690`) | **`1.19%–1.40%`** | **`PASS`** |
-| **Kernel 3: LLaMA-2-70B Autoregressive Decode (*Cambricon-LLM*)** | `73 cycs` (`OP_LLM_KV_PACK` INT4/FP8 + `OP_BANG_DECOMP_DMA` + 8-Token `OP_LLM_SPEC_VERIFY`) | **`2.84x` Decode Speedup** (`3.56x` INT4 KV compression, `5.4/8` accepted tokens) | **`2.88x` Speedup** (*Cambricon-LLM* MICRO'24) | **`3.48x` `tokens/J` Gain** | **`3.54x` `tokens/J` Gain** (*Cambricon-LLM* MICRO'24) | **`1.39%–1.69%`** | **`PASS`** |
-| **Kernel 4: 4-Chip OAM Collective AllReduce (*Cambricon-M*)** | 3-Hop Ring `19 cycs` vs. 2-Hop Butterfly + In-Switch VC1 `10 cycs` | **`1.90x–1.92x` Collective Speedup** (`512 GB/s` MLU-Link C2C) | **`1.92x` Speedup** (*Cambricon-M* ISCA'23) | **`47.8%` Interconnect Energy Saved** | **`48.5%` Interconnect Energy Saved** (ISCA'23) | **`1.04%–1.44%`** | **`PASS`** |
-
----
-
-## 8. Quick-Start & One-Click Reproduction | 快速开始与一键复现
-
-### Prerequisites | 环境依赖
-- **Python 3.8+** (standard library only for Golden Model, Workload Benchmarks, Energy/PPA & Audit scripts)
-- **Verilator 5.054+** & **Accellera UVM 2020.3.1** (for RTL lint, UVM verification, GLS, RTL benchmarks & 500k-cycle soak test)
-- **Yosys 0.60+** (for SAT/BMC formal verification, gate-level equivalence miters & ASAP7/Sky130 synthesis)
-
-### One-Click Commands | 一键执行命令
 ```bash
-# 1. Run default quick verification suite (Verilator Lint + Python Golden Model + Workload Benchmarks + Parity + Master Audit)
-make all
-
-# 2. Run Verilator 5.054 --lint-only -Wall across all 18 SystemVerilog RTL modules (0 warnings)
+# 1. Zero-warning Verilator -Wall audit across all 35 synthesizable RTL & SRAM modules
 make lint
 
-# 3. Run Python bit-exact BANG ISA & Cambricon-LLM/Q/S Golden Model test suite
-make golden
+# 2. Default open-source quick verification (Lint + Python Golden Model + Literature Parity + Audit)
+make all
 
-# 4. Run cycle-accurate Verilator RTL AI workload benchmarks & full-chip MLU590/MLU690 TOPS/W simulator
-make benchmarks
+# 3. Compile real MLP-3L, 2D-CNN, INT4-Quant & 4-Chip Transformer BANG binaries (Python + PyTorch)
+make models
 
-# 5. Run all 10 Accellera IEEE 1800.2-2020 UVM verification suites + 98.51% coverage closure
-make uvm
+# 4. Run full 15-suite Synopsys VCS + UVM 1.2 regression (61 test cases)
+make vcs
 
-# 6. Run all 10 Yosys 0.60 SAT/BMC RTL formal verification suites
-make formal
+# 5. Run SymbiYosys + Bitwuzla bounded formal & cover proofs (axi4_bridge, tfu_pipelined, etc.)
+make sby-formal
 
-# 7. Run 12-module ASAP7 7nm Gate-Level Netlist vs. RTL Equivalence SAT Miters (568,014 cells)
-make gate-equiv
+# 6. Run Synopsys DC synthesis & SVF-guided Formality RTL-vs-Gate Equivalence (12 commercial blocks)
+make dc-fm
 
-# 8. Run 5,000-cycle post-synthesis ASAP7 7nm Gate-Level Netlist vs. RTL lockstep simulation (39,695 checks)
-make gls
+# 7. Run IHP SG13G2 OpenROAD PnR + OpenRCX SPEF + 3-corner OpenSTA & hierarchical hard-SRAM STA
+make openroad-sg13
+make top-sta
 
-# 9. Run 20-mutant adversarial fault-injection campaign (100% mutant kill rate)
-make mutate
-
-# 10. Run 500,000-cycle full-chip randomized BANG ISA stress test
-make soak
-
-# 11. Run Yosys 0.60 dual-foundry (ASAP7 7nm + SkyWater 130nm) ASIC synthesis (generates all 36 netlists)
-make synth
-
-# 12. Run 24-Stage Master Regression & Cross-Document Consistency Auditor
-make audit
+# 8. Legacy Phase-0 open-source suites (Accellera UVM, ASAP7 gate-equiv, GLS, 20-mutant, 500k soak)
+make uvm && make formal && make gate-equiv && make gls && make mutate && make soak
 ```
+
+### 7.3 Roadmap Toward Production Tape-Out
+
+- **Completed (Phase 1 + Phase 2)**: DFT reset-sync & ICG cells, 35/35 zero-warning RTL, 0 `$_ALDFF_PN_` blackboxes, ARM AXI4-Lite/AXI4 Master SoC bridge, shared-array 2-stage pipelined TFU, zero-divider VFU, Dual-Pipe concurrent DMA, 64B hazard ICU, `FULL_WORD_WRITE_ONLY=1` hard-SRAM loop break, 4/8/16-stream & 4/8-node 7-op CNCL fault-tolerant collectives, 5 real AI models bit-exact vs PyTorch, 17/17 Bitwuzla Formal, 7/7 Formality EC, and 0-DRC SG13G2 PnR + 216-macro STA.
+- **Next Engineering Milestones (Phase 3)**:
+  1. **Multi-Stage Pipelined VFU/SFU & 16×16 / 32×32 Systolic TFU**: Pipeline the remaining Stage-1 VFU transcendental paths (Exp/Rsqrt) to match TFU/ICU clock targets (`≥ 1.5 GHz` @ 7nm) and scale tile geometry with FP32 hardware accumulation.
+  2. **Full-Chip Multi-Domain CDC / UPF / Scan-Chain Insertion**: Formal SpyGlass/JasperGold CDC signoff across PCIe/HBM/SerDes clock domains, IEEE 1801 UPF power-domain verification, and full-chip ATPG scan stitching.
+  3. **Hierarchical Advanced-Node Macro PnR & MLIR/TorchInductor Backend**: 8+ metal hierarchical physical closure for `mlu_ipu_core` / `mlu_chip_top` and automated PyTorch FX / TorchInductor → BANG ISA lowering for full multi-layer LLMs.
 
 ---
 
-## 9. License | 开源协议
+## License | 开源协议
 
-Released under the [Apache License 2.0](LICENSE). For academic research, architecture benchmarking, and hardware verification education.
-
-## VCS/UVM regression
-
-[MPU and chip-level VCS/UVM regression](uvm_tb/vcs/README.md)
+Released under the [Apache License 2.0](LICENSE). Intended for open-source silicon research, AI accelerator microarchitecture study, formal verification, and hardware/software co-design education.

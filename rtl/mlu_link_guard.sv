@@ -18,13 +18,13 @@ module mlu_link_guard #(
         if(!rst_n) begin mode<=UP;age<=0;recoveries_o<=0;end
         else case(mode)
             UP:if(down_i || blocked_i) begin
-                if(age==STALL_LIMIT-1) begin mode<=RESET;age<=0;end
+                if(age==16'(STALL_LIMIT-1)) begin mode<=RESET;age<=0;end
                 else age<=age+1'b1;
             end else age<=0;
             RESET:if(!down_i) begin mode<=TRAIN;age<=0;end
             TRAIN:if(down_i) begin mode<=RESET;age<=0;end
                   else if(!locked_i) age<=0;
-                  else if(age==LOCK_CYCLES-1) begin
+                  else if(age==16'(LOCK_CYCLES-1)) begin
                       mode<=UP;age<=0;recoveries_o<=recoveries_o+1;
                   end else age<=age+1'b1;
             default:begin mode<=RESET;age<=0;end
@@ -32,6 +32,7 @@ module mlu_link_guard #(
     end
 endmodule
 
+/* verilator lint_off DECLFILENAME */
 // The PCS loopback has same-cycle ACK/NACK and one active replay.
 // Preserve a rejected non-discardable flit outside the local PCS reset.
 // Even a one-cycle outage can consume the internal replay without ACK.
@@ -75,3 +76,4 @@ module mlu_delivery_phase(
         end
     end
 endmodule
+/* verilator lint_on DECLFILENAME */

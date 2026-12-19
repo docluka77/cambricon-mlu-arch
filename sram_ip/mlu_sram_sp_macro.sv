@@ -15,7 +15,8 @@ module mlu_sram_sp_macro #(
   parameter int unsigned DATA_W     = 64,
   parameter int unsigned ECC_W      = 72,
   parameter int unsigned ADDR_W     = $clog2(DEPTH),
-  parameter int unsigned BIST_DEPTH = 16
+  parameter int unsigned BIST_DEPTH = 16,
+  parameter bit          FULL_WORD_WRITE_ONLY = 1'b0
 )(
   input  logic                clk,
   input  logic                rst_n,
@@ -300,12 +301,14 @@ module mlu_sram_sp_macro #(
   assign hit_spare_row = repair_en_i && (eff_addr == repair_bad_addr_i);
 
   always_comb begin
-    enc_din = '0;
-    for (int byte_idx = 0; byte_idx < DATA_W/8; byte_idx++) begin
-      if (eff_wmask[byte_idx]) begin
-        enc_din[byte_idx*8 +: 8] = eff_wdata[byte_idx*8 +: 8];
-      end else begin
-        enc_din[byte_idx*8 +: 8] = rdata_o[byte_idx*8 +: 8];
+    enc_din = eff_wdata;
+    if (!FULL_WORD_WRITE_ONLY) begin
+      for (int byte_idx = 0; byte_idx < DATA_W/8; byte_idx++) begin
+        if (eff_wmask[byte_idx]) begin
+          enc_din[byte_idx*8 +: 8] = eff_wdata[byte_idx*8 +: 8];
+        end else begin
+          enc_din[byte_idx*8 +: 8] = rdata_o[byte_idx*8 +: 8];
+        end
       end
     end
   end
@@ -377,18 +380,25 @@ module mlu_sram_sp_macro #(
 `elsif USE_REAL_SG13_SRAM_3CORNER
   // 3-Corner (SS/TT/FF) Qualified Real IHP SG13G2 Hard SRAM Macros:
   // 2x RM_IHPSG13_1P_8192x32_c4 (64-bit data) + 1x RM_IHPSG13_1P_4096x16_c3_bm_bist (8-bit ECC)
-  wire        sg13_men = eff_en && !hit_spare_row;
-  wire        sg13_wen = eff_we && !hit_spare_row;
-  wire        sg13_ren = eff_en && !eff_we && !hit_spare_row;
+  // Per-macro replicated control signals reduce fanout slew across macro channels.
+  wire        sg13_men_lo  = eff_en && !hit_spare_row;
+  wire        sg13_wen_lo  = eff_we && !hit_spare_row;
+  wire        sg13_ren_lo  = eff_en && !eff_we && !hit_spare_row;
+  wire        sg13_men_hi  = eff_en && !hit_spare_row;
+  wire        sg13_wen_hi  = eff_we && !hit_spare_row;
+  wire        sg13_ren_hi  = eff_en && !eff_we && !hit_spare_row;
+  wire        sg13_men_ecc = eff_en && !hit_spare_row;
+  wire        sg13_wen_ecc = eff_we && !hit_spare_row;
+  wire        sg13_ren_ecc = eff_en && !eff_we && !hit_spare_row;
   wire [12:0] sg13_a13 = {{(13-PHYS_ADDR_W){1'b0}}, eff_addr[PHYS_ADDR_W-1:0]};
   wire [31:0] sg13_lo_out, sg13_hi_out;
   wire [15:0] sg13_ecc16_out;
 
   RM_IHPSG13_1P_8192x32_c4 u_sg13_data_lo (
     .A_CLK  (clk),
-    .A_MEN  (sg13_men),
-    .A_WEN  (sg13_wen),
-    .A_REN  (sg13_ren),
+    .A_MEN  (sg13_men_lo),
+    .A_WEN  (sg13_wen_lo),
+    .A_REN  (sg13_ren_lo),
     .A_ADDR (sg13_a13),
     .A_DIN  (enc_codeword[31:0]),
     .A_DLY  (1'b1),
@@ -397,9 +407,9 @@ module mlu_sram_sp_macro #(
 
   RM_IHPSG13_1P_8192x32_c4 u_sg13_data_hi (
     .A_CLK  (clk),
-    .A_MEN  (sg13_men),
-    .A_WEN  (sg13_wen),
-    .A_REN  (sg13_ren),
+    .A_MEN  (sg13_men_hi),
+    .A_WEN  (sg13_wen_hi),
+    .A_REN  (sg13_ren_hi),
     .A_ADDR (sg13_a13),
     .A_DIN  (enc_codeword[63:32]),
     .A_DLY  (1'b1),
@@ -408,9 +418,9 @@ module mlu_sram_sp_macro #(
 
   RM_IHPSG13_1P_4096x16_c3_bm_bist u_sg13_ecc_macro (
     .A_CLK       (clk),
-    .A_MEN       (sg13_men),
-    .A_WEN       (sg13_wen),
-    .A_REN       (sg13_ren),
+    .A_MEN       (sg13_men_ecc),
+    .A_WEN       (sg13_wen_ecc),
+    .A_REN       (sg13_ren_ecc),
     .A_ADDR      (sg13_a13[11:0]),
     .A_DIN       ({8'd0, enc_codeword[71:64]}),
     .A_DLY       (1'b1),
@@ -457,5 +467,7 @@ module mlu_sram_sp_macro #(
   end
 
   assign repair_spare_data_q = spare_row_q[DATA_W-1:0];
+
+  wire _unused_sram_ok = &{1'b0, eff_wmask};
 
 endmodule : mlu_sram_sp_macro

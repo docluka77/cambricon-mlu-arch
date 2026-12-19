@@ -11,6 +11,7 @@
 //              - Out-of-order or in-order completion retirement & slot ID reuse
 // =============================================================================
 
+/* verilator lint_off DECLFILENAME */
 module mlu_chip_compute_sram_unit #(
   parameter int R = 0
 ) (
@@ -47,6 +48,7 @@ module mlu_chip_compute_sram_unit #(
   logic [31:0]       prior;
   logic [7:0]        inst_tag;
   logic [3:0]        ready;
+  wire               _unused_ms_ready = &{1'b0, ready[3:1]};
   logic              grant, rvalid, ded;
   logic [63:0]       rd;
   logic [15:0]       w_q, bias_q;
@@ -75,7 +77,7 @@ module mlu_chip_compute_sram_unit #(
     cmd.prec        = PREC_INT8;
     cmd.src_space   = MEM_SPACE_SRAM;
     cmd.dst_space   = MEM_SPACE_WRAM;
-    cmd.src0_addr   = 32'd64 + {22'd0, bank, 3'd0};
+    cmd.src0_addr   = 32'd64 + {27'd0, bank, 3'd0};
     cmd.dst_addr    = {20'd0, bank, 10'd0};
     cmd.len_or_dims = 16'd1;
     case (state)
@@ -186,6 +188,7 @@ module mlu_chip_compute_sram_unit #(
     end
   end
 
+  /* verilator lint_off PINMISSING */
   mlu_chip_top #(.CHIP_CLUSTER_ID(4'(R))) u_chip (
     .clk_i                    (clk),
     .rst_ni                   (rst_n),
@@ -219,6 +222,7 @@ module mlu_chip_compute_sram_unit #(
     .chip_ded_err_o           (ded),
     .total_retired_insts_o    (retired_o)
   );
+  /* verilator lint_on PINMISSING */
 endmodule : mlu_chip_compute_sram_unit
 
 // Epoch-guarded Ring AllReduce rank with exactly-once per-flit accumulation bitmap.
@@ -260,6 +264,7 @@ module mlu_stream_ring_rank #(
   wire [1:0] ns     = sent_q + 2'(acked_i);
   wire [1:0] ng     = got_q + 2'(rx_i);
   wire [3:0] rx_fidx = {step_q, got_q[0]};
+  wire       _unused_ms_in = &{1'b0, in_i[116:96], in_i[59:56]};
 
   assign tx_o      = busy && (launched_q < 2'd2);
   assign receive_o = busy && (got_q < 2'd2);
@@ -345,6 +350,7 @@ module mlu_stream_ring_rank #(
     end
   end
 endmodule : mlu_stream_ring_rank
+/* verilator lint_on DECLFILENAME */
 
 module mlu_dma_multi_stream #(
   parameter int unsigned NUM_STREAMS    = 4,
@@ -426,15 +432,16 @@ module mlu_dma_multi_stream #(
   // Free slot lookup
   logic                          found_free;
   logic [SID_W-1:0]              free_sid;
+  logic [SID_W-1:0]              free_idx_c;
   always_comb begin
     found_free = 1'b0;
     free_sid   = alloc_ptr_q;
+    free_idx_c = '0;
     for (int off = NUM_STREAMS - 1; off >= 0; off--) begin
-      int idx;
-      idx = ({24'd0, alloc_ptr_q} + off) % NUM_STREAMS;
-      if (state_q[idx] == S_FREE) begin
+      free_idx_c = SID_W'((int'(alloc_ptr_q) + off) % NUM_STREAMS);
+      if (state_q[free_idx_c] == S_FREE) begin
         found_free = 1'b1;
-        free_sid   = SID_W'(idx);
+        free_sid   = free_idx_c;
       end
     end
   end
@@ -442,6 +449,7 @@ module mlu_dma_multi_stream #(
   // Next S_WAIT_SAVE and S_WAIT_COMP candidates (round-robin)
   logic                          found_save, found_comp, found_hold;
   logic [SID_W-1:0]              next_save_sid, next_comp_sid, next_hold_sid;
+  logic [SID_W-1:0]              rr_si_c, rr_ci_c, rr_hi_c;
   always_comb begin
     found_save    = 1'b0;
     next_save_sid = save_rr_q;
@@ -449,14 +457,16 @@ module mlu_dma_multi_stream #(
     next_comp_sid = comp_rr_q;
     found_hold    = 1'b0;
     next_hold_sid = ret_rr_q;
+    rr_si_c       = '0;
+    rr_ci_c       = '0;
+    rr_hi_c       = '0;
     for (int off = NUM_STREAMS - 1; off >= 0; off--) begin
-      int si, ci, hi;
-      si = ({24'd0, save_rr_q} + off) % NUM_STREAMS;
-      ci = ({24'd0, comp_rr_q} + off) % NUM_STREAMS;
-      hi = ({24'd0, ret_rr_q}  + off) % NUM_STREAMS;
-      if (state_q[si] == S_WAIT_SAVE) begin found_save = 1'b1; next_save_sid = SID_W'(si); end
-      if (state_q[ci] == S_WAIT_COMP) begin found_comp = 1'b1; next_comp_sid = SID_W'(ci); end
-      if (state_q[hi] == S_HOLD)      begin found_hold = 1'b1; next_hold_sid = SID_W'(hi); end
+      rr_si_c = SID_W'((int'(save_rr_q) + off) % NUM_STREAMS);
+      rr_ci_c = SID_W'((int'(comp_rr_q) + off) % NUM_STREAMS);
+      rr_hi_c = SID_W'((int'(ret_rr_q)  + off) % NUM_STREAMS);
+      if (state_q[rr_si_c] == S_WAIT_SAVE) begin found_save = 1'b1; next_save_sid = rr_si_c; end
+      if (state_q[rr_ci_c] == S_WAIT_COMP) begin found_comp = 1'b1; next_comp_sid = rr_ci_c; end
+      if (state_q[rr_hi_c] == S_HOLD)      begin found_hold = 1'b1; next_hold_sid = rr_hi_c; end
     end
   end
 

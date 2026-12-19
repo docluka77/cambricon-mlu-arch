@@ -105,6 +105,8 @@ module mlu_mfu_dma_engine (
   logic [7:0]               dst_stride_q;
   logic [7:0]               row_idx_q;
   logic [7:0]               col_idx_q;
+  logic [31:0]              rd_row_base_q;
+  logic [31:0]              wr_row_base_q;
   logic [63:0]              wr_data_q;
 
   assign cmd_ready_o           = (state_q == DMA_IDLE);
@@ -131,10 +133,9 @@ module mlu_mfu_dma_engine (
       end
 
       mlu_pkg::OP_BANG_MEMCPY_2D: begin
-        curr_rd_addr = src_base_q +
-                       ((({24'd0, row_idx_q} * {24'd0, src_stride_q}) + {24'd0, col_idx_q}) << 3);
-        curr_wr_addr = dst_base_q +
-                       ((({24'd0, row_idx_q} * {24'd0, dst_stride_q}) + {24'd0, col_idx_q}) << 3);
+        // Multiplier-free incremental row-base addressing (eliminates 2x 8x8 mults)
+        curr_rd_addr = rd_row_base_q + {21'd0, col_idx_q, 3'b000};
+        curr_wr_addr = wr_row_base_q + {21'd0, col_idx_q, 3'b000};
       end
 
       mlu_pkg::OP_BANG_GATHER: begin
@@ -199,6 +200,8 @@ module mlu_mfu_dma_engine (
       dst_stride_q            <= 8'd1;
       row_idx_q               <= 8'd0;
       col_idx_q               <= 8'd0;
+      rd_row_base_q           <= 32'd0;
+      wr_row_base_q           <= 32'd0;
       wr_data_q               <= 64'd0;
       compressed_bytes_rd_o   <= 32'd0;
       uncompressed_bytes_wr_o <= 32'd0;
@@ -214,9 +217,11 @@ module mlu_mfu_dma_engine (
             src_space_q <= dec_cmd.src_space;
             dst_space_q <= dec_cmd.dst_space;
             tag_q       <= dec_cmd.tag_id;
-            src_base_q  <= dec_cmd.src0_addr;
-            dst_base_q  <= dec_cmd.dst_addr;
-            beat_cnt_q  <= 16'd0;
+            src_base_q    <= dec_cmd.src0_addr;
+            dst_base_q    <= dec_cmd.dst_addr;
+            rd_row_base_q <= dec_cmd.src0_addr;
+            wr_row_base_q <= dec_cmd.dst_addr;
+            beat_cnt_q    <= 16'd0;
             row_idx_q   <= 8'd0;
             col_idx_q   <= 8'd0;
             num_rows_q  <= init_rows;
@@ -273,7 +278,9 @@ module mlu_mfu_dma_engine (
             if (col_idx_q + 8'd1 >= row_beats_q) begin
               col_idx_q <= 8'd0;
               if (row_idx_q + 8'd1 < num_rows_q) begin
-                row_idx_q <= row_idx_q + 8'd1;
+                row_idx_q     <= row_idx_q + 8'd1;
+                rd_row_base_q <= rd_row_base_q + {21'd0, src_stride_q, 3'b000};
+                wr_row_base_q <= wr_row_base_q + {21'd0, dst_stride_q, 3'b000};
               end
             end else begin
               col_idx_q <= col_idx_q + 8'd1;

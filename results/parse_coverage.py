@@ -3,7 +3,12 @@ import os
 import re
 import subprocess
 
-VC = "/nfs/share/home/chenpei/verisegue_agent_v0/agent_v26/runs/uvm_gate0_20261104_221700/toolchain/verilator-5.054/bin/verilator_coverage"
+import shutil
+
+VC = os.environ.get("VERILATOR_COVERAGE") or (
+    os.path.join(os.environ["VERILATOR_ROOT"], "bin", "verilator_coverage")
+    if os.environ.get("VERILATOR_ROOT") else shutil.which("verilator_coverage") or "verilator_coverage"
+)
 
 print("=== 1. INDIVIDUAL UVM SUITE RUN LOGS & COVERAGE.DAT METRICS ===")
 suites = sorted(glob.glob("uvm_tb/uvm_*"))

@@ -9,7 +9,8 @@
 `include "mlu_pkg.sv"
 
 module mlu_link_noc_router #(
-  parameter logic [3:0] ROUTER_ID = 4'd0
+  parameter logic [3:0] ROUTER_ID      = 4'd0,
+  parameter bit         CUT_READY_LOOP = 1'b0
 ) (
   input  logic             clk,
   input  logic             rst_n,
@@ -76,9 +77,9 @@ module mlu_link_noc_router #(
     for (int p = 0; p < NUM_PORTS; p++) begin
       if (in_valid_i[p]) begin
         if (in_flit_i[p][125] == 1'b1) begin
-          in_ready_o[p] = !vc1_valid_q[p] || vc1_pop[p];
+          in_ready_o[p] = !vc1_valid_q[p] || (!CUT_READY_LOOP && vc1_pop[p]);
         end else begin
-          in_ready_o[p] = !vc0_valid_q[p] || vc0_pop[p];
+          in_ready_o[p] = !vc0_valid_q[p] || (!CUT_READY_LOOP && vc0_pop[p]);
         end
       end else begin
         in_ready_o[p] = !vc0_valid_q[p] || !vc1_valid_q[p];
@@ -103,15 +104,19 @@ module mlu_link_noc_router #(
   logic [NUM_PORTS-1:0][127:0]           out_flit_s;
 
   // ---------------------------------------------------------------------------
-  // 4. Crossbar Arbitration, Wormhole Locking & AllReduce Combiner
+  // 4. Grant-First Crossbar Arbitration, Wormhole Locking & Balanced AR Tree
+  //    (Arbitrate 5-bit scalars first, then ONE 128-bit 5:1 mux per output port)
   // ---------------------------------------------------------------------------
   always_comb begin
     logic [2:0]  lp;
     logic [2:0]  ip_idx;
-    logic [63:0] sum_payload;
+    logic [127:0] sel_flit;
+    logic [63:0] ar_t0, ar_t1, ar_t2, ar_t3, ar_t4, sum_payload;
 
     lp          = 3'd0;
     ip_idx      = 3'd0;
+    sel_flit    = 128'd0;
+    ar_t0       = 64'd0; ar_t1 = 64'd0; ar_t2 = 64'd0; ar_t3 = 64'd0; ar_t4 = 64'd0;
     sum_payload = 64'd0;
 
     for (int op = 0; op < NUM_PORTS; op++) begin
@@ -121,26 +126,16 @@ module mlu_link_noc_router #(
       out_ar_combine[op] = '0;
       out_flit_s[op]     = '0;
 
+      // Phase 1: Pure scalar 5-bit arbitration (NO 128-bit bus inside loop)
       if (lock_active_q[op]) begin
-        // Wormhole Lock Active: strictly service the locked (in_p, vc)
         lp = lock_in_p_q[op];
-        if (lock_vc_q[op]) begin
-          if (vc1_valid_q[lp]) begin
-            out_grant_v[op]    = 1'b1;
-            out_grant_in_p[op] = lock_in_p_q[op];
-            out_grant_vc[op]   = 1'b1;
-            out_flit_s[op]     = vc1_flit_q[lp];
-          end
-        end else begin
-          if (vc0_valid_q[lp]) begin
-            out_grant_v[op]    = 1'b1;
-            out_grant_in_p[op] = lock_in_p_q[op];
-            out_grant_vc[op]   = 1'b0;
-            out_flit_s[op]     = vc0_flit_q[lp];
-          end
+        if (lock_vc_q[op] ? vc1_valid_q[lp] : vc0_valid_q[lp]) begin
+          out_grant_v[op]    = 1'b1;
+          out_grant_in_p[op] = lp;
+          out_grant_vc[op]   = lock_vc_q[op];
         end
       end else begin
-        // Unlocked Output Port: Arbitrate VC1 first (strict priority), then VC0
+        // Strict VC1 priority round-robin
         for (int off = 0; off < NUM_PORTS; off++) begin
           ip_idx = (({1'b0, rr_ptr_q[op]} + {1'b0, off[2:0]}) >= 4'd5) ?
                    (rr_ptr_q[op] + off[2:0] - 3'd5) : (rr_ptr_q[op] + off[2:0]);
@@ -148,10 +143,9 @@ module mlu_link_noc_router #(
             out_grant_v[op]    = 1'b1;
             out_grant_in_p[op] = ip_idx;
             out_grant_vc[op]   = 1'b1;
-            out_flit_s[op]     = vc1_flit_q[ip_idx];
           end
         end
-        // Check VC0 only if no VC1 request matched
+        // Fallback VC0 round-robin only if no VC1 request matched
         if (!out_grant_v[op]) begin
           for (int off = 0; off < NUM_PORTS; off++) begin
             ip_idx = (({1'b0, rr_ptr_q[op]} + {1'b0, off[2:0]}) >= 4'd5) ?
@@ -160,25 +154,33 @@ module mlu_link_noc_router #(
               out_grant_v[op]    = 1'b1;
               out_grant_in_p[op] = ip_idx;
               out_grant_vc[op]   = 1'b0;
-              out_flit_s[op]     = vc0_flit_q[ip_idx];
             end
           end
         end
+      end
 
-        // Handle Pop and Optional In-Router Hardware AllReduce Combining
-        if (out_grant_v[op]) begin
-          if (out_grant_vc[op] && allreduce_en_i &&
-              (out_flit_s[op][127:126] == mlu_pkg::FLIT_HEAD_TAIL)) begin
-            sum_payload = 64'd0;
-            for (int ip = 0; ip < NUM_PORTS; ip++) begin
-              if (vc1_valid_q[ip] && (vc1_dst_p_q[ip] == op[2:0]) &&
-                  (vc1_flit_q[ip][127:126] == mlu_pkg::FLIT_HEAD_TAIL)) begin
-                out_ar_combine[op][ip] = 1'b1;
-                sum_payload = sum_payload + vc1_flit_q[ip][63:0];
-              end
+      // Phase 2: Single 128-bit 5:1 crossbar mux per output port
+      if (out_grant_v[op]) begin
+        sel_flit = out_grant_vc[op] ? vc1_flit_q[out_grant_in_p[op]]
+                                    : vc0_flit_q[out_grant_in_p[op]];
+        out_flit_s[op] = sel_flit;
+
+        // Phase 3: Balanced 2-level AllReduce combiner tree when enabled
+        if (!lock_active_q[op] && out_grant_vc[op] && allreduce_en_i &&
+            (sel_flit[127:126] == mlu_pkg::FLIT_HEAD_TAIL)) begin
+          for (int ip = 0; ip < NUM_PORTS; ip++) begin
+            if (vc1_valid_q[ip] && (vc1_dst_p_q[ip] == op[2:0]) &&
+                (vc1_flit_q[ip][127:126] == mlu_pkg::FLIT_HEAD_TAIL)) begin
+              out_ar_combine[op][ip] = 1'b1;
             end
-            out_flit_s[op][63:0] = sum_payload;
           end
+          ar_t0 = out_ar_combine[op][0] ? vc1_flit_q[0][63:0] : 64'd0;
+          ar_t1 = out_ar_combine[op][1] ? vc1_flit_q[1][63:0] : 64'd0;
+          ar_t2 = out_ar_combine[op][2] ? vc1_flit_q[2][63:0] : 64'd0;
+          ar_t3 = out_ar_combine[op][3] ? vc1_flit_q[3][63:0] : 64'd0;
+          ar_t4 = out_ar_combine[op][4] ? vc1_flit_q[4][63:0] : 64'd0;
+          sum_payload          = (ar_t0 + ar_t1) + (ar_t2 + ar_t3) + ar_t4;
+          out_flit_s[op][63:0] = sum_payload;
         end
       end
 

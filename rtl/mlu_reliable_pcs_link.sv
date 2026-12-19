@@ -108,6 +108,8 @@ module mlu_reliable_pcs_link #(
   // if the stream is offering AND receiver currently advertises buffer room.
   // (Streams whose peer has room bypass congested streams cleanly.)
   always_comb begin
+    logic [SID_W-1:0] idx;
+    idx = '0;
     for (int s = 0; s < NUM_STREAMS; s++) begin
       eligible_mask[s] = offer_i[s] && room_i[s];
       aged_mask[s]     = eligible_mask[s] && (wait_age_q[s] >= 4'(AGE_BOOST_LIM));
@@ -118,15 +120,13 @@ module mlu_reliable_pcs_link #(
     grant_sid = rr_ptr_q;
     if (any_aged) begin
       for (int off = NUM_STREAMS - 1; off >= 0; off--) begin
-        int idx;
-        idx = ({24'd0, rr_ptr_q} + off) % NUM_STREAMS;
-        if (aged_mask[idx]) grant_sid = SID_W'(idx);
+        idx = rr_ptr_q + SID_W'(off);
+        if (aged_mask[idx]) grant_sid = idx;
       end
     end else if (any_eligible) begin
       for (int off = NUM_STREAMS - 1; off >= 0; off--) begin
-        int idx;
-        idx = ({24'd0, rr_ptr_q} + off) % NUM_STREAMS;
-        if (eligible_mask[idx]) grant_sid = SID_W'(idx);
+        idx = rr_ptr_q + SID_W'(off);
+        if (eligible_mask[idx]) grant_sid = idx;
       end
     end
   end
@@ -144,7 +144,7 @@ module mlu_reliable_pcs_link #(
   logic [4:0]   pcs_ack_seq;
   logic [4:0]   pcs_nack_seq;
 
-  wire timeout_hit = (in_flight != 4'd0) && !acked_o && !pcs_wire_valid &&
+  wire timeout_hit = (in_flight != 4'd0) && !(|acked_o) && !pcs_wire_valid &&
                      (timer_q == 8'(TIMEOUT_CYCLES - 1));
   // Trigger clean physical PCS resync on explicit link reset OR timeout
   assign pcs_reset_o = link_reset_i || resync_req_q;
@@ -316,6 +316,9 @@ module mlu_reliable_pcs_link #(
   // ---------------------------------------------------------------------------
   // 6. Real Hardware Cambricon C2C SerDes PCS (CRC-16-CCITT + Go-Back-N)
   // ---------------------------------------------------------------------------
+  logic [31:0] pcs_crc_err_cnt_unused;
+  logic [31:0] pcs_retransmit_cnt_unused;
+
   mlu_c2c_serdes_pcs #(
     .REPLAY_DEPTH (REPLAY_DEPTH),
     .RX_CAN_STALL (1'b1)
@@ -339,10 +342,11 @@ module mlu_reliable_pcs_link #(
     .nack_seq_o       (pcs_nack_seq),
     .replay_trigger_i (pcs_fast_replay),
     .replay_seq_i     (pcs_nack_seq),
-    .crc_err_cnt_o    (),
-    .retransmit_cnt_o ()
+    .crc_err_cnt_o    (pcs_crc_err_cnt_unused),
+    .retransmit_cnt_o (pcs_retransmit_cnt_unused)
   );
 
-  wire _unused_ok = &{1'b0, unconfirmed_sent, pcs_ack_seq};
+  wire _unused_ok = &{1'b0, unconfirmed_sent, pcs_ack_seq, fresh_src[63:56],
+                      pcs_crc_err_cnt_unused, pcs_retransmit_cnt_unused};
 
 endmodule : mlu_reliable_pcs_link

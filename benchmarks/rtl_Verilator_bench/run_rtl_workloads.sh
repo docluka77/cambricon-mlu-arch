@@ -17,9 +17,8 @@ else
   SRAM_DIR="../../sram_ip"
 fi
 
-DEFAULT_VERILATOR="/nfs/share/home/chenpei/verisegue_agent_v0/agent_v26/runs/uvm_gate0_20261104_221700/toolchain/verilator-5.054/bin/verilator"
-if [ -x "${DEFAULT_VERILATOR}" ]; then
-  VERILATOR_BIN="${VERILATOR_BIN:-${DEFAULT_VERILATOR}}"
+if [ -n "${VERILATOR_ROOT:-}" ] && [ -x "${VERILATOR_ROOT}/bin/verilator" ]; then
+  VERILATOR_BIN="${VERILATOR_BIN:-${VERILATOR_ROOT}/bin/verilator}"
 else
   VERILATOR_BIN="${VERILATOR_BIN:-verilator}"
 fi

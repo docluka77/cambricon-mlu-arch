@@ -174,6 +174,15 @@ module mlu_programmable_soc #(
     .perf_cycles_o        (perf_cycles_o)
   );
 
+  // Unused telemetry / C2C tie-offs for clean zero-warning lint
+  logic        mpu_done_valid_unused;
+  logic [7:0]  mpu_done_tag_unused;
+  logic        c2c_tx_valid_unused, c2c_ack_valid_unused, c2c_nack_valid_unused;
+  logic [127:0] c2c_tx_flit_unused;
+  logic [4:0]  c2c_ack_seq_unused, c2c_nack_seq_unused;
+  logic [31:0] active_mac_unused, gated_saved_unused, union_bar_unused;
+  logic [31:0] routed_flit_unused, c2c_crc_unused, c2c_retrans_unused;
+
   mlu_chip_top #(
     .CHIP_CLUSTER_ID (CHIP_CLUSTER_ID),
     .NUM_IPUS        (4),
@@ -187,8 +196,8 @@ module mlu_programmable_soc #(
     .mpu_cmd_valid_i            (mpu_cmd_valid),
     .mpu_cmd_ready_o            (mpu_cmd_ready),
     .mpu_cmd_inst_i             (mpu_cmd_inst),
-    .mpu_done_valid_o           (),
-    .mpu_done_tag_o             (),
+    .mpu_done_valid_o           (mpu_done_valid_unused),
+    .mpu_done_tag_o             (mpu_done_tag_unused),
     .union_task_mask_i          (union_task_mask),
     .wram_ping_pong_sel_i       (wram_ping_pong_sel),
     .mfu_idx_offset_i           (mfu_idx_offset),
@@ -208,9 +217,15 @@ module mlu_programmable_soc #(
     .gdram_req_wdata_o          (gdram_req_wdata),
     .gdram_resp_valid_i         (gdram_resp_valid_q),
     .gdram_resp_rdata_i         (gdram_resp_rdata_q),
+    .c2c_tx_valid_o             (c2c_tx_valid_unused),
+    .c2c_tx_flit_o              (c2c_tx_flit_unused),
     .c2c_rx_valid_i             (1'b0),
     .c2c_rx_flit_i              (128'd0),
     .c2c_err_inject_crc_i       (1'b0),
+    .c2c_ack_valid_o            (c2c_ack_valid_unused),
+    .c2c_ack_seq_o              (c2c_ack_seq_unused),
+    .c2c_nack_valid_o           (c2c_nack_valid_unused),
+    .c2c_nack_seq_o             (c2c_nack_seq_unused),
     .c2c_replay_trigger_i       (1'b0),
     .c2c_replay_seq_i           (5'd0),
     .err_inject_bank_i          (err_inject_bank_i),
@@ -219,19 +234,26 @@ module mlu_programmable_soc #(
     .chip_ded_err_o             (chip_ded_err_o),
     .chip_busy_o                (chip_busy),
     .total_retired_insts_o      (total_retired_insts_o),
-    .total_active_mac_cycles_o  (),
-    .total_gated_saved_cycles_o (),
+    .total_active_mac_cycles_o  (active_mac_unused),
+    .total_gated_saved_cycles_o (gated_saved_unused),
     .total_mac_ops_o            (total_mac_ops_o),
-    .union_barrier_cnt_o        (),
-    .routed_flit_cnt_o          (),
-    .c2c_crc_err_cnt_o          (),
-    .c2c_retransmit_cnt_o       ()
+    .union_barrier_cnt_o        (union_bar_unused),
+    .routed_flit_cnt_o          (routed_flit_unused),
+    .c2c_crc_err_cnt_o          (c2c_crc_unused),
+    .c2c_retransmit_cnt_o       (c2c_retrans_unused)
   );
 
-  wire _unused_ok = &{1'b0, gdram_req_addr[31:GDRAM_AW+3], gdram_req_addr[2:0]};
+  wire _unused_ok = &{1'b0, gdram_req_addr[31:GDRAM_AW+3], gdram_req_addr[2:0],
+                      mpu_done_valid_unused, mpu_done_tag_unused,
+                      c2c_tx_valid_unused, c2c_tx_flit_unused,
+                      c2c_ack_valid_unused, c2c_ack_seq_unused,
+                      c2c_nack_valid_unused, c2c_nack_seq_unused,
+                      active_mac_unused, gated_saved_unused, union_bar_unused,
+                      routed_flit_unused, c2c_crc_unused, c2c_retrans_unused};
 
 endmodule : mlu_programmable_soc
 
+/* verilator lint_off DECLFILENAME */
 // =============================================================================
 // 4-Chip Distributed Tensor-Parallel Programmable MLU System
 // =============================================================================
@@ -538,6 +560,10 @@ module mlu_4chip_programmable_system #(
   end
 
   // Instantiate 4 Programmable MLU SoCs (Ranks 0..3)
+  logic [3:0]        soc_sec_unused, soc_ded_unused;
+  logic [3:0][31:0]  fab_tag_unused;
+  logic [3:0][3:0]   fab_epoch_unused;
+
   for (genvar r = 0; r < 4; r++) begin : gen_chip
     mlu_programmable_soc #(
       .CHIP_CLUSTER_ID (4'(r)),
@@ -582,8 +608,8 @@ module mlu_4chip_programmable_system #(
       .cp_halted_o           (cp_halted_o[r]),
       .cp_exc_o              (cp_exc_o[r]),
       .exc_cause_o           (exc_cause_o[r]),
-      .chip_sec_err_o        (),
-      .chip_ded_err_o        (),
+      .chip_sec_err_o        (soc_sec_unused[r]),
+      .chip_ded_err_o        (soc_ded_unused[r]),
       .perf_cycles_o         (perf_cycles_o[r]),
       .total_retired_insts_o (total_retired_insts_o[r]),
       .total_mac_ops_o       (total_mac_ops_o[r])
@@ -613,8 +639,8 @@ module mlu_4chip_programmable_system #(
     .link_reset_i  (link_reset_i),
     .ready_i       (fab_ready_i),
     .valid_o       (fab_valid_o),
-    .tag_o         (),
-    .epoch_o       (),
+    .tag_o         (fab_tag_unused),
+    .epoch_o       (fab_epoch_unused),
     .result_o      (fab_result_o),
     .tx_o          (fab_tx),
     .rx_o          (fab_rx),
@@ -625,6 +651,8 @@ module mlu_4chip_programmable_system #(
     .fault_o       (fab_fault)
   );
 
-  wire _unused_sys = &{1'b0, fab_tx, fab_dup};
+  wire _unused_sys = &{1'b0, fab_tx, fab_dup, soc_sec_unused, soc_ded_unused,
+                       fab_tag_unused, fab_epoch_unused};
 
 endmodule : mlu_4chip_programmable_system
+/* verilator lint_on DECLFILENAME */

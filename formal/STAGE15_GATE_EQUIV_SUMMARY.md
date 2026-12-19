@@ -1,7 +1,7 @@
 # Stage 15: Gate-Level Netlist (ASAP7 7nm) vs. SystemVerilog RTL Formal Equivalence Summary (12-Module Closure)
 
 ## 1. Overview & Methodology
-To guarantee zero synthesis-induced functional divergence between our golden SystemVerilog RTL (`rtl/*.sv`, `sram_ip/*.sv`) and the post-synthesis ASAP7 7nm standard-cell gate-level netlists (`synth/*_asap7_netlist.v`), we executed formal equivalence checking (`miter -equiv -flatten -make_assert` + Yosys 0.60 MiniSAT `sat -verify -prove-asserts`) across **12 core combinational, sequential, memory, interconnect, and cluster-hierarchy IP blocks** on `ict-eda-9`.
+To guarantee zero synthesis-induced functional divergence between our golden SystemVerilog RTL (`rtl/*.sv`, `sram_ip/*.sv`) and the post-synthesis ASAP7 7nm standard-cell gate-level netlists (`synth/*_asap7_netlist.v`), we executed formal equivalence checking (`miter -equiv -flatten -make_assert` + Yosys 0.60 MiniSAT `sat -verify -prove-asserts`) across **12 core combinational, sequential, memory, interconnect, and cluster-hierarchy IP blocks**.
 
 ### Key Equivalence Closure Techniques
 1. **GF(2) Linear Block Code Algebraic Factoring (`mlu_sram_secded_ecc`)**:

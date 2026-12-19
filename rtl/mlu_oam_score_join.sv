@@ -69,4 +69,5 @@ module mlu_oam_score_join #(
             end
         end
     end
+    wire _unused_ok = &{1'b0, rx_i[116:96]};
 endmodule

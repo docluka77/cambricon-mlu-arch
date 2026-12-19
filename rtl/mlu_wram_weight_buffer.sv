@@ -139,11 +139,12 @@ module mlu_wram_weight_buffer #(
                                err_inject_mask_i : '0;
 
         mlu_sram_sp_macro #(
-          .DEPTH      (BANK_DEPTH),
-          .DATA_W     (DATA_W),
-          .ECC_W      (ECC_W),
-          .ADDR_W     (ROW_ADDR_W),
-          .BIST_DEPTH (16)
+          .DEPTH                (BANK_DEPTH),
+          .DATA_W               (DATA_W),
+          .ECC_W                (ECC_W),
+          .ADDR_W               (ROW_ADDR_W),
+          .BIST_DEPTH           (16),
+          .FULL_WORD_WRITE_ONLY (1'b1)
         ) u_wram_macro (
           .clk                 (clk),
           .rst_n               (rst_n),

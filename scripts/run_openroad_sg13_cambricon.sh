@@ -2,21 +2,32 @@
 # =============================================================================
 # File: scripts/run_openroad_sg13_cambricon.sh
 # Description: Real IHP SG13G2 (130nm BiCMOS) Physical Synthesis & Full OpenROAD
-#              PnR + Multi-Corner (SS/TT/FF) OpenSTA Timing & Power Flow for
-#              Cambricon MLU Subsystems WITH REAL HARD SRAM MACROS!
+#              PnR + OpenRCX SPEF + Multi-Corner (SS/TT/FF) OpenSTA Timing &
+#              Power Flow for Cambricon MLU Subsystems WITH REAL HARD SRAM MACROS!
+# Usage:
+#   [CAM_ENV_SH=/path/to/env.sh] [PD_ROOT=/path/to/pd] \
+#     [SG13_VIEWS=/path/to/views] [SG13_CORNERS=/path/to/corners] \
+#     bash scripts/run_openroad_sg13_cambricon.sh [out_dir]
 # =============================================================================
 set -euo pipefail
 
-source /home/heyiran/docluka77-chip-verification/runs/cambricon_v2/env.sh
-OUT="${1:-$CAM_WORK/stage9_openroad_sg13_$(date +%Y%m%d_%H%M%S)}"
+if [ -n "${CAM_ENV_SH:-}" ] && [ -f "$CAM_ENV_SH" ]; then
+  # shellcheck disable=SC1090
+  source "$CAM_ENV_SH"
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+CAM_REPO="${CAM_REPO:-$(cd "$SCRIPT_DIR/.." && pwd)}"
+CAM_WORK="${CAM_WORK:-$CAM_REPO/build}"
+PD_ROOT="${PD_ROOT:-/opt/openroad-pd}"
+SG13_VIEWS="${SG13_VIEWS:?Set SG13_VIEWS to IHP SG13G2 views directory}"
+SG13_CORNERS="${SG13_CORNERS:?Set SG13_CORNERS to IHP SG13G2 corners directory}"
+OUT="${1:-$CAM_WORK/openroad_sg13_$(date +%Y%m%d_%H%M%S)}"
 mkdir -p "$OUT"
 cd "$CAM_REPO"
 
 STD_TT="$SG13_VIEWS/sg13g2_stdcell_typ_1p20V_25C.lib"
-STD_SS="$SG13_CORNERS/sg13g2_stdcell_slow_1p08V_125C.lib"
-STD_FF="$SG13_CORNERS/sg13g2_stdcell_fast_1p32V_m40C.lib"
 
-# Macro blackbox stub for Yosys-slang elaboration (real IHP SG13G2 hard SRAMs)
 cat > "$OUT/sg13_sram_bb.v" <<'EOF'
 (* blackbox *)
 module RM_IHPSG13_1P_8192x32_c4 (
@@ -70,11 +81,12 @@ run_sg13_pnr() {
   if [ -f "$mdir/${top}_sg13.v" ] && grep -q "Chip area for module" "$mdir/yosys.log" 2>/dev/null; then
     echo ">>> [Yosys-SG13] Reusing existing mapped netlist for $name ($top)"
   else
-    echo ">>> [Yosys-SG13] Synthesizing $name ($top) [abc=$abc_mode] ..."
+    echo ">>> [Yosys-SG13] Synthesizing $name ($top) [abc=$abc_mode $slang_args] ..."
     yosys -m slang -p "
       read_slang --single-unit --top $top -I$CAM_REPO/rtl -I$CAM_REPO/sram_ip $slang_args $y_files
       hierarchy -check -top $top
-      proc; opt_expr; opt_clean; fsm; opt_clean; memory; opt_clean
+      proc; opt_expr; opt_clean; opt_dff; opt_clean; fsm; opt_clean; memory; opt_clean
+      opt_dff; opt_clean
       techmap; opt_clean
       dfflibmap -liberty $STD_TT
       $abc_cmd
@@ -90,8 +102,8 @@ run_sg13_pnr() {
       return 1
     }
   fi
+  grep -E "Number of cells:|Chip area for module" "$mdir/yosys.log" | tail -n 4 || true
 
-  # Create SDC (OpenSTA syntax)
   cat > "$mdir/${top}.sdc" <<EOF
 create_clock -name core_clk -period $clk_ns [get_ports $clk_port]
 set_input_delay  [expr $clk_ns * 0.2] -clock core_clk [all_inputs -no_clocks]
@@ -101,7 +113,7 @@ EOF
 
   local fp_cmd="initialize_floorplan -die_area {$die_spec} -core_area {$core_spec} -site CoreSite"
   if [ "$die_spec" = "AUTO" ]; then
-    fp_cmd="initialize_floorplan -utilization $core_spec -aspect_ratio 1.0 -core_space 25 -site CoreSite"
+    fp_cmd="initialize_floorplan -utilization $core_spec -aspect_ratio 1.0 -core_space 30 -site CoreSite"
   fi
 
   local repair_cmd=""
@@ -111,7 +123,6 @@ repair_design
 detailed_placement"
   fi
 
-  # OpenROAD TCL script (floorplan + macro placement + PDN + place + repair + CTS + route + OpenRCX SPEF)
   cat > "$mdir/pnr.tcl" <<EOF
 set_thread_count 2
 read_lef /views/sg13g2_tech.lef
@@ -133,7 +144,6 @@ source /views/setRC.tcl
 $fp_cmd
 source /views/make_tracks.tcl
 
-# Global power/ground connections (stdcells + hard SRAM macros)
 add_global_connection -net {VDD} -pin_pattern {^VDD!?$} -power
 add_global_connection -net {VDD} -pin_pattern {^VDDARRAY!?$} -power
 add_global_connection -net {VDD} -pin_pattern {^VDDPE$}
@@ -143,7 +153,6 @@ add_global_connection -net {VSS} -pin_pattern {^VSSE$}
 global_connect
 
 if {$has_macros} {
-  # Explicitly place the 3 real IHP SG13G2 hard SRAM macros with clean channels
   place_macro -macro_name u_sg13_data_lo   -location {120 120}  -orientation R0
   place_macro -macro_name u_sg13_data_hi   -location {120 900}  -orientation R0
   place_macro -macro_name u_sg13_ecc_macro -location {1800 120} -orientation R0
@@ -152,7 +161,6 @@ if {$has_macros} {
 
 place_pins -hor_layers Metal3 -ver_layers Metal4
 
-# PDN grid (core + macro grid if macros present)
 set_voltage_domain -name {CORE} -power {VDD} -ground {VSS}
 define_pdn_grid -name {grid} -voltage_domains {CORE} -pins {TopMetal1 TopMetal2}
 add_pdn_ring -grid {grid} -layers {TopMetal1 TopMetal2} -widths {5.0} -spacings {2.0} -core_offsets {4.5}
@@ -168,7 +176,7 @@ if {$has_macros} {
 }
 pdngen
 
-global_placement -density 0.65 -routability_driven -pad_left 1 -pad_right 1
+global_placement -density 0.60 -routability_driven -pad_left 1 -pad_right 1
 repair_tie_fanout sg13g2_tiehi/L_HI
 repair_tie_fanout sg13g2_tielo/L_LO
 detailed_placement
@@ -182,7 +190,7 @@ detailed_placement
 
 set_routing_layers -signal Metal2-Metal5 -clock Metal2-Metal5
 global_route -congestion_iterations 40 -allow_congestion
-detailed_route -output_drc /work/drc.rpt -droute_end_iter 15
+detailed_route -output_drc /work/drc.rpt -droute_end_iter 20
 
 write_def /work/${top}_routed.def
 write_verilog /work/${top}_post_pnr.v
@@ -201,51 +209,24 @@ report_power
 exit
 EOF
 
-  if [ -f "$mdir/${top}_routed.def" ] && [ -f "$mdir/${top}_post_pnr.v" ]; then
-    echo ">>> [OpenROAD-SG13] Reusing completed routed PnR for $name ($top)"
-    if [ ! -f "$mdir/${top}.spef" ]; then
-      cat > "$mdir/rcx_only.tcl" <<EOF
-set_thread_count 2
-read_lef /views/sg13g2_tech.lef
-read_lef /views/sg13g2_stdcell.lef
-if {$has_macros} {
-  read_lef /views/RM_IHPSG13_1P_8192x32_c4.lef
-  read_lef /views/RM_IHPSG13_1P_4096x16_c3_bm_bist.lef
-}
-read_liberty /views/sg13g2_stdcell_typ_1p20V_25C.lib
-if {$has_macros} {
-  read_liberty /views/RM_IHPSG13_1P_8192x32_c4_typ_1p20V_25C.lib
-  read_liberty /views/RM_IHPSG13_1P_4096x16_c3_bm_bist_typ_1p20V_25C.lib
-}
-read_def /work/${top}_routed.def
-read_sdc /work/${top}.sdc
-define_process_corner -ext_model_index 0 X
-extract_parasitics -ext_model_file /views/IHP_rcx_patterns.rules
-write_spef /work/${top}.spef
-exit
-EOF
-      echo ">>> [OpenRCX] Extracting SPEF for reused $name ($top) ..."
-      docker run --rm \
-        -v /home/heyiran/docluka77-chip-verification/runs/scale64/pd:/pd:ro \
-        -v "$SG13_VIEWS":/views:ro \
-        -v "$mdir":/work \
-        ubuntu:22.04 bash -c "source /pd/env.sh && export LD_LIBRARY_PATH=/pd/compat:\$LD_LIBRARY_PATH && openroad -exit /work/rcx_only.tcl" > "$mdir/rcx.log" 2>&1
-    fi
-  else
-    echo ">>> [OpenROAD-SG13] Running full PnR + OpenRCX for $name ($top) ..."
-    docker run --rm \
-      -v /home/heyiran/docluka77-chip-verification/runs/scale64/pd:/pd:ro \
-      -v "$SG13_VIEWS":/views:ro \
-      -v "$SG13_CORNERS":/corners:ro \
-      -v "$mdir":/work \
-      ubuntu:22.04 bash -c "source /pd/env.sh && export LD_LIBRARY_PATH=/pd/compat:\$LD_LIBRARY_PATH && timeout -k 10 420 openroad -exit /work/pnr.tcl" > "$mdir/openroad.log" 2>&1 || {
-      echo "OPENROAD FAILED/TIMED OUT on $name:"
-      tail -n 25 "$mdir/openroad.log"
-      return 0
-    }
+  echo ">>> [OpenROAD-SG13] Running full PnR + OpenRCX for $name ($top) ..."
+  docker run --rm \
+    -v "$PD_ROOT":/pd:ro \
+    -v "$SG13_VIEWS":/views:ro \
+    -v "$SG13_CORNERS":/corners:ro \
+    -v "$mdir":/work \
+    ubuntu:22.04 bash -c "source /pd/env.sh && export LD_LIBRARY_PATH=/pd/compat:\$LD_LIBRARY_PATH && timeout -k 10 420 openroad -exit /work/pnr.tcl" > "$mdir/openroad.log" 2>&1 || {
+    echo "OPENROAD FAILED/TIMED OUT on $name (falling back to pre-PnR 3-corner STA):"
+    tail -n 15 "$mdir/openroad.log"
+  }
+
+  local sta_netlist="${top}_post_pnr.v"
+  local spef_cmd="read_spef /work/${top}.spef"
+  if [ ! -f "$mdir/${top}_post_pnr.v" ] || [ ! -f "$mdir/${top}.spef" ]; then
+    sta_netlist="${top}_sg13.v"
+    spef_cmd="# pre-PnR netlist (no SPEF)"
   fi
 
-  # 3-Corner Multi-Corner Signoff OpenSTA (SS / TT / FF)
   cat > "$mdir/sta_3corner.tcl" <<EOF
 foreach corner {SS TT FF} {
   puts "=== CORNER_STA: \$corner ==="
@@ -268,10 +249,10 @@ foreach corner {SS TT FF} {
       read_liberty /corners/RM_IHPSG13_1P_4096x16_c3_bm_bist_fast_1p32V_m55C.lib
     }
   }
-  read_verilog /work/${top}_post_pnr.v
+  read_verilog /work/$sta_netlist
   link_design $top
   read_sdc /work/${top}.sdc
-  read_spef /work/${top}.spef
+  $spef_cmd
   report_wns
   report_tns
   report_worst_slack -max
@@ -281,46 +262,62 @@ foreach corner {SS TT FF} {
 exit
 EOF
 
-  echo ">>> [OpenSTA-3Corner] Running SS/TT/FF signoff STA & Power for $name ..."
+  echo ">>> [OpenSTA-3Corner] Running SS/TT/FF STA & Power for $name ($sta_netlist) ..."
   docker run --rm \
-    -v /home/heyiran/docluka77-chip-verification/runs/scale64/pd:/pd:ro \
+    -v "$PD_ROOT":/pd:ro \
     -v "$SG13_VIEWS":/views:ro \
     -v "$SG13_CORNERS":/corners:ro \
     -v "$mdir":/work \
-    ubuntu:22.04 bash -c "source /pd/env.sh && export LD_LIBRARY_PATH=/pd/compat:\$LD_LIBRARY_PATH && sta -exit /work/sta_3corner.tcl" > "$mdir/sta_3corner.log" 2>&1 || true
+    ubuntu:22.04 bash -c "source /pd/env.sh && export LD_LIBRARY_PATH=/pd/compat:\$LD_LIBRARY_PATH && timeout -k 10 180 sta -exit /work/sta_3corner.tcl" > "$mdir/sta_3corner.log" 2>&1 || true
 
   echo ">>> [$name] SUMMARY:"
-  grep -E "Design area|wns|tns|Total |CORNER_STA|worst slack|number of violations" "$mdir/openroad.log" "$mdir/sta_3corner.log" 2>/dev/null | head -n 30 || true
+  grep -E "Design area|Total wire length|Total number of vias|number of violations|CORNER_STA|worst slack|Total " \
+    "$mdir/openroad.log" "$mdir/sta_3corner.log" 2>/dev/null | head -n 35 || true
 }
 
-# 1. Real Hard SRAM Macro + Hsiao SECDED ECC + March-C- BIST + Scrubber (3 Real SG13G2 Macros, reuse 0-DRC + RCX 3-corner)
+# 1. Real Hard SRAM Macro + Hsiao SECDED ECC + FULL_WORD_WRITE_ONLY=1 (breaks false RMW comb loop!)
 run_sg13_pnr sram_ecc_hardmacro mlu_sram_sp_macro clk 10.0 1 \
-  "0 0 2450 1750" "20 20 2430 1730" 0 fast_d "-DUSE_REAL_SG13_SRAM_3CORNER" \
+  "0 0 2450 1750" "20 20 2430 1730" 0 fast_d "-DUSE_REAL_SG13_SRAM_3CORNER -G FULL_WORD_WRITE_ONLY=1" \
   rtl/mlu_pkg.sv sram_ip/mlu_sram_secded_ecc.sv sram_ip/mlu_sram_sp_macro.sv
 
-# 2. Full 8-State Transaction Lifecycle Tracker (Fault-Tolerant Exactly-Once Commit)
-run_sg13_pnr tx_lifecycle_tracker mlu_tx_lifecycle_tracker clk 6.0 0 \
-  "AUTO" "35" 1 fast_d "" \
-  rtl/mlu_tx_lifecycle_tracker.sv
-
-# 3. 128-bit BANG ISA Instruction Control Unit & 5-Queue Hazard Scoreboard
-run_sg13_pnr bang_icu mlu_bang_icu clk_i 6.0 0 \
-  "AUTO" "35" 1 fast_d "" \
-  rtl/mlu_pkg.sv rtl/mlu_bang_icu.sv
-
-# 4. Fine-Grained Dynamic Power/Clock Gating PMU
+# 2. Fine-Grained Dynamic Power/Clock Gating PMU
 run_sg13_pnr pmu_clock_gate mlu_pmu_clock_gate clk_i 6.0 0 \
   "AUTO" "25" 1 fast_d "" \
   rtl/mlu_pkg.sv rtl/mlu_pmu_clock_gate.sv
 
-# 5. MLU-Link C2C SerDes PCS (CRC-16-CCITT + Go-Back-N Replay Buffer)
+# 3. 128-bit BANG ISA ICU (Upgraded 64B Cacheline Hazard Scoreboard)
+run_sg13_pnr bang_icu mlu_bang_icu clk_i 6.0 0 \
+  "AUTO" "30" 1 fast_d "" \
+  rtl/mlu_pkg.sv rtl/mlu_bang_icu.sv
+
+# 4. Full 8-State Transaction Lifecycle Tracker (Exactly-Once Commit)
+run_sg13_pnr tx_lifecycle_tracker mlu_tx_lifecycle_tracker clk 6.0 0 \
+  "AUTO" "35" 1 fast_d "" \
+  rtl/mlu_tx_lifecycle_tracker.sv
+
+# 5. Multiplier-Free 2D Strided MFU DMA Engine
+run_sg13_pnr mfu_dma_engine mlu_mfu_dma_engine clk_i 6.0 0 \
+  "AUTO" "20" 1 fast_d "" \
+  rtl/mlu_pkg.sv rtl/mlu_mfu_dma_engine.sv
+
+# 6. MLU-Link C2C SerDes PCS (CRC-16-CCITT + Go-Back-N Replay Buffer)
 run_sg13_pnr c2c_serdes_pcs mlu_c2c_serdes_pcs clk 6.0 0 \
-  "AUTO" "25" 1 fast_d "" \
+  "AUTO" "20" 1 fast_d "" \
   rtl/mlu_pkg.sv rtl/mlu_c2c_serdes_pcs.sv
 
-# 6. Memory Function Unit (1D/2D Strided, Gather/Scatter, Transpose & Zero-Bitmap Decompression DMA)
-run_sg13_pnr mfu_dma_engine mlu_mfu_dma_engine clk_i 6.0 0 \
-  "AUTO" "25" 1 fast_d "" \
-  rtl/mlu_pkg.sv rtl/mlu_mfu_dma_engine.sv
+# 7. Grant-First Single-Mux MLU-Link NoC Router (CUT_READY_LOOP=1)
+run_sg13_pnr link_noc_router mlu_link_noc_router clk 8.0 0 \
+  "AUTO" "20" 1 fast_d "-G CUT_READY_LOOP=1" \
+  rtl/mlu_pkg.sv rtl/mlu_link_noc_router.sv
+
+# 8. Shared-Array 2-Stage Pipelined Tensor Function Unit (PIPELINE_EN=1)
+run_sg13_pnr tfu_fractal_mac mlu_tfu_fractal_mac clk_i 12.0 0 \
+  "AUTO" "25" 0 fast_nodelay "-G PIPELINE_EN=1" \
+  rtl/mlu_pkg.sv rtl/mlu_tfu_fractal_mac.sv
+
+# 9. Zero-Divider Shared-16-Mult Vector & LLM Special Function Unit
+run_sg13_pnr vfu_sfu_pipe mlu_vfu_sfu_pipe clk_i 12.0 0 \
+  "AUTO" "25" 0 fast_nodelay "" \
+  rtl/mlu_pkg.sv rtl/mlu_vfu_sfu_pipe.sv
 
 echo "=== OPENROAD_SG13_ALL_DONE: $OUT ==="

@@ -64,7 +64,10 @@ module mlu_4chip_oam_node #(
   input logic [NUM_CHIPS-1:0] drop_ack_i,
   output logic [NUM_CHIPS-1:0] duplicate_o
 );
-  if(ACK_ERASURE && !LINK_GUARD) initial $fatal(1,"ACK erasures require a retained replay slot");
+  if(ACK_ERASURE && !LINK_GUARD) begin : gen_chk_guard
+    initial $fatal(1,"ACK erasures require a retained replay slot");
+  end
+  wire _unused_oam_ctrl = &{1'b0, link_down_i, link_locked_i, drop_ack_i};
 
   localparam logic [31:0] AR_MAGIC_ADDR = 32'hA11E_D0CE;
 
@@ -252,6 +255,7 @@ module mlu_4chip_oam_node #(
       wire terminal = candidate[127:125]==0 && (candidate[63:32]==32'h53434f52 ||
                       candidate[63:32]==32'h4d495353 || candidate[63:32]==32'h43414e43);
       wire retry_pending,force_reset;
+      wire _unused_cand_fr = &{1'b0, candidate[124:64], candidate[31:0], force_reset};
       wire [127:0] retry_data;
       wire raw_ack,deliver,receipt;
       wire unicast_tx = ring_valid || select_west;
@@ -418,6 +422,7 @@ module mlu_4chip_oam_node #(
 
 endmodule : mlu_4chip_oam_node
 
+/* verilator lint_off DECLFILENAME */
 // Two slots sustain one transfer per clock in steady state and break ready
 // feedback around the ring. Full links apply backpressure until a slot frees.
 module mlu_oam_flit_fifo (
@@ -452,3 +457,4 @@ module mlu_oam_flit_fifo (
     end
   end
 endmodule
+/* verilator lint_on DECLFILENAME */

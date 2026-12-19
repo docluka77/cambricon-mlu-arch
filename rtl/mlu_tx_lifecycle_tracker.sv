@@ -105,14 +105,15 @@ module mlu_tx_lifecycle_tracker #(
   logic [SLOT_W-1:0] free_slot;
 
   always_comb begin
+    logic [SLOT_W-1:0] idx;
+    idx        = '0;
     found_free = 1'b0;
     free_slot  = alloc_ptr_q;
     for (int off = NUM_SLOTS - 1; off >= 0; off--) begin
-      int idx;
-      idx = ({24'd0, alloc_ptr_q} + off) % NUM_SLOTS;
+      idx = alloc_ptr_q + SLOT_W'(off);
       if (state_q[idx] == TX_FREE) begin
         found_free = 1'b1;
-        free_slot  = SLOT_W'(idx);
+        free_slot  = idx;
       end
     end
   end

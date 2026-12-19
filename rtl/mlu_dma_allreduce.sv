@@ -1,3 +1,4 @@
+/* verilator lint_off DECLFILENAME */
 // One contribution per rank from two of the eight signed INT8 features.
 // A job contains eight examples. The bias is encoded as two signed bytes
 // with coefficients 64 and 1, on rank zero only.
@@ -22,6 +23,7 @@ module mlu_dma_rank #(parameter int R=0)(
     logic [31:0] prior,retired;
     logic [7:0] inst_tag;
     logic [3:0] ready;
+    wire _unused_rank_ready = &{1'b0, ready[3:1]};
     logic grant,rvalid,ded;
     logic [63:0] rd;
     logic [7:0][33:0] saved;
@@ -29,8 +31,8 @@ module mlu_dma_rank #(parameter int R=0)(
     wire issue=state==WDMA || state==XDMA || state==MAT || state==STORE;
     wire wr=state==WEIGHT || state==FEATURE || state==WRITE_RESULT;
     wire access=wr || state==READ || state==FETCH_RESULT;
-    wire [10:0] addr=state==WEIGHT ? 11'd8+bank :
-        state==FEATURE ? 11'd20+bank : state==READ ? 11'd40 : 11'd64+lane;
+    wire [10:0] addr=state==WEIGHT ? 11'd8+{9'd0,bank} :
+        state==FEATURE ? 11'd20+{9'd0,bank} : state==READ ? 11'd40 : 11'd64+{8'd0,lane};
     wire [63:0] wd=state==WRITE_RESULT ? {30'b0,saved[lane]} :
         bank==0 ? {48'b0,state==WEIGHT ? weight_i : x_i[lane]} :
         (bank==1 && R==0) ? {48'b0,state==WEIGHT ? bias_pair_i : 16'h0140} : '0;
@@ -42,8 +44,8 @@ module mlu_dma_rank #(parameter int R=0)(
         cmd.prec=PREC_INT8;
         cmd.src_space=MEM_SPACE_SRAM;
         cmd.dst_space=MEM_SPACE_WRAM;
-        cmd.src0_addr=64+8*bank;
-        cmd.dst_addr=1024*bank;
+        cmd.src0_addr=32'd64+{27'd0,bank,3'd0};
+        cmd.dst_addr={20'd0,bank,10'd0};
         cmd.len_or_dims=1;
         case(state)
             XDMA:begin cmd.dst_space=MEM_SPACE_NRAM;cmd.src0_addr=160;cmd.dst_addr=0;cmd.len_or_dims=4;end
@@ -100,6 +102,7 @@ module mlu_dma_rank #(parameter int R=0)(
     end
     // The collective owns this SRAM port for the whole job. No host
     // access is needed between instruction dispatch and result readback.
+    /* verilator lint_off PINMISSING */
     mlu_chip_top #(.CHIP_CLUSTER_ID(4'(R))) chip(
         .clk_i(clk),.rst_ni(rst_n),.ipu_inst_valid_i({3'b0,issue}),
         .ipu_inst_i({384'b0,cmd}),.ipu_inst_ready_o(ready),
@@ -114,7 +117,9 @@ module mlu_dma_rank #(parameter int R=0)(
         .c2c_replay_trigger_i(1'b0),.c2c_replay_seq_i('0),
         .err_inject_bank_i('0),.err_inject_mask_i('0),
         .chip_ded_err_o(ded),.total_retired_insts_o(retired));
+    /* verilator lint_on PINMISSING */
 endmodule
+/* verilator lint_on DECLFILENAME */
 
 // Four unretired commands including the executing entry. Each command
 // keeps its complete operands until result retirement. One ordered
@@ -140,6 +145,7 @@ module mlu_dma_allreduce(
     wire [15:0] bias;
     assign {tag_o,x,w,bias}=fifo[head];
     logic [3:0] done,stored,bad,take,valid,tx,rx,retry,dup,crc;
+    wire _unused_ar_mon = &{1'b0, tx, rx, retry, dup, crc};
     logic [31:0] ring_tag;
     logic [3:0][7:0][31:0] partial;
     logic [3:0][7:0][33:0] sums;
@@ -174,7 +180,9 @@ module mlu_dma_allreduce(
     end
     for(genvar r=0;r<4;r++)begin: rank
         wire [7:0][15:0] features;
-        for(genvar j=0;j<8;j++) assign features[j]=x[j][16*r+:16];
+        for(genvar j=0;j<8;j++) begin : feat
+            assign features[j]=x[j][16*r+:16];
+        end
         mlu_dma_rank #(.R(r)) unit(.clk(clk),.rst_n(rst_n),.start_i(launch),
             .weight_i(w[16*r+:16]),.bias_pair_i(bias),.x_i(features),
             .partial_o(partial[r]),.computed_o(done[r]),.save_i(take[r]),.finish_i(&stored),.sums_i(sums[r]),

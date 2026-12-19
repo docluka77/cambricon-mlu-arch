@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR="/nfs/share/home/chenpei/hyr/cambricon_mlu590_690_marathon"
-VC="/nfs/share/home/chenpei/verisegue_agent_v0/agent_v26/runs/uvm_gate0_20261104_221700/toolchain/verilator-5.054/bin/verilator_coverage"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+VC="${VERILATOR_COVERAGE:-verilator_coverage}"
 
 cd "${ROOT_DIR}"
 

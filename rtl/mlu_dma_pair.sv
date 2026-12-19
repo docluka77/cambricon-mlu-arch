@@ -1,3 +1,4 @@
+/* verilator lint_off DECLFILENAME */
 // Two independent rank streams share a physical PCS and sequence window.
 // VC is CRC protected. A cumulative ACK retires the oldest issued owner,
 // which can differ from both the current grant and the current replay.
@@ -13,6 +14,7 @@ module mlu_dual_edge(
     logic [1:0] owner;
     wire grant=offer_i[rr] ? rr : ~rr;
     wire [127:0] source=words_i[grant];
+    wire _unused_src_vc = source[125];
     wire [127:0] packet={source[127:126],grant,source[124:0]};
     wire issue,ack,receive_word;
     wire vc=delivered_o[125];
@@ -31,6 +33,7 @@ module mlu_dual_edge(
         .issued_o(issue),.acked_o(ack),.received_o(receive_word),.word_o(delivered_o),
         .wire_o(wire_o),.duplicate_o(dup_o),.retry_o(retry_o),.crc_o(crc_o));
 endmodule
+/* verilator lint_on DECLFILENAME */
 
 // Two sets of compute ranks, four shared directed physical links.
 // Slot parity identifies a VC even when the application reuses a tag.
@@ -60,6 +63,7 @@ module mlu_dma_pair(
     wire [3:0][1:0][127:0] packet;
     wire [3:0][127:0] delivered;
     wire [3:0] tx,retry,dup,crc;
+    wire _unused_pair_mon = &{1'b0, tx, retry, dup, crc};
     assign fault_o=|fault || |bad;
     assign ready_o=rst_n && !live[tail] && !fault_o;
     assign valid_o=rst_n && live[head] && slot[head[0]]==head && state[head[0]]==HOLD && !fault_o;
@@ -101,13 +105,16 @@ module mlu_dma_pair(
         for(genvar r=0;r<4;r++)begin: rank
             localparam int PREV=(r+3)%4;
             wire [7:0][15:0] features;
-            for(genvar j=0;j<8;j++) assign features[j]=x[j][16*r+:16];
+            for(genvar j=0;j<8;j++) begin : feat
+                assign features[j]=x[j][16*r+:16];
+            end
             mlu_dma_rank #(.R(r)) unit(.clk(clk),.rst_n(rst_n),.start_i(launch[c]),
                 .weight_i(w[16*r+:16]),.bias_pair_i(bias),.x_i(features),
                 .partial_o(partial[c][r]),.computed_o(done[c][r]),.save_i(take[c]),
                 .finish_i(&stored[c]),.sums_i(sums[c][r]),.readback_o(readback[c][r]),
                 .saved_o(stored[c][r]),.fault_o(bad[c][r]));
             // The rank protocol expects its logical data-channel bit set.
+            wire _unused_prev_vc = delivered[PREV][125];
             wire [127:0] local_word={delivered[PREV][127:126],1'b1,delivered[PREV][124:0]};
             mlu_ring_rank #(.R(r),.WINDOW(1)) node(.clk(clk),.rst_n(rst_n),.launch_i(submit[c]),
                 .tag_i(tag),.data_i(partial[c][r]),.sums_o(sums[c][r]),.done_o(valid[c][r]),

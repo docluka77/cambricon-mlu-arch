@@ -2,12 +2,12 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TC="/nfs/share/home/chenpei/verisegue_agent_v0/agent_v26/runs/uvm_gate0_20261104_221700/toolchain"
+TC="${TOOLCHAIN_ROOT:-/opt/eda-toolchain}"
 export VERILATOR_ROOT="${TC}/verilator-5.054"
 VERILATOR="${VERILATOR_ROOT}/bin/verilator"
 YOSYS="/usr/local/bin/yosys"
-LIB_ASAP7="/nfs/share/home/chenpei/hyr/latentcore_mla_dsa_20261103/synth/asap7_rvt_ff.lib"
-LIB_SKY130="/nfs/share/home/chenpei/hyr/dac2027_llm_dsa_marathon/synth/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"
+LIB_ASAP7="${ASAP7_LIB:?Set ASAP7_LIB=/path/to/asap7_rvt_ff.lib}"
+LIB_SKY130="${SKY130_LIB:?Set SKY130_LIB=/path/to/sky130_fd_sc_hd__tt_025C_1v80.lib}"
 
 cd "${ROOT}"
 

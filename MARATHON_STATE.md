@@ -1,15 +1,11 @@
-# Cambricon Siyuan 590 / 690 (MLUarch05/06 & Cambricon-LLM/Q/S) Marathon State Machine
+# Cambricon Siyuan 590 / 690 (MLUarch05/06 & Cambricon-LLM/Q/S) Phase-0 Milestone Archive
 
-- **Target Server**: `ict-eda-9` (`gpu09.edacluster.com`, `10.19.20.9`)
-- **NFS Workspace**: `/nfs/share/home/chenpei/hyr/cambricon_mlu590_690_marathon` (symlinked at `/home/chenpei1/hyr/cambricon_mlu590_690_marathon`)
-- **Toolchains on `ict-eda-9`**:
-  - **Verilator 5.054 + IEEE 1800.2-2020 UVM 2020.3.1**:
-    - `VERILATOR_ROOT=/nfs/share/home/chenpei/verisegue_agent_v0/agent_v26/runs/uvm_gate0_20261104_221700/toolchain/verilator-5.054`
-    - `UVM_SRC=/nfs/share/home/chenpei/verisegue_agent_v0/agent_v26/runs/uvm_gate0_20261104_221700/toolchain/uvm-core-2020.3.1/src`
-  - **Yosys 0.60 + Formal Verification (`yosys`, `yosys-smtbmc`, `yosys-abc`)**: `/usr/local/bin/yosys`
-  - **ASIC Synthesis PDKs**:
-    - ASAP7 7nm: `/nfs/share/home/chenpei/hyr/latentcore_mla_dsa_20261103/synth/asap7_rvt_ff.lib`
-    - SkyWater 130nm: `/nfs/share/home/chenpei/hyr/groq_lpu_tsp_20261106/synth/` (or standard liberty in `/nfs/share/home/chenpei/hyr`)
+> **Note**: This document archives the initial 20-stage Verilator + Accellera UVM + Yosys architectural bring-up (18 core RTL modules). For the current **35-module Commercial RTL**, Synopsys VCS + UVM 1.2, Bitwuzla Formal, end-to-end PyTorch-verified AI models, Synopsys DC/Formality EC, and real IHP SG13G2 hard-SRAM-macro OpenROAD PnR/STA signoff, see [`README.md`](README.md) and [`docs/CAMBRICON_FULLSTACK_PPA_VERIFICATION_REPORT.md`](docs/CAMBRICON_FULLSTACK_PPA_VERIFICATION_REPORT.md).
+
+- **Phase-0 Reference Toolchains** (configured via environment variables):
+  - **Verilator 5.x + IEEE 1800.2-2020 UVM (`VERILATOR_ROOT`, `UVM_SRC`)**
+  - **Yosys + Formal Verification (`yosys`, `yosys-smtbmc`, `yosys-abc`)**
+  - **Reference Synthesis PDKs**: ASAP7 7nm (`ASAP7_LIB`) & SkyWater 130nm (`SKY130_LIB`)
 
 ## Architectural Baseline & Quantitative Targets (MLU590 / MLU690 + Cambricon Academic Series)
 | Parameter | Target Specification (MLU590 / MLU690 & Cambricon-LLM/Q/S) | Verification / Closure Method |

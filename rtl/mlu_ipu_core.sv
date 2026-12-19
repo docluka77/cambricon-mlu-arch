@@ -86,6 +86,29 @@ module mlu_ipu_core #(
   logic [4:0]       icu_queue_busy;
   logic             icu_hazard_stall;
   logic [31:0]      icu_hazard_stall_cnt;
+  // Internal per-engine completion wires (clean single-driver discipline: zero $_ALDFF_PN_)
+  logic             tfu_done_valid;
+  logic [7:0]       tfu_done_tag;
+  logic             vec_done_valid_q;
+  logic [7:0]       vec_done_tag_q;
+  logic             mfu_done_valid;
+  logic [7:0]       mfu_done_tag;
+  logic             llm_done_valid;
+  logic [7:0]       llm_done_tag;
+  logic             vfu_unit_busy_unused;
+  logic             vfu_unit_done_unused;
+  logic [7:0]       vfu_unit_tag_unused;
+
+  logic             col_busy_q, llm_busy_q;
+  logic [7:0]       col_tag_q;
+
+  assign eng_done_valid = {llm_done_valid, col_busy_q, mfu_done_valid, vec_done_valid_q, tfu_done_valid};
+  assign eng_done_tag[0] = tfu_done_tag;
+  assign eng_done_tag[1] = vec_done_tag_q;
+  assign eng_done_tag[2] = mfu_done_tag;
+  assign eng_done_tag[3] = col_tag_q;
+  assign eng_done_tag[4] = llm_done_tag;
+
   // PMU Clock Gate & Energy Wires
   logic [4:0]       eng_busy_vec;
   logic [2:0]       mem_active_vec;
@@ -135,7 +158,18 @@ module mlu_ipu_core #(
   logic [15:0]      vfu_max_val;
   logic [15:0]      vfu_dyn_scale;
 
-  // MFU Wires
+  // Dual-Pipe MFU Wires: Pipe 2A = IO-DMA (GDRAM <-> On-Chip), Pipe 2B = Move-DMA (On-Chip <-> On-Chip)
+  mlu_pkg::mlu_inst_t eng_cmd_dec;
+  assign eng_cmd_dec = eng_cmd_inst;
+  wire              dma_cmd_is_io = (eng_cmd_dec.src_space == mlu_pkg::MEM_SPACE_GDRAM) ||
+                                    (eng_cmd_dec.dst_space == mlu_pkg::MEM_SPACE_GDRAM);
+  logic             io_dma_cmd_ready, move_dma_cmd_ready;
+  logic             io_dma_busy, move_dma_busy;
+  logic             io_dma_done_valid, move_dma_done_valid;
+  logic [7:0]       io_dma_done_tag, move_dma_done_tag;
+  logic             move_done_pend_q;
+  logic [7:0]       move_done_tag_q;
+
   logic             mfu_busy;
   logic             mfu_rd_req_valid;
   logic [2:0]       mfu_rd_req_space;
@@ -149,6 +183,25 @@ module mlu_ipu_core #(
   logic             mfu_transpose_mode;
   logic [31:0]      mfu_comp_bytes_rd;
   logic [31:0]      mfu_uncomp_bytes_wr;
+
+  logic             mv_rd_req_valid;
+  logic [2:0]       mv_rd_req_space;
+  logic [31:0]      mv_rd_req_addr;
+  logic             mv_rd_resp_valid;
+  logic [63:0]      mv_rd_resp_data;
+  logic             mv_wr_req_valid;
+  logic [2:0]       mv_wr_req_space;
+  logic [31:0]      mv_wr_req_addr;
+  logic [63:0]      mv_wr_req_data;
+  logic             mv_transpose_mode;
+  logic [31:0]      mv_comp_bytes_rd;
+  logic [31:0]      mv_uncomp_bytes_wr;
+
+  assign eng_cmd_ready[2] = dma_cmd_is_io ? io_dma_cmd_ready : move_dma_cmd_ready;
+  assign mfu_done_valid   = io_dma_done_valid | move_dma_done_valid | move_done_pend_q;
+  assign mfu_done_tag     = io_dma_done_valid   ? io_dma_done_tag :
+                            move_done_pend_q    ? move_done_tag_q :
+                                                  move_dma_done_tag;
 
   // Cambricon-LLM Flash-KV & Speculative Decoding Engine Wires
   logic [127:0]     llm_kv_dequant_out;
@@ -217,7 +270,6 @@ module mlu_ipu_core #(
   // ---------------------------------------------------------------------------
   // 3. Dynamic Clock/Power Gating & Energy Telemetry Controller (PMU)
   // ---------------------------------------------------------------------------
-  logic col_busy_q, llm_busy_q;
   assign eng_busy_vec   = {llm_busy_q, col_busy_q, mfu_busy, vfu_busy, tfu_busy};
   assign mem_active_vec = {sram_req_valid_o | mpu_bcast_valid_i,
                            wram_dma_we | wram_tfu_rd_en,
@@ -248,7 +300,9 @@ module mlu_ipu_core #(
   assign tfu_quant_scale = (vfu_dyn_scale != 16'd0) ? vfu_dyn_scale : 16'h0100;
   assign tfu_quant_zp    = 8'h00;
 
-  mlu_tfu_fractal_mac u_tfu_fractal_mac (
+  mlu_tfu_fractal_mac #(
+    .PIPELINE_EN (1'b1)
+  ) u_tfu_fractal_mac (
     .clk_i              (clk_i),
     .rst_ni             (rst_ni),
     .cmd_valid_i        (eng_cmd_valid[0]),
@@ -264,8 +318,8 @@ module mlu_ipu_core #(
     .tfu_busy_o         (tfu_busy),
     .result_data_o      (tfu_result_data),
     .result_valid_o     (tfu_result_valid),
-    .done_valid_o       (eng_done_valid[0]),
-    .done_tag_o         (eng_done_tag[0]),
+    .done_valid_o       (tfu_done_valid),
+    .done_tag_o         (tfu_done_tag),
     .zero_skip_cnt_o    (zero_skip_cnt_o),
     .total_mac_ops_o    (total_mac_ops_o)
   );
@@ -289,10 +343,10 @@ module mlu_ipu_core #(
       vec_read_mask_q   <= '0;
       vec_resp_mask_q   <= '0;
       vec_write_mask_q  <= '0;
-      eng_done_valid[1] <= 1'b0;
-      eng_done_tag[1]   <= '0;
+      vec_done_valid_q  <= 1'b0;
+      vec_done_tag_q    <= '0;
     end else begin
-      eng_done_valid[1] <= 1'b0;
+      vec_done_valid_q  <= 1'b0;
       vec_resp_mask_q   <= vec_read_grants;
       case (vec_state_q)
         VEC_IDLE: if (eng_cmd_valid[1]) begin
@@ -321,9 +375,9 @@ module mlu_ipu_core #(
         VEC_WRITE: begin
           vec_write_mask_q <= vec_write_mask_q & ~vec_write_grants;
           if ((vec_write_mask_q & ~vec_write_grants) == 2'b00) begin
-            eng_done_valid[1] <= 1'b1;
-            eng_done_tag[1]   <= vec_cmd_q.tag_id;
-            vec_state_q       <= VEC_IDLE;
+            vec_done_valid_q <= 1'b1;
+            vec_done_tag_q   <= vec_cmd_q.tag_id;
+            vec_state_q      <= VEC_IDLE;
           end
         end
         default: vec_state_q <= VEC_IDLE;
@@ -348,19 +402,21 @@ module mlu_ipu_core #(
     .min_val_o       (vfu_min_val),
     .max_val_o       (vfu_max_val),
     .dyn_scale_o     (vfu_dyn_scale),
-    .vfu_busy_o      (),
-    .done_valid_o    (),
-    .done_tag_o      ()
+    .vfu_busy_o      (vfu_unit_busy_unused),
+    .done_valid_o    (vfu_unit_done_unused),
+    .done_tag_o      (vfu_unit_tag_unused)
   );
 
   // ---------------------------------------------------------------------------
-  // 6. Memory Function Unit (MFU) — Strided, Gather/Scatter & Decomp DMA
+  // 6. Dual-Pipe Memory Function Unit (MLUarch05/06 IO-DMA + Move-DMA)
+  //    - u_mfu_dma_engine  (IO-DMA Pipe):   Off-chip GDRAM <-> NRAM/WRAM/SRAM
+  //    - u_move_dma_engine (Move-DMA Pipe): On-chip NRAM <-> WRAM <-> SRAM
   // ---------------------------------------------------------------------------
   mlu_mfu_dma_engine u_mfu_dma_engine (
     .clk_i                   (clk_i),
     .rst_ni                  (rst_ni),
-    .cmd_valid_i             (eng_cmd_valid[2]),
-    .cmd_ready_o             (eng_cmd_ready[2]),
+    .cmd_valid_i             (eng_cmd_valid[2] && dma_cmd_is_io),
+    .cmd_ready_o             (io_dma_cmd_ready),
     .cmd_inst_i              (eng_cmd_inst),
     .idx_offset_i            (mfu_idx_offset_i),
     .decomp_bitmap_i         (mfu_decomp_bitmap_i),
@@ -374,11 +430,36 @@ module mlu_ipu_core #(
     .wr_req_addr_o           (mfu_wr_req_addr),
     .wr_req_data_o           (mfu_wr_req_data),
     .nram_transpose_mode_o   (mfu_transpose_mode),
-    .mfu_busy_o              (mfu_busy),
+    .mfu_busy_o              (io_dma_busy),
     .compressed_bytes_rd_o   (mfu_comp_bytes_rd),
     .uncompressed_bytes_wr_o (mfu_uncomp_bytes_wr),
-    .done_valid_o            (eng_done_valid[2]),
-    .done_tag_o              (eng_done_tag[2])
+    .done_valid_o            (io_dma_done_valid),
+    .done_tag_o              (io_dma_done_tag)
+  );
+
+  mlu_mfu_dma_engine u_move_dma_engine (
+    .clk_i                   (clk_i),
+    .rst_ni                  (rst_ni),
+    .cmd_valid_i             (eng_cmd_valid[2] && !dma_cmd_is_io),
+    .cmd_ready_o             (move_dma_cmd_ready),
+    .cmd_inst_i              (eng_cmd_inst),
+    .idx_offset_i            (mfu_idx_offset_i),
+    .decomp_bitmap_i         (mfu_decomp_bitmap_i),
+    .rd_req_valid_o          (mv_rd_req_valid),
+    .rd_req_space_o          (mv_rd_req_space),
+    .rd_req_addr_o           (mv_rd_req_addr),
+    .rd_resp_valid_i         (mv_rd_resp_valid),
+    .rd_resp_data_i          (mv_rd_resp_data),
+    .wr_req_valid_o          (mv_wr_req_valid),
+    .wr_req_space_o          (mv_wr_req_space),
+    .wr_req_addr_o           (mv_wr_req_addr),
+    .wr_req_data_o           (mv_wr_req_data),
+    .nram_transpose_mode_o   (mv_transpose_mode),
+    .mfu_busy_o              (move_dma_busy),
+    .compressed_bytes_rd_o   (mv_comp_bytes_rd),
+    .uncompressed_bytes_wr_o (mv_uncomp_bytes_wr),
+    .done_valid_o            (move_dma_done_valid),
+    .done_tag_o              (move_dma_done_tag)
   );
   // ---------------------------------------------------------------------------
   // 7. Private 8-Bank NRAM Scratchpad & 4-Bank Ping-Pong WRAM Weight Buffer
@@ -399,7 +480,7 @@ module mlu_ipu_core #(
     .resp_rdata_o      (nram_resp_rdata),
     .resp_valid_o      (nram_resp_valid),
     .swizzle_en_i      (1'b1),
-    .transpose_en_i    (mfu_transpose_mode),
+    .transpose_en_i    (mfu_transpose_mode | mv_transpose_mode),
     .conflict_stall_o  (nram_conflict_stall),
     .conflict_cnt_o    (nram_conflict_cnt),
     .err_inject_bank_i (err_inject_bank_i),
@@ -437,12 +518,8 @@ module mlu_ipu_core #(
   // ---------------------------------------------------------------------------
   // 8. Local ENG_MPU_COL ([3]) Responder & Cambricon-LLM Flash-KV Engine ([4])
   // ---------------------------------------------------------------------------
-  logic [7:0] col_tag_q;
-
   assign eng_cmd_ready[3]  = ~col_busy_q;
-  assign eng_done_valid[3] = col_busy_q;
-  assign eng_done_tag[3]   = col_tag_q;
-  assign llm_busy_q        = eng_done_valid[4];
+  assign llm_busy_q        = llm_done_valid;
 
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
@@ -480,8 +557,8 @@ module mlu_ipu_core #(
     .target_prob_i           (vfu_vec_b),
     .tree_mask_i             ((eng_cmd_inst[23:16] != 8'd0) ? eng_cmd_inst[23:16] : 8'hFF),
     .accept_thresh_i         (eng_cmd_inst[15:0]),
-    .done_valid_o            (eng_done_valid[4]),
-    .done_tag_o              (eng_done_tag[4]),
+    .done_valid_o            (llm_done_valid),
+    .done_tag_o              (llm_done_tag),
     .accepted_bitmap_o       (llm_accepted_bitmap),
     .accepted_len_o          (llm_accepted_len),
     .bonus_token_idx_o       (llm_bonus_token_idx),
@@ -491,6 +568,8 @@ module mlu_ipu_core #(
   );
   // ---------------------------------------------------------------------------
   // 9. NRAM, WRAM, Cluster Shared SRAM, & GDRAM Data-Path Routing
+  //    Supports true concurrent IO-DMA (GDRAM) + Move-DMA (On-Chip) across
+  //    8 independent NRAM banks with 1-entry conflict-retry latches.
   // ---------------------------------------------------------------------------
   logic [6:0] tfu_row_cnt_q;
   logic       tfu_is_tile_q;
@@ -498,39 +577,134 @@ module mlu_ipu_core #(
   logic [6:0] tfu_k_beats_q, tfu_kb_q, tfu_wram_off_q;
   logic       tfu_fetch_issued, tfu_fetch_valid_q;
   logic [6:0] tfu_read_row, tfu_wram_read_row;
-  logic [2:0] mfu_nram_rd_bank_q;
-  logic       mfu_nram_rd_pend_q;
-  // Multi-IPU Shared SRAM grant retry registers (fixes concurrent IPU SRAM contention)
-  logic       sram_rd_retry_q, sram_wr_retry_q;
-  logic [10:0] sram_rd_retry_addr_q, sram_wr_retry_addr_q;
-  logic [63:0] sram_wr_retry_data_q;
 
-  wire mfu_sram_rd = mfu_rd_req_valid && (mfu_rd_req_space == mlu_pkg::MEM_SPACE_SRAM);
-  wire mfu_sram_wr = mfu_wr_req_valid && (mfu_wr_req_space == mlu_pkg::MEM_SPACE_SRAM);
-  wire tfu_launch      = eng_cmd_valid[0] && eng_cmd_ready[0];
-  wire tfu_launch_tile = (eng_cmd_inst[127:122] == mlu_pkg::OP_BANG_GEMM_TILE);
+  // Dual-DMA NRAM read/write pending & conflict-retry registers
+  logic [2:0]  io_nram_rd_bank_q, mv_nram_rd_bank_q;
+  logic        io_nram_rd_pend_q, mv_nram_rd_pend_q;
+  logic        io_nram_wr_retry_q, mv_nram_wr_retry_q;
+  logic [9:0]  io_nram_wr_addr_q,  mv_nram_wr_addr_q;
+  logic [63:0] io_nram_wr_data_q,  mv_nram_wr_data_q;
+  logic        io_nram_rd_retry_q, mv_nram_rd_retry_q;
+  logic [9:0]  io_nram_rd_addr_q,  mv_nram_rd_addr_q;
+  logic        io_nram_wr_gnt, mv_nram_wr_gnt, io_nram_rd_gnt, mv_nram_rd_gnt;
+
+  // Dual-DMA WRAM write retry registers
+  logic        io_wram_wr_retry_q, mv_wram_wr_retry_q;
+  logic [8:0]  io_wram_wr_addr_q,  mv_wram_wr_addr_q;
+  logic [63:0] io_wram_wr_data_q,  mv_wram_wr_data_q;
+
+  // Dual-DMA + Multi-IPU Shared SRAM retry & response owner registers
+  logic        io_sram_wr_retry_q, io_sram_rd_retry_q;
+  logic [10:0] io_sram_wr_addr_q,  io_sram_rd_addr_q;
+  logic [63:0] io_sram_wr_data_q;
+  logic        sram_wr_retry_q, sram_rd_retry_q;
+  logic [10:0] sram_wr_retry_addr_q, sram_rd_retry_addr_q;
+  logic [63:0] sram_wr_retry_data_q;
+  logic        sram_rd_is_io_q;
+
+  // Effective DMA requests (live or pending retry)
+  wire        io_nram_wr_req = io_nram_wr_retry_q || (mfu_wr_req_valid && (mfu_wr_req_space == mlu_pkg::MEM_SPACE_NRAM));
+  wire [9:0]  io_nram_wr_adr = io_nram_wr_retry_q ? io_nram_wr_addr_q : mfu_wr_req_addr[12:3];
+  wire [63:0] io_nram_wr_dat = io_nram_wr_retry_q ? io_nram_wr_data_q : mfu_wr_req_data;
+
+  wire        mv_nram_wr_req = mv_nram_wr_retry_q || (mv_wr_req_valid && (mv_wr_req_space == mlu_pkg::MEM_SPACE_NRAM));
+  wire [9:0]  mv_nram_wr_adr = mv_nram_wr_retry_q ? mv_nram_wr_addr_q : mv_wr_req_addr[12:3];
+  wire [63:0] mv_nram_wr_dat = mv_nram_wr_retry_q ? mv_nram_wr_data_q : mv_wr_req_data;
+
+  wire        io_nram_rd_req = io_nram_rd_retry_q || (mfu_rd_req_valid && (mfu_rd_req_space == mlu_pkg::MEM_SPACE_NRAM));
+  wire [9:0]  io_nram_rd_adr = io_nram_rd_retry_q ? io_nram_rd_addr_q : mfu_rd_req_addr[12:3];
+
+  wire        mv_nram_rd_req = mv_nram_rd_retry_q || (mv_rd_req_valid && (mv_rd_req_space == mlu_pkg::MEM_SPACE_NRAM));
+  wire [9:0]  mv_nram_rd_adr = mv_nram_rd_retry_q ? mv_nram_rd_addr_q : mv_rd_req_addr[12:3];
+
+  wire        io_wram_wr_req = io_wram_wr_retry_q || (mfu_wr_req_valid && (mfu_wr_req_space == mlu_pkg::MEM_SPACE_WRAM));
+  wire [8:0]  io_wram_wr_adr = io_wram_wr_retry_q ? io_wram_wr_addr_q : mfu_wr_req_addr[11:3];
+  wire [63:0] io_wram_wr_dat = io_wram_wr_retry_q ? io_wram_wr_data_q : mfu_wr_req_data;
+
+  wire        mv_wram_wr_req = mv_wram_wr_retry_q || (mv_wr_req_valid && (mv_wr_req_space == mlu_pkg::MEM_SPACE_WRAM));
+  wire [8:0]  mv_wram_wr_adr = mv_wram_wr_retry_q ? mv_wram_wr_addr_q : mv_wr_req_addr[11:3];
+  wire [63:0] mv_wram_wr_dat = mv_wram_wr_retry_q ? mv_wram_wr_data_q : mv_wr_req_data;
+
+  wire        io_wram_wr_gnt = !mpu_bcast_valid_i && io_wram_wr_req;
+  wire        mv_wram_wr_gnt = !mpu_bcast_valid_i && !io_wram_wr_req && mv_wram_wr_req;
+
+  wire        io_sram_wr_req = io_sram_wr_retry_q || (mfu_wr_req_valid && (mfu_wr_req_space == mlu_pkg::MEM_SPACE_SRAM));
+  wire [10:0] io_sram_wr_adr = io_sram_wr_retry_q ? io_sram_wr_addr_q : mfu_wr_req_addr[13:3];
+  wire [63:0] io_sram_wr_dat = io_sram_wr_retry_q ? io_sram_wr_data_q : mfu_wr_req_data;
+
+  wire        io_sram_rd_req = io_sram_rd_retry_q || (mfu_rd_req_valid && (mfu_rd_req_space == mlu_pkg::MEM_SPACE_SRAM));
+  wire [10:0] io_sram_rd_adr = io_sram_rd_retry_q ? io_sram_rd_addr_q : mfu_rd_req_addr[13:3];
+
+  wire        mv_sram_wr_req = sram_wr_retry_q || (mv_wr_req_valid && (mv_wr_req_space == mlu_pkg::MEM_SPACE_SRAM));
+  wire [10:0] mv_sram_wr_adr = sram_wr_retry_q ? sram_wr_retry_addr_q : mv_wr_req_addr[13:3];
+  wire [63:0] mv_sram_wr_dat = sram_wr_retry_q ? sram_wr_retry_data_q : mv_wr_req_data;
+
+  wire        mv_sram_rd_req = sram_rd_retry_q || (mv_rd_req_valid && (mv_rd_req_space == mlu_pkg::MEM_SPACE_SRAM));
+  wire [10:0] mv_sram_rd_adr = sram_rd_retry_q ? sram_rd_retry_addr_q : mv_rd_req_addr[13:3];
+
+  // Shared SRAM arbiter selection (priority: io_wr > mv_wr > io_rd > mv_rd)
+  wire sel_io_sram_wr = io_sram_wr_req;
+  wire sel_mv_sram_wr = !sel_io_sram_wr && mv_sram_wr_req;
+  wire sel_io_sram_rd = !sel_io_sram_wr && !sel_mv_sram_wr && io_sram_rd_req;
+  wire sel_mv_sram_rd = !sel_io_sram_wr && !sel_mv_sram_wr && !sel_io_sram_rd && mv_sram_rd_req;
+
+  wire tfu_launch          = eng_cmd_valid[0] && eng_cmd_ready[0];
+  wire tfu_launch_tile     = (eng_cmd_inst[127:122] == mlu_pkg::OP_BANG_GEMM_TILE);
   wire [6:0] tfu_launch_kb = (eng_cmd_inst[6:0] == 7'd0) ? 7'd1 : eng_cmd_inst[6:0];
   wire [6:0] tfu_next_kb   = ((tfu_kb_q + 7'd1) >= tfu_k_beats_q) ? 7'd0 : (tfu_kb_q + 7'd1);
   wire [6:0] tfu_next_woff = tfu_wram_off_q + 7'd1;
 
+  assign mfu_busy = io_dma_busy | move_dma_busy | move_done_pend_q |
+                    io_nram_wr_retry_q | mv_nram_wr_retry_q |
+                    io_nram_rd_retry_q | mv_nram_rd_retry_q |
+                    io_wram_wr_retry_q | mv_wram_wr_retry_q |
+                    io_sram_wr_retry_q | io_sram_rd_retry_q |
+                    sram_wr_retry_q    | sram_rd_retry_q;
+
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
-      tfu_row_cnt_q      <= 7'd0;
-      tfu_is_tile_q      <= 1'b0;
-      tfu_src0_base_q    <= 7'd0;
-      tfu_dst_row_q      <= 7'd0;
-      tfu_wram_base_q    <= 7'd0;
-      tfu_k_beats_q      <= 7'd1;
-      tfu_kb_q           <= 7'd0;
-      tfu_wram_off_q     <= 7'd0;
-      tfu_fetch_valid_q  <= 1'b0;
-      mfu_nram_rd_bank_q <= 3'd0;
-      mfu_nram_rd_pend_q <= 1'b0;
-      sram_rd_retry_q    <= 1'b0;
-      sram_wr_retry_q    <= 1'b0;
-      sram_rd_retry_addr_q <= 11'd0;
+      tfu_row_cnt_q        <= 7'd0;
+      tfu_is_tile_q        <= 1'b0;
+      tfu_src0_base_q      <= 7'd0;
+      tfu_dst_row_q        <= 7'd0;
+      tfu_wram_base_q      <= 7'd0;
+      tfu_k_beats_q        <= 7'd1;
+      tfu_kb_q             <= 7'd0;
+      tfu_wram_off_q       <= 7'd0;
+      tfu_fetch_valid_q    <= 1'b0;
+      move_done_pend_q     <= 1'b0;
+      move_done_tag_q      <= 8'd0;
+      io_nram_rd_bank_q    <= 3'd0;
+      mv_nram_rd_bank_q    <= 3'd0;
+      io_nram_rd_pend_q    <= 1'b0;
+      mv_nram_rd_pend_q    <= 1'b0;
+      io_nram_wr_retry_q   <= 1'b0;
+      mv_nram_wr_retry_q   <= 1'b0;
+      io_nram_wr_addr_q    <= 10'd0;
+      mv_nram_wr_addr_q    <= 10'd0;
+      io_nram_wr_data_q    <= 64'd0;
+      mv_nram_wr_data_q    <= 64'd0;
+      io_nram_rd_retry_q   <= 1'b0;
+      mv_nram_rd_retry_q   <= 1'b0;
+      io_nram_rd_addr_q    <= 10'd0;
+      mv_nram_rd_addr_q    <= 10'd0;
+      io_wram_wr_retry_q   <= 1'b0;
+      mv_wram_wr_retry_q   <= 1'b0;
+      io_wram_wr_addr_q    <= 9'd0;
+      mv_wram_wr_addr_q    <= 9'd0;
+      io_wram_wr_data_q    <= 64'd0;
+      mv_wram_wr_data_q    <= 64'd0;
+      io_sram_wr_retry_q   <= 1'b0;
+      io_sram_rd_retry_q   <= 1'b0;
+      io_sram_wr_addr_q    <= 11'd0;
+      io_sram_rd_addr_q    <= 11'd0;
+      io_sram_wr_data_q    <= 64'd0;
+      sram_wr_retry_q      <= 1'b0;
+      sram_rd_retry_q      <= 1'b0;
       sram_wr_retry_addr_q <= 11'd0;
+      sram_rd_retry_addr_q <= 11'd0;
       sram_wr_retry_data_q <= 64'd0;
+      sram_rd_is_io_q      <= 1'b0;
     end else begin
       tfu_fetch_valid_q <= tfu_fetch_issued && (&nram_req_grant[3:0]);
       if (tfu_launch) begin
@@ -549,24 +723,101 @@ module mlu_ipu_core #(
           tfu_wram_off_q <= tfu_next_woff;
         end
       end
-      mfu_nram_rd_pend_q <= mfu_rd_req_valid &&
-                            (mfu_rd_req_space == mlu_pkg::MEM_SPACE_NRAM);
-      if (mfu_rd_req_valid) begin
-        mfu_nram_rd_bank_q <= mfu_rd_req_addr[5:3];
+
+      // Dual-DMA simultaneous completion deferral buffer
+      if (io_dma_done_valid && move_dma_done_valid) begin
+        move_done_pend_q <= 1'b1;
+        move_done_tag_q  <= move_dma_done_tag;
+      end else if (!io_dma_done_valid && move_done_pend_q) begin
+        move_done_pend_q <= 1'b0;
       end
-      // Shared SRAM retry latches when another IPU won the cluster SRAM arbiter
-      if (sram_wr_retry_q) begin
-        if (sram_req_grant_i) sram_wr_retry_q <= 1'b0;
-      end else if (mfu_sram_wr && !sram_req_grant_i) begin
+
+      // NRAM read pending & conflict retries (checks both port grant AND swizzled bank grant!)
+      io_nram_rd_pend_q <= io_nram_rd_gnt && nram_req_grant[io_nram_rd_adr[2:0]];
+      if (io_nram_rd_gnt && nram_req_grant[io_nram_rd_adr[2:0]]) io_nram_rd_bank_q <= io_nram_rd_adr[2:0];
+      mv_nram_rd_pend_q <= mv_nram_rd_gnt && nram_req_grant[mv_nram_rd_adr[2:0]];
+      if (mv_nram_rd_gnt && nram_req_grant[mv_nram_rd_adr[2:0]]) mv_nram_rd_bank_q <= mv_nram_rd_adr[2:0];
+
+      if (io_nram_wr_req && !(io_nram_wr_gnt && nram_req_grant[io_nram_wr_adr[2:0]])) begin
+        io_nram_wr_retry_q <= 1'b1;
+        io_nram_wr_addr_q  <= io_nram_wr_adr;
+        io_nram_wr_data_q  <= io_nram_wr_dat;
+      end else if (io_nram_wr_gnt && nram_req_grant[io_nram_wr_adr[2:0]]) begin
+        io_nram_wr_retry_q <= 1'b0;
+      end
+
+      if (mv_nram_wr_req && !(mv_nram_wr_gnt && nram_req_grant[mv_nram_wr_adr[2:0]])) begin
+        mv_nram_wr_retry_q <= 1'b1;
+        mv_nram_wr_addr_q  <= mv_nram_wr_adr;
+        mv_nram_wr_data_q  <= mv_nram_wr_dat;
+      end else if (mv_nram_wr_gnt && nram_req_grant[mv_nram_wr_adr[2:0]]) begin
+        mv_nram_wr_retry_q <= 1'b0;
+      end
+
+      if (io_nram_rd_req && !(io_nram_rd_gnt && nram_req_grant[io_nram_rd_adr[2:0]])) begin
+        io_nram_rd_retry_q <= 1'b1;
+        io_nram_rd_addr_q  <= io_nram_rd_adr;
+      end else if (io_nram_rd_gnt && nram_req_grant[io_nram_rd_adr[2:0]]) begin
+        io_nram_rd_retry_q <= 1'b0;
+      end
+
+      if (mv_nram_rd_req && !(mv_nram_rd_gnt && nram_req_grant[mv_nram_rd_adr[2:0]])) begin
+        mv_nram_rd_retry_q <= 1'b1;
+        mv_nram_rd_addr_q  <= mv_nram_rd_adr;
+      end else if (mv_nram_rd_gnt && nram_req_grant[mv_nram_rd_adr[2:0]]) begin
+        mv_nram_rd_retry_q <= 1'b0;
+      end
+
+      // WRAM write retries for IO-DMA and Move-DMA
+      if (io_wram_wr_req && !io_wram_wr_gnt) begin
+        io_wram_wr_retry_q <= 1'b1;
+        io_wram_wr_addr_q  <= io_wram_wr_adr;
+        io_wram_wr_data_q  <= io_wram_wr_dat;
+      end else if (io_wram_wr_gnt) begin
+        io_wram_wr_retry_q <= 1'b0;
+      end
+
+      if (mv_wram_wr_req && !mv_wram_wr_gnt) begin
+        mv_wram_wr_retry_q <= 1'b1;
+        mv_wram_wr_addr_q  <= mv_wram_wr_adr;
+        mv_wram_wr_data_q  <= mv_wram_wr_dat;
+      end else if (mv_wram_wr_gnt) begin
+        mv_wram_wr_retry_q <= 1'b0;
+      end
+
+      // Shared SRAM retries for both IO-DMA and Move-DMA + response owner tracking
+      if (io_sram_wr_req && !(sel_io_sram_wr && sram_req_grant_i)) begin
+        io_sram_wr_retry_q <= 1'b1;
+        io_sram_wr_addr_q  <= io_sram_wr_adr;
+        io_sram_wr_data_q  <= io_sram_wr_dat;
+      end else if (sel_io_sram_wr && sram_req_grant_i) begin
+        io_sram_wr_retry_q <= 1'b0;
+      end
+
+      if (mv_sram_wr_req && !(sel_mv_sram_wr && sram_req_grant_i)) begin
         sram_wr_retry_q      <= 1'b1;
-        sram_wr_retry_addr_q <= mfu_wr_req_addr[13:3];
-        sram_wr_retry_data_q <= mfu_wr_req_data;
+        sram_wr_retry_addr_q <= mv_sram_wr_adr;
+        sram_wr_retry_data_q <= mv_sram_wr_dat;
+      end else if (sel_mv_sram_wr && sram_req_grant_i) begin
+        sram_wr_retry_q <= 1'b0;
       end
-      if (sram_rd_retry_q) begin
-        if (sram_req_grant_i && !sram_wr_retry_q) sram_rd_retry_q <= 1'b0;
-      end else if (mfu_sram_rd && !sram_req_grant_i) begin
+
+      if (io_sram_rd_req && !(sel_io_sram_rd && sram_req_grant_i)) begin
+        io_sram_rd_retry_q <= 1'b1;
+        io_sram_rd_addr_q  <= io_sram_rd_adr;
+      end else if (sel_io_sram_rd && sram_req_grant_i) begin
+        io_sram_rd_retry_q <= 1'b0;
+      end
+
+      if (mv_sram_rd_req && !(sel_mv_sram_rd && sram_req_grant_i)) begin
         sram_rd_retry_q      <= 1'b1;
-        sram_rd_retry_addr_q <= mfu_rd_req_addr[13:3];
+        sram_rd_retry_addr_q <= mv_sram_rd_adr;
+      end else if (sel_mv_sram_rd && sram_req_grant_i) begin
+        sram_rd_retry_q <= 1'b0;
+      end
+
+      if ((sel_io_sram_rd || sel_mv_sram_rd) && sram_req_grant_i) begin
+        sram_rd_is_io_q <= sel_io_sram_rd;
       end
     end
   end
@@ -591,19 +842,25 @@ module mlu_ipu_core #(
   assign vfu_vec_a = {nram_resp_rdata[1], nram_resp_rdata[0]};
   assign vfu_vec_b = {nram_resp_rdata[3], nram_resp_rdata[2]};
 
-  // WRAM Shadow Write from MFU DMA or MPU Broadcast
-  assign wram_dma_we = (mfu_wr_req_valid && (mfu_wr_req_space == mlu_pkg::MEM_SPACE_WRAM)) ||
-                       mpu_bcast_valid_i;
-  assign wram_dma_addr = mpu_bcast_valid_i ? mpu_bcast_addr_i[8:0] : mfu_wr_req_addr[11:3];
-  assign wram_dma_wdata = mpu_bcast_valid_i ? mpu_bcast_data_i[63:0] : mfu_wr_req_data;
+  // WRAM Shadow Write from MPU Broadcast, IO-DMA, or Move-DMA
+  assign wram_dma_we = mpu_bcast_valid_i | io_wram_wr_req | mv_wram_wr_req;
+  assign wram_dma_addr = mpu_bcast_valid_i ? mpu_bcast_addr_i[8:0] :
+                         io_wram_wr_req    ? io_wram_wr_adr : mv_wram_wr_adr;
+  assign wram_dma_wdata = mpu_bcast_valid_i ? mpu_bcast_data_i[63:0] :
+                          io_wram_wr_req    ? io_wram_wr_dat : mv_wram_wr_dat;
   assign wram_sparse_meta_we = wram_dma_we;
   assign wram_sparse_meta_wdata = wram_dma_wdata[31:0];
 
-  // NRAM 8-Bank Request Multiplexer (TFU / VFU / MFU / MPU Broadcast)
+  // NRAM 8-Bank Concurrent Request Multiplexer
+  // Allows simultaneous IO-DMA, Move-DMA, and Compute accesses on distinct banks!
   always_comb begin
-    tfu_fetch_issued = 1'b0;
-    vec_read_selected = 1'b0;
+    tfu_fetch_issued   = 1'b0;
+    vec_read_selected  = 1'b0;
     vec_write_selected = 1'b0;
+    io_nram_wr_gnt     = 1'b0;
+    mv_nram_wr_gnt     = 1'b0;
+    io_nram_rd_gnt     = 1'b0;
+    mv_nram_rd_gnt     = 1'b0;
     for (int b = 0; b < 8; b++) begin
       nram_req_valid[b] = 1'b0;
       nram_req_we[b]    = 1'b0;
@@ -611,6 +868,7 @@ module mlu_ipu_core #(
       nram_req_wdata[b] = 64'd0;
     end
 
+    // Tier 1: High-priority single-cycle multi-bank writebacks (banks 0..3 / 2..3)
     if (mpu_bcast_valid_i) begin
       for (int b = 0; b < 4; b++) begin
         nram_req_valid[b] = 1'b1;
@@ -625,7 +883,7 @@ module mlu_ipu_core #(
         nram_req_addr[b]  = {tfu_is_tile_q ? tfu_dst_row_q : tfu_row_cnt_q, b[2:0]};
         nram_req_wdata[b] = tfu_result_data[b*64 +: 64];
       end
-    end else if (eng_done_valid[4]) begin
+    end else if (llm_done_valid) begin
       nram_req_valid[2] = 1'b1;
       nram_req_we[2]    = 1'b1;
       nram_req_wdata[2] = llm_kv_packed_out;
@@ -633,50 +891,76 @@ module mlu_ipu_core #(
       nram_req_we[3]    = 1'b1;
       nram_req_wdata[3] = {llm_total_accepted_tokens[31:0], 17'd0,
                            llm_bonus_token_idx, llm_accepted_len, llm_accepted_bitmap};
-    end else if (mfu_wr_req_valid && (mfu_wr_req_space == mlu_pkg::MEM_SPACE_NRAM)) begin
-      nram_req_valid[mfu_wr_req_addr[5:3]] = 1'b1;
-      nram_req_we[mfu_wr_req_addr[5:3]]    = 1'b1;
-      nram_req_addr[mfu_wr_req_addr[5:3]]  = mfu_wr_req_addr[12:3];
-      nram_req_wdata[mfu_wr_req_addr[5:3]] = mfu_wr_req_data;
-    end else if (mfu_rd_req_valid && (mfu_rd_req_space == mlu_pkg::MEM_SPACE_NRAM)) begin
-      nram_req_valid[mfu_rd_req_addr[5:3]] = 1'b1;
-      nram_req_we[mfu_rd_req_addr[5:3]]    = 1'b0;
-      nram_req_addr[mfu_rd_req_addr[5:3]]  = mfu_rd_req_addr[12:3];
-    end else if (vec_state_q == VEC_WRITE) begin
+    end
+
+    // Tier 2: Independent per-bank Dual-DMA accesses (IO-DMA & Move-DMA run concurrently!)
+    if (io_nram_wr_req && !nram_req_valid[io_nram_wr_adr[2:0]]) begin
+      io_nram_wr_gnt                      = 1'b1;
+      nram_req_valid[io_nram_wr_adr[2:0]] = 1'b1;
+      nram_req_we[io_nram_wr_adr[2:0]]    = 1'b1;
+      nram_req_addr[io_nram_wr_adr[2:0]]  = io_nram_wr_adr;
+      nram_req_wdata[io_nram_wr_adr[2:0]] = io_nram_wr_dat;
+    end
+    if (mv_nram_wr_req && !nram_req_valid[mv_nram_wr_adr[2:0]]) begin
+      mv_nram_wr_gnt                      = 1'b1;
+      nram_req_valid[mv_nram_wr_adr[2:0]] = 1'b1;
+      nram_req_we[mv_nram_wr_adr[2:0]]    = 1'b1;
+      nram_req_addr[mv_nram_wr_adr[2:0]]  = mv_nram_wr_adr;
+      nram_req_wdata[mv_nram_wr_adr[2:0]] = mv_nram_wr_dat;
+    end
+    if (io_nram_rd_req && !nram_req_valid[io_nram_rd_adr[2:0]]) begin
+      io_nram_rd_gnt                      = 1'b1;
+      nram_req_valid[io_nram_rd_adr[2:0]] = 1'b1;
+      nram_req_we[io_nram_rd_adr[2:0]]    = 1'b0;
+      nram_req_addr[io_nram_rd_adr[2:0]]  = io_nram_rd_adr;
+    end
+    if (mv_nram_rd_req && !nram_req_valid[mv_nram_rd_adr[2:0]]) begin
+      mv_nram_rd_gnt                      = 1'b1;
+      nram_req_valid[mv_nram_rd_adr[2:0]] = 1'b1;
+      nram_req_we[mv_nram_rd_adr[2:0]]    = 1'b0;
+      nram_req_addr[mv_nram_rd_adr[2:0]]  = mv_nram_rd_adr;
+    end
+
+    // Tier 3: VFU/TFU accesses on banks 0..3 when those banks are free
+    if ((vec_state_q == VEC_WRITE) && !(|(nram_req_valid[1:0] & vec_write_mask_q))) begin
       vec_write_selected = 1'b1;
       for (int b = 0; b < 2; b++) begin
-        nram_req_valid[b] = vec_write_mask_q[b];
-        nram_req_we[b]    = 1'b1;
-        nram_req_addr[b]  = vec_cmd_q.dst_addr[12:3] + 10'(b);
-        nram_req_wdata[b] = vec_result_q[b*64 +: 64];
+        if (vec_write_mask_q[b]) begin
+          nram_req_valid[b] = 1'b1;
+          nram_req_we[b]    = 1'b1;
+          nram_req_addr[b]  = vec_cmd_q.dst_addr[12:3] + 10'(b);
+          nram_req_wdata[b] = vec_result_q[b*64 +: 64];
+        end
       end
-    end else if (tfu_launch || tfu_stream_ready) begin
-      tfu_fetch_issued = tfu_launch || tfu_stream_ready;
+    end else if ((tfu_launch || tfu_stream_ready) && !(|nram_req_valid[3:0])) begin
+      tfu_fetch_issued = 1'b1;
       for (int b = 0; b < 4; b++) begin
         nram_req_valid[b] = 1'b1;
         nram_req_we[b]    = 1'b0;
         nram_req_addr[b]  = {tfu_read_row, b[2:0]};
       end
-    end else if (vec_state_q == VEC_FETCH) begin
+    end else if ((vec_state_q == VEC_FETCH) && !(|(nram_req_valid[3:0] & vec_read_mask_q))) begin
       vec_read_selected = 1'b1;
       for (int b = 0; b < 4; b++) begin
-        nram_req_valid[b] = vec_read_mask_q[b];
-        if ((b >= 2) && (vec_cmd_q.src1_or_strd[15:3] != 13'd0))
-          nram_req_addr[b] = vec_cmd_q.src1_or_strd[12:3] + 10'(b - 2);
-        else
-          nram_req_addr[b] = vec_cmd_q.src0_addr[12:3] + 10'(b);
+        if (vec_read_mask_q[b]) begin
+          nram_req_valid[b] = 1'b1;
+          nram_req_we[b]    = 1'b0;
+          if ((b >= 2) && (vec_cmd_q.src1_or_strd[15:3] != 13'd0))
+            nram_req_addr[b] = vec_cmd_q.src1_or_strd[12:3] + 10'(b - 2);
+          else
+            nram_req_addr[b] = vec_cmd_q.src0_addr[12:3] + 10'(b);
+        end
       end
     end
   end
 
-  // External Cluster Shared SRAM & GDRAM Routing (with multi-IPU grant retry)
-  assign sram_req_valid_o = sram_wr_retry_q | sram_rd_retry_q | mfu_sram_rd | mfu_sram_wr;
-  assign sram_req_we_o    = sram_wr_retry_q ? 1'b1 :
-                            sram_rd_retry_q ? 1'b0 : mfu_sram_wr;
-  assign sram_req_addr_o  = sram_wr_retry_q ? sram_wr_retry_addr_q :
-                            sram_rd_retry_q ? sram_rd_retry_addr_q :
-                            (mfu_sram_wr ? mfu_wr_req_addr[13:3] : mfu_rd_req_addr[13:3]);
-  assign sram_req_wdata_o = sram_wr_retry_q ? sram_wr_retry_data_q : mfu_wr_req_data;
+  // External Cluster Shared SRAM & GDRAM Routing (Dual-DMA + Multi-IPU retry)
+  assign sram_req_valid_o = sel_io_sram_wr | sel_mv_sram_wr | sel_io_sram_rd | sel_mv_sram_rd;
+  assign sram_req_we_o    = sel_io_sram_wr | sel_mv_sram_wr;
+  assign sram_req_addr_o  = sel_io_sram_wr ? io_sram_wr_adr :
+                            sel_mv_sram_wr ? mv_sram_wr_adr :
+                            sel_io_sram_rd ? io_sram_rd_adr : mv_sram_rd_adr;
+  assign sram_req_wdata_o = sel_io_sram_wr ? io_sram_wr_dat : mv_sram_wr_dat;
 
   wire mfu_gdram_rd = mfu_rd_req_valid && (mfu_rd_req_space == mlu_pkg::MEM_SPACE_GDRAM);
   wire mfu_gdram_wr = mfu_wr_req_valid && (mfu_wr_req_space == mlu_pkg::MEM_SPACE_GDRAM);
@@ -685,19 +969,34 @@ module mlu_ipu_core #(
   assign gdram_req_addr_o  = mfu_gdram_wr ? mfu_wr_req_addr : mfu_rd_req_addr;
   assign gdram_req_wdata_o = mfu_wr_req_data;
 
-  assign mfu_rd_resp_valid = mfu_nram_rd_pend_q | sram_resp_valid_i | gdram_resp_valid_i;
-  assign mfu_rd_resp_data  = mfu_nram_rd_pend_q ? nram_resp_rdata[mfu_nram_rd_bank_q] :
-                             (sram_resp_valid_i ? sram_resp_rdata_i : gdram_resp_rdata_i);
+  // Demux read responses strictly to the originating DMA pipe (IO-DMA vs Move-DMA)
+  wire io_sram_resp_v = sram_resp_valid_i && sram_rd_is_io_q;
+  wire mv_sram_resp_v = sram_resp_valid_i && !sram_rd_is_io_q;
+
+  assign mfu_rd_resp_valid = io_nram_rd_pend_q | io_sram_resp_v | gdram_resp_valid_i;
+  assign mfu_rd_resp_data  = io_nram_rd_pend_q ? nram_resp_rdata[io_nram_rd_bank_q] :
+                             (io_sram_resp_v   ? sram_resp_rdata_i : gdram_resp_rdata_i);
+
+  assign mv_rd_resp_valid  = mv_nram_rd_pend_q | mv_sram_resp_v;
+  assign mv_rd_resp_data   = mv_nram_rd_pend_q ? nram_resp_rdata[mv_nram_rd_bank_q] :
+                             sram_resp_rdata_i;
 
   assign core_sec_err_o = nram_sec_err | wram_sec_err;
   assign core_ded_err_o = nram_ded_err | wram_ded_err;
-  assign core_busy_o    = (|icu_queue_busy) | (|eng_busy_vec) | icu_hazard_stall |
-                          sram_wr_retry_q | sram_rd_retry_q;
+  assign core_busy_o    = (|icu_queue_busy) | (|eng_busy_vec) | icu_hazard_stall;
 
-  wire _unused_ok = &{1'b0, CORE_ID, CLUSTER_ID, sram_req_grant_i, mpu_bcast_addr_i[10:9],
+  wire _unused_ok = &{1'b0, CORE_ID, CLUSTER_ID, mpu_bcast_addr_i[10:9],
+                      eng_cmd_dec.opcode, eng_cmd_dec.engine, eng_cmd_dec.prec,
+                      eng_cmd_dec.sparse_mode, eng_cmd_dec.dep_mask, eng_cmd_dec.tag_id,
+                      eng_cmd_dec.dst_addr, eng_cmd_dec.src0_addr, eng_cmd_dec.src1_or_strd,
+                      eng_cmd_dec.len_or_dims,
                       icu_hazard_stall_cnt, eng_clk_en, sram_slp, sram_dslp, sram_wake_ready,
                       sram_sleep_cycles, vfu_softmax_sum, vfu_softmax_max, vfu_absmax,
                       vfu_min_val, vfu_max_val, mfu_comp_bytes_rd, mfu_uncomp_bytes_wr,
+                      mv_comp_bytes_rd, mv_uncomp_bytes_wr,
+                      mv_rd_req_addr[31:14], mv_rd_req_addr[2:0],
+                      mv_wr_req_addr[31:14], mv_wr_req_addr[2:0],
+                      vfu_unit_busy_unused, vfu_unit_done_unused, vfu_unit_tag_unused,
                       nram_req_grant, nram_resp_valid, nram_conflict_stall, nram_conflict_cnt,
                       wram_tfu_weight_valid, llm_kv_dequant_out, llm_flash_req_valid,
                       llm_flash_page_addr, llm_total_kv_bytes_saved, llm_flash_ecc_err_cnt};

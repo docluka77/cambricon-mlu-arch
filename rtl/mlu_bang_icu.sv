@@ -11,7 +11,8 @@
 `include "mlu_pkg.sv"
 
 module mlu_bang_icu #(
-  parameter int unsigned SCOREBOARD_SLOTS = 8
+  parameter int unsigned SCOREBOARD_SLOTS = 8,
+  parameter int unsigned HAZARD_SHIFT     = 6   // 64B cacheline/row commercial MLU590/690 granularity
 ) (
   input  logic             clk_i,
   input  logic             rst_ni,
@@ -86,17 +87,20 @@ module mlu_bang_icu #(
   end
 
   // ---------------------------------------------------------------------------
-  // 2. Multi-Queue In-Flight Scoreboard Storage
+  // 2. Multi-Queue In-Flight Scoreboard Storage (64B Cacheline Granularity)
   // ---------------------------------------------------------------------------
-  logic [SCOREBOARD_SLOTS-1:0]       sb_valid_q;
-  logic [SCOREBOARD_SLOTS-1:0][2:0]  sb_q_idx_q;
-  logic [SCOREBOARD_SLOTS-1:0][7:0]  sb_tag_q;
-  logic [SCOREBOARD_SLOTS-1:0][2:0]  sb_src_space_q;
-  logic [SCOREBOARD_SLOTS-1:0][2:0]  sb_dst_space_q;
-  logic [SCOREBOARD_SLOTS-1:0][21:0] sb_src_reg_q;
-  logic [SCOREBOARD_SLOTS-1:0][21:0] sb_dst_reg_q;
-  logic [SCOREBOARD_SLOTS-1:0]       sb_uses_wram_q;
-  logic [SCOREBOARD_SLOTS-1:0][5:0]  sb_wram_reg_q;
+  localparam int unsigned REG_W  = 32 - HAZARD_SHIFT;
+  localparam int unsigned WREG_W = 16 - HAZARD_SHIFT;
+
+  logic [SCOREBOARD_SLOTS-1:0]             sb_valid_q;
+  logic [SCOREBOARD_SLOTS-1:0][2:0]        sb_q_idx_q;
+  logic [SCOREBOARD_SLOTS-1:0][7:0]        sb_tag_q;
+  logic [SCOREBOARD_SLOTS-1:0][2:0]        sb_src_space_q;
+  logic [SCOREBOARD_SLOTS-1:0][2:0]        sb_dst_space_q;
+  logic [SCOREBOARD_SLOTS-1:0][REG_W-1:0]  sb_src_reg_q;
+  logic [SCOREBOARD_SLOTS-1:0][REG_W-1:0]  sb_dst_reg_q;
+  logic [SCOREBOARD_SLOTS-1:0]             sb_uses_wram_q;
+  logic [SCOREBOARD_SLOTS-1:0][WREG_W-1:0] sb_wram_reg_q;
 
   // Compute per-queue busy flags from active scoreboard slots
   always_comb begin
@@ -117,15 +121,15 @@ module mlu_bang_icu #(
                           (sp == mlu_pkg::MEM_SPACE_SRAM);
   endfunction
 
-  // Address region extraction (1 KB granularity: bits [31:10])
-  logic [21:0] dec_src_reg;
-  logic [21:0] dec_dst_reg;
-  logic [5:0]  dec_wram_reg;
-  logic        dec_uses_wram;
+  // Address region extraction (commercial 64B cacheline granularity: bits [31:HAZARD_SHIFT])
+  logic [REG_W-1:0]  dec_src_reg;
+  logic [REG_W-1:0]  dec_dst_reg;
+  logic [WREG_W-1:0] dec_wram_reg;
+  logic              dec_uses_wram;
 
-  assign dec_src_reg   = dec_inst.src0_addr[31:10];
-  assign dec_dst_reg   = dec_inst.dst_addr[31:10];
-  assign dec_wram_reg  = dec_inst.src1_or_strd[15:10];
+  assign dec_src_reg   = dec_inst.src0_addr[31:HAZARD_SHIFT];
+  assign dec_dst_reg   = dec_inst.dst_addr[31:HAZARD_SHIFT];
+  assign dec_wram_reg  = dec_inst.src1_or_strd[15:HAZARD_SHIFT];
   assign dec_uses_wram = (dec_inst.engine == mlu_pkg::ENG_TFU_MAT);
 
   // ---------------------------------------------------------------------------
@@ -160,7 +164,7 @@ module mlu_bang_icu #(
         // Implicit WRAM weight read RAW hazard for TFU matrix instructions
         if (dec_uses_wram &&
             (sb_dst_space_q[s] == mlu_pkg::MEM_SPACE_WRAM) &&
-            (sb_dst_reg_q[s][5:0] == dec_wram_reg)) begin
+            (sb_dst_reg_q[s][WREG_W-1:0] == dec_wram_reg)) begin
           mem_or_tag_hazard = 1'b1;
         end
         // WAW Hazard: new instruction writes to an in-flight destination region
@@ -177,7 +181,7 @@ module mlu_bang_icu #(
         end
         if (sb_uses_wram_q[s] &&
             (dec_inst.dst_space == mlu_pkg::MEM_SPACE_WRAM) &&
-            (dec_dst_reg[5:0]   == sb_wram_reg_q[s])) begin
+            (dec_dst_reg[WREG_W-1:0] == sb_wram_reg_q[s])) begin
           mem_or_tag_hazard = 1'b1;
         end
       end
@@ -298,7 +302,7 @@ module mlu_bang_icu #(
 
   // Tie off unused instruction fields cleanly for zero Verilator -Wall warnings
   wire _unused_ok = &{1'b0, dec_inst.prec, dec_inst.sparse_mode,
-                      dec_inst.dst_addr[9:0], dec_inst.src0_addr[9:0],
-                      dec_inst.src1_or_strd[9:0], dec_inst.len_or_dims[15:8]};
+                      dec_inst.dst_addr[HAZARD_SHIFT-1:0], dec_inst.src0_addr[HAZARD_SHIFT-1:0],
+                      dec_inst.src1_or_strd[HAZARD_SHIFT-1:0], dec_inst.len_or_dims[15:8]};
 
 endmodule : mlu_bang_icu

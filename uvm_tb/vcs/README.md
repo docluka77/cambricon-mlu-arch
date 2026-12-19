@@ -37,3 +37,16 @@ for seed in 41327 41329 41331; do
   OPLIB_SEED="$seed" python3 -B uvm_tb/vcs/run.py torch_vfu --out "build/torch_vfu-$seed" --jobs 1
 done
 ```
+
+## Commercial SoC, Multi-Stream CNCL & End-to-End Real AI Model Suites
+
+The full 15-suite commercial regression (`61` test cases) covers the AXI4-Lite/AXI4 Master SoC bridge + Dual-Pipe DMA (`axi4_commercial_soc`), programmable command processor (`prog_soc_ctrl`), 2/4/8/16-stream fault-tolerant PCS rings (`dma_pair`, `dma_multi_stream`, `dma_multi8`, `dma_multi16`), 4-node & 8-node 7-op CNCL collective fabrics (`coll_fabric4`, `coll_fabric8`), and real compiled AI model execution (`real_models_1chip`, `real_models_4chip`):
+
+```sh
+# Run the complete 15-suite commercial VCS + UVM 1.2 regression (61 test cases)
+make vcs
+
+# Or invoke targeted commercial SoC / multi-stream / CNCL suites directly
+python3 -B uvm_tb/vcs/run.py axi4_commercial_soc prog_soc_ctrl dma_multi_stream dma_multi8 dma_multi16 coll_fabric4 coll_fabric8 --out build/vcs_commercial --jobs 2
+```
+

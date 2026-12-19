@@ -4,18 +4,27 @@
 # Description: Full Subsystem & Top-Level Synthesis (Yosys-slang -> IHP SG13G2
 #              130nm Stdcells + Real Hard SRAM Macros) and 3-Corner (SS/TT/FF)
 #              OpenSTA Timing, Area & Power Analysis for mlu_ipu_core and
-#              mlu_chip_top (4x IPU + 1x MPU + NoC Router + C2C SerDes PCS)!
+#              mlu_mpu_core / mlu_mpu_shared_sram (verifies 0 $_ALDFF_PN_ cells!).
 # =============================================================================
 set -euo pipefail
 
-source /home/heyiran/docluka77-chip-verification/runs/cambricon_v2/env.sh
-OUT="${1:-$CAM_WORK/stage9_sg13_top_sta_$(date +%Y%m%d_%H%M%S)}"
+if [ -n "${CAM_ENV_SH:-}" ] && [ -f "$CAM_ENV_SH" ]; then
+  # shellcheck disable=SC1090
+  source "$CAM_ENV_SH"
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+CAM_REPO="${CAM_REPO:-$(cd "$SCRIPT_DIR/.." && pwd)}"
+CAM_WORK="${CAM_WORK:-$CAM_REPO/build}"
+PD_ROOT="${PD_ROOT:-/opt/openroad-pd}"
+SG13_VIEWS="${SG13_VIEWS:?Set SG13_VIEWS to IHP SG13G2 views directory}"
+SG13_CORNERS="${SG13_CORNERS:?Set SG13_CORNERS to IHP SG13G2 corners directory}"
+OUT="${1:-$CAM_WORK/sg13_top_sta_$(date +%Y%m%d_%H%M%S)}"
 mkdir -p "$OUT"
 cd "$CAM_REPO"
 
 STD_TT="$SG13_VIEWS/sg13g2_stdcell_typ_1p20V_25C.lib"
 
-# Clean exact port list for real IHP SG13G2 hard SRAM macros
 cat > "$OUT/sg13_sram_bb.v" <<'EOF'
 (* blackbox *)
 module RM_IHPSG13_1P_8192x32_c4 (
@@ -53,19 +62,13 @@ run_top_sta() {
     y_files="$y_files $CAM_REPO/$f"
   done
 
-  if [ -f "$mdir/${top}_sg13.v" ] && grep -q "CORNER_STA: FF" "$mdir/sta_3corner.log" 2>/dev/null; then
-    echo ">>> [Yosys-SG13-Top] Reusing completed $name ($top)"
-    grep -E "Chip area for module|RM_IHPSG13|Number of cells:" "$mdir/yosys.log" | tail -n 10 || true
-    grep -E "CORNER_STA|worst slack|Total " "$mdir/sta_3corner.log" | head -n 20 || true
-    return 0
-  fi
-
-  echo ">>> [Yosys-SG13-Top] Synthesizing $name ($top) with REAL Hard SRAM Macros (hierarchical fast ABC) ..."
+  echo ">>> [Yosys-SG13-Top] Synthesizing $name ($top) with REAL Hard SRAM Macros ..."
   yosys -m slang -p "
     read_slang --single-unit --best-effort-hierarchy --top $top -I$CAM_REPO/rtl -I$CAM_REPO/sram_ip $slang_args $y_files
     hierarchy -check -top $top
-    proc; opt_expr; opt_clean; fsm; opt_clean
+    proc; opt_expr; opt_clean; opt_dff; opt_clean; fsm; opt_clean
     memory -nomap; opt_clean; memory_map; opt_clean
+    opt_dff; opt_clean
     techmap; opt_clean
     dfflibmap -liberty $STD_TT
     abc -fast -liberty $STD_TT
@@ -79,6 +82,10 @@ run_top_sta() {
     tail -n 30 "$mdir/yosys.log"
     return 1
   }
+
+  local aldff_cnt
+  aldff_cnt="$(grep -c "ALDFF" "$mdir/${top}_sg13.v" 2>/dev/null || true)"
+  echo ">>> [$name] UNMAPPED_ALDFF_BLACKBOX_COUNT=$aldff_cnt"
 
   cat > "$mdir/${top}.sdc" <<EOF
 create_clock -name core_clk -period $clk_ns [get_ports $clk_port]
@@ -110,6 +117,7 @@ foreach corner {SS TT FF} {
   report_tns
   report_worst_slack -max
   report_worst_slack -min
+  report_checks -path_delay max -digits 3
   report_power
 }
 exit
@@ -117,23 +125,23 @@ EOF
 
   echo ">>> [OpenSTA-3Corner] Running SS/TT/FF STA & Power for $name ..."
   docker run --rm \
-    -v /home/heyiran/docluka77-chip-verification/runs/scale64/pd:/pd:ro \
+    -v "$PD_ROOT":/pd:ro \
     -v "$SG13_VIEWS":/views:ro \
     -v "$SG13_CORNERS":/corners:ro \
     -v "$mdir":/work \
-    ubuntu:22.04 bash -c "source /pd/env.sh && export LD_LIBRARY_PATH=/pd/compat:\$LD_LIBRARY_PATH && sta -exit /work/sta_3corner.tcl" > "$mdir/sta_3corner.log" 2>&1
+    ubuntu:22.04 bash -c "source /pd/env.sh && export LD_LIBRARY_PATH=/pd/compat:\$LD_LIBRARY_PATH && timeout -k 10 240 sta -exit /work/sta_3corner.tcl" > "$mdir/sta_3corner.log" 2>&1
 
   echo ">>> [$name] AREA & MACRO COUNTS:"
-  grep -E "Chip area for module|RM_IHPSG13|Number of cells:" "$mdir/yosys.log" | tail -n 10 || true
+  grep -E "Chip area for|RM_IHPSG13|Number of cells:" "$mdir/yosys.log" | tail -n 25 || true
   echo ">>> [$name] 3-CORNER TIMING & POWER:"
-  grep -E "CORNER_STA|worst slack|Total " "$mdir/sta_3corner.log" | head -n 20 || true
+  grep -E "CORNER_STA|worst slack|data arrival time|Startpoint:|Endpoint:|Total |ALDFF" "$mdir/sta_3corner.log" | head -n 40 || true
 }
 
-# 1. Full 8-Bank Cluster Shared SRAM with 24 Real IHP SG13G2 Hard SRAM Macros!
+# 1. Full 8-Bank Cluster Shared SRAM with 24 Real IHP SG13G2 Hard SRAM Macros
 run_top_sta mpu_shared_sram_realmacros mlu_mpu_shared_sram clk 12.0 "-DUSE_REAL_SG13_SRAM_3CORNER -DSYNTH_SRAM_DEPTH=16" \
   rtl/mlu_pkg.sv sram_ip/mlu_sram_secded_ecc.sv sram_ip/mlu_sram_sp_macro.sv rtl/mlu_mpu_shared_sram.sv
 
-# 2. Full Cambricon IPU Core (NRAM 8-bank + WRAM 2x4-bank = 48 Real SG13G2 Hard SRAM Macros + TFU + VFU + MFU + ICU + PMU + LLM-KV!)
+# 2. Full Cambricon IPU Core (48 Real SG13G2 Hard SRAM Macros + Pipelined TFU + Zero-Div VFU + Dual-DMA + 64B ICU + 0 ALDFF!)
 run_top_sta ipu_core_realmacros mlu_ipu_core clk_i 15.0 "-DUSE_REAL_SG13_SRAM_3CORNER -DSYNTH_SRAM_DEPTH=16" \
   rtl/mlu_pkg.sv sram_ip/mlu_sram_secded_ecc.sv sram_ip/mlu_sram_sp_macro.sv \
   rtl/mlu_nram_banked_scratchpad.sv rtl/mlu_wram_weight_buffer.sv \
@@ -141,10 +149,7 @@ run_top_sta ipu_core_realmacros mlu_ipu_core clk_i 15.0 "-DUSE_REAL_SG13_SRAM_3C
   rtl/mlu_vfu_sfu_pipe.sv rtl/mlu_mfu_dma_engine.sv rtl/mlu_cambricon_llm_flash_kv.sv \
   rtl/mlu_ipu_core.sv
 
-# 3. Full Cambricon Chip-Top Interconnect & MPU Glue (NoC Router + C2C SerDes PCS + MPU Core w/ 24 Hard Macros)
-#    Note: Full mlu_chip_top = 4x mlu_ipu_core (4 x 48 = 192 hard macros) + 1x mlu_mpu_core (24 hard macros)
-#    + mlu_link_noc_router + mlu_c2c_serdes_pcs = 216 Real IHP SG13G2 Hard SRAM Macros total.
-#    Synthesizing mlu_mpu_core separately avoids 4x duplicated slang elaboration RAM spikes on 64 GB hosts.
+# 3. Full Cambricon MPU Core (24 Real SG13G2 Hard SRAM Macros + Collective Broadcast/AllReduce Engine)
 run_top_sta mpu_core_realmacros mlu_mpu_core clk_i 15.0 "-DUSE_REAL_SG13_SRAM_3CORNER -DSYNTH_SRAM_DEPTH=16" \
   rtl/mlu_pkg.sv sram_ip/mlu_sram_secded_ecc.sv sram_ip/mlu_sram_sp_macro.sv \
   rtl/mlu_mpu_shared_sram.sv rtl/mlu_mpu_core.sv

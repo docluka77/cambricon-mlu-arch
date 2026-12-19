@@ -449,6 +449,6 @@ module mlu_cmd_processor #(
     end
   end
 
-  wire _unused_ok = &{1'b0, pc_limit_q};
+  wire _unused_ok = &{1'b0, pc_limit_q, dec.prec, dec.sparse_mode, dec.dst_space, dec.dep_mask};
 
 endmodule : mlu_cmd_processor

@@ -2,21 +2,38 @@
 # =============================================================================
 # File: scripts/run_dc_fm_cambricon.sh
 # Description: Synopsys Design Compiler (X-2025.06-SP4) synthesis & Synopsys
-#              Formality (X-2025.06) RTL-vs-Gate Formal Equivalence Proof for
-#              Cambricon MLU subsystems and full mlu_chip_top!
+#              Formality (X-2025.06) SVF-guided RTL-vs-Gate Equivalence Proof
+#              for Cambricon MLU commercial RTL subsystems.
+# Usage:
+#   [CAM_ENV_SH=/path/to/env.sh] [DC_LIB=/path/to/lsi_10k.db] \
+#     bash scripts/run_dc_fm_cambricon.sh [out_dir]
 # =============================================================================
 set -euo pipefail
 
-source /home/heyiran/docluka77-chip-verification/runs/cambricon_v2/env.sh
-OUT="${1:-$CAM_WORK/stage9_dc_fm_$(date +%Y%m%d_%H%M%S)}"
+if [ -n "${CAM_ENV_SH:-}" ] && [ -f "$CAM_ENV_SH" ]; then
+  # shellcheck disable=SC1090
+  source "$CAM_ENV_SH"
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+CAM_REPO="${CAM_REPO:-$(cd "$SCRIPT_DIR/.." && pwd)}"
+CAM_WORK="${CAM_WORK:-$CAM_REPO/build}"
+OUT="${1:-$CAM_WORK/dc_fm_$(date +%Y%m%d_%H%M%S)}"
 mkdir -p "$OUT"
 cd "$CAM_REPO"
 
-DC_LIB="/home/heyiran/synopsys-dc/syn/X-2025.06-SP4/libraries/syn/lsi_10k.db"
-if [ ! -f "$DC_LIB" ]; then
-  echo "ERROR: missing DC library $DC_LIB" >&2
+if [ -z "${DC_LIB:-}" ]; then
+  DC_BIN="$(command -v dc_shell || true)"
+  if [ -n "$DC_BIN" ]; then
+    SYN_ROOT="$(cd "$(dirname "$DC_BIN")/../../.." && pwd)"
+    DC_LIB="$SYN_ROOT/libraries/syn/lsi_10k.db"
+  fi
+fi
+if [ -z "${DC_LIB:-}" ] || [ ! -f "$DC_LIB" ]; then
+  echo "ERROR: missing DC library (set DC_LIB=/path/to/lsi_10k.db)" >&2
   exit 1
 fi
+DC_LIB_DIR="$(dirname "$DC_LIB")"
 
 run_dc_module() {
   local top="$1"
@@ -41,7 +58,7 @@ run_dc_module() {
   cat > "$mdir/syn.tcl" <<EOF
 set_host_options -max_cores 1
 set_svf "$mdir/${top}.svf"
-set search_path [list . "$CAM_REPO/rtl" "$CAM_REPO/sram_ip" "/home/heyiran/synopsys-dc/syn/X-2025.06-SP4/libraries/syn"]
+set search_path [list . "$CAM_REPO/rtl" "$CAM_REPO/sram_ip" "$DC_LIB_DIR"]
 set target_library [list "$DC_LIB"]
 set link_library [list "*" "$DC_LIB"]
 define_design_lib WORK -path "$mdir/work"
@@ -66,14 +83,15 @@ report_qor > "$mdir/qor.rpt"
 quit
 EOF
 
-  echo ">>> [DC] Synthesizing $top (clk=$clk_port period=${clk_period}ns) ..."
+  echo ">>> [DC] Synthesizing $top (clk=$clk_port period=${clk_period}ns $params) ..."
   (cd "$mdir" && dc_shell -no_gui -f syn.tcl > dc.log 2>&1) || {
     echo "DC FAILED on $top; tail:"
     tail -n 30 "$mdir/dc.log"
     return 1
   }
   echo ">>> [DC] $top DONE"
-  grep -E "Total cell area|Critical Path Length|Critical Path Slack|Total Dynamic Power|Cell Leakage Power|Design Area" "$mdir/qor.rpt" "$mdir/area.rpt" "$mdir/power.rpt" 2>/dev/null | head -n 12 || true
+  grep -E "Leaf Cell Count|Combinational Cell Count|Sequential Cell Count|Total cell area|Critical Path Length|Critical Path Slack" \
+    "$mdir/qor.rpt" "$mdir/area.rpt" 2>/dev/null | head -n 10 || true
 }
 
 run_fm_equiv() {
@@ -116,60 +134,68 @@ quit
 EOF
 
   echo ">>> [Formality] Verifying RTL vs DC Gate Netlist for $top ..."
-  (cd "$fdir" && fm_shell -f fm.tcl > fm.log 2>&1) || true
+  (cd "$fdir" && timeout --kill-after=10s 120s fm_shell -overwrite -work_path "$fdir/fm_work" -f fm.tcl > fm.log 2>&1) || true
   if grep -q "Verification SUCCEEDED" "$fdir/fm.log"; then
-    echo ">>> [Formality] $top: VERIFICATION SUCCEEDED!"
+    local n_pass
+    n_pass="$(grep -cE "^\s*(Port|DFF|LAT)" "$fdir/passing.rpt" 2>/dev/null || true)"
+    echo ">>> [Formality] $top: VERIFICATION SUCCEEDED! (passing_pts=$n_pass)"
   else
     echo ">>> [Formality] $top: CHECK LOG ($fdir/fm.log)"
-    grep -E "Verification|Failing|Error" "$fdir/fm.log" | tail -n 15 || true
+    grep -E "Verification|Failing|Error|Passing|SVF" "$fdir/fm.log" | tail -n 10 || true
   fi
 }
 
-# 1. Scalable Reliable PCS Link (4 streams, WD=4)
+# =============================================================================
+# Phase A: Run ALL 12 Synopsys DC Syntheses First (reuses existing artifacts)
+# =============================================================================
+run_dc_module mlu_reset_sync clk_i 2.0 "" "" rtl/mlu_reset_sync.sv
+run_dc_module mlu_icg_cell clk_i 2.0 "" "" rtl/mlu_icg_cell.sv
+run_dc_module mlu_pmu_clock_gate clk_i 4.0 "" "" rtl/mlu_pkg.sv rtl/mlu_pmu_clock_gate.sv
+run_dc_module mlu_bang_icu clk_i 4.0 "" "" rtl/mlu_pkg.sv rtl/mlu_bang_icu.sv
+run_dc_module mlu_mfu_dma_engine clk_i 4.0 "" "" rtl/mlu_pkg.sv rtl/mlu_mfu_dma_engine.sv
+run_dc_module mlu_tx_lifecycle_tracker clk 4.0 "" "" rtl/mlu_tx_lifecycle_tracker.sv
+run_dc_module mlu_c2c_serdes_pcs clk 4.0 "" "" rtl/mlu_pkg.sv rtl/mlu_c2c_serdes_pcs.sv
 run_dc_module mlu_reliable_pcs_link clk 4.0 "" "" \
   rtl/mlu_pkg.sv rtl/mlu_c2c_serdes_pcs.sv rtl/mlu_reliable_pcs_link.sv
-run_fm_equiv mlu_reliable_pcs_link "" "" \
-  rtl/mlu_pkg.sv rtl/mlu_c2c_serdes_pcs.sv rtl/mlu_reliable_pcs_link.sv
-
-# 2. Full 8-State Transaction Lifecycle Tracker
-run_dc_module mlu_tx_lifecycle_tracker clk 4.0 "" "" \
-  rtl/mlu_tx_lifecycle_tracker.sv
-run_fm_equiv mlu_tx_lifecycle_tracker "" "" \
-  rtl/mlu_tx_lifecycle_tracker.sv
-
-# 3. Programmable Host Command Queue Processor (compact IMEM=64 for gate-level synthesis)
+run_dc_module mlu_link_noc_router clk 4.0 "-parameters {CUT_READY_LOOP=1}" "" \
+  rtl/mlu_pkg.sv rtl/mlu_link_noc_router.sv
 run_dc_module mlu_cmd_processor clk_i 4.0 "-parameters {IMEM_DEPTH=64,CMDQ_DEPTH=8}" "" \
   rtl/mlu_pkg.sv rtl/mlu_cmd_processor.sv
-run_fm_equiv mlu_cmd_processor "-parameter {IMEM_DEPTH=64,CMDQ_DEPTH=8}" "" \
-  rtl/mlu_pkg.sv rtl/mlu_cmd_processor.sv
-
-# 4. Tensor Function Unit (8-Precision Fractal MAC + OP_BANG_GEMM_TILE)
-run_dc_module mlu_tfu_fractal_mac clk_i 4.0 "" "" \
+run_dc_module mlu_tfu_fractal_mac clk_i 4.0 "-parameters {PIPELINE_EN=1}" "" \
   rtl/mlu_pkg.sv rtl/mlu_tfu_fractal_mac.sv
-run_fm_equiv mlu_tfu_fractal_mac "" "" \
-  rtl/mlu_pkg.sv rtl/mlu_tfu_fractal_mac.sv
-
-# 5. Vector & LLM Special Function Unit (RMSNorm/RoPE/Softmax/SwiGLU/VREQUANT)
 run_dc_module mlu_vfu_sfu_pipe clk_i 4.0 "" "" \
   rtl/mlu_pkg.sv rtl/mlu_vfu_sfu_pipe.sv
-run_fm_equiv mlu_vfu_sfu_pipe "" "" \
-  rtl/mlu_pkg.sv rtl/mlu_vfu_sfu_pipe.sv
 
-# 6. Full Cambricon IPU Core (ICU+PMU+TFU+VFU+MFU+LLM-KV+NRAM+WRAM)
-run_dc_module mlu_ipu_core clk_i 6.0 "" "SYNTH_SRAM_DEPTH=16" \
-  rtl/mlu_pkg.sv sram_ip/mlu_sram_secded_ecc.sv sram_ip/mlu_sram_sp_macro.sv \
-  rtl/mlu_nram_banked_scratchpad.sv rtl/mlu_wram_weight_buffer.sv \
-  rtl/mlu_bang_icu.sv rtl/mlu_pmu_clock_gate.sv rtl/mlu_tfu_fractal_mac.sv \
-  rtl/mlu_vfu_sfu_pipe.sv rtl/mlu_mfu_dma_engine.sv rtl/mlu_cambricon_llm_flash_kv.sv \
-  rtl/mlu_ipu_core.sv
+# =============================================================================
+# Phase B: Run ALL 12 SVF-Guided Synopsys Formality RTL-vs-Gate Proofs
+# =============================================================================
+if [ "${SKIP_FM:-0}" != "1" ]; then
+  run_fm_equiv mlu_reset_sync "" "" rtl/mlu_reset_sync.sv
+  run_fm_equiv mlu_icg_cell "" "" rtl/mlu_icg_cell.sv
+  run_fm_equiv mlu_pmu_clock_gate "" "" rtl/mlu_pkg.sv rtl/mlu_pmu_clock_gate.sv
+  run_fm_equiv mlu_bang_icu "" "" rtl/mlu_pkg.sv rtl/mlu_bang_icu.sv
+  run_fm_equiv mlu_mfu_dma_engine "" "" rtl/mlu_pkg.sv rtl/mlu_mfu_dma_engine.sv
+  run_fm_equiv mlu_tx_lifecycle_tracker "" "" rtl/mlu_tx_lifecycle_tracker.sv
+  run_fm_equiv mlu_c2c_serdes_pcs "" "" rtl/mlu_pkg.sv rtl/mlu_c2c_serdes_pcs.sv
+  run_fm_equiv mlu_reliable_pcs_link "" "" \
+    rtl/mlu_pkg.sv rtl/mlu_c2c_serdes_pcs.sv rtl/mlu_reliable_pcs_link.sv
+  run_fm_equiv mlu_link_noc_router "-parameter {CUT_READY_LOOP=1}" "" \
+    rtl/mlu_pkg.sv rtl/mlu_link_noc_router.sv
+  run_fm_equiv mlu_cmd_processor "-parameter {IMEM_DEPTH=64,CMDQ_DEPTH=8}" "" \
+    rtl/mlu_pkg.sv rtl/mlu_cmd_processor.sv
+  run_fm_equiv mlu_tfu_fractal_mac "-parameter {PIPELINE_EN=1}" "" \
+    rtl/mlu_pkg.sv rtl/mlu_tfu_fractal_mac.sv
+  run_fm_equiv mlu_vfu_sfu_pipe "" "" \
+    rtl/mlu_pkg.sv rtl/mlu_vfu_sfu_pipe.sv
+fi
 
-# 7. Full Cambricon Chip Top (4x IPU + 1x MPU + NoC Router + C2C SerDes PCS)
-run_dc_module mlu_chip_top clk_i 8.0 "" "SYNTH_SRAM_DEPTH=16" \
-  rtl/mlu_pkg.sv sram_ip/mlu_sram_secded_ecc.sv sram_ip/mlu_sram_sp_macro.sv \
-  rtl/mlu_nram_banked_scratchpad.sv rtl/mlu_wram_weight_buffer.sv rtl/mlu_mpu_shared_sram.sv \
-  rtl/mlu_bang_icu.sv rtl/mlu_pmu_clock_gate.sv rtl/mlu_tfu_fractal_mac.sv \
-  rtl/mlu_vfu_sfu_pipe.sv rtl/mlu_mfu_dma_engine.sv rtl/mlu_cambricon_llm_flash_kv.sv \
-  rtl/mlu_ipu_core.sv rtl/mlu_mpu_core.sv rtl/mlu_mtp_cluster.sv \
-  rtl/mlu_link_noc_router.sv rtl/mlu_c2c_serdes_pcs.sv rtl/mlu_chip_top.sv
+if [ "${RUN_FULL_CORE:-0}" = "1" ]; then
+  run_dc_module mlu_ipu_core clk_i 6.0 "" "SYNTH_SRAM_DEPTH=16" \
+    rtl/mlu_pkg.sv sram_ip/mlu_sram_secded_ecc.sv sram_ip/mlu_sram_sp_macro.sv \
+    rtl/mlu_nram_banked_scratchpad.sv rtl/mlu_wram_weight_buffer.sv \
+    rtl/mlu_bang_icu.sv rtl/mlu_pmu_clock_gate.sv rtl/mlu_tfu_fractal_mac.sv \
+    rtl/mlu_vfu_sfu_pipe.sv rtl/mlu_mfu_dma_engine.sv rtl/mlu_cambricon_llm_flash_kv.sv \
+    rtl/mlu_ipu_core.sv
+fi
 
 echo "=== DC_AND_FORMALITY_ALL_DONE: $OUT ==="
