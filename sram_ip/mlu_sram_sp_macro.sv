@@ -287,7 +287,9 @@ module mlu_sram_sp_macro #(
 `endif
 `ifndef USE_REAL_SG13_SRAM
 `ifndef USE_REAL_SG13_SRAM_3CORNER
+`ifndef USE_ASAP7_FAKERAM
   logic [ECC_W-1:0]  mem_array     [0:PHYS_DEPTH-1];
+`endif
 `endif
 `endif
   logic [ECC_W-1:0]  sram_rd_word_q;
@@ -437,6 +439,43 @@ module mlu_sram_sp_macro #(
   );
 
   assign sram_rd_word_q = {sg13_ecc16_out[7:0], sg13_hi_out, sg13_lo_out};
+`elsif USE_ASAP7_FAKERAM
+  // ASAP7 7nm OpenROAD FakeRAM7 Hard SRAM Macros:
+  // 2x fakeram7_2048x39 (36b + 36b = 72-bit SECDED ECC codeword per bank, 0.00671 mm2/bank)
+  wire        asap7_ce_lo = eff_en && !hit_spare_row;
+  wire        asap7_we_lo = eff_we && !hit_spare_row;
+  wire        asap7_ce_hi = eff_en && !hit_spare_row;
+  wire        asap7_we_hi = eff_we && !hit_spare_row;
+  wire [10:0] asap7_a11;
+  generate
+    if (PHYS_ADDR_W >= 11) begin : gen_a11_trunc
+      assign asap7_a11 = eff_addr[10:0];
+    end else begin : gen_a11_zext
+      assign asap7_a11 = {{(11-PHYS_ADDR_W){1'b0}}, eff_addr[PHYS_ADDR_W-1:0]};
+    end
+  endgenerate
+  wire [38:0] asap7_lo_out, asap7_hi_out;
+
+  fakeram7_2048x39 u_asap7_sram_lo (
+    .clk     (clk),
+    .ce_in   (asap7_ce_lo),
+    .we_in   (asap7_we_lo),
+    .addr_in (asap7_a11),
+    .wd_in   ({3'b000, enc_codeword[35:0]}),
+    .rd_out  (asap7_lo_out)
+  );
+
+  fakeram7_2048x39 u_asap7_sram_hi (
+    .clk     (clk),
+    .ce_in   (asap7_ce_hi),
+    .we_in   (asap7_we_hi),
+    .addr_in (asap7_a11),
+    .wd_in   ({3'b000, enc_codeword[71:36]}),
+    .rd_out  (asap7_hi_out)
+  );
+
+  assign sram_rd_word_q = {asap7_hi_out[35:0], asap7_lo_out[35:0]};
+  wire _unused_asap7_ok = &{1'b0, asap7_lo_out[38:36], asap7_hi_out[38:36]};
 `else
   always_ff @(posedge clk) begin
     if (eff_en) begin

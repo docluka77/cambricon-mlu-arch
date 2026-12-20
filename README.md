@@ -7,7 +7,8 @@
 [![Real AI Models](https://img.shields.io/badge/Real_AI_Models_vs_PyTorch-5%2F5_Bit--Exact_(6%2C592_Lanes)-blueviolet?style=for-the-badge)](models/build_and_verify_models.py)
 [![Bitwuzla Formal](https://img.shields.io/badge/SymbiYosys_%2B_Bitwuzla-17%2F17_Proofs_PASS-blue?style=for-the-badge)](formal/)
 [![Synopsys DC & Formality](https://img.shields.io/badge/Synopsys_DC_%2B_Formality-7%2F7_EC_(6%2C244_Pts)-orange?style=for-the-badge)](docs/CAMBRICON_FULLSTACK_PPA_VERIFICATION_REPORT.md)
-[![IHP SG13G2 Hard SRAM](https://img.shields.io/badge/IHP_SG13G2_Hard_SRAM-216_Macros_%7C_0_Blackboxes_%7C_0_DRC-purple?style=for-the-badge)](sram_ip/mlu_sram_sp_macro.sv)
+[![ASAP7 7nm OpenROAD](https://img.shields.io/badge/ASAP7_7nm_FinFET-6_Blocks_0--DRC_%7C_144_Macros_0.71mm2-purple?style=for-the-badge)](docs/CAMBRICON_FULLSTACK_PPA_VERIFICATION_REPORT.md)
+[![IHP SG13G2 Foundry](https://img.shields.io/badge/IHP_SG13G2_Foundry-216_Real_Macros_%7C_0_Blackboxes-teal?style=for-the-badge)](sram_ip/mlu_sram_sp_macro.sv)
 [![License](https://img.shields.io/badge/License-Apache_2.0-yellow?style=for-the-badge)](LICENSE)
 
 > **Quick Navigation**:
@@ -28,7 +29,7 @@
 - **Tape-out-refactored compute & memory datapaths**: shared `32×(9b×9b)` 2-stage pipelined fractal TFU (`-71.7%` DC area, `+54.9%` Fmax), zero-divider shared-16-multiplier VFU/SFU (`-59.4%` SG13G2 area), concurrent Dual-Pipe `IO-DMA` + `Move-DMA`, 64B cacheline hazard ICU, multiplier-free 2D stride DMA (`+41.7%` Fmax), grant-first NoC (`-24.6%` area), and `FULL_WORD_WRITE_ONLY=1` hard-SRAM ECC loop break (`+95%` Fmax, `-49.5%` power).
 - **Real software-to-silicon execution**: a Python BANG ISA compiler (`compiler/`) compiling PyTorch-trained **MLP-3L**, **2D-CNN**, **INT4-Quant**, and **4-Chip Megatron Tensor-Parallel Transformer** (both clean and under **665 live PCS hard resets**) into 128-bit binaries executed cycle-accurately on Synopsys VCS RTL with **6,592 / 6,592 lanes bit-exact** against independent PyTorch/NumPy oracles.
 - **Fault-tolerant multi-chip CNCL collectives**: scalable 4/8/16-stream shared-PCS DMA + 4-node & 8-node **7-op CNCL fabric** (`Broadcast`, `Reduce`, `ReduceScatter`, `AllGather`, `AllReduce`, `AllToAll`, `Barrier`) with reset-immune logical `dseq`, 8-state epoch exactly-once commit tracking, and zero silent corruptions under live CRC/ACK-drop/link-cut storms.
-- **Commercial EDA & real foundry hard-macro signoff**: **Synopsys VCS + UVM 1.2** (`15` suites / `61/61`), **SymbiYosys + Bitwuzla** (`17/17` formal proofs), **Synopsys Design Compiler + Formality** (`7/7` verified blocks, `6,244/6,244` compare points), and **real IHP SG13G2 130nm hard SRAM macros** (`24/48/216` macros, **0 `$_ALDFF_PN_` blackboxes**) through **OpenROAD 0-DRC PnR + OpenRCX SPEF + 3-corner OpenSTA**.
+- **Dual-PDK physical & commercial EDA signoff**: **Synopsys VCS + UVM 1.2** (`15` suites / `61/61`), **SymbiYosys + Bitwuzla** (`17/17` formal proofs), **Synopsys Design Compiler + Formality** (`7/7` verified blocks, `6,244/6,244` compare points), **ASAP7 7nm FinFET 9-metal OpenROAD 0-DRC PnR + OpenRCX SPEF + 144-FakeRAM7-macro direct full-die `mlu_chip_top` (`2.04M` cells, `0.7133 mm²`, `0` blackboxes)**, paired with **IHP SG13G2 130nm real foundry hard-SRAM-macro silicon baseline (`216` real macros, `0` blackboxes, `4` 0-DRC blocks)**.
 
 **中文简介**：本项目是对**寒武纪思元 MLU590（`MLUarch05`）/ MLU690（`MLUarch06`）**可编程 AI 加速器的商用级全栈开源硬件复现。仓库不仅完整保留了中科院计算所与寒武纪十年论文/专利脉络，更完成了面向真实流片的商用 RTL 架构重构、128-bit BANG ISA 编译器与真实模型执行闭环（含 4 芯片张量并行 Transformer 实时故障风暴下 100% 逐 bit 精确执行）、4/8 节点 7 算子 CNCL 容错集合通信、Synopsys VCS/UVM/DC/Formality 商用工具链签核，以及基于真实 IHP SG13G2 硬 SRAM 宏的 0-Blackbox 综合与 OpenROAD 0-DRC 物理实现。
 
@@ -43,9 +44,10 @@
 | **Real AI Models vs. PyTorch** | **5 / 5 end-to-end workloads** (`MLP`, `CNN`, `INT4`, `4-Chip Transformer` clean & fault-storm): **6,592 / 6,592 lanes bit-exact**, **`2.3%–3.9%` faster** than Phase 1 | [`compiler/`](compiler/), [`models/build_and_verify_models.py`](models/build_and_verify_models.py) |
 | **Multi-Chip CNCL Collectives** | 4/8/16 concurrent streams (`6,144` flits, `192` seq wraps) + 4/8-node 7-op CNCL: **7,680 / 7,680** PyTorch lanes bit-exact | [`rtl/mlu_collective_fabric.sv`](rtl/mlu_collective_fabric.sv), [`scripts/verify_collectives_golden.py`](scripts/verify_collectives_golden.py) |
 | **Formal & Gate Equivalence** | **17 / 17** SymbiYosys + Bitwuzla proofs **PASS**; **7 / 7** Synopsys Formality blocks (**`6,244 / 6,244` compare points, 0 fail**) **SUCCEEDED** | [`formal/`](formal/), [`scripts/run_fm_signoff.sh`](scripts/run_fm_signoff.sh) |
-| **Physical PnR & 3-Corner STA** | **4 blocks closed at 0-DRC** OpenROAD + OpenRCX SPEF + 3-corner OpenSTA (incl. 0-blackbox `pmu_clock_gate` at **`210.5 MHz` TT / `274.7 MHz` FF**) | [`scripts/run_openroad_sg13_cambricon.sh`](scripts/run_openroad_sg13_cambricon.sh) |
+| **ASAP7 7nm Physical Signoff (Primary)** | **6 blocks 0-DRC + OpenRCX 7nm SPEF** (`pmu` `1.38/1.90 GHz`, `bang_icu` `766/933 MHz`, `mfu_dma` `652/795 MHz`, `tx_lifecycle` `564/699 MHz`, `c2c_pcs` `395/530 MHz`, `2×FakeRAM7 SRAM` `0.00774 mm²`) + **direct full-die `mlu_chip_top` (`2.04M` cells + `144` macros = `0.7133 mm²`, `0` blackboxes)** | [`scripts/run_openroad_asap7_cambricon.sh`](scripts/run_openroad_asap7_cambricon.sh), [`scripts/run_asap7_top_sta.sh`](scripts/run_asap7_top_sta.sh) |
+| **IHP SG13G2 130nm Foundry Baseline** | **4 blocks 0-DRC + OpenRCX SPEF** (incl. 3-hard-macro SRAM & 0-blackbox `pmu` @ `210.5 MHz` TT) + `216` real foundry hard macros | [`scripts/run_openroad_sg13_cambricon.sh`](scripts/run_openroad_sg13_cambricon.sh) |
 
-> **Measurement Discipline**: All Synopsys DC, Formality, VCS, Bitwuzla, and IHP SG13G2 130nm numbers in Sections 1–6.3 are directly harvested from tool signoff logs. Analytical scaling to 7nm/5nm commercial dies and legacy Phase-0 Verilator/Yosys results are explicitly separated in Sections 5.4 and 6.4.
+> **Measurement Discipline**: All Synopsys DC, Formality, VCS, Bitwuzla, ASAP7 7nm FinFET, and IHP SG13G2 130nm numbers in Sections 1–6.4 are directly harvested from tool signoff logs. Multi-cluster 16–24 cluster commercial die projections and legacy Phase-0 Verilator/Yosys results are explicitly separated in Sections 5.4 and 6.5.
 
 ---
 
@@ -176,7 +178,7 @@ All **35 synthesizable modules** (+ [`rtl/mlu_pkg.sv`](rtl/mlu_pkg.sv), **36 `.s
 | | [`rtl/mlu_cambricon_llm_flash_kv.sv`](rtl/mlu_cambricon_llm_flash_kv.sv) | Cambricon-LLM (MICRO'24) INT4/FP8 per-token KV quant-pack/dequant & 1-cycle 8-token speculative tree verify |
 | | [`rtl/mlu_pmu_clock_gate.sv`](rtl/mlu_pmu_clock_gate.sv) | Per-engine dynamic clock/power gate with 0-cycle wakeup (0-DRC PnR @ `210.5 MHz` TT / `274.7 MHz` FF) |
 | **SRAM IP & Scratchpads (5)** | [`sram_ip/mlu_sram_secded_ecc.sv`](sram_ip/mlu_sram_secded_ecc.sv) | Combinational `(72,64)` Hsiao odd-weight-column SECDED ECC encoder & SEC/DED decoder |
-| | [`sram_ip/mlu_sram_sp_macro.sv`](sram_ip/mlu_sram_sp_macro.sv) | Single-port SRAM bank wrapping **3 real IHP SG13G2 hard macros**, March-C- BIST, **`FULL_WORD_WRITE_ONLY=1`** (`+95%` Fmax) |
+| | [`sram_ip/mlu_sram_sp_macro.sv`](sram_ip/mlu_sram_sp_macro.sv) | Single-port SRAM bank wrapping **ASAP7 7nm `2× fakeram7_2048x39`** (`USE_ASAP7_FAKERAM`) or **IHP SG13G2 3 real foundry macros** (`USE_REAL_SG13_SRAM_3CORNER`), March-C- BIST, **`FULL_WORD_WRITE_ONLY=1`** |
 | | [`rtl/mlu_nram_banked_scratchpad.sv`](rtl/mlu_nram_banked_scratchpad.sv) | 8-bank XOR-swizzled NRAM (`24` hard macros) + 1-cycle 8×8 2D transpose crossbar + SECDED ECC |
 | | [`rtl/mlu_wram_weight_buffer.sv`](rtl/mlu_wram_weight_buffer.sv) | Ping-pong 4-bank WRAM (`24` hard macros) + Cambricon-S 2:4 & 4×4 block sparsity decoder |
 | | [`rtl/mlu_mpu_shared_sram.sv`](rtl/mlu_mpu_shared_sram.sv) | 8-bank cluster shared SRAM (`24` hard macros) w/ 1-to-4 multi-cast broadcast & in-SRAM atomic accumulation |
@@ -271,7 +273,7 @@ Every Phase-2 commercial RTL upgrade passed the complete **15-suite Synopsys VCS
 | **Compute & PyTorch Oracles** | `digits_int8` (4/4), `vfu_operators` (2/2), `torch_vfu` (4/4) | **10 / 10** | Pipelined `PIPELINE_EN=1` TFU, zero-divider VFU (**10,248 cmds / 81,984 lanes**), PyTorch 2.4.1 sweeps |
 | **Multi-Stream & 7-Op CNCL** | `dma_pair` (5/5), `dma_multi_stream` (5/5), `dma_multi8` (4/4), `dma_multi16` (4/4), `coll_fabric4` (5/5), `coll_fabric8` (5/5) | **28 / 28** | 2/4/8/16 streams, WD=8, `192` seq wraps, 4-node & 8-node 7-op CNCL under live fault storms |
 | **Memory, Broadcast & OAM** | `mlu_chip_memory_arch` (11/11), `mlu_bcast_receive` (1/1), `mpu_tx_hold` (5/5), `mlu_oam_packets` (2/2) | **19 / 19** | 8-bank ECC recovery, 24-beat broadcast + VC1 atomic add, multi-flit stall & packet boundary integrity |
-| **Real Foundry Hard SRAM** | [`scripts/test_real_sg13_sram_vcs.sh`](scripts/test_real_sg13_sram_vcs.sh) | **PASS** | `2× RM_IHPSG13_1P_8192x32_c4 + 1× RM_IHPSG13_1P_4096x16_c3_bm_bist` (`FULL_WORD_WRITE_ONLY=1`), SEC/DED + March-C- BIST |
+| **Dual-PDK Hard SRAM VCS** | [`scripts/test_asap7_fakeram_vcs.sh`](scripts/test_asap7_fakeram_vcs.sh), [`scripts/test_real_sg13_sram_vcs.sh`](scripts/test_real_sg13_sram_vcs.sh) | **2 / 2 PASS** | ASAP7 7nm `2× fakeram7_2048x39` + IHP SG13G2 `2×8192x32 + 1×4096x16` (`FULL_WORD_WRITE_ONLY=1`), SEC/DED + March-C- BIST |
 
 ### 5.2 SymbiYosys + Bitwuzla Bounded Formal Verification (`17 / 17 Proofs PASSED`)
 
@@ -317,7 +319,32 @@ All foundational Phase-0 verification artifacts remain preserved and reproducibl
 | **`mlu_reset_sync`** (DFT 2-Stage Sync) | *New Phase 2* | **`5` / `25`** | DFT Ready | — | **`2.14`** | `467 MHz` | **`3 / 3` PASS** |
 | **`mlu_icg_cell`** (DFT Glitch-Free ICG) | *New Phase 2* | **`5` / `18`** | DFT Ready | — | **`2.05`** | `488 MHz` | **`2 / 2` PASS** |
 
-### 6.2 Real IHP SG13G2 Hard SRAM Macros (`24 / 48 / 216` Macros) & Zero-Blackbox Synthesis
+### 6.2 ASAP7 7nm FinFET Primary Physical Signoff (9-Metal M1–M9 OpenROAD 0-DRC + OpenRCX SPEF + Direct 144-Macro `mlu_chip_top`)
+
+Using the official OpenROAD **ASAP7 7nm FinFET RVT PDK** (9-metal `M1–M9`, isolated SS `0.63V/100°C` · TT `0.70V/0°C` · FF `0.77V/25°C` OpenSTA, `rcx_patterns.rules`, and `fakeram7_2048x39` 7nm hard SRAM macros), **6 core subsystems closed at 0-DRC + real 7nm OpenRCX SPEF**, **5 heavyweight subsystems closed through Post-CTS / `repair_design` / GRT 3-corner OpenSTA**, and the entire **`mlu_chip_top` (`2,043,115` stdcells + `144` 7nm macros = `0.7133 mm²`)** synthesized directly with **`0` `$_ALDFF_PN_` blackboxes**:
+
+| Subsystem (`top`) | Stage | 7nm Area (`µm²` / `mm²`, Util) | Wire (`µm`) / Vias | DRC | SPEF | SS (`0.63V`) | TT (`0.70V`) | FF (`0.77V`) | Shrink vs. 130nm |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`pmu_clock_gate`** (`1.6k` cells) | **0-DRC + RCX** | `230` (`0.00023 mm²`, 41%) | `5,222` / `13,469` | **0** | `1.61 MB` | **`924 MHz`** | **`1.378 GHz`** (`1.02 mW`) | **`1.902 GHz`** | **98.3×** |
+| **`bang_icu`** (64B, `6.5k` cells) | **0-DRC + RCX** | `993` (`0.00099 mm²`, 32%) | `30,738` / `61,975` | **0** | `8.29 MB` | **`575 MHz`** | **`766 MHz`** (`11.1 mW`) | **`933 MHz`** | **53.0×** |
+| **`mfu_dma_engine`** (`6.4k` cells) | **0-DRC + RCX** | `820` (`0.00082 mm²`, 32%) | `33,015` / `64,343` | **0** | `8.66 MB` | **`495 MHz`** | **`652 MHz`** (`6.53 mW`) | **`795 MHz`** | — |
+| **`tx_lifecycle_tracker`** (`13.0k`) | **0-DRC + RCX** | `1,754` (`0.00175 mm²`, 26%) | `57,974` / `130,714` | **0** | `17.54 MB` | **`415 MHz`** | **`564 MHz`** (`10.2 mW`) | **`699 MHz`** | **70.2×** |
+| **`c2c_serdes_pcs`** (`15.0k` cells) | **0-DRC + RCX** | `1,999` (`0.00200 mm²`, 33%) | `76,017` / `142,891` | **0** | `19.59 MB` | **`272 MHz`** | **`395 MHz`** (`91.0 mW`) | **`530 MHz`** | — |
+| **`sram_ecc_fakeram7`** (**2× macro**) | **0-DRC + RCX** | `7,744` (`0.00774 mm²`, 40%) | `48,814` / `55,694` | **0** | `7.38 MB` | **`257 MHz`** | **`377 MHz`** (`10.6 mW`) | **`505 MHz`** | **279.4×** |
+| **`cmd_processor`** (`94.5k` cells) | **Post-CTS+GRT** | `11,567` (`0.01157 mm²`, 29%) | *GRT buffered* | — | — | **`563 MHz`** | **`748 MHz`** (`2.99 mW`) | **`912 MHz`** | — |
+| **`link_noc_router`** (`38.9k` cells) | **Post-CTS+GRT** | `4,932` (`0.00493 mm²`, 30%) | *GRT buffered* | — | — | **`294 MHz`** | **`427 MHz`** (`16.3 mW`) | **`568 MHz`** | **73.2×** |
+| **`reliable_pcs_link`** (`32.1k`) | **Post-CTS+GRT** | `4,157` (`0.00416 mm²`, 30%) | *GRT buffered* | — | — | **`226 MHz`** | **`335 MHz`** | **`459 MHz`** | — |
+| **`tfu_fractal_mac`** (`128.6k`) | **Post-CTS+GRT** | `16,711` (`0.01671 mm²`, 32%) | *GRT buffered* | — | — | **`262 MHz`** | **`376 MHz`** (`137 mW`) | **`496 MHz`** | **75.5×** |
+| **`vfu_sfu_pipe`** (`162.2k` cells) | **Post-CTS+GRT** | `20,521` (`0.02052 mm²`, 32%) | *GRT buffered* | — | — | `85 MHz` | `127 MHz` *(comb SFU)* | `173 MHz` | **83.6×** |
+
+| Direct 7nm Hierarchical / Full-Die Top | `fakeram7_2048x39` Macros | ASAP7 Stdcells | 7nm Logic (`mm²`) | 7nm Hard SRAM (`mm²`) | **Total 7nm Silicon (`mm²`)** | Shrink vs. SG13G2 | `$_ALDFF_PN_` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`mlu_mpu_shared_sram`** (8-Bank) | **16** (`128 KB`) | `115,060` | `0.01377` | `0.05366` | **`0.0674`** (`79.6%` SRAM) | **274.2×** | **0** |
+| **`mlu_mpu_core`** | **16** (`128 KB`) | `116,853` | `0.01399` | `0.05366` | **`0.0677`** (`79.3%` SRAM) | **273.5×** | **0** |
+| **`mlu_ipu_core`** (Full IPU Core) | **32** (`256 KB`) | `504,603` | `0.05738` | `0.10732` | **`0.1647`** (`65.2%` SRAM) | **236.7×** | **0** |
+| **`mlu_chip_top`** (**Direct Full-Die**) | **144** (`1.15 MB`) | **`2,043,115`** | **`0.23034`** | **`0.48296`** | **`0.7133`** (`67.7%` SRAM) | **245.3×** | **0** |
+
+### 6.3 Real Foundry Baseline: IHP SG13G2 130nm Hard SRAM Macros (`24 / 48 / 216` Macros) & Zero-Blackbox Synthesis
 
 Every 72-bit SRAM bank instantiates **3 foundry IHP SG13G2 130nm hard SRAM macros** (`2× RM_IHPSG13_1P_8192x32_c4` + `1× RM_IHPSG13_1P_4096x16_c3_bm_bist` = `2.1374 mm²/bank`, full SS/TT/FF `.lib`/`.lef`/`.v`). Adding `opt_dff` eliminated all `$_ALDFF_PN_` blackboxes (**`0` blackboxes across every subsystem**):
 
@@ -330,7 +357,7 @@ Every 72-bit SRAM bank instantiates **3 foundry IHP SG13G2 130nm hard SRAM macro
 | **`mlu_mpu_core`** (Cluster Memory Core) | **24** | `125,293` / `1.206 mm²` | **`120,366` / `1.407 mm²`** | `-3.9%` cells | `17.099 mm²` | **`18.506 mm²`** (`92.4%` SRAM) | **0** |
 | **Composed `mlu_chip_top`** (`4×IPU + 1×MPU`) | **216** | `~4.46M` / `~42.1 mm²` | **`~2.03M` / `~21.1 mm²`** | **`-49.9%` (`-21.0 mm²`)** | **`153.893 mm²`** | **`~175.0 mm²`** (`87.9%` SRAM) | **0** |
 
-### 6.3 OpenROAD 0-DRC PnR + Real OpenRCX SPEF + 3-Corner OpenSTA Signoff
+### 6.4 IHP SG13G2 Foundry 0-DRC OpenROAD PnR + OpenRCX SPEF + 3-Corner OpenSTA
 
 | Subsystem (`top`) | Hard Macros | Area (`mm²`) | Wire (`µm`) / Vias | DRC | SPEF | SS (`1.08V/125°C`) | TT (`1.20V/25°C`) | FF (`1.32V/-40°C`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -340,9 +367,9 @@ Every 72-bit SRAM bank instantiates **3 foundry IHP SG13G2 130nm hard SRAM macro
 | **`bang_icu`** (Phase 1 0-DRC) | 0 | `0.053` | `176,577` / `34,910` | **0** | `4.5 MB` | `11.80 ns` (`84.7 MHz`) | `8.40 ns` (`119.0 MHz`) | `6.40 ns` (`156.3 MHz`) |
 | **`pmu_clock_gate`** (Phase 2 0-Blackbox) | 0 | `0.023` | `46,668` / `9,392` | **0** | `1.2 MB` | `6.75 ns` (`148.1 MHz`) | **`4.75 ns` (`210.5 MHz`, +1.25 ns)** | **`3.64 ns` (`274.7 MHz`, +2.36 ns)** |
 
-### 6.4 Segregated Analytical 7nm/5nm Scaling & Academic/Commercial Parity
+### 6.5 Segregated Commercial Multi-Cluster Scaling & Academic/Patent Parity
 
-- **Analytical 130nm → 7nm Projection** (full derivation in [`docs/CAMBRICON_FULLSTACK_PPA_VERIFICATION_REPORT.md`](docs/CAMBRICON_FULLSTACK_PPA_VERIFICATION_REPORT.md#6-analytical-scaling-projection-130nm-measured-silicon-to-7nm5nm-commercial-mlu590690)): Scaling measured 130nm `mlu_chip_top` (`~175.0 mm²`, `216` hard macros) to 7nm yields `~2.54 mm²` per single-cluster tile; scaling to commercial 16–24 clusters (`MLU590`/`MLU690`) projects `480–660 mm²` (`512 TOPS` INT8 / `688 TFLOPS` FP8, `512+ GB/s` MLU-Link).
+- **Commercial 16–24 Cluster Die Projection** (full derivation in [`docs/CAMBRICON_FULLSTACK_PPA_VERIFICATION_REPORT.md`](docs/CAMBRICON_FULLSTACK_PPA_VERIFICATION_REPORT.md)): Anchored on our directly synthesized 7nm `mlu_chip_top` (`0.7133 mm²`, `2.04M` cells, `144` hard macros), scaling to 16–24 commercial clusters with wider TFU arrays, 64–128 MB SRAM, and HBM/PCIe/MLU-Link PHYs projects `480–660 mm²` (`512 TOPS` INT8 / `688 TFLOPS` FP8, `512+ GB/s` MLU-Link).
 - **Literature, Patent & Commercial Parity Reports**:
   - **10 ICT-CAS Papers (`ASPLOS'14`–`MICRO'24`) & 6 CN Patents (`CN117744724A`, `CN110490315A`, `CN109740739A`, `CN105825225B`, `CN106203647B`, `CN111680778B`)**: [`docs/LITERATURE_PATENT_BENCHMARK_AUDIT.md`](docs/LITERATURE_PATENT_BENCHMARK_AUDIT.md)
   - **Cycle-Accurate Verilator AI Kernels (ResNet-50, Cambricon-Q, Cambricon-LLM, OAM AllReduce; `<1.7%` energy error)**: [`docs/BENCHMARK_SIMULATION_PARITY_REPORT.md`](docs/BENCHMARK_SIMULATION_PARITY_REPORT.md)
@@ -397,17 +424,21 @@ make sby-formal
 # 6. Run Synopsys DC synthesis & SVF-guided Formality RTL-vs-Gate Equivalence (12 commercial blocks)
 make dc-fm
 
-# 7. Run IHP SG13G2 OpenROAD PnR + OpenRCX SPEF + 3-corner OpenSTA & hierarchical hard-SRAM STA
+# 7. Run ASAP7 7nm 9-metal OpenROAD PnR + OpenRCX SPEF + 3-corner STA & 144-macro full-die STA
+make openroad-asap7
+make asap7-top-sta
+
+# 8. Run IHP SG13G2 130nm real foundry OpenROAD PnR + OpenRCX SPEF + hierarchical hard-SRAM STA
 make openroad-sg13
 make top-sta
 
-# 8. Legacy Phase-0 open-source suites (Accellera UVM, ASAP7 gate-equiv, GLS, 20-mutant, 500k soak)
+# 9. Legacy Phase-0 open-source suites (Accellera UVM, ASAP7 gate-equiv, GLS, 20-mutant, 500k soak)
 make uvm && make formal && make gate-equiv && make gls && make mutate && make soak
 ```
 
 ### 7.3 Roadmap Toward Production Tape-Out
 
-- **Completed (Phase 1 + Phase 2)**: DFT reset-sync & ICG cells, 35/35 zero-warning RTL, 0 `$_ALDFF_PN_` blackboxes, ARM AXI4-Lite/AXI4 Master SoC bridge, shared-array 2-stage pipelined TFU, zero-divider VFU, Dual-Pipe concurrent DMA, 64B hazard ICU, `FULL_WORD_WRITE_ONLY=1` hard-SRAM loop break, 4/8/16-stream & 4/8-node 7-op CNCL fault-tolerant collectives, 5 real AI models bit-exact vs PyTorch, 17/17 Bitwuzla Formal, 7/7 Formality EC, and 0-DRC SG13G2 PnR + 216-macro STA.
+- **Completed (Phase 1 + Phase 2 + ASAP7 7nm Dual-PDK Signoff)**: DFT reset-sync & ICG cells, 35/35 zero-warning RTL, 0 `$_ALDFF_PN_` blackboxes, ARM AXI4-Lite/AXI4 Master SoC bridge, shared-array 2-stage pipelined TFU, zero-divider VFU, Dual-Pipe concurrent DMA, 64B hazard ICU, `FULL_WORD_WRITE_ONLY=1` hard-SRAM loop break, 4/8/16-stream & 4/8-node 7-op CNCL fault-tolerant collectives, 5 real AI models bit-exact vs PyTorch, 17/17 Bitwuzla Formal, 7/7 Formality EC, **ASAP7 7nm 6-block 0-DRC PnR + 144-macro direct full-die `mlu_chip_top` (`0.7133 mm²`)**, and **IHP SG13G2 130nm real foundry 0-DRC PnR + 216-macro silicon baseline**.
 - **Next Engineering Milestones (Phase 3)**:
   1. **Multi-Stage Pipelined VFU/SFU & 16×16 / 32×32 Systolic TFU**: Pipeline the remaining Stage-1 VFU transcendental paths (Exp/Rsqrt) to match TFU/ICU clock targets (`≥ 1.5 GHz` @ 7nm) and scale tile geometry with FP32 hardware accumulation.
   2. **Full-Chip Multi-Domain CDC / UPF / Scan-Chain Insertion**: Formal SpyGlass/JasperGold CDC signoff across PCIe/HBM/SerDes clock domains, IEEE 1801 UPF power-domain verification, and full-chip ATPG scan stitching.

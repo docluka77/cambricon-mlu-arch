@@ -46,8 +46,8 @@ SBY_FORMAL_SUITES := \
 	axi4_bridge \
 	tfu_pipelined
 
-.PHONY: all help lint golden vcs models sby-formal dc-fm openroad-sg13 top-sta \
-        uvm formal gate-equiv gls mutate soak benchmarks synth parity audit clean
+.PHONY: all help lint golden vcs models sby-formal dc-fm openroad-asap7 asap7-top-sta \
+        openroad-sg13 top-sta uvm formal gate-equiv gls mutate soak benchmarks synth parity audit clean
 
 all: lint golden parity audit
 
@@ -61,8 +61,10 @@ help:
 	@echo "  make models        - Build & verify MLP/CNN/INT4/4-Chip Transformer bundles"
 	@echo "  make sby-formal    - SymbiYosys + Bitwuzla bounded formal & cover proofs"
 	@echo "  make dc-fm         - Synopsys DC synthesis + Formality SVF RTL-vs-Gate EC"
-	@echo "  make openroad-sg13 - IHP SG13G2 OpenROAD PnR + OpenRCX SPEF + 3-corner OpenSTA"
-	@echo "  make top-sta       - Hierarchical 24/48 hard-SRAM-macro SG13G2 3-corner OpenSTA"
+	@echo "  make openroad-asap7 - ASAP7 7nm 9-metal OpenROAD PnR + OpenRCX SPEF + 3-corner STA"
+	@echo "  make asap7-top-sta - ASAP7 7nm FakeRAM7 (16/32/144 macros) IPU/MPU/Chip 3-corner STA"
+	@echo "  make openroad-sg13 - IHP SG13G2 130nm foundry OpenROAD PnR + OpenRCX + 3-corner STA"
+	@echo "  make top-sta       - IHP SG13G2 24/48 hard-SRAM-macro 3-corner OpenSTA"
 	@echo "  make uvm           - Legacy 10 Accellera UVM 2020.3.1 Verilator suites"
 	@echo "  make formal        - Legacy 10 Yosys SAT/BMC RTL formal suites"
 	@echo "  make gate-equiv    - Legacy 12-module ASAP7 7nm gate-level SAT miters"
@@ -102,6 +104,14 @@ sby-formal:
 dc-fm:
 	@echo "[DC+FORMALITY] Running Synopsys DC synthesis & SVF-guided Formality EC (12 blocks)..."
 	@bash scripts/run_dc_fm_cambricon.sh build/dc_fm
+
+openroad-asap7:
+	@echo "[OPENROAD-ASAP7-7NM] Running ASAP7 7nm 9-metal PnR + OpenRCX SPEF + 3-corner OpenSTA..."
+	@bash scripts/run_openroad_asap7_cambricon.sh build/openroad_asap7
+
+asap7-top-sta:
+	@echo "[ASAP7-7NM-TOP] Running ASAP7 7nm FakeRAM7 (16/32/144 macros) IPU/MPU/Chip 3-corner STA..."
+	@bash scripts/run_asap7_top_sta.sh build/asap7_top_sta
 
 openroad-sg13:
 	@echo "[OPENROAD-SG13G2] Running IHP SG13G2 PnR + OpenRCX SPEF + 3-corner OpenSTA..."
