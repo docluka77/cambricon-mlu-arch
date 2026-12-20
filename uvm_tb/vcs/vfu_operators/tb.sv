@@ -33,8 +33,15 @@ interface operator_if(input logic clk);
       @(posedge clk); #1;
       if ({vo,done}!==2'b00) `uvm_fatal("EARLY","concurrent early completion")
       @(negedge clk); vi=0; cmd='1; a=~va; b=~vb; rot=~vl;
+`ifdef VFU_DEEP_PIPE
+      repeat (6) begin
+        @(posedge clk); #1;
+        if ({vo,done}!==2'b00) `uvm_fatal("EARLY","early completion in 7-stage deep pipe")
+      end
+`else
       @(posedge clk); #1;
       if ({vo,done}!==2'b00) `uvm_fatal("EARLY","early completion")
+`endif
       @(posedge clk); #1;
       if ($test$plusargs("FLIP") && n==1) exp_vec[77]=~exp_vec[77];
       value_error=(result!==exp_vec);
@@ -75,7 +82,11 @@ module tb_vfu_operators;
   bit clk;
   always #5 clk = ~clk;
   operator_if bus(clk);
+`ifdef VFU_DEEP_PIPE
+  mlu_vfu_sfu_pipe #(.DEEP_PIPE(1'b1)) dut(.clk_i(clk),.rst_ni(bus.rst_n),.cmd_valid_i(bus.vi),.cmd_ready_o(bus.ready),
+`else
   mlu_vfu_sfu_pipe dut(.clk_i(clk),.rst_ni(bus.rst_n),.cmd_valid_i(bus.vi),.cmd_ready_o(bus.ready),
+`endif
     .cmd_inst_i(bus.cmd),.vec_a_i(bus.a),.vec_b_i(bus.b),.cos_sin_lut_i(bus.rot),.vec_out_o(bus.result),
     .vec_out_valid_o(bus.vo),.done_valid_o(bus.done),.done_tag_o(bus.tag),.vfu_busy_o(),
     .min_val_o(bus.lo),.max_val_o(bus.hi),.absmax_o(bus.am),.dyn_scale_o(bus.scale),

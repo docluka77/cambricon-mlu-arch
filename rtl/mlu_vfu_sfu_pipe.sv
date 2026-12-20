@@ -14,7 +14,9 @@
 // =============================================================================
 `include "mlu_pkg.sv"
 
-module mlu_vfu_sfu_pipe (
+module mlu_vfu_sfu_pipe #(
+  parameter bit DEEP_PIPE = 1'b0
+) (
   input  logic         clk_i,
   input  logic         rst_ni,
 
@@ -67,7 +69,7 @@ module mlu_vfu_sfu_pipe (
   endfunction
 
   function automatic logic [15:0] abs_s16(input logic [15:0] xi);
-    return xi[15] ? (~xi + 16'd1) : xi;
+    abs_s16 = xi[15] ? (~xi + 16'd1) : xi;
   endfunction
 
   // 6-Segment Piecewise-Linear Approximation of exp(d) for d <= 0 in Q8.8 -> [1..256]
@@ -116,21 +118,37 @@ module mlu_vfu_sfu_pipe (
   endfunction
 
   // RMSNorm Inverse-Root 48-Entry Interpolated ROM (Q5.16 unsigned gain in [0,16])
-  function automatic logic [20:0] rms_gain_q16(input logic [31:0] variance_q16);
+  // Factored into Stage-1B normalization (rms_norm_prep) and Stage-1C ROM+interp
+  // (rms_rom_interp) so DEEP_PIPE=1 and DEEP_PIPE=0 share the exact same math.
+  function automatic logic [22:0] rms_norm_prep(input logic [31:0] variance_q16);
     int msb, half_exp;
     logic [31:0] mantissa;
     logic [5:0]  interval;
-    logic [28:0] coefficients;
-    logic [23:0] interpolation;
-    logic [11:0] interp_hi;
-    logic [20:0] base_gain;
+    logic [11:0] frac;
+    logic signed [4:0] half_exp_s5;
     msb = 0;
     for (int i = 0; i < 31; i++)
       if (variance_q16[i]) msb = i;
     half_exp = (msb - 16) >>> 1;
     mantissa = (half_exp < 0) ? (variance_q16 << (-2 * half_exp))
                               : (variance_q16 >> (2 * half_exp));
-    interval = 6'((mantissa >> 12) - 16);
+    interval    = 6'((mantissa >> 12) - 16);
+    frac        = mantissa[11:0];
+    half_exp_s5 = 5'(half_exp);
+    rms_norm_prep = {half_exp_s5, interval, frac};
+  endfunction
+
+  function automatic logic [20:0] rms_rom_interp(
+    input logic signed [4:0] half_exp_s5,
+    input logic [5:0]        interval,
+    input logic [11:0]       frac
+  );
+    logic [28:0] coefficients;
+    logic [23:0] interpolation;
+    logic [11:0] interp_hi;
+    logic [20:0] base_gain;
+    int          half_exp;
+    half_exp = int'(half_exp_s5);
     case (interval)
       6'd0:  coefficients = {17'd65536, 12'd1957};
       6'd1:  coefficients = {17'd63579, 12'd1791};
@@ -182,11 +200,17 @@ module mlu_vfu_sfu_pipe (
       6'd47: coefficients = {17'd33027, 12'd259};
       default: coefficients = {17'd32768, 12'd0};
     endcase
-    interpolation = (24'(coefficients[11:0]) * 24'(mantissa[11:0])) + 24'd2048;
+    interpolation = (24'(coefficients[11:0]) * 24'(frac)) + 24'd2048;
     interp_hi     = 12'(interpolation >> 12);
     base_gain     = {4'b0, coefficients[28:12]} - {9'b0, interp_hi};
-    if (half_exp <= 0) return base_gain << (-half_exp);
-    return (base_gain + (21'd1 << (half_exp - 1))) >> half_exp;
+    if (half_exp <= 0) rms_rom_interp = base_gain << (-half_exp);
+    else               rms_rom_interp = (base_gain + (21'd1 << (half_exp - 1))) >> half_exp;
+  endfunction
+
+  function automatic logic [20:0] rms_gain_q16(input logic [31:0] variance_q16);
+    logic [22:0] prep;
+    prep = rms_norm_prep(variance_q16);
+    rms_gain_q16 = rms_rom_interp($signed(prep[22:18]), prep[17:12], prep[11:0]);
   endfunction
 
   // Exact Divider-Free Constant Division (proven 0 mismatches over all 65,536 inputs):
@@ -295,6 +319,11 @@ module mlu_vfu_sfu_pipe (
     calc_recip_q16 = {k, r_q16};
   endfunction
 
+  mlu_pkg::mlu_inst_t dec_cmd;
+  assign dec_cmd = cmd_inst_i;
+
+  generate
+  if (!DEEP_PIPE) begin : gen_legacy_2cycle
   // ---------------------------------------------------------------------------
   // 2. Pipeline State & Latched Operands (2-Cycle Deterministic Execution)
   // ---------------------------------------------------------------------------
@@ -323,7 +352,7 @@ module mlu_vfu_sfu_pipe (
   logic [20:0]          s1_rsqrt_q;
   logic [16:0]          s1_recip_r_q;
   logic [4:0]           s1_recip_k_q;
-  logic [7:0][8:0]      s1_sig_q;
+  logic [8:0]           s1_sig_q [0:7];
 
   assign cmd_ready_o = (state_q == VFU_IDLE);
   assign vfu_busy_o  = (state_q != VFU_IDLE);
@@ -346,7 +375,7 @@ module mlu_vfu_sfu_pipe (
   logic [20:0]        comb_rsqrt;
   logic [16:0]        comb_recip_in;
   logic [21:0]        comb_recip_kr;
-  logic [7:0][8:0]    comb_sig;
+  logic [8:0]         comb_sig [0:7];
 
   always_comb begin
     logic [15:0] ai, av;
@@ -705,11 +734,8 @@ module mlu_vfu_sfu_pipe (
   end
 
   // ---------------------------------------------------------------------------
-  // 5. Sequential Pipeline Control & Output Register Stage
+  // 5. Sequential Pipeline Control & Output Register Stage (2-Cycle Legacy)
   // ---------------------------------------------------------------------------
-  mlu_pkg::mlu_inst_t dec_cmd;
-  assign dec_cmd = cmd_inst_i;
-
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
       state_q         <= VFU_IDLE;
@@ -730,7 +756,7 @@ module mlu_vfu_sfu_pipe (
       s1_rsqrt_q      <= 21'd65536;
       s1_recip_r_q    <= 17'd65536;
       s1_recip_k_q    <= 5'd0;
-      s1_sig_q        <= '0;
+      for (int i = 0; i < 8; i++) s1_sig_q[i] <= 9'd0;
       vec_out_o       <= 128'd0;
       vec_out_valid_o <= 1'b0;
       softmax_sum_o   <= 32'd0;
@@ -770,7 +796,7 @@ module mlu_vfu_sfu_pipe (
           s1_rsqrt_q     <= comb_rsqrt;
           s1_recip_k_q   <= comb_recip_kr[21:17];
           s1_recip_r_q   <= comb_recip_kr[16:0];
-          s1_sig_q       <= comb_sig;
+          for (int i = 0; i < 8; i++) s1_sig_q[i] <= comb_sig[i];
           state_q        <= VFU_S2;
         end
 
@@ -808,7 +834,591 @@ module mlu_vfu_sfu_pipe (
     end
   end
 
-  wire _unused_cmd_bits = &{1'b0, _unused_s1_exp_hi, old_sum_product[47:40], old_sum_product[7:0],
+  wire _unused_legacy_bits = &{1'b0, _unused_s1_exp_hi, old_sum_product[47:40], old_sum_product[7:0]};
+
+  end else begin : gen_deep_7cycle
+  // ===========================================================================
+  // Commercial 7-Stage Balanced GHz Deep Pipeline (DEEP_PIPE = 1)
+  //   S1A: Balanced max/min/absmax trees, 8x sq, 8x pwl_sigmoid, 4x acc_b
+  //   S1B: calc_dyn_scale, 8x pwl_exp, sq_sum tree + rms_norm_prep
+  //   S1C: old_sum_product + exp_sum tree (l_new), rms_rom_interp (rsqrt)
+  //   S1D: Shared 64-entry PWL scalar reciprocal (calc_recip_q16)
+  //   S2A: Shared Bank A (8x 22b*18b signed multiplier array)
+  //   S2B: Quotient shift + Shared Bank B (8x 21b*18b signed multiplier array)
+  //   S2C: Remainder correction, 64b requant shift/round, saturate & commit
+  // ===========================================================================
+  typedef enum logic [2:0] {
+    D_IDLE = 3'd0,
+    D_S1A  = 3'd1,
+    D_S1B  = 3'd2,
+    D_S1C  = 3'd3,
+    D_S1D  = 3'd4,
+    D_S2A  = 3'd5,
+    D_S2B  = 3'd6,
+    D_S2C  = 3'd7
+  } d_state_e;
+
+  d_state_e             d_state_q;
+  mlu_pkg::mlu_opcode_e d_op_q;
+  mlu_pkg::mlu_prec_e   d_prec_q;
+  logic [7:0]           d_tag_q;
+  logic                 d_cont_q;
+  logic [127:0]         d_a_q, d_b_q, d_lut_q;
+
+  // Stage S1A registers
+  logic signed [15:0]   s1a_max_q, s1a_min_q;
+  logic [15:0]          s1a_absmax_q;
+  logic [15:0]          s1a_abs_a_q [0:7];
+  logic [31:0]          s1a_sq_q    [0:7];
+  logic [8:0]           s1a_sig_q   [0:7];
+  logic signed [31:0]   s1a_acc_b_q [0:3];
+
+  // Stage S1B registers
+  logic [15:0]          s1b_dyn_scale_q;
+  logic signed [15:0]   s1b_m_new_q;
+  logic [8:0]           s1b_old_exp_q;
+  logic [8:0]           s1b_exp_q   [0:7];
+  logic signed [4:0]    s1b_rms_he_q;
+  logic [5:0]           s1b_rms_iv_q;
+  logic [11:0]          s1b_rms_fr_q;
+
+  // Stage S1C registers
+  logic [31:0]          s1c_l_new_q;
+  logic [20:0]          s1c_rsqrt_q;
+
+  // Stage S1D registers
+  logic [4:0]           s1d_recip_k_q;
+  logic [16:0]          s1d_recip_r_q;
+
+  // Stage S2A & S2B registers
+  logic signed [39:0]   s2a_ma_p_q  [0:7];
+  logic signed [38:0]   s2b_mb_p_q  [0:7];
+  logic [8:0]           s2b_sm_q0_q [0:7];
+  logic [7:0]           s2b_qs_q0_q [0:7];
+
+  assign cmd_ready_o = (d_state_q == D_IDLE);
+  assign vfu_busy_o  = (d_state_q != D_IDLE);
+
+  // --- S1A Combinational: Balanced 3-level trees, 8x squares, sigmoid, acc_b ---
+  logic signed [15:0] c1a_max, c1a_min;
+  logic [15:0]        c1a_absmax;
+  logic [15:0]        c1a_abs_a [0:7];
+  logic [31:0]        c1a_sq    [0:7];
+  logic [8:0]         c1a_sig   [0:7];
+  logic signed [31:0] c1a_acc_b [0:3];
+
+  always_comb begin
+    logic signed [15:0] mx1 [0:3], mx2 [0:1];
+    logic signed [15:0] mn1 [0:3], mn2 [0:1];
+    logic [15:0]        am1 [0:3], am2 [0:1];
+    logic signed [31:0] ab;
+    logic               rq_relu;
+    rq_relu = d_lut_q[24];
+    ab      = 32'sd0;
+    for (int i = 0; i < 8; i++) begin
+      c1a_abs_a[i] = abs_s16(d_a_q[(i*16) +: 16]);
+      c1a_sq[i]    = 32'(c1a_abs_a[i]) * 32'(c1a_abs_a[i]);
+      c1a_sig[i]   = pwl_sigmoid_q88(d_a_q[(i*16) +: 16]);
+    end
+    for (int i = 0; i < 4; i++) begin
+      mx1[i] = ($signed(d_a_q[(2*i*16) +: 16]) > $signed(d_a_q[((2*i+1)*16) +: 16])) ?
+               $signed(d_a_q[(2*i*16) +: 16]) : $signed(d_a_q[((2*i+1)*16) +: 16]);
+      mn1[i] = ($signed(d_a_q[(2*i*16) +: 16]) < $signed(d_a_q[((2*i+1)*16) +: 16])) ?
+               $signed(d_a_q[(2*i*16) +: 16]) : $signed(d_a_q[((2*i+1)*16) +: 16]);
+      am1[i] = (c1a_abs_a[2*i] > c1a_abs_a[2*i+1]) ? c1a_abs_a[2*i] : c1a_abs_a[2*i+1];
+      ab     = $signed(d_a_q[(i*32) +: 32]) + $signed(d_b_q[(i*32) +: 32]);
+      c1a_acc_b[i] = (rq_relu && (ab < 32'sd0)) ? 32'sd0 : ab;
+    end
+    for (int i = 0; i < 2; i++) begin
+      mx2[i] = (mx1[2*i] > mx1[2*i+1]) ? mx1[2*i] : mx1[2*i+1];
+      mn2[i] = (mn1[2*i] < mn1[2*i+1]) ? mn1[2*i] : mn1[2*i+1];
+      am2[i] = (am1[2*i] > am1[2*i+1]) ? am1[2*i] : am1[2*i+1];
+    end
+    c1a_max    = (mx2[0] > mx2[1]) ? mx2[0] : mx2[1];
+    c1a_min    = (mn2[0] < mn2[1]) ? mn2[0] : mn2[1];
+    c1a_absmax = (am2[0] > am2[1]) ? am2[0] : am2[1];
+  end
+
+  // --- S1B Combinational: dyn_scale, m_new + 8x pwl_exp, sq_sum + rms_norm_prep ---
+  logic [15:0]        c1b_dyn_scale;
+  logic signed [15:0] c1b_m_new;
+  logic [8:0]         c1b_old_exp;
+  logic [8:0]         c1b_exp   [0:7];
+  logic [22:0]        c1b_rms_prep;
+  logic               c1b_exp_hi_unused;
+
+  always_comb begin
+    logic [33:0] sq_l1 [0:3], sq_l2 [0:1], sq_sum;
+    logic [31:0] mean_sq;
+    logic [15:0] exp_tmp;
+    c1b_exp_hi_unused = 1'b0;
+    c1b_dyn_scale = calc_dyn_scale(s1a_absmax_q, d_prec_q);
+    c1b_m_new     = (d_cont_q && ($signed(softmax_max_o) > s1a_max_q)) ?
+                    $signed(softmax_max_o) : s1a_max_q;
+    exp_tmp           = pwl_exp_q88(sext16(softmax_max_o) - sext16(c1b_m_new));
+    c1b_old_exp       = exp_tmp[8:0];
+    c1b_exp_hi_unused = ^exp_tmp[15:9];
+    for (int i = 0; i < 8; i++) begin
+      exp_tmp           = pwl_exp_q88(sext16(d_a_q[(i*16) +: 16]) - sext16(c1b_m_new));
+      c1b_exp[i]        = exp_tmp[8:0];
+      c1b_exp_hi_unused = c1b_exp_hi_unused ^ (^exp_tmp[15:9]);
+    end
+    for (int i = 0; i < 4; i++) sq_l1[i] = {2'd0, s1a_sq_q[2*i]} + {2'd0, s1a_sq_q[2*i+1]};
+    sq_l2[0]     = sq_l1[0] + sq_l1[1];
+    sq_l2[1]     = sq_l1[2] + sq_l1[3];
+    sq_sum       = sq_l2[0] + sq_l2[1];
+    mean_sq      = 32'(sq_sum >> 3) + 32'd256;
+    c1b_rms_prep = rms_norm_prep(mean_sq);
+  end
+
+  // --- S1C Combinational: old_sum_product + balanced exp_sum, rms_rom_interp ---
+  logic [40:0] c1c_old_prod;
+  logic [31:0] c1c_l_new;
+  logic [20:0] c1c_rsqrt;
+
+  always_comb begin
+    logic [11:0] e_l1 [0:3], e_l2 [0:1], e_sum;
+    logic [31:0] l_scaled, l_raw;
+    c1c_old_prod = {9'd0, softmax_sum_o} * {32'd0, s1b_old_exp_q};
+    l_scaled     = d_cont_q ? 32'(c1c_old_prod >> 8) : 32'd0;
+    for (int i = 0; i < 4; i++) e_l1[i] = {3'd0, s1b_exp_q[2*i]} + {3'd0, s1b_exp_q[2*i+1]};
+    e_l2[0]      = e_l1[0] + e_l1[1];
+    e_l2[1]      = e_l1[2] + e_l1[3];
+    e_sum        = e_l2[0] + e_l2[1];
+    l_raw        = l_scaled + {20'd0, e_sum};
+    c1c_l_new    = (l_raw == 32'd0) ? 32'd1 : l_raw;
+    c1c_rsqrt    = rms_rom_interp(s1b_rms_he_q, s1b_rms_iv_q, s1b_rms_fr_q);
+  end
+
+  // --- S1D Combinational: Shared Scalar 64-Entry PWL Reciprocal ---
+  logic [16:0] c1d_recip_in;
+  logic [21:0] c1d_recip_kr;
+  always_comb begin
+    c1d_recip_in = (d_op_q == mlu_pkg::OP_BANG_SOFTMAX) ?
+                   ((s1c_l_new_q > 32'd65536) ? 17'd65536 : s1c_l_new_q[16:0]) :
+                   {1'b0, s1b_dyn_scale_q};
+    c1d_recip_kr = calc_recip_q16(c1d_recip_in);
+  end
+
+  // --- S2A Combinational: Shared Bank A (8x 22b*18b signed multiplier bank) ---
+  logic signed [21:0] d_ma_a [0:7];
+  logic signed [17:0] d_ma_b [0:7];
+  logic signed [39:0] d_ma_p [0:7];
+  logic [15:0]        d_rq_mult, d_q_mult, d_d_mult;
+  logic [4:0]         d_rq_sh, d_q_sh, d_d_sh;
+  logic [31:0]        d_denom_safe;
+  logic [15:0]        d_sc_safe;
+
+  assign d_denom_safe = (s1c_l_new_q == 32'd0) ? 32'd1 : s1c_l_new_q;
+  assign d_sc_safe    = (s1b_dyn_scale_q == 16'd0) ? 16'd1 : s1b_dyn_scale_q;
+  assign d_rq_mult    = (d_lut_q[15:0] == 16'd0) ? 16'd1 : d_lut_q[15:0];
+  assign d_rq_sh      = d_lut_q[20:16];
+  assign d_q_mult     = (d_lut_q[15:0] == 16'd0) ? 16'd1 : d_lut_q[15:0];
+  assign d_q_sh       = d_lut_q[20:16];
+  assign d_d_mult     = (d_lut_q[15:0] == 16'd0) ? 16'd256 : d_lut_q[15:0];
+  assign d_d_sh       = d_lut_q[20:16];
+
+  always_comb begin
+    for (int i = 0; i < 8; i++) begin
+      d_ma_a[i] = 22'sd0;
+      d_ma_b[i] = 18'sd0;
+    end
+    case (d_op_q)
+      mlu_pkg::OP_BANG_VMUL: begin
+        for (int i = 0; i < 8; i++) begin
+          d_ma_a[i] = $signed({{6{d_a_q[i*16+15]}}, d_a_q[(i*16) +: 16]});
+          d_ma_b[i] = $signed({{2{d_b_q[i*16+15]}}, d_b_q[(i*16) +: 16]});
+        end
+      end
+      mlu_pkg::OP_BANG_SOFTMAX: begin
+        for (int i = 0; i < 8; i++) begin
+          d_ma_a[i] = $signed({5'd0, s1b_exp_q[i], 8'd0});
+          d_ma_b[i] = $signed({1'b0, s1d_recip_r_q});
+        end
+      end
+      mlu_pkg::OP_BANG_ROPE: begin
+        for (int k = 0; k < 4; k++) begin
+          d_ma_a[2*k]   = $signed({{6{d_a_q[2*k*16+15]}},       d_a_q[(2*k*16) +: 16]});
+          d_ma_b[2*k]   = $signed({{2{d_lut_q[2*k*16+15]}},     d_lut_q[(2*k*16) +: 16]});
+          d_ma_a[2*k+1] = $signed({{6{d_a_q[(2*k+1)*16+15]}},   d_a_q[((2*k+1)*16) +: 16]});
+          d_ma_b[2*k+1] = $signed({{2{d_lut_q[(2*k+1)*16+15]}}, d_lut_q[((2*k+1)*16) +: 16]});
+        end
+      end
+      mlu_pkg::OP_BANG_RMSNORM: begin
+        for (int i = 0; i < 8; i++) begin
+          d_ma_a[i] = $signed({1'b0, s1c_rsqrt_q});
+          d_ma_b[i] = $signed({{2{d_a_q[i*16+15]}}, d_a_q[(i*16) +: 16]});
+        end
+      end
+      mlu_pkg::OP_BANG_SWIGLU: begin
+        for (int i = 0; i < 8; i++) begin
+          d_ma_a[i] = $signed({{6{d_a_q[i*16+15]}}, d_a_q[(i*16) +: 16]});
+          d_ma_b[i] = $signed({9'd0, s1a_sig_q[i]});
+        end
+      end
+      mlu_pkg::OP_BANG_QUANT_STAT: begin
+        for (int i = 0; i < 8; i++) begin
+          d_ma_a[i] = $signed({6'd0, s1a_abs_a_q[i]});
+          d_ma_b[i] = $signed({1'b0, s1d_recip_r_q});
+        end
+      end
+      mlu_pkg::OP_BANG_VREQUANT: begin
+        for (int i = 0; i < 4; i++) begin
+          d_ma_a[i]   = $signed({6'd0, s1a_acc_b_q[i][15:0]});
+          d_ma_b[i]   = $signed({2'b0, d_rq_mult});
+          d_ma_a[4+i] = $signed({{6{s1a_acc_b_q[i][31]}}, s1a_acc_b_q[i][31:16]});
+          d_ma_b[4+i] = $signed({2'b0, d_rq_mult});
+        end
+      end
+      mlu_pkg::OP_BANG_VCONV_Q2I8: begin
+        for (int i = 0; i < 8; i++) begin
+          d_ma_a[i] = $signed({{6{d_a_q[i*16+15]}}, d_a_q[(i*16) +: 16]});
+          d_ma_b[i] = $signed({2'b0, d_q_mult});
+        end
+      end
+      mlu_pkg::OP_BANG_VCONV_I82Q: begin
+        for (int i = 0; i < 8; i++) begin
+          d_ma_a[i] = $signed({{14{d_a_q[i*8+7]}}, d_a_q[(i*8) +: 8]});
+          d_ma_b[i] = $signed({2'b0, d_d_mult});
+        end
+      end
+      default: ;
+    endcase
+    for (int i = 0; i < 8; i++) d_ma_p[i] = 40'(d_ma_a[i]) * 40'(d_ma_b[i]);
+  end
+
+  // --- S2B Combinational: Quotient Shift + Shared Bank B (8x 21b*18b mult) ---
+  logic signed [20:0] d_mb_a [0:7];
+  logic signed [17:0] d_mb_b [0:7];
+  logic signed [38:0] d_mb_p [0:7];
+  logic [8:0]         d_sm_q0 [0:7];
+  logic [7:0]         d_qs_q0 [0:7];
+
+  always_comb begin
+    logic [39:0] q_sh;
+    q_sh = 40'd0;
+    for (int i = 0; i < 8; i++) begin
+      q_sh       = $unsigned(s2a_ma_p_q[i]) >> (6'd16 + {1'b0, s1d_recip_k_q});
+      d_sm_q0[i] = (q_sh > 40'd256) ? 9'd256 : q_sh[8:0];
+      d_qs_q0[i] = (q_sh > 40'd128) ? 8'd128 : q_sh[7:0];
+      d_mb_a[i]  = 21'sd0;
+      d_mb_b[i]  = 18'sd0;
+    end
+    case (d_op_q)
+      mlu_pkg::OP_BANG_SOFTMAX: begin
+        for (int i = 0; i < 8; i++) begin
+          d_mb_a[i] = $signed({12'd0, d_sm_q0[i]});
+          d_mb_b[i] = $signed({1'b0, d_denom_safe[16:0]});
+        end
+      end
+      mlu_pkg::OP_BANG_ROPE: begin
+        for (int k = 0; k < 4; k++) begin
+          d_mb_a[2*k]   = $signed({{5{d_a_q[2*k*16+15]}},       d_a_q[(2*k*16) +: 16]});
+          d_mb_b[2*k]   = $signed({{2{d_lut_q[(2*k+1)*16+15]}}, d_lut_q[((2*k+1)*16) +: 16]});
+          d_mb_a[2*k+1] = $signed({{5{d_a_q[(2*k+1)*16+15]}},   d_a_q[((2*k+1)*16) +: 16]});
+          d_mb_b[2*k+1] = $signed({{2{d_lut_q[2*k*16+15]}},     d_lut_q[(2*k*16) +: 16]});
+        end
+      end
+      mlu_pkg::OP_BANG_RMSNORM: begin
+        for (int i = 0; i < 8; i++) begin
+          d_mb_a[i] = 21'(s2a_ma_p_q[i] >>> 16);
+          d_mb_b[i] = $signed({{2{d_b_q[i*16+15]}}, d_b_q[(i*16) +: 16]});
+        end
+      end
+      mlu_pkg::OP_BANG_SWIGLU: begin
+        for (int i = 0; i < 8; i++) begin
+          d_mb_a[i] = 21'(s2a_ma_p_q[i] >>> 8);
+          d_mb_b[i] = $signed({{2{d_b_q[i*16+15]}}, d_b_q[(i*16) +: 16]});
+        end
+      end
+      mlu_pkg::OP_BANG_QUANT_STAT: begin
+        for (int i = 0; i < 8; i++) begin
+          d_mb_a[i] = $signed({13'd0, d_qs_q0[i]});
+          d_mb_b[i] = $signed({2'b0, d_sc_safe});
+        end
+      end
+      default: ;
+    endcase
+    for (int i = 0; i < 8; i++) d_mb_p[i] = 39'(d_mb_a[i]) * 39'(d_mb_b[i]);
+  end
+
+  // --- S2C Combinational: Exact Remainder Correction, Requant & Saturation ---
+  logic [127:0] d_vec_res;
+  always_comb begin
+    logic [26:0]        num27, prod27, den27;
+    logic [8:0]         q_fix;
+    logic [24:0]        av25, sc25, prod25;
+    logic [7:0]         q_mag;
+    logic signed [15:0] q_signed;
+    logic signed [31:0] xv, av, bv, prod32;
+    logic signed [63:0] prod64, rnd64, sh64;
+    logic signed [47:0] p48, r48, s48;
+    num27 = 27'd0; prod27 = 27'd0; den27 = 27'd0; q_fix = 9'd0;
+    av25 = 25'd0; sc25 = 25'd0; prod25 = 25'd0; q_mag = 8'd0; q_signed = 16'sd0;
+    xv = 32'sd0; av = 32'sd0; bv = 32'sd0; prod32 = 32'sd0;
+    prod64 = 64'sd0; rnd64 = 64'sd0; sh64 = 64'sd0;
+    p48 = 48'sd0; r48 = 48'sd0; s48 = 48'sd0;
+    d_vec_res = 128'd0;
+    unique case (d_op_q)
+      mlu_pkg::OP_BANG_VADD: begin
+        for (int i = 0; i < 8; i++)
+          d_vec_res[(i*16) +: 16] = sat_s16(sext16(d_a_q[(i*16) +: 16]) + sext16(d_b_q[(i*16) +: 16]));
+      end
+      mlu_pkg::OP_BANG_VMUL: begin
+        for (int i = 0; i < 8; i++)
+          d_vec_res[(i*16) +: 16] = sat_s16(32'(s2a_ma_p_q[i] >>> 8));
+      end
+      mlu_pkg::OP_BANG_SOFTMAX: begin
+        for (int i = 0; i < 8; i++) begin
+          num27  = {10'd0, s1b_exp_q[i], 8'd0};
+          den27  = {10'd0, d_denom_safe[16:0]};
+          prod27 = s2b_mb_p_q[i][26:0];
+          if (d_denom_safe > 32'd65536) begin
+            q_fix = 9'd0;
+          end else if ((d_denom_safe <= 32'd256) && ({7'd0, s1b_exp_q[i]} >= d_denom_safe[15:0])) begin
+            q_fix = 9'd256;
+          end else if (prod27 > num27) begin
+            q_fix = s2b_sm_q0_q[i] - 9'd1;
+          end else if ((prod27 + den27) <= num27) begin
+            q_fix = (s2b_sm_q0_q[i] == 9'd256) ? 9'd256 : (s2b_sm_q0_q[i] + 9'd1);
+          end else begin
+            q_fix = s2b_sm_q0_q[i];
+          end
+          d_vec_res[(i*16) +: 16] = {7'd0, q_fix};
+        end
+      end
+      mlu_pkg::OP_BANG_ROPE: begin
+        for (int k = 0; k < 4; k++) begin
+          d_vec_res[(2*k*16) +: 16]     = sat_s16(32'((s2a_ma_p_q[2*k] - s2a_ma_p_q[2*k+1]) >>> 8));
+          d_vec_res[((2*k+1)*16) +: 16] = sat_s16(32'((s2b_mb_p_q[2*k] + s2b_mb_p_q[2*k+1]) >>> 8));
+        end
+      end
+      mlu_pkg::OP_BANG_RMSNORM, mlu_pkg::OP_BANG_SWIGLU: begin
+        for (int i = 0; i < 8; i++)
+          d_vec_res[(i*16) +: 16] = sat_s16(32'(s2b_mb_p_q[i] >>> 8));
+      end
+      mlu_pkg::OP_BANG_QUANT_STAT: begin
+        for (int i = 0; i < 8; i++) begin
+          av25   = {9'd0, s1a_abs_a_q[i]};
+          sc25   = {9'd0, d_sc_safe};
+          prod25 = s2b_mb_p_q[i][24:0];
+          if (av25 >= (sc25 << 7)) begin
+            q_mag = 8'd128;
+          end else if (prod25 > av25) begin
+            q_mag = s2b_qs_q0_q[i] - 8'd1;
+          end else if ((prod25 + sc25) <= av25) begin
+            q_mag = (s2b_qs_q0_q[i] == 8'd128) ? 8'd128 : (s2b_qs_q0_q[i] + 8'd1);
+          end else begin
+            q_mag = s2b_qs_q0_q[i];
+          end
+          q_signed = d_a_q[i*16+15] ? -$signed({8'd0, q_mag}) : $signed({8'd0, q_mag});
+          if (d_prec_q == mlu_pkg::PREC_INT4) begin
+            d_vec_res[(i*16) +: 16] = (q_signed > 16'sd7) ? 16'sd7 :
+                                      ((q_signed < -16'sd8) ? -16'sd8 : q_signed);
+          end else begin
+            d_vec_res[(i*16) +: 16] = (q_signed > 16'sd127) ? 16'sd127 :
+                                      ((q_signed < -16'sd128) ? -16'sd128 : q_signed);
+          end
+        end
+      end
+      mlu_pkg::OP_BANG_VSUB: begin
+        for (int i = 0; i < 8; i++)
+          d_vec_res[(i*16) +: 16] = sat_s16(sext16(d_a_q[(i*16) +: 16]) - sext16(d_b_q[(i*16) +: 16]));
+      end
+      mlu_pkg::OP_BANG_VRELU: begin
+        for (int i = 0; i < 8; i++) begin
+          xv = sext16(d_a_q[(i*16) +: 16]);
+          d_vec_res[(i*16) +: 16] = (xv < 32'sd0) ? 16'd0 : sat_s16(xv);
+        end
+      end
+      mlu_pkg::OP_BANG_VMAX: begin
+        for (int i = 0; i < 8; i++) begin
+          av = sext16(d_a_q[(i*16) +: 16]);
+          bv = sext16(d_b_q[(i*16) +: 16]);
+          d_vec_res[(i*16) +: 16] = (av >= bv) ? d_a_q[(i*16) +: 16] : d_b_q[(i*16) +: 16];
+        end
+      end
+      mlu_pkg::OP_BANG_VREQUANT: begin
+        for (int i = 0; i < 4; i++) begin
+          prod64 = ($signed({{24{s2a_ma_p_q[4+i][39]}}, s2a_ma_p_q[4+i]}) <<< 16) +
+                   $signed({{24{s2a_ma_p_q[i][39]}}, s2a_ma_p_q[i]});
+          rnd64  = (d_rq_sh > 5'd0) ? (prod64 + ($signed(64'd1) <<< (d_rq_sh - 5'd1))) : prod64;
+          sh64   = rnd64 >>> d_rq_sh;
+          if (sh64 > 64'sd32767)       d_vec_res[(i*16) +: 16] = 16'h7FFF;
+          else if (sh64 < -64'sd32768) d_vec_res[(i*16) +: 16] = 16'h8000;
+          else                         d_vec_res[(i*16) +: 16] = sh64[15:0];
+          if (sh64 > 64'sd127)         d_vec_res[(64 + i*8) +: 8] = 8'h7F;
+          else if (sh64 < -64'sd128)   d_vec_res[(64 + i*8) +: 8] = 8'h80;
+          else                         d_vec_res[(64 + i*8) +: 8] = sh64[7:0];
+          if (sh64 > 64'sd7)           d_vec_res[(96 + i*4) +: 4] = 4'h7;
+          else if (sh64 < -64'sd8)     d_vec_res[(96 + i*4) +: 4] = 4'h8;
+          else                         d_vec_res[(96 + i*4) +: 4] = sh64[3:0];
+        end
+      end
+      mlu_pkg::OP_BANG_VCONV_Q2I8: begin
+        for (int i = 0; i < 8; i++) begin
+          p48 = $signed({{8{s2a_ma_p_q[i][39]}}, s2a_ma_p_q[i]});
+          r48 = (d_q_sh > 5'd0) ? (p48 + ($signed(48'd1) <<< (d_q_sh - 5'd1))) : p48;
+          s48 = r48 >>> d_q_sh;
+          if (s48 > 48'sd127)        d_vec_res[(i*8) +: 8] = 8'h7F;
+          else if (s48 < -48'sd128)  d_vec_res[(i*8) +: 8] = 8'h80;
+          else                       d_vec_res[(i*8) +: 8] = s48[7:0];
+          if (s48 > 48'sd7)          d_vec_res[(64 + i*4) +: 4] = 4'h7;
+          else if (s48 < -48'sd8)    d_vec_res[(64 + i*4) +: 4] = 4'h8;
+          else                       d_vec_res[(64 + i*4) +: 4] = s48[3:0];
+        end
+      end
+      mlu_pkg::OP_BANG_VCONV_I82Q: begin
+        for (int i = 0; i < 8; i++) begin
+          prod32 = 32'(s2a_ma_p_q[i] >>> d_d_sh);
+          d_vec_res[(i*16) +: 16] = sat_s16(prod32);
+        end
+      end
+      default: d_vec_res = d_a_q;
+    endcase
+  end
+
+  // --- 7-Stage Sequential Pipeline FSM ---
+  always_ff @(posedge clk_i or negedge rst_ni) begin
+    if (!rst_ni) begin
+      d_state_q       <= D_IDLE;
+      d_op_q          <= mlu_pkg::OP_NOP;
+      d_prec_q        <= mlu_pkg::PREC_FP16;
+      d_tag_q         <= 8'd0;
+      d_cont_q        <= 1'b0;
+      d_a_q           <= '0;
+      d_b_q           <= '0;
+      d_lut_q         <= '0;
+      s1a_max_q       <= 16'sd0;
+      s1a_min_q       <= 16'sd0;
+      s1a_absmax_q    <= 16'd0;
+      for (int i = 0; i < 8; i++) begin
+        s1a_abs_a_q[i] <= 16'd0;
+        s1a_sq_q[i]    <= 32'd0;
+        s1a_sig_q[i]   <= 9'd0;
+        s1b_exp_q[i]   <= 9'd0;
+        s2a_ma_p_q[i]  <= 40'sd0;
+        s2b_mb_p_q[i]  <= 39'sd0;
+        s2b_sm_q0_q[i] <= 9'd0;
+        s2b_qs_q0_q[i] <= 8'd0;
+      end
+      for (int i = 0; i < 4; i++) s1a_acc_b_q[i] <= 32'sd0;
+      s1b_dyn_scale_q <= 16'd1;
+      s1b_m_new_q     <= $signed(16'h8000);
+      s1b_old_exp_q   <= 9'd256;
+      s1b_rms_he_q    <= 5'sd0;
+      s1b_rms_iv_q    <= 6'd0;
+      s1b_rms_fr_q    <= 12'd0;
+      s1c_l_new_q     <= 32'd1;
+      s1c_rsqrt_q     <= 21'd65536;
+      s1d_recip_k_q   <= 5'd0;
+      s1d_recip_r_q   <= 17'd65536;
+      vec_out_o       <= 128'd0;
+      vec_out_valid_o <= 1'b0;
+      softmax_sum_o   <= 32'd0;
+      softmax_max_o   <= 16'h8000;
+      absmax_o        <= 16'd0;
+      min_val_o       <= 16'd0;
+      max_val_o       <= 16'd0;
+      dyn_scale_o     <= 16'd1;
+      done_valid_o    <= 1'b0;
+      done_tag_o      <= 8'd0;
+    end else begin
+      vec_out_valid_o <= 1'b0;
+      done_valid_o    <= 1'b0;
+
+      unique case (d_state_q)
+        D_IDLE: begin
+          if (cmd_valid_i && cmd_ready_o) begin
+            d_op_q    <= dec_cmd.opcode;
+            d_prec_q  <= dec_cmd.prec;
+            d_tag_q   <= dec_cmd.tag_id;
+            d_cont_q  <= dec_cmd.src1_or_strd[0];
+            d_a_q     <= vec_a_i;
+            d_b_q     <= vec_b_i;
+            d_lut_q   <= cos_sin_lut_i;
+            d_state_q <= D_S1A;
+          end
+        end
+
+        D_S1A: begin
+          s1a_max_q    <= c1a_max;
+          s1a_min_q    <= c1a_min;
+          s1a_absmax_q <= c1a_absmax;
+          for (int i = 0; i < 8; i++) begin
+            s1a_abs_a_q[i] <= c1a_abs_a[i];
+            s1a_sq_q[i]    <= c1a_sq[i];
+            s1a_sig_q[i]   <= c1a_sig[i];
+          end
+          for (int i = 0; i < 4; i++) s1a_acc_b_q[i] <= c1a_acc_b[i];
+          d_state_q <= D_S1B;
+        end
+
+        D_S1B: begin
+          s1b_dyn_scale_q <= c1b_dyn_scale;
+          s1b_m_new_q     <= c1b_m_new;
+          s1b_old_exp_q   <= c1b_old_exp;
+          for (int i = 0; i < 8; i++) s1b_exp_q[i] <= c1b_exp[i];
+          s1b_rms_he_q    <= $signed(c1b_rms_prep[22:18]);
+          s1b_rms_iv_q    <= c1b_rms_prep[17:12];
+          s1b_rms_fr_q    <= c1b_rms_prep[11:0];
+          d_state_q       <= D_S1C;
+        end
+
+        D_S1C: begin
+          s1c_l_new_q <= c1c_l_new;
+          s1c_rsqrt_q <= c1c_rsqrt;
+          d_state_q   <= D_S1D;
+        end
+
+        D_S1D: begin
+          s1d_recip_k_q <= c1d_recip_kr[21:17];
+          s1d_recip_r_q <= c1d_recip_kr[16:0];
+          d_state_q     <= D_S2A;
+        end
+
+        D_S2A: begin
+          for (int i = 0; i < 8; i++) s2a_ma_p_q[i] <= d_ma_p[i];
+          d_state_q <= D_S2B;
+        end
+
+        D_S2B: begin
+          for (int i = 0; i < 8; i++) begin
+            s2b_mb_p_q[i]  <= d_mb_p[i];
+            s2b_sm_q0_q[i] <= d_sm_q0[i];
+            s2b_qs_q0_q[i] <= d_qs_q0[i];
+          end
+          d_state_q <= D_S2C;
+        end
+
+        D_S2C: begin
+          vec_out_o       <= d_vec_res;
+          vec_out_valid_o <= 1'b1;
+          done_valid_o    <= 1'b1;
+          done_tag_o      <= d_tag_q;
+          if (d_op_q == mlu_pkg::OP_BANG_SOFTMAX) begin
+            softmax_max_o <= s1b_m_new_q;
+            softmax_sum_o <= s1c_l_new_q;
+          end
+          if (d_op_q == mlu_pkg::OP_BANG_QUANT_STAT) begin
+            absmax_o    <= s1a_absmax_q;
+            min_val_o   <= s1a_min_q;
+            max_val_o   <= s1a_max_q;
+            dyn_scale_o <= s1b_dyn_scale_q;
+          end
+          d_state_q <= D_IDLE;
+        end
+
+        default: d_state_q <= D_IDLE;
+      endcase
+    end
+  end
+
+  wire _unused_deep_bits = &{1'b0, c1b_exp_hi_unused, c1c_old_prod[40], c1c_old_prod[7:0]};
+  end
+  endgenerate
+
+  wire _unused_cmd_bits = &{1'b0,
                             dec_cmd.engine, dec_cmd.sparse_mode, dec_cmd.src_space,
                             dec_cmd.dst_space, dec_cmd.dep_mask, dec_cmd.dst_addr,
                             dec_cmd.src0_addr, dec_cmd.src1_or_strd[15:1], dec_cmd.len_or_dims};

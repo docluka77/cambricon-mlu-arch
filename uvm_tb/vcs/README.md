@@ -38,15 +38,18 @@ for seed in 41327 41329 41331; do
 done
 ```
 
-## Commercial SoC, Multi-Stream CNCL & End-to-End Real AI Model Suites
+## Commercial SoC, Multi-Clock CDC, Deep-Pipe VFU, Multi-Stream CNCL & End-to-End AI Model Suites
 
-The full 15-suite commercial regression (`61` test cases) covers the AXI4-Lite/AXI4 Master SoC bridge + Dual-Pipe DMA (`axi4_commercial_soc`), programmable command processor (`prog_soc_ctrl`), 2/4/8/16-stream fault-tolerant PCS rings (`dma_pair`, `dma_multi_stream`, `dma_multi8`, `dma_multi16`), 4-node & 8-node 7-op CNCL collective fabrics (`coll_fabric4`, `coll_fabric8`), and real compiled AI model execution (`real_models_1chip`, `real_models_4chip`):
+The full **17-suite commercial regression (`66` test cases)** covers the AXI4-Lite/AXI4 Master SoC bridge + Dual-Pipe DMA (`axi4_commercial_soc`), **3-clock-domain asynchronous CDC SoC (`cdc_multiclock_soc`, prime-ratio `host_clk` / `core_clk` / `hbm_clk`)**, **7-stage deep-pipelined GHz VFU (`vfu_deep_pipe`, 10,248 cmds / 81,984 lanes bit-exact)**, programmable command processor (`prog_soc_ctrl`), 2/4/8/16-stream fault-tolerant PCS rings (`dma_pair`, `dma_multi_stream`, `dma_multi8`, `dma_multi16`), 4-node & 8-node 7-op CNCL collective fabrics (`coll_fabric4`, `coll_fabric8`), and **8 real & automated `torch.fx` compiled AI model executions** (`real_models_1chip`, `real_models_4chip`, `scripts/run_all_models_and_fx_vcs.sh`):
 
 ```sh
-# Run the complete 15-suite commercial VCS + UVM 1.2 regression (61 test cases)
+# Run the complete 17-suite commercial VCS + UVM 1.2 regression (66 test cases)
 make vcs
 
-# Or invoke targeted commercial SoC / multi-stream / CNCL suites directly
-python3 -B uvm_tb/vcs/run.py axi4_commercial_soc prog_soc_ctrl dma_multi_stream dma_multi8 dma_multi16 coll_fabric4 coll_fabric8 --out build/vcs_commercial --jobs 2
+# Run all 8 real + automated torch.fx AI models end-to-end on Synopsys VCS RTL
+make fx-models
+
+# Or invoke targeted commercial SoC / CDC / deep-pipe / multi-stream / CNCL suites directly
+python3 -B uvm_tb/vcs/run.py axi4_commercial_soc cdc_multiclock_soc vfu_deep_pipe prog_soc_ctrl dma_multi_stream dma_multi8 dma_multi16 coll_fabric4 coll_fabric8 --out build/vcs_commercial --jobs 2
 ```
 

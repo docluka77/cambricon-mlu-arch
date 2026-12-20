@@ -25,8 +25,13 @@ cd "$CAM_REPO"
 if [ -z "${DC_LIB:-}" ]; then
   DC_BIN="$(command -v dc_shell || true)"
   if [ -n "$DC_BIN" ]; then
-    SYN_ROOT="$(cd "$(dirname "$DC_BIN")/../../.." && pwd)"
-    DC_LIB="$SYN_ROOT/libraries/syn/lsi_10k.db"
+    for rel in ".." "../../.."; do
+      cand="$(cd "$(dirname "$DC_BIN")/$rel" 2>/dev/null && pwd)/libraries/syn/lsi_10k.db"
+      if [ -f "$cand" ]; then
+        DC_LIB="$cand"
+        break
+      fi
+    done
   fi
 fi
 if [ -z "${DC_LIB:-}" ] || [ ! -f "$DC_LIB" ]; then
@@ -34,6 +39,20 @@ if [ -z "${DC_LIB:-}" ] || [ ! -f "$DC_LIB" ]; then
   exit 1
 fi
 DC_LIB_DIR="$(dirname "$DC_LIB")"
+ONLY_MODS="${ONLY_MODS:-}"
+
+should_run_mod() {
+  local name="$1"
+  if [ -z "$ONLY_MODS" ]; then
+    return 0
+  fi
+  for m in $ONLY_MODS; do
+    if [ "$m" = "$name" ]; then
+      return 0
+    fi
+  done
+  return 1
+}
 
 run_dc_module() {
   local top="$1"
@@ -43,6 +62,7 @@ run_dc_module() {
   local defines="$5"
   shift 5
   local files=("$@")
+  should_run_mod "$top" || return 0
   local mdir="$OUT/dc_${top}"
   mkdir -p "$mdir"
   if [ -f "$mdir/${top}_gate.vg" ] && [ -f "$mdir/qor.rpt" ]; then
@@ -54,6 +74,24 @@ run_dc_module() {
   for f in "${files[@]}"; do
     f_tcl="$f_tcl $CAM_REPO/$f"
   done
+
+  local clk_tcl=""
+  if [ "$clk_port" = "wclk_i:rclk_i" ]; then
+    clk_tcl="create_clock -name wclk -period $clk_period [get_ports wclk_i]
+create_clock -name rclk -period $clk_period [get_ports rclk_i]
+set_false_path -from [get_clocks wclk] -to [get_clocks rclk]
+set_false_path -from [get_clocks rclk] -to [get_clocks wclk]
+set_input_delay  [expr $clk_period * 0.2] -clock wclk [get_ports {wrst_ni wvalid_i wdata_i*}]
+set_input_delay  [expr $clk_period * 0.2] -clock rclk [get_ports {rrst_ni rready_i}]
+set_output_delay [expr $clk_period * 0.2] -clock wclk [get_ports {wready_o wfull_o}]
+set_output_delay [expr $clk_period * 0.2] -clock rclk [get_ports {rvalid_o rdata_o* rempty_o}]"
+  else
+    clk_tcl="if {[sizeof_collection [get_ports -quiet $clk_port]] > 0} {
+  create_clock -name core_clk -period $clk_period [get_ports $clk_port]
+  set_input_delay  [expr $clk_period * 0.2] -clock core_clk [remove_from_collection [all_inputs] [get_ports $clk_port]]
+  set_output_delay [expr $clk_period * 0.2] -clock core_clk [all_outputs]
+}"
+  fi
 
   cat > "$mdir/syn.tcl" <<EOF
 set_host_options -max_cores 1
@@ -67,11 +105,7 @@ elaborate $top $params
 current_design $top
 link
 uniquify
-if {[sizeof_collection [get_ports -quiet $clk_port]] > 0} {
-  create_clock -name core_clk -period $clk_period [get_ports $clk_port]
-  set_input_delay  [expr $clk_period * 0.2] -clock core_clk [remove_from_collection [all_inputs] [get_ports $clk_port]]
-  set_output_delay [expr $clk_period * 0.2] -clock core_clk [all_outputs]
-}
+$clk_tcl
 compile -map_effort medium
 change_names -rules verilog -hierarchy
 write -format verilog -hierarchy -output "$mdir/${top}_gate.vg"
@@ -100,6 +134,7 @@ run_fm_equiv() {
   local defines="$3"
   shift 3
   local files=("$@")
+  should_run_mod "$top" || return 0
   local mdir="$OUT/dc_${top}"
   local fdir="$OUT/fm_${top}"
   mkdir -p "$fdir"
@@ -146,10 +181,15 @@ EOF
 }
 
 # =============================================================================
-# Phase A: Run ALL 12 Synopsys DC Syntheses First (reuses existing artifacts)
+# Phase A: Run ALL 15 Synopsys DC Syntheses First (reuses existing artifacts)
 # =============================================================================
 run_dc_module mlu_reset_sync clk_i 2.0 "" "" rtl/mlu_reset_sync.sv
 run_dc_module mlu_icg_cell clk_i 2.0 "" "" rtl/mlu_icg_cell.sv
+run_dc_module mlu_cdc_sync clk_i 2.0 "" "" rtl/mlu_cdc_sync.sv
+run_dc_module mlu_async_fifo_cdc "wclk_i:rclk_i" 2.0 "-parameters {DATA_W=64,ADDR_W=4}" "" \
+  rtl/mlu_cdc_sync.sv rtl/mlu_async_fifo_cdc.sv
+run_dc_module mlu_sram_sp_macro clk 4.0 "-parameters {FULL_WORD_WRITE_ONLY=1}" "SYNTH_SRAM_DEPTH=16" \
+  rtl/mlu_pkg.sv sram_ip/mlu_sram_secded_ecc.sv sram_ip/mlu_sram_sp_macro.sv
 run_dc_module mlu_pmu_clock_gate clk_i 4.0 "" "" rtl/mlu_pkg.sv rtl/mlu_pmu_clock_gate.sv
 run_dc_module mlu_bang_icu clk_i 4.0 "" "" rtl/mlu_pkg.sv rtl/mlu_bang_icu.sv
 run_dc_module mlu_mfu_dma_engine clk_i 4.0 "" "" rtl/mlu_pkg.sv rtl/mlu_mfu_dma_engine.sv
@@ -161,17 +201,22 @@ run_dc_module mlu_link_noc_router clk 4.0 "-parameters {CUT_READY_LOOP=1}" "" \
   rtl/mlu_pkg.sv rtl/mlu_link_noc_router.sv
 run_dc_module mlu_cmd_processor clk_i 4.0 "-parameters {IMEM_DEPTH=64,CMDQ_DEPTH=8}" "" \
   rtl/mlu_pkg.sv rtl/mlu_cmd_processor.sv
-run_dc_module mlu_tfu_fractal_mac clk_i 4.0 "-parameters {PIPELINE_EN=1}" "" \
+run_dc_module mlu_tfu_fractal_mac clk_i 4.0 "-parameters {PIPELINE_EN=1,PIPE_STAGES=3}" "" \
   rtl/mlu_pkg.sv rtl/mlu_tfu_fractal_mac.sv
-run_dc_module mlu_vfu_sfu_pipe clk_i 4.0 "" "" \
+run_dc_module mlu_vfu_sfu_pipe clk_i 4.0 "-parameters {DEEP_PIPE=1}" "" \
   rtl/mlu_pkg.sv rtl/mlu_vfu_sfu_pipe.sv
 
 # =============================================================================
-# Phase B: Run ALL 12 SVF-Guided Synopsys Formality RTL-vs-Gate Proofs
+# Phase B: Run ALL 15 SVF-Guided Synopsys Formality RTL-vs-Gate Proofs
 # =============================================================================
 if [ "${SKIP_FM:-0}" != "1" ]; then
   run_fm_equiv mlu_reset_sync "" "" rtl/mlu_reset_sync.sv
   run_fm_equiv mlu_icg_cell "" "" rtl/mlu_icg_cell.sv
+  run_fm_equiv mlu_cdc_sync "" "" rtl/mlu_cdc_sync.sv
+  run_fm_equiv mlu_async_fifo_cdc "-parameter {DATA_W=64,ADDR_W=4}" "" \
+    rtl/mlu_cdc_sync.sv rtl/mlu_async_fifo_cdc.sv
+  run_fm_equiv mlu_sram_sp_macro "-parameter {FULL_WORD_WRITE_ONLY=1}" "SYNTH_SRAM_DEPTH=16" \
+    rtl/mlu_pkg.sv sram_ip/mlu_sram_secded_ecc.sv sram_ip/mlu_sram_sp_macro.sv
   run_fm_equiv mlu_pmu_clock_gate "" "" rtl/mlu_pkg.sv rtl/mlu_pmu_clock_gate.sv
   run_fm_equiv mlu_bang_icu "" "" rtl/mlu_pkg.sv rtl/mlu_bang_icu.sv
   run_fm_equiv mlu_mfu_dma_engine "" "" rtl/mlu_pkg.sv rtl/mlu_mfu_dma_engine.sv
@@ -183,9 +228,9 @@ if [ "${SKIP_FM:-0}" != "1" ]; then
     rtl/mlu_pkg.sv rtl/mlu_link_noc_router.sv
   run_fm_equiv mlu_cmd_processor "-parameter {IMEM_DEPTH=64,CMDQ_DEPTH=8}" "" \
     rtl/mlu_pkg.sv rtl/mlu_cmd_processor.sv
-  run_fm_equiv mlu_tfu_fractal_mac "-parameter {PIPELINE_EN=1}" "" \
+  run_fm_equiv mlu_tfu_fractal_mac "-parameter {PIPELINE_EN=1,PIPE_STAGES=3}" "" \
     rtl/mlu_pkg.sv rtl/mlu_tfu_fractal_mac.sv
-  run_fm_equiv mlu_vfu_sfu_pipe "" "" \
+  run_fm_equiv mlu_vfu_sfu_pipe "-parameter {DEEP_PIPE=1}" "" \
     rtl/mlu_pkg.sv rtl/mlu_vfu_sfu_pipe.sv
 fi
 

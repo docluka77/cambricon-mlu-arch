@@ -125,13 +125,27 @@ run_asap7_pnr() {
   echo ">>> [$name] UNMAPPED_ALDFF_BLACKBOX_COUNT=$aldff_cnt"
   grep -E "Number of cells:|Chip area for module" "$mdir/yosys.log" | tail -n 4 || true
 
-  cat > "$mdir/${top}.sdc" <<EOF
+  if [ "$clk_port" = "wclk_i:rclk_i" ]; then
+    cat > "$mdir/${top}.sdc" <<EOF
+create_clock -name wclk -period $clk_ps [get_ports wclk_i]
+create_clock -name rclk -period $clk_ps [get_ports rclk_i]
+set_clock_groups -asynchronous -group {wclk} -group {rclk}
+set_input_delay  [expr $clk_ps * 0.20] -clock wclk [get_ports {wrst_ni wvalid_i wdata_i*}]
+set_input_delay  [expr $clk_ps * 0.20] -clock rclk [get_ports {rrst_ni rready_i}]
+set_output_delay [expr $clk_ps * 0.20] -clock wclk [get_ports {wready_o wfull_o}]
+set_output_delay [expr $clk_ps * 0.20] -clock rclk [get_ports {rvalid_o rdata_o* rempty_o}]
+set_clock_uncertainty 25 [all_clocks]
+set_load 4.0 [all_outputs]
+EOF
+  else
+    cat > "$mdir/${top}.sdc" <<EOF
 create_clock -name core_clk -period $clk_ps [get_ports $clk_port]
 set_input_delay  [expr $clk_ps * 0.20] -clock core_clk [all_inputs -no_clocks]
 set_output_delay [expr $clk_ps * 0.20] -clock core_clk [all_outputs]
 set_clock_uncertainty 25 [get_clocks core_clk]
 set_load 4.0 [all_outputs]
 EOF
+  fi
 
   local fp_cmd="initialize_floorplan -die_area {$die_spec} -core_area {$core_spec} -site asap7sc7p5t"
   if [ "$die_spec" = "AUTO" ]; then
@@ -370,14 +384,19 @@ run_asap7_pnr cmd_processor mlu_cmd_processor clk 800 0 \
   "AUTO" "25" M9 1 fast_d "-G IMEM_DEPTH=64 -G CMDQ_DEPTH=8" \
   rtl/mlu_pkg.sv rtl/mlu_cmd_processor.sv
 
-# 10. Shared-Array 2-Stage Pipelined Tensor Function Unit (PIPELINE_EN=1)
-run_asap7_pnr tfu_fractal_mac mlu_tfu_fractal_mac clk_i 1200 0 \
-  "AUTO" "28" M9 2 fast_nodelay "-G PIPELINE_EN=1" \
+# 10. Shared-Array 3-Stage GHz Pipelined Tensor Function Unit (PIPELINE_EN=1, PIPE_STAGES=3)
+run_asap7_pnr tfu_fractal_mac mlu_tfu_fractal_mac clk_i 1000 0 \
+  "AUTO" "28" M9 2 fast_d "-G PIPELINE_EN=1 -G PIPE_STAGES=3" \
   rtl/mlu_pkg.sv rtl/mlu_tfu_fractal_mac.sv
 
-# 11. Zero-Divider Shared-16-Mult Vector & LLM Special Function Unit
-run_asap7_pnr vfu_sfu_pipe mlu_vfu_sfu_pipe clk_i 1500 0 \
-  "AUTO" "28" M9 2 fast_nodelay "" \
+# 11. Zero-Divider 7-Stage GHz Vector & LLM Special Function Unit (DEEP_PIPE=1)
+run_asap7_pnr vfu_sfu_pipe mlu_vfu_sfu_pipe clk_i 1000 0 \
+  "AUTO" "28" M9 2 fast_d "-G DEEP_PIPE=1" \
   rtl/mlu_pkg.sv rtl/mlu_vfu_sfu_pipe.sv
+
+# 12. Dual-Clock Gray-Coded Asynchronous CDC FIFO (Multi-Clock CTS + 0-DRC + SPEF)
+run_asap7_pnr async_fifo_cdc mlu_async_fifo_cdc "wclk_i:rclk_i" 667 0 \
+  "AUTO" "30" M8 1 fast_d "-G DATA_W=64 -G ADDR_W=4" \
+  rtl/mlu_cdc_sync.sv rtl/mlu_async_fifo_cdc.sv
 
 echo "=== OPENROAD_ASAP7_ALL_DONE: $OUT ==="

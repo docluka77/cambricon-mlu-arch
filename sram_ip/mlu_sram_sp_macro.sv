@@ -194,24 +194,57 @@ module mlu_sram_sp_macro #(
     end
   end
   // ---------------------------------------------------------------------------
-  // 3. Autonomous Background ECC Scrubbing Pointer
+  // 3. Autonomous Background ECC Scrubbing Pointer (3-Phase Registered WB)
+  //    Breaks combinational rd_out -> ECC decode -> eff_wdata -> ECC encode ->
+  //    wd_in loop so hard SRAM macros close >1 GHz at 7nm without hurting
+  //    normal 1-cycle functional read/write latency.
   // ---------------------------------------------------------------------------
+  typedef enum logic [1:0] {
+    SCRUB_RD    = 2'd0,
+    SCRUB_LATCH = 2'd1,
+    SCRUB_WB    = 2'd2
+  } scrub_state_e;
+
   logic [ADDR_W-1:0] scrub_ptr_q;
-  logic              scrub_wb_phase_q;
+  scrub_state_e      scrub_state_q;
+  logic              scrub_wb_req_q;
+  logic [DATA_W-1:0] scrub_wb_data_q;
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      scrub_ptr_q      <= '0;
-      scrub_wb_phase_q <= 1'b0;
+      scrub_ptr_q     <= '0;
+      scrub_state_q   <= SCRUB_RD;
+      scrub_wb_req_q  <= 1'b0;
+      scrub_wb_data_q <= '0;
     end else if (pwr_ready_o && scrub_en_i && !bist_en_i && !req_en_i) begin
-      if (!scrub_wb_phase_q) begin
-        scrub_wb_phase_q <= 1'b1;
-      end else begin
-        scrub_wb_phase_q <= 1'b0;
-        scrub_ptr_q      <= scrub_ptr_q + 1'b1;
-      end
+      unique case (scrub_state_q)
+        SCRUB_RD: begin
+          scrub_state_q  <= SCRUB_LATCH;
+          scrub_wb_req_q <= 1'b0;
+        end
+        SCRUB_LATCH: begin
+          scrub_wb_req_q  <= sec_err_o;
+          scrub_wb_data_q <= rdata_o;
+          if (sec_err_o) begin
+            scrub_state_q <= SCRUB_WB;
+          end else begin
+            scrub_state_q <= SCRUB_RD;
+            scrub_ptr_q   <= scrub_ptr_q + 1'b1;
+          end
+        end
+        SCRUB_WB: begin
+          scrub_wb_req_q <= 1'b0;
+          scrub_state_q  <= SCRUB_RD;
+          scrub_ptr_q    <= scrub_ptr_q + 1'b1;
+        end
+        default: begin
+          scrub_state_q  <= SCRUB_RD;
+          scrub_wb_req_q <= 1'b0;
+        end
+      endcase
     end else begin
-      scrub_wb_phase_q <= 1'b0;
+      scrub_state_q  <= SCRUB_RD;
+      scrub_wb_req_q <= 1'b0;
     end
   end
 
@@ -266,10 +299,10 @@ module mlu_sram_sp_macro #(
         eff_wdata = req_wdata_i;
         eff_wmask = req_wmask_i;
       end else if (scrub_en_i) begin
-        eff_en    = !scrub_wb_phase_q || sec_err_o;
-        eff_we    = scrub_wb_phase_q && sec_err_o;
+        eff_en    = (scrub_state_q == SCRUB_RD) || ((scrub_state_q == SCRUB_WB) && scrub_wb_req_q);
+        eff_we    = (scrub_state_q == SCRUB_WB) && scrub_wb_req_q;
         eff_addr  = scrub_ptr_q;
-        eff_wdata = rdata_o;
+        eff_wdata = scrub_wb_data_q;
         eff_wmask = {(DATA_W/8){1'b1}};
       end
     end

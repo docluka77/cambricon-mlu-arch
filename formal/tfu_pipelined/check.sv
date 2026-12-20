@@ -8,7 +8,8 @@
 `include "mlu_pkg.sv"
 
 module tfu_pipelined_formal #(
-  parameter bit DEEP_INT_ONLY = 1'b0
+  parameter bit          DEEP_INT_ONLY = 1'b0,
+  parameter int unsigned PIPE_STAGES   = 2
 ) (
   input  logic         clk_i,
   input  logic         rst_ni,
@@ -68,7 +69,7 @@ module tfu_pipelined_formal #(
     .zero_skip_cnt_o(ref_zskip), .total_mac_ops_o(ref_macs)
   );
 
-  mlu_tfu_fractal_mac #(.PIPELINE_EN(1'b1)) u_pip (
+  mlu_tfu_fractal_mac #(.PIPELINE_EN(1'b1), .PIPE_STAGES(PIPE_STAGES)) u_pip (
     .clk_i(clk_i), .rst_ni(rst_ni),
     .cmd_valid_i(eff_cmd_v), .cmd_ready_o(pip_cmd_rdy), .cmd_inst_i(eff_cmd),
     .stream_valid_i(eff_str_v), .stream_ready_o(pip_str_rdy),

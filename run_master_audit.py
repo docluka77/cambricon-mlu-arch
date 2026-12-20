@@ -69,6 +69,9 @@ RTL_MODULES_ALL = [
     ("mlu_cmd_processor", ["rtl/mlu_pkg.sv", "rtl/mlu_cmd_processor.sv"]),
     ("mlu_programmable_soc", _CHIP_DEPS + ["rtl/mlu_reliable_pcs_link.sv", "rtl/mlu_collective_fabric.sv", "rtl/mlu_cmd_processor.sv", "rtl/mlu_programmable_soc.sv"]),
     ("mlu_axi4_soc_bridge", ["rtl/mlu_reset_sync.sv", "rtl/mlu_icg_cell.sv"] + _CHIP_DEPS + ["rtl/mlu_cmd_processor.sv", "rtl/mlu_axi4_soc_bridge.sv"]),
+    ("mlu_cdc_sync", ["rtl/mlu_cdc_sync.sv"]),
+    ("mlu_async_fifo_cdc", ["rtl/mlu_cdc_sync.sv", "rtl/mlu_async_fifo_cdc.sv"]),
+    ("mlu_multidomain_soc_top", ["rtl/mlu_reset_sync.sv", "rtl/mlu_icg_cell.sv", "rtl/mlu_cdc_sync.sv", "rtl/mlu_async_fifo_cdc.sv"] + _CHIP_DEPS + ["rtl/mlu_cmd_processor.sv", "rtl/mlu_multidomain_soc_top.sv"]),
 ]
 
 UVM_SUITES = [

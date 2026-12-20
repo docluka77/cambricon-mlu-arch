@@ -301,7 +301,8 @@ module mlu_ipu_core #(
   assign tfu_quant_zp    = 8'h00;
 
   mlu_tfu_fractal_mac #(
-    .PIPELINE_EN (1'b1)
+    .PIPELINE_EN (1'b1),
+    .PIPE_STAGES (3)
   ) u_tfu_fractal_mac (
     .clk_i              (clk_i),
     .rst_ni             (rst_ni),
@@ -385,7 +386,9 @@ module mlu_ipu_core #(
     end
   end
 
-  mlu_vfu_sfu_pipe u_vfu_sfu_pipe (
+  mlu_vfu_sfu_pipe #(
+    .DEEP_PIPE (1'b1)
+  ) u_vfu_sfu_pipe (
     .clk_i           (clk_i),
     .rst_ni          (rst_ni),
     .cmd_valid_i     (vec_state_q == VEC_ISSUE),

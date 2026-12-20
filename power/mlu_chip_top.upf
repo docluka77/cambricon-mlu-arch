@@ -1,0 +1,175 @@
+# =============================================================================
+# File: power/mlu_chip_top.upf
+# Project: Cambricon Siyuan 590 / 690 (MLUarch05 / MLUarch06)
+# Standard: IEEE Std 1801-2013 (UPF 2.1) Multi-Voltage Power Intent
+# Target:   ASAP7 7nm FinFET Nominal 0.70V / Retention 0.55V / Off 0.00V
+#
+# Power Architecture (7 Power Domains):
+#   - PD_AON:        Always-On top-level control, Union-Task Barrier, Reset/PMU
+#   - PD_IPU0..3:    4 independently power-gated Cambricon IPU Tensor Cores
+#                    (with output clamping isolation & NRAM/WRAM sleep retention)
+#   - PD_MPU:        Cluster Shared SRAM & Multi-Cast Core (retention-capable)
+#   - PD_NOC_SERDES: MLU-Link 5-Port Dual-VC NoC Router + C2C SerDes PCS
+# =============================================================================
+upf_version 2.1
+
+set_design_top mlu_chip_top
+set_scope /
+
+# -----------------------------------------------------------------------------
+# 1. Supply Ports & Nets (ASAP7 7nm 0.70V Nominal Rail)
+# -----------------------------------------------------------------------------
+create_supply_port VDD_AON
+create_supply_port VSS
+create_supply_net  VDD_AON
+create_supply_net  VSS
+connect_supply_net VDD_AON -ports {VDD_AON}
+connect_supply_net VSS     -ports {VSS}
+
+# Switched Power Rails per Domain
+foreach rail {VDD_IPU0 VDD_IPU1 VDD_IPU2 VDD_IPU3 VDD_MPU VDD_NOC} {
+  create_supply_net $rail
+}
+
+# -----------------------------------------------------------------------------
+# 2. Power Domains Mapped 1-to-1 to Real RTL Hierarchy
+# -----------------------------------------------------------------------------
+create_power_domain PD_AON -include_scope
+
+create_power_domain PD_IPU0 \
+  -elements {u_mtp_cluster/gen_ipu_cores[0].u_ipu_core}
+
+create_power_domain PD_IPU1 \
+  -elements {u_mtp_cluster/gen_ipu_cores[1].u_ipu_core}
+
+create_power_domain PD_IPU2 \
+  -elements {u_mtp_cluster/gen_ipu_cores[2].u_ipu_core}
+
+create_power_domain PD_IPU3 \
+  -elements {u_mtp_cluster/gen_ipu_cores[3].u_ipu_core}
+
+create_power_domain PD_MPU \
+  -elements {u_mtp_cluster/u_mpu_core}
+
+create_power_domain PD_NOC_SERDES \
+  -elements {u_link_noc_router u_c2c_serdes_pcs}
+
+# Primary Power/Ground Connections
+set_domain_supply_net PD_AON        -primary_power_net VDD_AON  -primary_ground_net VSS
+set_domain_supply_net PD_IPU0       -primary_power_net VDD_IPU0 -primary_ground_net VSS
+set_domain_supply_net PD_IPU1       -primary_power_net VDD_IPU1 -primary_ground_net VSS
+set_domain_supply_net PD_IPU2       -primary_power_net VDD_IPU2 -primary_ground_net VSS
+set_domain_supply_net PD_IPU3       -primary_power_net VDD_IPU3 -primary_ground_net VSS
+set_domain_supply_net PD_MPU        -primary_power_net VDD_MPU  -primary_ground_net VSS
+set_domain_supply_net PD_NOC_SERDES -primary_power_net VDD_NOC  -primary_ground_net VSS
+
+# -----------------------------------------------------------------------------
+# 3. Header Power Switches (PMU-Controlled Fine-Grained Domain Power Gating)
+# -----------------------------------------------------------------------------
+foreach idx {0 1 2 3} {
+  create_power_switch SW_IPU${idx} \
+    -domain PD_IPU${idx} \
+    -input_supply_port  {in VDD_AON} \
+    -output_supply_port [list out VDD_IPU${idx}] \
+    -control_port       [list ctrl "u_mtp_cluster/gen_ipu_cores[${idx}].u_ipu_core/sram_dslp[0]"] \
+    -on_state           {ON_STATE  in {!ctrl}} \
+    -off_state          {OFF_STATE {ctrl}}
+}
+
+create_power_switch SW_MPU \
+  -domain PD_MPU \
+  -input_supply_port  {in  VDD_AON} \
+  -output_supply_port {out VDD_MPU} \
+  -control_port       {ctrl rst_ni} \
+  -on_state           {ON_STATE  in {ctrl}} \
+  -off_state          {OFF_STATE {!ctrl}}
+
+create_power_switch SW_NOC \
+  -domain PD_NOC_SERDES \
+  -input_supply_port  {in  VDD_AON} \
+  -output_supply_port {out VDD_NOC} \
+  -control_port       {ctrl rst_ni} \
+  -on_state           {ON_STATE  in {ctrl}} \
+  -off_state          {OFF_STATE {!ctrl}}
+
+# -----------------------------------------------------------------------------
+# 4. Output Isolation Strategies (Clamp-to-0 on Switchable Domain Outputs)
+# -----------------------------------------------------------------------------
+foreach idx {0 1 2 3} {
+  set_isolation ISO_IPU${idx} \
+    -domain PD_IPU${idx} \
+    -isolation_power_net VDD_AON \
+    -isolation_ground_net VSS \
+    -clamp_value 0 \
+    -applies_to outputs
+
+  set_isolation_control ISO_IPU${idx} \
+    -domain PD_IPU${idx} \
+    -isolation_signal u_mtp_cluster/gen_ipu_cores[${idx}].u_ipu_core/sram_dslp[0] \
+    -isolation_sense high \
+    -location parent
+}
+
+set_isolation ISO_MPU \
+  -domain PD_MPU \
+  -isolation_power_net VDD_AON \
+  -isolation_ground_net VSS \
+  -clamp_value 0 \
+  -applies_to outputs
+
+set_isolation_control ISO_MPU \
+  -domain PD_MPU \
+  -isolation_signal rst_ni \
+  -isolation_sense low \
+  -location parent
+
+set_isolation ISO_NOC \
+  -domain PD_NOC_SERDES \
+  -isolation_power_net VDD_AON \
+  -isolation_ground_net VSS \
+  -clamp_value 0 \
+  -applies_to outputs
+
+set_isolation_control ISO_NOC \
+  -domain PD_NOC_SERDES \
+  -isolation_signal rst_ni \
+  -isolation_sense low \
+  -location parent
+
+# -----------------------------------------------------------------------------
+# 5. State Retention Strategies (NRAM/WRAM Bank Sleep & ICU Scoreboard State)
+# -----------------------------------------------------------------------------
+foreach idx {0 1 2 3} {
+  set_retention RET_IPU${idx} \
+    -domain PD_IPU${idx} \
+    -retention_power_net VDD_AON \
+    -retention_ground_net VSS \
+    -elements [list "u_mtp_cluster/gen_ipu_cores[${idx}].u_ipu_core/u_bang_icu"]
+
+  set_retention_control RET_IPU${idx} \
+    -domain PD_IPU${idx} \
+    -save_signal    [list "u_mtp_cluster/gen_ipu_cores[${idx}].u_ipu_core/sram_slp[0]" high] \
+    -restore_signal [list "u_mtp_cluster/gen_ipu_cores[${idx}].u_ipu_core/sram_slp[0]" low]
+}
+
+# -----------------------------------------------------------------------------
+# 6. Port Power States & Chip-Level Power State Table (PST)
+# -----------------------------------------------------------------------------
+add_port_state VDD_AON -state {HV_ON 0.70}
+add_port_state VSS     -state {GND   0.00}
+
+foreach idx {0 1 2 3} {
+  add_port_state SW_IPU${idx}/out -state {ON  0.70}
+  add_port_state SW_IPU${idx}/out -state {OFF off}
+}
+add_port_state SW_MPU/out -state {ON  0.70}
+add_port_state SW_MPU/out -state {OFF off}
+add_port_state SW_NOC/out -state {ON  0.70}
+add_port_state SW_NOC/out -state {OFF off}
+
+create_pst PST_MLU_CHIP -supplies {VDD_AON SW_IPU0/out SW_IPU1/out SW_IPU2/out SW_IPU3/out SW_MPU/out SW_NOC/out}
+add_pst_state ACTIVE_FULL       -pst PST_MLU_CHIP -state {HV_ON ON  ON  ON  ON  ON  ON}
+add_pst_state ACTIVE_HALF_2IPU  -pst PST_MLU_CHIP -state {HV_ON ON  ON  OFF OFF ON  ON}
+add_pst_state ACTIVE_SINGLE_IPU -pst PST_MLU_CHIP -state {HV_ON ON  OFF OFF OFF ON  ON}
+add_pst_state CLUSTER_STANDBY   -pst PST_MLU_CHIP -state {HV_ON OFF OFF OFF OFF ON  ON}
+add_pst_state DEEP_SLEEP_AON    -pst PST_MLU_CHIP -state {HV_ON OFF OFF OFF OFF OFF OFF}

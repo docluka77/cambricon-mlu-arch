@@ -13,7 +13,8 @@
 `include "mlu_pkg.sv"
 
 module mlu_tfu_fractal_mac #(
-  parameter bit PIPELINE_EN = 1'b0
+  parameter bit          PIPELINE_EN = 1'b0,
+  parameter int unsigned PIPE_STAGES = 2
 ) (
   input  logic         clk_i,
   input  logic         rst_ni,
@@ -68,7 +69,27 @@ module mlu_tfu_fractal_mac #(
   logic [7:0]                tile_k_beats_q;
   logic [7:0][31:0]          acc_tile_q;
 
-  // Stage-1 -> Stage-2 Pipeline Registers (active when PIPELINE_EN == 1)
+  // Stage-1 -> Stage-2 -> Stage-3 Pipeline Registers
+  // - PIPELINE_EN=1, PIPE_STAGES=2: 2-stage (Mult+Align -> Tree+Acc)
+  // - PIPELINE_EN=1, PIPE_STAGES>=3: 3-stage GHz (Gather+Unpack+Mult -> Align+Pairs -> Tree+Acc)
+  localparam bit USE_3STAGE = PIPELINE_EN && (PIPE_STAGES >= 3);
+
+  logic                      p0_valid_q;
+  logic                      p0_is_zero_q;
+  logic [2:0]                p0_oc_q;
+  logic [3:0]                p0_beat_idx_q;
+  logic [31:0]               p0_mac_ops_q;
+  logic [15:0]               p0_mul_p_q    [0:31];
+  logic signed [7:0]         p0_int4_odd_q [0:31];
+  logic [31:0]               p0_sgn_q;
+  logic [5:0]                p0_sh_q       [0:31];
+  logic [15:0]               p0_ca_q;
+  logic [15:0]               p0_cb_q;
+  logic [4:0]                p0_sha_q      [0:15];
+  logic [4:0]                p0_shb_q      [0:15];
+  logic [7:0]                p0_a8_q       [0:15];
+  logic [7:0]                p0_b8_q       [0:15];
+
   logic                      p1_valid_q;
   logic                      p1_is_zero_q;
   logic [2:0]                p1_oc_q;
@@ -190,8 +211,9 @@ module mlu_tfu_fractal_mac #(
       lane_shb[i] = 5'd0;
     end
 
-    if (!block_is_zero) begin
-      unique case (prec_q)
+    // Note: Do NOT gate multiplier inputs with block_is_zero (256-bit NOR tree);
+    // zero-skip is handled in parallel via p0_is_zero_q / p1_is_zero_q at commit.
+    unique case (prec_q)
         mlu_pkg::PREC_INT4: begin
           mac_ops_beat = 32'd64;
           for (int i = 0; i < 32; i++) begin
@@ -281,13 +303,40 @@ module mlu_tfu_fractal_mac #(
           end
         end
       endcase
-    end
   end
 
   // Single Shared 32-Lane 9b x 9b Signed Fractal Multiplier Array
   always_comb begin
     for (int i = 0; i < 32; i++) begin
       mul_p[i] = mul_a[i] * mul_b[i];
+    end
+  end
+
+  // Stage-2 Input Select (direct combinational vs Stage-1 p0_*_q registers for 3-stage GHz mode)
+  logic [15:0]       al_mul_p    [0:31];
+  logic signed [7:0] al_int4_odd [0:31];
+  logic [31:0]       al_sgn;
+  logic [5:0]        al_sh       [0:31];
+  logic [15:0]       al_ca, al_cb;
+  logic [4:0]        al_sha      [0:15];
+  logic [4:0]        al_shb      [0:15];
+  logic [7:0]        al_a8       [0:15];
+  logic [7:0]        al_b8       [0:15];
+
+  always_comb begin
+    for (int i = 0; i < 32; i++) begin
+      al_mul_p[i]    = USE_3STAGE ? p0_mul_p_q[i]    : mul_p[i][15:0];
+      al_int4_odd[i] = USE_3STAGE ? p0_int4_odd_q[i] : int4_odd_p[i];
+      al_sgn[i]      = USE_3STAGE ? p0_sgn_q[i]      : lane_sgn[i];
+      al_sh[i]       = USE_3STAGE ? p0_sh_q[i]       : lane_sh[i];
+    end
+    for (int i = 0; i < 16; i++) begin
+      al_ca[i]  = USE_3STAGE ? p0_ca_q[i]  : lane_ca[i];
+      al_cb[i]  = USE_3STAGE ? p0_cb_q[i]  : lane_cb[i];
+      al_sha[i] = USE_3STAGE ? p0_sha_q[i] : lane_sha[i];
+      al_shb[i] = USE_3STAGE ? p0_shb_q[i] : lane_shb[i];
+      al_a8[i]  = USE_3STAGE ? p0_a8_q[i]  : mul_a[i][7:0];
+      al_b8[i]  = USE_3STAGE ? p0_b8_q[i]  : mul_b[i][7:0];
     end
   end
 
@@ -305,66 +354,64 @@ module mlu_tfu_fractal_mac #(
     for (int k = 0; k < 16; k++) begin
       pair_sum[k] = 32'sd0;
     end
-    if (!block_is_zero) begin
-      unique case (prec_q)
-        mlu_pkg::PREC_INT4: begin
-          for (int i = 0; i < 32; i++) begin
-            lane_term[i] = $signed({{24{mul_p[i][7]}}, mul_p[i][7:0]}) +
-                           $signed({{24{int4_odd_p[i][7]}}, int4_odd_p[i]});
-          end
+    unique case (prec_q)
+      mlu_pkg::PREC_INT4: begin
+        for (int i = 0; i < 32; i++) begin
+          lane_term[i] = $signed({{24{al_mul_p[i][7]}}, al_mul_p[i][7:0]}) +
+                         $signed({{24{al_int4_odd[i][7]}}, al_int4_odd[i]});
         end
+      end
 
-        mlu_pkg::PREC_INT8: begin
-          for (int i = 0; i < 32; i++) begin
-            lane_term[i] = $signed({{16{mul_p[i][15]}}, mul_p[i][15:0]});
-          end
+      mlu_pkg::PREC_INT8: begin
+        for (int i = 0; i < 32; i++) begin
+          lane_term[i] = $signed({{16{al_mul_p[i][15]}}, al_mul_p[i][15:0]});
         end
+      end
 
-        mlu_pkg::PREC_FP8_E4M3: begin
-          for (int i = 0; i < 32; i++) begin
-            mag32        = (lane_sh[i] >= 6'd32) ? 32'd0 : ({24'd0, mul_p[i][7:0]} << lane_sh[i][4:0]);
-            sp32         = lane_sgn[i] ? -$signed(mag32) : $signed(mag32);
-            lane_term[i] = sp32 >>> 12;
-          end
+      mlu_pkg::PREC_FP8_E4M3: begin
+        for (int i = 0; i < 32; i++) begin
+          mag32        = (al_sh[i] >= 6'd32) ? 32'd0 : ({24'd0, al_mul_p[i][7:0]} << al_sh[i][4:0]);
+          sp32         = al_sgn[i] ? -$signed(mag32) : $signed(mag32);
+          lane_term[i] = sp32 >>> 12;
         end
+      end
 
-        mlu_pkg::PREC_FP8_E5M2: begin
-          for (int i = 0; i < 32; i++) begin
-            mag32        = (lane_sh[i] >= 6'd32) ? 32'd0 : ({26'd0, mul_p[i][5:0]} << lane_sh[i][4:0]);
-            sp32         = lane_sgn[i] ? -$signed(mag32) : $signed(mag32);
-            lane_term[i] = sp32 >>> 14;
-          end
+      mlu_pkg::PREC_FP8_E5M2: begin
+        for (int i = 0; i < 32; i++) begin
+          mag32        = (al_sh[i] >= 6'd32) ? 32'd0 : ({26'd0, al_mul_p[i][5:0]} << al_sh[i][4:0]);
+          sp32         = al_sgn[i] ? -$signed(mag32) : $signed(mag32);
+          lane_term[i] = sp32 >>> 14;
         end
+      end
 
-        mlu_pkg::PREC_FP16, mlu_pkg::PREC_BF16: begin
-          for (int i = 0; i < 16; i++) begin
-            xa32 = {24'd0, mul_a[i][7:0]} << lane_sha[i];
-            xb32 = {24'd0, mul_b[i][7:0]} << lane_shb[i];
-            if (lane_ca[i] && lane_cb[i])      mag32 = 32'h8000_0001;
-            else if (lane_ca[i])               mag32 = (xb32 << 30) - xb32;
-            else if (lane_cb[i])               mag32 = (xa32 << 30) - xa32;
-            else if (lane_sh[i] >= 6'd32)      mag32 = 32'd0;
-            else                               mag32 = {16'd0, mul_p[i][15:0]} << lane_sh[i][4:0];
-            sp32         = lane_sgn[i] ? -$signed(mag32) : $signed(mag32);
-            lane_term[i] = sp32 >>> 22;
-          end
+      mlu_pkg::PREC_FP16, mlu_pkg::PREC_BF16: begin
+        for (int i = 0; i < 16; i++) begin
+          xa32 = {24'd0, al_a8[i]} << al_sha[i];
+          xb32 = {24'd0, al_b8[i]} << al_shb[i];
+          if (al_ca[i] && al_cb[i])      mag32 = 32'h8000_0001;
+          else if (al_ca[i])             mag32 = (xb32 << 30) - xb32;
+          else if (al_cb[i])             mag32 = (xa32 << 30) - xa32;
+          else if (al_sh[i] >= 6'd32)    mag32 = 32'd0;
+          else                           mag32 = {16'd0, al_mul_p[i][15:0]} << al_sh[i][4:0];
+          sp32         = al_sgn[i] ? -$signed(mag32) : $signed(mag32);
+          lane_term[i] = sp32 >>> 22;
         end
+      end
 
-        default: begin
-          for (int i = 0; i < 8; i++) begin
-            xa32 = {24'd0, mul_a[i][7:0]} << lane_sha[i];
-            xb32 = {24'd0, mul_b[i][7:0]} << lane_shb[i];
-            if (lane_ca[i] && lane_cb[i])      mag32 = 32'h8000_0001;
-            else if (lane_ca[i])               mag32 = (xb32 << 30) - xb32;
-            else if (lane_cb[i])               mag32 = (xa32 << 30) - xa32;
-            else if (lane_sh[i] >= 6'd32)      mag32 = 32'd0;
-            else                               mag32 = {16'd0, mul_p[i][15:0]} << lane_sh[i][4:0];
-            sp32         = lane_sgn[i] ? -$signed(mag32) : $signed(mag32);
-            lane_term[i] = sp32 >>> 22;
-          end
+      default: begin
+        for (int i = 0; i < 8; i++) begin
+          xa32 = {24'd0, al_a8[i]} << al_sha[i];
+          xb32 = {24'd0, al_b8[i]} << al_shb[i];
+          if (al_ca[i] && al_cb[i])      mag32 = 32'h8000_0001;
+          else if (al_ca[i])             mag32 = (xb32 << 30) - xb32;
+          else if (al_cb[i])             mag32 = (xa32 << 30) - xa32;
+          else if (al_sh[i] >= 6'd32)    mag32 = 32'd0;
+          else                           mag32 = {16'd0, al_mul_p[i][15:0]} << al_sh[i][4:0];
+          sp32         = al_sgn[i] ? -$signed(mag32) : $signed(mag32);
+          lane_term[i] = sp32 >>> 22;
         end
-      endcase
-    end
+      end
+    endcase
 
     for (int k = 0; k < 16; k++) begin
       pair_sum[k] = lane_term[2 * k] + lane_term[2 * k + 1];
@@ -443,6 +490,25 @@ module mlu_tfu_fractal_mac #(
       tile_oc_q       <= 3'd0;
       tile_kb_q       <= 8'd0;
       tile_k_beats_q  <= 8'd1;
+      p0_valid_q      <= 1'b0;
+      p0_is_zero_q    <= 1'b0;
+      p0_oc_q         <= 3'd0;
+      p0_beat_idx_q   <= 4'd0;
+      p0_mac_ops_q    <= 32'd0;
+      p0_sgn_q        <= 32'd0;
+      p0_ca_q         <= 16'd0;
+      p0_cb_q         <= 16'd0;
+      for (int i = 0; i < 32; i++) begin
+        p0_mul_p_q[i]    <= 16'd0;
+        p0_int4_odd_q[i] <= 8'sd0;
+        p0_sh_q[i]       <= 6'd0;
+      end
+      for (int i = 0; i < 16; i++) begin
+        p0_sha_q[i] <= 5'd0;
+        p0_shb_q[i] <= 5'd0;
+        p0_a8_q[i]  <= 8'd0;
+        p0_b8_q[i]  <= 8'd0;
+      end
       p1_valid_q      <= 1'b0;
       p1_is_zero_q    <= 1'b0;
       p1_oc_q         <= 3'd0;
@@ -453,7 +519,7 @@ module mlu_tfu_fractal_mac #(
       zero_skip_cnt_o <= 32'd0;
       total_mac_ops_o <= 32'd0;
     end else begin
-      // Stage-2 Accumulation Commit (when PIPELINE_EN == 1)
+      // Final-Stage Accumulation Commit (when PIPELINE_EN == 1)
       if (PIPELINE_EN && p1_valid_q) begin
         if (p1_is_zero_q) begin
           zero_skip_cnt_o <= zero_skip_cnt_o + 32'd1;
@@ -470,8 +536,21 @@ module mlu_tfu_fractal_mac #(
         end
       end
 
+      // Mid-Stage (p0 -> p1) Advance in 3-Stage GHz Mode
+      if (USE_3STAGE) begin
+        p1_valid_q <= p0_valid_q;
+        if (p0_valid_q) begin
+          p1_is_zero_q  <= p0_is_zero_q;
+          p1_oc_q       <= p0_oc_q;
+          p1_beat_idx_q <= p0_beat_idx_q;
+          p1_mac_ops_q  <= p0_mac_ops_q;
+          for (int k = 0; k < 16; k++) p1_pair_q[k] <= pair_sum[k];
+        end
+      end
+
       unique case (state_q)
         TFU_IDLE: begin
+          p0_valid_q <= 1'b0;
           p1_valid_q <= 1'b0;
           if (cmd_valid_i) begin
             op_q        <= cmd_inst_dec.opcode;
@@ -498,7 +577,35 @@ module mlu_tfu_fractal_mac #(
 
         TFU_STREAM: begin
           if (stream_valid_i) begin
-            if (PIPELINE_EN) begin
+            if (USE_3STAGE) begin
+              // Single-beat block-4x4 zero-skip fast path: 1-cycle completion
+              if (block_is_zero && (beats_rem_q <= 16'd1) && !p0_valid_q && !p1_valid_q) begin
+                zero_skip_cnt_o <= zero_skip_cnt_o + 32'd1;
+                p0_valid_q      <= 1'b0;
+                state_q         <= TFU_WB;
+              end else begin
+                p0_valid_q    <= 1'b1;
+                p0_is_zero_q  <= block_is_zero;
+                p0_oc_q       <= tile_oc_q;
+                p0_beat_idx_q <= beat_idx_q;
+                p0_mac_ops_q  <= mac_ops_beat;
+                for (int i = 0; i < 32; i++) begin
+                  p0_mul_p_q[i]    <= mul_p[i][15:0];
+                  p0_int4_odd_q[i] <= int4_odd_p[i];
+                  p0_sgn_q[i]      <= lane_sgn[i];
+                  p0_sh_q[i]       <= lane_sh[i];
+                end
+                for (int i = 0; i < 16; i++) begin
+                  p0_ca_q[i]  <= lane_ca[i];
+                  p0_cb_q[i]  <= lane_cb[i];
+                  p0_sha_q[i] <= lane_sha[i];
+                  p0_shb_q[i] <= lane_shb[i];
+                  p0_a8_q[i]  <= mul_a[i][7:0];
+                  p0_b8_q[i]  <= mul_b[i][7:0];
+                end
+                if (beats_rem_q <= 16'd1) state_q <= TFU_DRAIN;
+              end
+            end else if (PIPELINE_EN) begin
               // Single-beat block-4x4 zero-skip fast path: 1-cycle completion
               if (block_is_zero && (beats_rem_q <= 16'd1) && !p1_valid_q) begin
                 zero_skip_cnt_o <= zero_skip_cnt_o + 32'd1;
@@ -542,17 +649,25 @@ module mlu_tfu_fractal_mac #(
             if (beats_rem_q > 16'd1) begin
               beats_rem_q <= beats_rem_q - 16'd1;
             end
+          end else if (USE_3STAGE) begin
+            p0_valid_q <= 1'b0;
           end else if (PIPELINE_EN) begin
             p1_valid_q <= 1'b0;
           end
         end
 
         TFU_DRAIN: begin
-          p1_valid_q <= 1'b0;
-          state_q    <= TFU_WB;
+          p0_valid_q <= 1'b0;
+          if (!USE_3STAGE) begin
+            p1_valid_q <= 1'b0;
+            state_q    <= TFU_WB;
+          end else if (!p0_valid_q) begin
+            state_q <= TFU_WB;
+          end
         end
 
         TFU_WB: begin
+          p0_valid_q <= 1'b0;
           p1_valid_q <= 1'b0;
           state_q    <= TFU_IDLE;
         end
@@ -574,6 +689,7 @@ module mlu_tfu_fractal_mac #(
                       cmd_inst_dec.dst_space, cmd_inst_dec.dep_mask,
                       cmd_inst_dec.dst_addr, cmd_inst_dec.src0_addr,
                       cmd_inst_dec.src1_or_strd,
+                      p0_valid_q, p0_is_zero_q, p0_oc_q, p0_beat_idx_q, p0_mac_ops_q,
                       p1_valid_q, p1_is_zero_q, p1_oc_q, p1_beat_idx_q, p1_mac_ops_q};
 
 endmodule : mlu_tfu_fractal_mac

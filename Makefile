@@ -23,9 +23,11 @@ UVM_SUITES := \
 
 VCS_CORE_SUITES := \
 	axi4_commercial_soc \
+	cdc_multiclock_soc \
 	prog_soc_ctrl \
 	digits_int8 \
 	vfu_operators \
+	vfu_deep_pipe \
 	torch_vfu \
 	dma_pair \
 	dma_multi_stream \
@@ -44,9 +46,11 @@ SBY_FORMAL_SUITES := \
 	coll_barrier \
 	cmd_processor \
 	axi4_bridge \
-	tfu_pipelined
+	cdc_async_fifo \
+	tfu_pipelined \
+	vfu_deep_pipe
 
-.PHONY: all help lint golden vcs models sby-formal dc-fm openroad-asap7 asap7-top-sta \
+.PHONY: all help lint golden vcs models fx-models upf-audit sby-formal dc-fm openroad-asap7 asap7-top-sta \
         openroad-sg13 top-sta uvm formal gate-equiv gls mutate soak benchmarks synth parity audit clean
 
 all: lint golden parity audit
@@ -55,13 +59,15 @@ help:
 	@echo "================================================================================"
 	@echo " Cambricon Siyuan 590/690 (MLUarch05/06) Commercial RTL & Full-Stack Suite"
 	@echo "================================================================================"
-	@echo "  make lint          - Verilator -Wall zero-warning lint across all 35 RTL modules"
+	@echo "  make lint          - Verilator -Wall zero-warning lint across all 38 RTL modules"
 	@echo "  make golden        - Python bit-exact BANG ISA & Cambricon-LLM/Q/S Golden Model"
-	@echo "  make vcs           - Synopsys VCS + UVM 1.2 15-suite regression (61 tests)"
+	@echo "  make vcs           - Synopsys VCS + UVM 1.2 17-suite regression (66 tests)"
 	@echo "  make models        - Build & verify MLP/CNN/INT4/4-Chip Transformer bundles"
-	@echo "  make sby-formal    - SymbiYosys + Bitwuzla bounded formal & cover proofs"
-	@echo "  make dc-fm         - Synopsys DC synthesis + Formality SVF RTL-vs-Gate EC"
-	@echo "  make openroad-asap7 - ASAP7 7nm 9-metal OpenROAD PnR + OpenRCX SPEF + 3-corner STA"
+	@echo "  make fx-models     - Run all 8 real + torch.fx AI models end-to-end on VCS RTL"
+	@echo "  make upf-audit     - Validate IEEE 1801 UPF 2.1 multi-voltage power intent"
+	@echo "  make sby-formal    - SymbiYosys + Bitwuzla bounded formal & cover proofs (8 suites)"
+	@echo "  make dc-fm         - Synopsys DC synthesis + Formality SVF RTL-vs-Gate EC (15 blocks)"
+	@echo "  make openroad-asap7 - ASAP7 7nm 9-metal OpenROAD PnR + OpenRCX SPEF + 3-corner STA (12 blocks)"
 	@echo "  make asap7-top-sta - ASAP7 7nm FakeRAM7 (16/32/144 macros) IPU/MPU/Chip 3-corner STA"
 	@echo "  make openroad-sg13 - IHP SG13G2 130nm foundry OpenROAD PnR + OpenRCX + 3-corner STA"
 	@echo "  make top-sta       - IHP SG13G2 24/48 hard-SRAM-macro 3-corner OpenSTA"
@@ -79,7 +85,7 @@ help:
 	@echo "================================================================================"
 
 lint:
-	@echo "[LINT] Auditing all 35 SystemVerilog RTL modules with Verilator -Wall..."
+	@echo "[LINT] Auditing all 38 SystemVerilog RTL modules with Verilator -Wall..."
 	@$(PYTHON) run_master_audit.py --lint-all
 
 golden:
@@ -87,22 +93,30 @@ golden:
 	@$(PYTHON) arch_model/test_cambricon_golden.py
 
 vcs:
-	@echo "[VCS-UVM] Running 15 Synopsys VCS + UVM 1.2 suites (61 test cases, --jobs $(VCS_JOBS))..."
+	@echo "[VCS-UVM] Running 17 Synopsys VCS + UVM 1.2 suites (66 test cases, --jobs $(VCS_JOBS))..."
 	@$(PYTHON) -B uvm_tb/vcs/run.py $(VCS_CORE_SUITES) --out build/vcs_full --jobs $(VCS_JOBS)
 
 models:
 	@echo "[MODELS] Compiling real MLP-3L, 2D-CNN, INT4-Quant & 4-Chip Transformer BANG binaries..."
 	@$(PYTHON) models/build_and_verify_models.py --build build/models_built
 
+fx-models:
+	@echo "[FX-MODELS] Running all 8 real & torch.fx AI models bit-exact on Synopsys VCS RTL..."
+	@bash scripts/run_all_models_and_fx_vcs.sh build/fx_models_vcs
+
+upf-audit:
+	@echo "[UPF-2.1] Auditing IEEE 1801 UPF 2.1 multi-voltage power intent (7 domains, 5 PST states)..."
+	@$(PYTHON) scripts/verify_upf_intent.py
+
 sby-formal:
-	@echo "[SBY-FORMAL] Running SymbiYosys + Bitwuzla bounded model checking & covers..."
+	@echo "[SBY-FORMAL] Running SymbiYosys + Bitwuzla bounded model checking & covers (8 suites)..."
 	@for s in $(SBY_FORMAL_SUITES); do \
 		echo "  --> formal/$$s"; \
 		bash formal/$$s/run.sh build/formal_$$s; \
 	done
 
 dc-fm:
-	@echo "[DC+FORMALITY] Running Synopsys DC synthesis & SVF-guided Formality EC (12 blocks)..."
+	@echo "[DC+FORMALITY] Running Synopsys DC synthesis & SVF-guided Formality EC (15 blocks)..."
 	@bash scripts/run_dc_fm_cambricon.sh build/dc_fm
 
 openroad-asap7:
