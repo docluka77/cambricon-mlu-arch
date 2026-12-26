@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 575" width="1120" height="575" role="img" aria-labelledby="title desc">
+<title id="title">FX and asynchronous SoC</title>
+<desc id="desc">Development snapshot 70f711c only. FX lowers a supported module into a program and reference. In a separate RTL view, four asynchronous FIFOs connect host, core and HBM domains.</desc>
+<rect id="page" x="0" y="0" width="1120" height="575" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="development-2" x="20" y="16" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="development-3" x="37" y="37.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
+<text id="development-4" x="66" y="38.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">FX compilation</text>
+<text id="development-5" x="1100" y="37.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">DEVELOPMENT    /    70f711c</text>
+<rect id="module" x="20" y="72" width="168" height="56" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="development-7" x="104" y="106.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">nn.Module</text>
+<rect id="trace" x="248" y="72" width="168" height="56" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="development-9" x="332" y="106.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">FX trace</text>
+<rect id="fusion" x="476" y="72" width="168" height="56" rx="3" fill="#F0EBFA" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="development-11" x="560" y="106.517" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Fused IR</text>
+<rect id="alloc" x="704" y="72" width="168" height="56" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="development-13" x="788" y="106.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">PTQ + layout</text>
+<rect id="emit" x="932" y="72" width="168" height="56" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
+<text id="development-15" x="1016" y="106.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Bundle + ref.</text>
+<polyline id="development-16" points="188,100 238.94,100" fill="none" stroke="#162F49" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="248,100 237.94,94.97 237.94,105.03" fill="#162F49" />
+<polyline id="development-17" points="416,100 466.94,100" fill="none" stroke="#162F49" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="476,100 465.94,94.97 465.94,105.03" fill="#162F49" />
+<polyline id="development-18" points="644,100 694.94,100" fill="none" stroke="#162F49" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="704,100 693.94,94.97 693.94,105.03" fill="#162F49" />
+<polyline id="development-19" points="872,100 922.94,100" fill="none" stroke="#162F49" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="932,100 921.94,94.97 921.94,105.03" fill="#162F49" />
+<polyline id="development-20" points="20,157 1100,157" fill="none" stroke="#CEDBE4" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="development-21" x="20" y="178" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="development-22" x="37" y="199.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
+<text id="development-23" x="66" y="200.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Clock domain crossings</text>
+<text id="development-24" x="1100" y="199.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">mlu_multidomain_soc_top</text>
+<rect id="host" x="20" y="238" width="236" height="311" rx="6" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="development-26" x="138" y="273.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">host_clk_i</text>
+<rect id="core" x="442" y="238" width="236" height="311" rx="6" fill="#F0EBFA" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="development-28" x="560" y="273.86" fill="#644795" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">core_clk_i</text>
+<rect id="hbm" x="864" y="238" width="236" height="311" rx="6" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="development-30" x="982" y="273.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">hbm_clk_i</text>
+<rect id="host-if" x="40" y="296" width="196" height="222" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
+<text id="development-32" x="138" y="371.546" fill="#245DA6" font-size="22" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AXI4-Lite</text>
+<text id="development-33" x="138" y="402.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Slave</text>
+<text id="development-34" x="138" y="455.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">CSR and IMEM</text>
+<text id="development-35" x="138" y="482.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">access</text>
+<rect id="memory-if" x="884" y="296" width="196" height="222" rx="3" fill="#FFFFFF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="development-37" x="982" y="371.546" fill="#096D6C" font-size="22" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AXI4</text>
+<text id="development-38" x="982" y="402.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Master</text>
+<text id="development-39" x="982" y="455.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">64-bit data</text>
+<text id="development-40" x="982" y="482.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Ordered access</text>
+<rect id="cp" x="462" y="296" width="196" height="100" rx="3" fill="#FFFFFF" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="development-42" x="560" y="352.86" fill="#644795" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Command unit</text>
+<rect id="chip-top" x="462" y="426" width="196" height="100" rx="3" fill="#FFFFFF" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="development-44" x="560" y="482.86" fill="#644795" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Chip top</text>
+<text id="development-45" x="349" y="288.831" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">MMIO request</text>
+<rect id="development-46" x="287" y="297" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-47" x="302.75" y="297" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-48" x="318.5" y="297" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-49" x="334.25" y="297" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-50" x="350" y="297" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-51" x="365.75" y="297" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-52" x="381.5" y="297" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-53" x="397.25" y="297" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<polyline id="development-54" points="236,308 278.52,308" fill="none" stroke="#245DA6" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="287,308 277.52,303.26 277.52,312.74" fill="#245DA6" />
+<polyline id="development-55" points="411,308 453.52,308" fill="none" stroke="#245DA6" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="462,308 452.52,303.26 452.52,312.74" fill="#245DA6" />
+<text id="development-56" x="349" y="338.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">49 b  ×  8</text>
+<text id="development-57" x="349" y="366.831" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">MMIO response</text>
+<rect id="development-58" x="287" y="375" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-59" x="302.75" y="375" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-60" x="318.5" y="375" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-61" x="334.25" y="375" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-62" x="350" y="375" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-63" x="365.75" y="375" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-64" x="381.5" y="375" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-65" x="397.25" y="375" width="13.75" height="22" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<polyline id="development-66" points="244.48,386 287,386" fill="none" stroke="#245DA6" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="236,386 245.48,390.74 245.48,381.26" fill="#245DA6" />
+<polyline id="development-67" points="419.48,386 462,386" fill="none" stroke="#245DA6" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="411,386 420.48,390.74 420.48,381.26" fill="#245DA6" />
+<text id="development-68" x="349" y="416.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">32 b  ×  8</text>
+<text id="development-69" x="771" y="414.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">GDRAM request</text>
+<rect id="development-70" x="709" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-71" x="716.875" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-72" x="724.75" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-73" x="732.625" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-74" x="740.5" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-75" x="748.375" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-76" x="756.25" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-77" x="764.125" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-78" x="772" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-79" x="779.875" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-80" x="787.75" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-81" x="795.625" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-82" x="803.5" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-83" x="811.375" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-84" x="819.25" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-85" x="827.125" y="423" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<polyline id="development-86" points="658,434 700.52,434" fill="none" stroke="#096D6C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="709,434 699.52,429.26 699.52,438.74" fill="#096D6C" />
+<polyline id="development-87" points="833,434 875.52,434" fill="none" stroke="#096D6C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="884,434 874.52,429.26 874.52,438.74" fill="#096D6C" />
+<text id="development-88" x="771" y="464.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">97 b  ×  16</text>
+<text id="development-89" x="771" y="491.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Read data</text>
+<rect id="development-90" x="709" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-91" x="716.875" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-92" x="724.75" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-93" x="732.625" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-94" x="740.5" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-95" x="748.375" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-96" x="756.25" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-97" x="764.125" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-98" x="772" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-99" x="779.875" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-100" x="787.75" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-101" x="795.625" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-102" x="803.5" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-103" x="811.375" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-104" x="819.25" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="development-105" x="827.125" y="500" width="5.875" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<polyline id="development-106" points="666.48,511 709,511" fill="none" stroke="#096D6C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="658,511 667.48,515.74 667.48,506.26" fill="#096D6C" />
+<polyline id="development-107" points="841.48,511 884,511" fill="none" stroke="#096D6C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="833,511 842.48,515.74 842.48,506.26" fill="#096D6C" />
+<text id="development-108" x="771" y="541.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">64 b  ×  16</text>
+<polyline id="development-109" points="442,484 244.48,484" fill="none" stroke="#644795" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="236,484 245.48,488.74 245.48,479.26" fill="#644795" />
+<text id="development-110" x="349" y="468.831" fill="#644795" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6 status flags</text>
+<text id="development-111" x="349" y="511.488" fill="#644795" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2-stage sync</text>
+<polyline id="development-112" points="560,396 560,417.375" fill="none" stroke="#644795" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="560,426 564.812,416.375 555.188,416.375" fill="#644795" />
+</svg>

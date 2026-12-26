@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-labelledby="title desc">
+<title id="title">Four-rank AllReduce</title>
+<desc id="desc">Accumulator snapshots for inputs 1, 2, 4, 8. Ring mode rotates original addends for three steps. Butterfly exchanges partial sums in two steps. The unicast PCS provides stall signals to a separate arithmetic state machine.</desc>
+<rect id="page" x="0" y="0" width="1120" height="680" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="collective-2" x="20" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="collective-3" x="37" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
+<text id="collective-4" x="66" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Ring reduction</text>
+<rect id="collective-5" x="584" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="collective-6" x="601" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
+<text id="collective-7" x="630" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Butterfly reduction</text>
+<text id="collective-8" x="535" y="38.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">3 steps</text>
+<text id="collective-9" x="1100" y="38.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2 steps</text>
+<rect id="collective-10" x="20" y="64" width="516" height="341" rx="6" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1.5" stroke-dasharray="none" />
+<text id="collective-11" x="278" y="97.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Rotate the original addends</text>
+<text id="collective-12" x="126" y="138.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Start</text>
+<text id="collective-13" x="245" y="138.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Step 1</text>
+<text id="collective-14" x="364" y="138.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Step 2</text>
+<text id="collective-15" x="483" y="138.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Step 3</text>
+<text id="collective-16" x="34" y="186.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R0</text>
+<rect id="ring-0-0" x="90" y="160" width="72" height="40" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-18" x="126" y="186.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="ring-0-1" x="209" y="160" width="72" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-20" x="245" y="186.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<polyline id="collective-21" points="162,180 201.1,180" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="209,180 200.1,175.55 200.1,184.45" fill="#245DA6" />
+<rect id="ring-0-2" x="328" y="160" width="72" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-23" x="364" y="186.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">13</text>
+<polyline id="collective-24" points="281,180 320.1,180" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="328,180 319.1,175.55 319.1,184.45" fill="#245DA6" />
+<rect id="ring-0-3" x="447" y="160" width="72" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-26" x="483" y="186.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<polyline id="collective-27" points="400,180 439.1,180" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="447,180 438.1,175.55 438.1,184.45" fill="#245DA6" />
+<text id="collective-28" x="34" y="245.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R1</text>
+<rect id="ring-1-0" x="90" y="219" width="72" height="40" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-30" x="126" y="245.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="ring-1-1" x="209" y="219" width="72" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-32" x="245" y="245.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<polyline id="collective-33" points="162,239 201.1,239" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="209,239 200.1,234.55 200.1,243.45" fill="#245DA6" />
+<rect id="ring-1-2" x="328" y="219" width="72" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-35" x="364" y="245.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">11</text>
+<polyline id="collective-36" points="281,239 320.1,239" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="328,239 319.1,234.55 319.1,243.45" fill="#245DA6" />
+<rect id="ring-1-3" x="447" y="219" width="72" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-38" x="483" y="245.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<polyline id="collective-39" points="400,239 439.1,239" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="447,239 438.1,234.55 438.1,243.45" fill="#245DA6" />
+<text id="collective-40" x="34" y="304.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R2</text>
+<rect id="ring-2-0" x="90" y="278" width="72" height="40" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-42" x="126" y="304.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<rect id="ring-2-1" x="209" y="278" width="72" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-44" x="245" y="304.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<polyline id="collective-45" points="162,298 201.1,298" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="209,298 200.1,293.55 200.1,302.45" fill="#245DA6" />
+<rect id="ring-2-2" x="328" y="278" width="72" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-47" x="364" y="304.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<polyline id="collective-48" points="281,298 320.1,298" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="328,298 319.1,293.55 319.1,302.45" fill="#245DA6" />
+<rect id="ring-2-3" x="447" y="278" width="72" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-50" x="483" y="304.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<polyline id="collective-51" points="400,298 439.1,298" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="447,298 438.1,293.55 438.1,302.45" fill="#245DA6" />
+<text id="collective-52" x="34" y="363.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R3</text>
+<rect id="ring-3-0" x="90" y="337" width="72" height="40" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-54" x="126" y="363.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8</text>
+<rect id="ring-3-1" x="209" y="337" width="72" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-56" x="245" y="363.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">12</text>
+<polyline id="collective-57" points="162,357 201.1,357" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="209,357 200.1,352.55 200.1,361.45" fill="#245DA6" />
+<rect id="ring-3-2" x="328" y="337" width="72" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-59" x="364" y="363.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">14</text>
+<polyline id="collective-60" points="281,357 320.1,357" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="328,357 319.1,352.55 319.1,361.45" fill="#245DA6" />
+<rect id="ring-3-3" x="447" y="337" width="72" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-62" x="483" y="363.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<polyline id="collective-63" points="400,357 439.1,357" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="447,357 438.1,352.55 438.1,361.45" fill="#245DA6" />
+<text id="collective-64" x="185.5" y="163.488" fill="#A33E15" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+8</text>
+<text id="collective-65" x="304.5" y="163.488" fill="#A33E15" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+4</text>
+<text id="collective-66" x="423.5" y="163.488" fill="#A33E15" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+2</text>
+<rect id="collective-67" x="584" y="64" width="516" height="341" rx="6" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1.5" stroke-dasharray="none" />
+<text id="collective-68" x="842" y="97.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Exchange partial sums</text>
+<text id="collective-69" x="690" y="138.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Start</text>
+<text id="collective-70" x="868" y="138.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">XOR 1</text>
+<text id="collective-71" x="1046" y="138.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">XOR 2</text>
+<text id="collective-72" x="598" y="186.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R0</text>
+<rect id="butterfly-0-0" x="654" y="160" width="72" height="40" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-74" x="690" y="186.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="butterfly-0-1" x="832" y="160" width="72" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-76" x="868" y="186.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<polyline id="collective-77" points="726,180 824.825,180" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="832,180 823.825,175.912 823.825,184.088" fill="#9AAFC0" />
+<rect id="butterfly-0-2" x="1010" y="160" width="72" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-79" x="1046" y="186.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<polyline id="collective-80" points="904,180 1002.83,180" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="1010,180 1001.83,175.912 1001.83,184.088" fill="#9AAFC0" />
+<text id="collective-81" x="598" y="245.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R1</text>
+<rect id="butterfly-1-0" x="654" y="219" width="72" height="40" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-83" x="690" y="245.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="butterfly-1-1" x="832" y="219" width="72" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-85" x="868" y="245.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<polyline id="collective-86" points="726,239 824.825,239" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="832,239 823.825,234.912 823.825,243.088" fill="#9AAFC0" />
+<rect id="butterfly-1-2" x="1010" y="219" width="72" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-88" x="1046" y="245.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<polyline id="collective-89" points="904,239 1002.83,239" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="1010,239 1001.83,234.912 1001.83,243.088" fill="#9AAFC0" />
+<text id="collective-90" x="598" y="304.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R2</text>
+<rect id="butterfly-2-0" x="654" y="278" width="72" height="40" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-92" x="690" y="304.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<rect id="butterfly-2-1" x="832" y="278" width="72" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-94" x="868" y="304.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">12</text>
+<polyline id="collective-95" points="726,298 824.825,298" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="832,298 823.825,293.913 823.825,302.087" fill="#9AAFC0" />
+<rect id="butterfly-2-2" x="1010" y="278" width="72" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-97" x="1046" y="304.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<polyline id="collective-98" points="904,298 1002.83,298" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="1010,298 1001.83,293.913 1001.83,302.087" fill="#9AAFC0" />
+<text id="collective-99" x="598" y="363.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R3</text>
+<rect id="butterfly-3-0" x="654" y="337" width="72" height="40" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-101" x="690" y="363.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8</text>
+<rect id="butterfly-3-1" x="832" y="337" width="72" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-103" x="868" y="363.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">12</text>
+<polyline id="collective-104" points="726,357 824.825,357" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="832,357 823.825,352.913 823.825,361.087" fill="#9AAFC0" />
+<rect id="butterfly-3-2" x="1010" y="337" width="72" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-106" x="1046" y="363.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<polyline id="collective-107" points="904,357 1002.83,357" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="1010,357 1001.83,352.913 1001.83,361.087" fill="#9AAFC0" />
+<polyline id="collective-108" points="726,190 832,229" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="collective-109" points="726,190 823.769,225.972" fill="none" stroke="#CC5621" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="832,229 824.518,221.042 821.144,230.211" fill="#CC5621" />
+<polyline id="collective-110" points="726,229 832,190" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="collective-111" points="726,229 823.769,193.028" fill="none" stroke="#CC5621" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="832,190 821.144,188.789 824.518,197.958" fill="#CC5621" />
+<polyline id="collective-112" points="726,308 832,347" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="collective-113" points="726,308 823.769,343.972" fill="none" stroke="#CC5621" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="832,347 824.518,339.042 821.144,348.211" fill="#CC5621" />
+<polyline id="collective-114" points="726,347 832,308" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="collective-115" points="726,347 823.769,311.028" fill="none" stroke="#CC5621" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="832,308 821.144,306.789 824.518,315.958" fill="#CC5621" />
+<polyline id="collective-116" points="904,190 1010,288" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="collective-117" points="904,190 1003.56,282.046" fill="none" stroke="#CC5621" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="1010,288 1006.14,277.781 999.51,284.955" fill="#CC5621" />
+<polyline id="collective-118" points="904,249 1010,347" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="collective-119" points="904,249 1003.56,341.046" fill="none" stroke="#CC5621" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="1010,347 1006.14,336.781 999.51,343.955" fill="#CC5621" />
+<polyline id="collective-120" points="904,288 1010,190" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="collective-121" points="904,288 1003.56,195.954" fill="none" stroke="#CC5621" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="1010,190 999.51,193.045 1006.14,200.219" fill="#CC5621" />
+<polyline id="collective-122" points="904,347 1010,249" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="collective-123" points="904,347 1003.56,254.954" fill="none" stroke="#CC5621" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="1010,249 999.51,252.045 1006.14,259.219" fill="#CC5621" />
+<text id="collective-124" x="20" y="438.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R0 adds 8, then 4, then 2.</text>
+<text id="collective-125" x="584" y="438.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Orange arrows carry the partner value.</text>
+<rect id="collective-126" x="20" y="469" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="collective-127" x="37" y="490.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">c</text>
+<text id="collective-128" x="66" y="491.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Unicast path and replay</text>
+<text id="collective-129" x="1100" y="490.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Separate from the reduction registers</text>
+<rect id="tx" x="20" y="532" width="170" height="55" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-131" x="105" y="566.36" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Router i</text>
+<rect id="pcs" x="263" y="532" width="238" height="55" rx="3" fill="#F0EBFA" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-133" x="382" y="566.36" fill="#644795" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TX + replay buffer</text>
+<rect id="crc" x="600" y="532" width="226" height="55" rx="3" fill="#F0EBFA" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-135" x="713" y="566.36" fill="#644795" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">RX CRC + sequence</text>
+<rect id="next" x="920" y="532" width="180" height="55" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-137" x="1010" y="566.36" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Router i + 1</text>
+<polyline id="collective-138" points="190,559 254.085,559" fill="none" stroke="#162F49" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="263,559 253.085,554.043 253.085,563.957" fill="#162F49" />
+<polyline id="collective-139" points="501,559 591.085,559" fill="none" stroke="#162F49" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="600,559 590.085,554.043 590.085,563.957" fill="#162F49" />
+<polyline id="collective-140" points="826,559 911.085,559" fill="none" stroke="#162F49" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="920,559 910.085,554.043 910.085,563.957" fill="#162F49" />
+<text id="collective-141" x="550" y="544.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">128 b</text>
+<text id="collective-142" x="873" y="544.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">P4</text>
+<polyline id="collective-143" points="713,587 713,629 382,629 382,595.77" fill="none" stroke="#CC5621" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="382,587 377.115,596.77 386.885,596.77" fill="#CC5621" />
+<rect id="collective-144" x="431" y="611" width="235" height="36" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="collective-145" x="548" y="635.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">NACK + retry sequence</text>
+</svg>

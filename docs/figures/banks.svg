@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600" role="img" aria-labelledby="title desc">
+<title id="title">NRAM bank mapping</title>
+<desc id="desc">A stride of eight words leaves the three raw bank bits at zero. Row XOR sends eight requests to distinct banks. Addresses zero and nine are an example that still collides.</desc>
+<rect id="page" x="0" y="0" width="1120" height="600" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="banks-2" x="20" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="banks-3" x="37" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
+<text id="banks-4" x="66" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Address decomposition</text>
+<text id="banks-5" x="1100" y="38.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">10-bit word address   /   one word = 64 bits</text>
+<rect id="banks-6" x="20" y="68" width="432" height="48" rx="0" fill="#F4F8FB" stroke="#162F49" stroke-width="1.7" stroke-dasharray="none" />
+<text id="banks-7" x="236" y="98.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Row [6:3]</text>
+<rect id="banks-8" x="452" y="68" width="324" height="48" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="banks-9" x="614" y="98.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Row [2:0]</text>
+<rect id="banks-10" x="776" y="68" width="324" height="48" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="banks-11" x="938" y="98.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Raw bank [2:0]</text>
+<text id="banks-12" x="20" y="159.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Physical bank  =  raw bank XOR row[2:0]</text>
+<polyline id="banks-13" points="614,116 614,152 737.375,152" fill="none" stroke="#096D6C" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="746,152 736.375,147.188 736.375,156.812" fill="#096D6C" />
+<polyline id="banks-14" points="938,116 938,152 814.625,152" fill="none" stroke="#245DA6" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="806,152 815.625,156.812 815.625,147.188" fill="#245DA6" />
+<rect id="banks-15" x="746" y="133" width="60" height="38" rx="3" fill="#FFFFFF" stroke="#162F49" stroke-width="1.7" stroke-dasharray="none" />
+<text id="banks-16" x="776" y="158.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">XOR</text>
+<polyline id="banks-17" points="776,171 776,188 844.375,188" fill="none" stroke="#162F49" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="853,188 843.375,183.188 843.375,192.812" fill="#162F49" />
+<text id="banks-18" x="864" y="193.488" fill="#162F49" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Bank select</text>
+<rect id="banks-19" x="20" y="207" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="banks-20" x="37" y="228.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
+<text id="banks-21" x="66" y="229.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Raw index only</text>
+<rect id="banks-22" x="402" y="207" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="banks-23" x="419" y="228.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">c</text>
+<text id="banks-24" x="448" y="229.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">XOR enabled</text>
+<rect id="banks-25" x="788" y="207" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="banks-26" x="805" y="228.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">d</text>
+<text id="banks-27" x="834" y="229.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">A collision remains</text>
+<text id="banks-28" x="233" y="272.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Physical bank</text>
+<text id="banks-29" x="20" y="299.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Word</text>
+<text id="banks-30" x="121" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="banks-31" x="72" y="329.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">0</text>
+<rect id="banks-32" x="106" y="312" width="29" height="24" rx="0" fill="#CC5621" stroke="#CC5621" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-33" x="120.5" y="329.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="banks-34" x="138" y="312" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-35" x="170" y="312" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-36" x="202" y="312" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-37" x="234" y="312" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-38" x="266" y="312" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-39" x="298" y="312" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-40" x="330" y="312" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-41" x="153" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<text id="banks-42" x="72" y="356.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">8</text>
+<rect id="banks-43" x="106" y="339" width="29" height="24" rx="0" fill="#CC5621" stroke="#CC5621" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-44" x="120.5" y="356.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="banks-45" x="138" y="339" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-46" x="170" y="339" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-47" x="202" y="339" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-48" x="234" y="339" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-49" x="266" y="339" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-50" x="298" y="339" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-51" x="330" y="339" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-52" x="185" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<text id="banks-53" x="72" y="383.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">16</text>
+<rect id="banks-54" x="106" y="366" width="29" height="24" rx="0" fill="#CC5621" stroke="#CC5621" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-55" x="120.5" y="383.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="banks-56" x="138" y="366" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-57" x="170" y="366" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-58" x="202" y="366" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-59" x="234" y="366" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-60" x="266" y="366" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-61" x="298" y="366" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-62" x="330" y="366" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-63" x="217" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<text id="banks-64" x="72" y="410.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">24</text>
+<rect id="banks-65" x="106" y="393" width="29" height="24" rx="0" fill="#CC5621" stroke="#CC5621" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-66" x="120.5" y="410.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="banks-67" x="138" y="393" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-68" x="170" y="393" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-69" x="202" y="393" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-70" x="234" y="393" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-71" x="266" y="393" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-72" x="298" y="393" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-73" x="330" y="393" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-74" x="249" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="banks-75" x="72" y="437.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">32</text>
+<rect id="banks-76" x="106" y="420" width="29" height="24" rx="0" fill="#CC5621" stroke="#CC5621" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-77" x="120.5" y="437.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<rect id="banks-78" x="138" y="420" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-79" x="170" y="420" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-80" x="202" y="420" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-81" x="234" y="420" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-82" x="266" y="420" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-83" x="298" y="420" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-84" x="330" y="420" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-85" x="281" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="banks-86" x="72" y="464.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">40</text>
+<rect id="banks-87" x="106" y="447" width="29" height="24" rx="0" fill="#CC5621" stroke="#CC5621" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-88" x="120.5" y="464.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<rect id="banks-89" x="138" y="447" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-90" x="170" y="447" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-91" x="202" y="447" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-92" x="234" y="447" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-93" x="266" y="447" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-94" x="298" y="447" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-95" x="330" y="447" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-96" x="313" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<text id="banks-97" x="72" y="491.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">48</text>
+<rect id="banks-98" x="106" y="474" width="29" height="24" rx="0" fill="#CC5621" stroke="#CC5621" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-99" x="120.5" y="491.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="banks-100" x="138" y="474" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-101" x="170" y="474" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-102" x="202" y="474" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-103" x="234" y="474" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-104" x="266" y="474" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-105" x="298" y="474" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-106" x="330" y="474" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-107" x="345" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<text id="banks-108" x="72" y="518.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">56</text>
+<rect id="banks-109" x="106" y="501" width="29" height="24" rx="0" fill="#CC5621" stroke="#CC5621" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-110" x="120.5" y="518.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<rect id="banks-111" x="138" y="501" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-112" x="170" y="501" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-113" x="202" y="501" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-114" x="234" y="501" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-115" x="266" y="501" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-116" x="298" y="501" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-117" x="330" y="501" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-118" x="206" y="567.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1 grant   /   8 requests</text>
+<text id="banks-119" x="615" y="272.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Physical bank</text>
+<text id="banks-120" x="402" y="299.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Word</text>
+<text id="banks-121" x="503" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="banks-122" x="454" y="329.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">0</text>
+<rect id="banks-123" x="488" y="312" width="29" height="24" rx="0" fill="#096D6C" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-124" x="502.5" y="329.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="banks-125" x="520" y="312" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-126" x="552" y="312" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-127" x="584" y="312" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-128" x="616" y="312" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-129" x="648" y="312" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-130" x="680" y="312" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-131" x="712" y="312" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-132" x="535" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<text id="banks-133" x="454" y="356.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">8</text>
+<rect id="banks-134" x="488" y="339" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-135" x="520" y="339" width="29" height="24" rx="0" fill="#096D6C" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-136" x="534.5" y="356.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="banks-137" x="552" y="339" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-138" x="584" y="339" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-139" x="616" y="339" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-140" x="648" y="339" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-141" x="680" y="339" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-142" x="712" y="339" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-143" x="567" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<text id="banks-144" x="454" y="383.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">16</text>
+<rect id="banks-145" x="488" y="366" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-146" x="520" y="366" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-147" x="552" y="366" width="29" height="24" rx="0" fill="#096D6C" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-148" x="566.5" y="383.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="banks-149" x="584" y="366" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-150" x="616" y="366" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-151" x="648" y="366" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-152" x="680" y="366" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-153" x="712" y="366" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-154" x="599" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<text id="banks-155" x="454" y="410.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">24</text>
+<rect id="banks-156" x="488" y="393" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-157" x="520" y="393" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-158" x="552" y="393" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-159" x="584" y="393" width="29" height="24" rx="0" fill="#096D6C" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-160" x="598.5" y="410.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="banks-161" x="616" y="393" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-162" x="648" y="393" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-163" x="680" y="393" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-164" x="712" y="393" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-165" x="631" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="banks-166" x="454" y="437.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">32</text>
+<rect id="banks-167" x="488" y="420" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-168" x="520" y="420" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-169" x="552" y="420" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-170" x="584" y="420" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-171" x="616" y="420" width="29" height="24" rx="0" fill="#096D6C" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-172" x="630.5" y="437.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<rect id="banks-173" x="648" y="420" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-174" x="680" y="420" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-175" x="712" y="420" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-176" x="663" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="banks-177" x="454" y="464.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">40</text>
+<rect id="banks-178" x="488" y="447" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-179" x="520" y="447" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-180" x="552" y="447" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-181" x="584" y="447" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-182" x="616" y="447" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-183" x="648" y="447" width="29" height="24" rx="0" fill="#096D6C" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-184" x="662.5" y="464.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<rect id="banks-185" x="680" y="447" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-186" x="712" y="447" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-187" x="695" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<text id="banks-188" x="454" y="491.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">48</text>
+<rect id="banks-189" x="488" y="474" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-190" x="520" y="474" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-191" x="552" y="474" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-192" x="584" y="474" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-193" x="616" y="474" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-194" x="648" y="474" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-195" x="680" y="474" width="29" height="24" rx="0" fill="#096D6C" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-196" x="694.5" y="491.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="banks-197" x="712" y="474" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-198" x="727" y="299.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<text id="banks-199" x="454" y="518.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">56</text>
+<rect id="banks-200" x="488" y="501" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-201" x="520" y="501" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-202" x="552" y="501" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-203" x="584" y="501" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-204" x="616" y="501" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-205" x="648" y="501" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-206" x="680" y="501" width="29" height="24" rx="0" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<rect id="banks-207" x="712" y="501" width="29" height="24" rx="0" fill="#096D6C" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<text id="banks-208" x="726.5" y="518.145" fill="#FFFFFF" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<text id="banks-209" x="588" y="567.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8 grants   /   8 requests</text>
+<rect id="banks-210" x="788" y="267" width="312" height="293" rx="5" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1.5" stroke-dasharray="none" />
+<text id="banks-211" x="944" y="302.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Two valid requests</text>
+<rect id="word0" x="812" y="329" width="120" height="44" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="banks-213" x="872" y="357.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Word 0</text>
+<text id="banks-214" x="872" y="401.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0 XOR 0</text>
+<polyline id="banks-215" points="872,412 872,438 893.81,438" fill="none" stroke="#162F49" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="902,438 892.81,433.405 892.81,442.595" fill="#162F49" />
+<rect id="word1" x="956" y="329" width="120" height="44" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="banks-217" x="1016" y="357.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Word 9</text>
+<text id="banks-218" x="1016" y="401.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1 XOR 1</text>
+<polyline id="banks-219" points="1016,412 1016,438 994.19,438" fill="none" stroke="#162F49" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="986,438 995.19,442.595 995.19,433.405" fill="#162F49" />
+<rect id="collision" x="902" y="418" width="84" height="40" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
+<text id="banks-221" x="944" y="444.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Bank 0</text>
+<text id="banks-222" x="944" y="496.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">First valid lane wins</text>
+<text id="banks-223" x="944" y="527.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">The other sees no grant</text>
+</svg>

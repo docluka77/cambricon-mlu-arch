@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 666" width="1120" height="666" role="img" aria-labelledby="title desc">
+<title id="title">Sparse tensor datapath</title>
+<desc id="desc">Two indices pick bytes from each group of four. Each accepted INT8 beat reduces 32 products. Accumulator zero holds the running total. A quantized write returns six raw accumulators and eight signed bytes.</desc>
+<rect id="page" x="0" y="0" width="1120" height="666" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tensor-2" x="20" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="tensor-3" x="37" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
+<text id="tensor-4" x="66" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Indexed gather</text>
+<text id="tensor-5" x="541" y="37.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">One group of four</text>
+<rect id="tensor-6" x="20" y="66" width="522" height="244" rx="4" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1.5" stroke-dasharray="none" />
+<text id="tensor-7" x="40" y="98.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">NRAM activations</text>
+<rect id="a0" x="40" y="118" width="58" height="45" rx="3" fill="#FFFFFF" stroke="#455D72" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-9" x="69" y="147.703" fill="#455D72" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<rect id="a1" x="113" y="118" width="58" height="45" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-11" x="142" y="147.703" fill="#096D6C" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<rect id="a2" x="186" y="118" width="58" height="45" rx="3" fill="#FFFFFF" stroke="#455D72" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-13" x="215" y="147.703" fill="#455D72" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="a3" x="259" y="118" width="58" height="45" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-15" x="288" y="147.703" fill="#096D6C" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<rect id="metadata" x="364" y="118" width="158" height="45" rx="3" fill="#F0EBFA" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-17" x="443" y="146.517" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">01    |    11</text>
+<text id="tensor-18" x="443" y="98.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">WRAM indices</text>
+<rect id="mux" x="40" y="201" width="277" height="42" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-20" x="178.5" y="228.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2 of 4 byte select</text>
+<polyline id="tensor-21" points="142,163 142,192.375" fill="none" stroke="#096D6C" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="142,201 146.812,191.375 137.188,191.375" fill="#096D6C" />
+<polyline id="tensor-22" points="288,163 288,192.375" fill="none" stroke="#096D6C" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="288,201 292.812,191.375 283.188,191.375" fill="#096D6C" />
+<polyline id="tensor-23" points="443,163 443,222 325.335,222" fill="none" stroke="#644795" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="317,222 326.335,226.667 326.335,217.333" fill="#644795" />
+<text id="tensor-24" x="388" y="208.488" fill="#644795" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">control</text>
+<polyline id="tensor-25" points="142,243 142,256.375" fill="none" stroke="#CC5621" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="142,265 146.812,255.375 137.188,255.375" fill="#CC5621" />
+<polyline id="tensor-26" points="288,243 288,256.375" fill="none" stroke="#CC5621" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="288,265 292.812,255.375 283.188,255.375" fill="#CC5621" />
+<rect id="tensor-27" x="114" y="265" width="56" height="34" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-28" x="142" y="288.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<rect id="tensor-29" x="260" y="265" width="56" height="34" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-30" x="288" y="288.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<text id="tensor-31" x="353" y="287.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Selected bytes</text>
+<rect id="tensor-32" x="576" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="tensor-33" x="593" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
+<text id="tensor-34" x="622" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">INT8 dot product</text>
+<text id="tensor-35" x="1100" y="37.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">One active beat</text>
+<rect id="tensor-36" x="576" y="66" width="524" height="244" rx="4" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1.5" stroke-dasharray="none" />
+<text id="tensor-37" x="601" y="106.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">A</text>
+<rect id="tensor-38" x="644" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-39" x="657.594" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-40" x="671.188" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-41" x="684.781" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-42" x="698.375" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-43" x="711.969" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-44" x="725.562" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-45" x="739.156" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-46" x="752.75" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-47" x="766.344" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-48" x="779.938" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-49" x="793.531" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-50" x="807.125" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-51" x="820.719" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-52" x="834.312" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-53" x="847.906" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-54" x="861.5" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-55" x="875.094" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-56" x="888.688" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-57" x="902.281" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-58" x="915.875" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-59" x="929.469" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-60" x="943.062" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-61" x="956.656" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-62" x="970.25" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-63" x="983.844" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-64" x="997.438" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-65" x="1011.03" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-66" x="1024.62" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-67" x="1038.22" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-68" x="1051.81" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-69" x="1065.41" y="89" width="11.5938" height="22" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<text id="tensor-70" x="601" y="141.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">W</text>
+<rect id="tensor-71" x="644" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-72" x="657.594" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-73" x="671.188" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-74" x="684.781" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-75" x="698.375" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-76" x="711.969" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-77" x="725.562" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-78" x="739.156" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-79" x="752.75" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-80" x="766.344" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-81" x="779.938" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-82" x="793.531" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-83" x="807.125" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-84" x="820.719" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-85" x="834.312" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-86" x="847.906" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-87" x="861.5" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-88" x="875.094" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-89" x="888.688" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-90" x="902.281" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-91" x="915.875" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-92" x="929.469" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-93" x="943.062" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-94" x="956.656" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-95" x="970.25" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-96" x="983.844" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-97" x="997.438" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-98" x="1011.03" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-99" x="1024.62" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-100" x="1038.22" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-101" x="1051.81" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="tensor-102" x="1065.41" y="124" width="11.5938" height="22" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<text id="tensor-103" x="860" y="178.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">32 signed products</text>
+<polyline id="tensor-104" points="671,190 671,202.81" fill="none" stroke="#245DA6" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="671,211 675.595,201.81 666.405,201.81" fill="#245DA6" />
+<polyline id="tensor-105" points="671,211 671,224 725,224 725,211" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tensor-106" points="725,190 725,202.81" fill="none" stroke="#245DA6" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="725,211 729.595,201.81 720.405,201.81" fill="#245DA6" />
+<polyline id="tensor-107" points="779,190 779,202.81" fill="none" stroke="#245DA6" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="779,211 783.595,201.81 774.405,201.81" fill="#245DA6" />
+<polyline id="tensor-108" points="779,211 779,224 833,224 833,211" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tensor-109" points="833,190 833,202.81" fill="none" stroke="#245DA6" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="833,211 837.595,201.81 828.405,201.81" fill="#245DA6" />
+<polyline id="tensor-110" points="887,190 887,202.81" fill="none" stroke="#245DA6" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="887,211 891.595,201.81 882.405,201.81" fill="#245DA6" />
+<polyline id="tensor-111" points="887,211 887,224 941,224 941,211" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tensor-112" points="941,190 941,202.81" fill="none" stroke="#245DA6" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="941,211 945.595,201.81 936.405,201.81" fill="#245DA6" />
+<polyline id="tensor-113" points="995,190 995,202.81" fill="none" stroke="#245DA6" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="995,211 999.595,201.81 990.405,201.81" fill="#245DA6" />
+<polyline id="tensor-114" points="995,211 995,224 1049,224 1049,211" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tensor-115" points="1049,190 1049,202.81" fill="none" stroke="#245DA6" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="1049,211 1053.6,201.81 1044.4,201.81" fill="#245DA6" />
+<polyline id="tensor-116" points="698,224 698,243 860,243" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tensor-117" points="806,224 806,243 860,243" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tensor-118" points="914,224 914,243 860,243" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tensor-119" points="1022,224 1022,243 860,243" fill="none" stroke="#245DA6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tensor-120" points="860,243 860,251.375" fill="none" stroke="#245DA6" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="860,260 864.812,250.375 855.188,250.375" fill="#245DA6" />
+<rect id="sum" x="763" y="260" width="194" height="38" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-122" x="860" y="285.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Beat sum</text>
+<text id="tensor-123" x="598" y="274.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Reduction</text>
+<text id="tensor-124" x="598" y="298.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">schematic</text>
+<rect id="tensor-125" x="20" y="336" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="tensor-126" x="37" y="357.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">c</text>
+<text id="tensor-127" x="66" y="358.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Accumulator updates</text>
+<text id="tensor-128" x="1100" y="357.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Example   /   beat index 5</text>
+<text id="tensor-129" x="20" y="411.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Running total</text>
+<text id="tensor-130" x="20" y="438.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+ indexed sum</text>
+<rect id="acc0" x="211" y="390" width="102" height="66" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-132" x="262" y="415.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A0</text>
+<text id="tensor-133" x="262" y="442.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+ sum</text>
+<rect id="acc1" x="323" y="390" width="102" height="66" rx="3" fill="#F4F8FB" stroke="#9AAFC0" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-135" x="374" y="415.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A1</text>
+<text id="tensor-136" x="374" y="442.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">hold</text>
+<rect id="acc2" x="435" y="390" width="102" height="66" rx="3" fill="#F4F8FB" stroke="#9AAFC0" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-138" x="486" y="415.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A2</text>
+<text id="tensor-139" x="486" y="442.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">hold</text>
+<rect id="acc3" x="547" y="390" width="102" height="66" rx="3" fill="#F4F8FB" stroke="#9AAFC0" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-141" x="598" y="415.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A3</text>
+<text id="tensor-142" x="598" y="442.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">hold</text>
+<rect id="acc4" x="659" y="390" width="102" height="66" rx="3" fill="#F4F8FB" stroke="#9AAFC0" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-144" x="710" y="415.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A4</text>
+<text id="tensor-145" x="710" y="442.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">hold</text>
+<rect id="acc5" x="771" y="390" width="102" height="66" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-147" x="822" y="415.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A5</text>
+<text id="tensor-148" x="822" y="442.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+ sum</text>
+<rect id="acc6" x="883" y="390" width="102" height="66" rx="3" fill="#F4F8FB" stroke="#9AAFC0" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-150" x="934" y="415.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A6</text>
+<text id="tensor-151" x="934" y="442.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">hold</text>
+<rect id="acc7" x="995" y="390" width="102" height="66" rx="3" fill="#F4F8FB" stroke="#9AAFC0" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-153" x="1046" y="415.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A7</text>
+<text id="tensor-154" x="1046" y="442.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">hold</text>
+<rect id="tensor-155" x="20" y="488" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="tensor-156" x="37" y="509.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">d</text>
+<text id="tensor-157" x="66" y="510.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Quantized writeback</text>
+<text id="tensor-158" x="1100" y="509.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">OP_BANG_QUANT_MM   /   256 bits</text>
+<rect id="raw0" x="20" y="541" width="135" height="51" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-160" x="87.5" y="573.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A5</text>
+<rect id="raw1" x="155" y="541" width="135" height="51" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-162" x="222.5" y="573.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A4</text>
+<rect id="raw2" x="290" y="541" width="135" height="51" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-164" x="357.5" y="573.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A3</text>
+<rect id="raw3" x="425" y="541" width="135" height="51" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-166" x="492.5" y="573.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A2</text>
+<rect id="raw4" x="560" y="541" width="135" height="51" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-168" x="627.5" y="573.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A1</text>
+<rect id="raw5" x="695" y="541" width="135" height="51" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-170" x="762.5" y="573.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A0</text>
+<rect id="q0" x="830" y="541" width="33.75" height="51" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-172" x="846.875" y="571.988" fill="#A33E15" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q7</text>
+<rect id="q1" x="863.75" y="541" width="33.75" height="51" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-174" x="880.625" y="571.988" fill="#A33E15" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q6</text>
+<rect id="q2" x="897.5" y="541" width="33.75" height="51" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-176" x="914.375" y="571.988" fill="#A33E15" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q5</text>
+<rect id="q3" x="931.25" y="541" width="33.75" height="51" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-178" x="948.125" y="571.988" fill="#A33E15" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q4</text>
+<rect id="q4" x="965" y="541" width="33.75" height="51" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-180" x="981.875" y="571.988" fill="#A33E15" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q3</text>
+<rect id="q5" x="998.75" y="541" width="33.75" height="51" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-182" x="1015.62" y="571.988" fill="#A33E15" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q2</text>
+<rect id="q6" x="1032.5" y="541" width="33.75" height="51" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-184" x="1049.38" y="571.988" fill="#A33E15" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q1</text>
+<rect id="q7" x="1066.25" y="541" width="33.75" height="51" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tensor-186" x="1083.12" y="571.988" fill="#A33E15" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q0</text>
+<text id="tensor-187" x="425" y="626.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">[255:64]    Six raw 32-bit accumulators</text>
+<text id="tensor-188" x="965" y="626.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">[63:0]    Eight INT8 values</text>
+</svg>

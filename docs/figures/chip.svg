@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 604" width="1120" height="604" role="img" aria-labelledby="title desc">
+<title id="title">Chip and IPU</title>
+<desc id="desc">One cluster contains four IPUs and one MPU. Each IPU reaches global memory through arbitration and shared SRAM through the MPU. Router ports 0 and 4 carry 128-bit flits. The inset expands the TFU and VFU interfaces.</desc>
+<rect id="page" x="0" y="0" width="1120" height="604" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="chip-2" x="20" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="chip-3" x="37" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
+<text id="chip-4" x="66" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Chip hierarchy</text>
+<text id="chip-5" x="705" y="38.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">mlu_chip_top</text>
+<rect id="chip-6" x="760" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="chip-7" x="777" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
+<text id="chip-8" x="806" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">IPU compute paths</text>
+<rect id="mtp-cluster" x="20" y="65" width="686" height="360" rx="7" fill="#F4F8FB" stroke="#162F49" stroke-width="2" stroke-dasharray="none" />
+<text id="chip-10" x="42" y="97.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">MTP cluster</text>
+<text id="chip-11" x="684" y="96.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">4 IPUs   +   1 MPU   +   barrier</text>
+<rect id="arbiter" x="44" y="116" width="638" height="40" rx="3" fill="#FFFFFF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="chip-13" x="363" y="142.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">GDRAM port     /     4:1 arbiter     /     64-bit data</text>
+<rect id="ipu-0" x="44" y="190" width="146" height="86" rx="4" fill="#FFFFFF" stroke="#245DA6" stroke-width="2" stroke-dasharray="none" />
+<text id="chip-15" x="117" y="221.546" fill="#245DA6" font-size="22" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU 0</text>
+<rect id="chip-16" x="56" y="237" width="56" height="25" rx="2" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.3" stroke-dasharray="none" />
+<text id="chip-17" x="84" y="254.488" fill="#245DA6" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU</text>
+<rect id="chip-18" x="122" y="237" width="56" height="25" rx="2" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.3" stroke-dasharray="none" />
+<text id="chip-19" x="150" y="254.488" fill="#245DA6" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VFU</text>
+<polyline id="chip-20" points="117,165.06 117,180.94" fill="none" stroke="#096D6C" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="117,156 111.97,166.06 122.03,166.06" fill="#096D6C" />
+<polygon points="117,190 122.03,179.94 111.97,179.94" fill="#096D6C" />
+<rect id="ipu-1" x="208" y="190" width="146" height="86" rx="4" fill="#FFFFFF" stroke="#245DA6" stroke-width="2" stroke-dasharray="none" />
+<text id="chip-22" x="281" y="221.546" fill="#245DA6" font-size="22" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU 1</text>
+<rect id="chip-23" x="220" y="237" width="56" height="25" rx="2" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.3" stroke-dasharray="none" />
+<text id="chip-24" x="248" y="254.488" fill="#245DA6" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU</text>
+<rect id="chip-25" x="286" y="237" width="56" height="25" rx="2" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.3" stroke-dasharray="none" />
+<text id="chip-26" x="314" y="254.488" fill="#245DA6" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VFU</text>
+<polyline id="chip-27" points="281,165.06 281,180.94" fill="none" stroke="#096D6C" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="281,156 275.97,166.06 286.03,166.06" fill="#096D6C" />
+<polygon points="281,190 286.03,179.94 275.97,179.94" fill="#096D6C" />
+<rect id="ipu-2" x="372" y="190" width="146" height="86" rx="4" fill="#FFFFFF" stroke="#245DA6" stroke-width="2" stroke-dasharray="none" />
+<text id="chip-29" x="445" y="221.546" fill="#245DA6" font-size="22" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU 2</text>
+<rect id="chip-30" x="384" y="237" width="56" height="25" rx="2" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.3" stroke-dasharray="none" />
+<text id="chip-31" x="412" y="254.488" fill="#245DA6" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU</text>
+<rect id="chip-32" x="450" y="237" width="56" height="25" rx="2" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.3" stroke-dasharray="none" />
+<text id="chip-33" x="478" y="254.488" fill="#245DA6" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VFU</text>
+<polyline id="chip-34" points="445,165.06 445,180.94" fill="none" stroke="#096D6C" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="445,156 439.97,166.06 450.03,166.06" fill="#096D6C" />
+<polygon points="445,190 450.03,179.94 439.97,179.94" fill="#096D6C" />
+<rect id="ipu-3" x="536" y="190" width="146" height="86" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="3" stroke-dasharray="none" />
+<text id="chip-36" x="609" y="221.546" fill="#245DA6" font-size="22" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU 3</text>
+<rect id="chip-37" x="548" y="237" width="56" height="25" rx="2" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.3" stroke-dasharray="none" />
+<text id="chip-38" x="576" y="254.488" fill="#245DA6" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU</text>
+<rect id="chip-39" x="614" y="237" width="56" height="25" rx="2" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.3" stroke-dasharray="none" />
+<text id="chip-40" x="642" y="254.488" fill="#245DA6" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VFU</text>
+<polyline id="chip-41" points="609,165.06 609,180.94" fill="none" stroke="#096D6C" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="609,156 603.97,166.06 614.03,166.06" fill="#096D6C" />
+<polygon points="609,190 614.03,179.94 603.97,179.94" fill="#096D6C" />
+<rect id="mpu" x="44" y="324" width="638" height="78" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="2" stroke-dasharray="none" />
+<text id="chip-43" x="60" y="355.546" fill="#096D6C" font-size="22" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">MPU</text>
+<text id="chip-44" x="60" y="383.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Shared SRAM</text>
+<rect id="chip-45" x="214" y="340" width="52.75" height="21" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-46" x="270.75" y="340" width="52.75" height="21" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-47" x="327.5" y="340" width="52.75" height="21" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-48" x="384.25" y="340" width="52.75" height="21" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-49" x="441" y="340" width="52.75" height="21" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-50" x="497.75" y="340" width="52.75" height="21" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-51" x="554.5" y="340" width="52.75" height="21" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-52" x="611.25" y="340" width="52.75" height="21" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<text id="chip-53" x="439" y="387.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8 banks   ×   256 rows   ×   64 bits</text>
+<polyline id="chip-54" points="87,285.06 87,314.94" fill="none" stroke="#096D6C" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="87,276 81.97,286.06 92.03,286.06" fill="#096D6C" />
+<polygon points="87,324 92.03,313.94 81.97,313.94" fill="#096D6C" />
+<polyline id="chip-55" points="147,324 147,285.93" fill="none" stroke="#CC5621" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="147,276 141.535,286.93 152.465,286.93" fill="#CC5621" />
+<polyline id="chip-56" points="251,285.06 251,314.94" fill="none" stroke="#096D6C" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="251,276 245.97,286.06 256.03,286.06" fill="#096D6C" />
+<polygon points="251,324 256.03,313.94 245.97,313.94" fill="#096D6C" />
+<polyline id="chip-57" points="311,324 311,285.93" fill="none" stroke="#CC5621" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="311,276 305.535,286.93 316.465,286.93" fill="#CC5621" />
+<polyline id="chip-58" points="415,285.06 415,314.94" fill="none" stroke="#096D6C" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="415,276 409.97,286.06 420.03,286.06" fill="#096D6C" />
+<polygon points="415,324 420.03,313.94 409.97,313.94" fill="#096D6C" />
+<polyline id="chip-59" points="475,324 475,285.93" fill="none" stroke="#CC5621" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="475,276 469.535,286.93 480.465,286.93" fill="#CC5621" />
+<polyline id="chip-60" points="579,285.06 579,314.94" fill="none" stroke="#096D6C" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="579,276 573.97,286.06 584.03,286.06" fill="#096D6C" />
+<polygon points="579,324 584.03,313.94 573.97,313.94" fill="#096D6C" />
+<polyline id="chip-61" points="639,324 639,285.93" fill="none" stroke="#CC5621" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="639,276 633.535,286.93 644.465,286.93" fill="#CC5621" />
+<rect id="router" x="44" y="480" width="198" height="54" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="chip-63" x="143" y="514.203" fill="#245DA6" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">NoC router</text>
+<rect id="pcs" x="348" y="480" width="174" height="54" rx="3" fill="#F0EBFA" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="chip-65" x="435" y="513.86" fill="#644795" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">CRC + replay</text>
+<rect id="link" x="584" y="480" width="122" height="54" rx="3" fill="#FFFFFF" stroke="#162F49" stroke-width="1.7" stroke-dasharray="none" />
+<text id="chip-67" x="645" y="513.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2C link</text>
+<polyline id="chip-68" points="143,411.35 143,470.65" fill="none" stroke="#162F49" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="143,402 137.825,412.35 148.175,412.35" fill="#162F49" />
+<polygon points="143,480 148.175,469.65 137.825,469.65" fill="#162F49" />
+<text id="chip-69" x="159" y="455.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Port 0</text>
+<polyline id="chip-70" points="251.35,507 338.65,507" fill="none" stroke="#162F49" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="242,507 252.35,512.175 252.35,501.825" fill="#162F49" />
+<polygon points="348,507 337.65,501.825 337.65,512.175" fill="#162F49" />
+<text id="chip-71" x="295" y="489.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Port 4</text>
+<polyline id="chip-72" points="531.35,507 574.65,507" fill="none" stroke="#162F49" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="522,507 532.35,512.175 532.35,501.825" fill="#162F49" />
+<polygon points="584,507 573.65,501.825 573.65,512.175" fill="#162F49" />
+<text id="chip-73" x="435" y="458.831" fill="#644795" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">PCS</text>
+<polyline id="chip-74" points="682,190 760,65" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polyline id="chip-75" points="682,276 760,534" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4" />
+<rect id="ipu-detail" x="760" y="65" width="340" height="469" rx="7" fill="#FFFFFF" stroke="#245DA6" stroke-width="2" stroke-dasharray="none" />
+<text id="chip-77" x="930" y="98.517" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">128-bit instruction</text>
+<polyline id="chip-78" points="930,110 930,125.52" fill="none" stroke="#644795" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="930,134 934.74,124.52 925.26,124.52" fill="#644795" />
+<rect id="icu" x="780" y="134" width="300" height="52" rx="3" fill="#F0EBFA" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="chip-80" x="930" y="166.86" fill="#644795" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ICU   /   8-slot scoreboard</text>
+<rect id="tfu" x="780" y="237" width="136" height="102" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.8" stroke-dasharray="none" />
+<text id="chip-82" x="848" y="265.546" fill="#245DA6" font-size="22" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU</text>
+<rect id="chip-83" x="794" y="278" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-84" x="807.875" y="278" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-85" x="821.75" y="278" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-86" x="835.625" y="278" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-87" x="849.5" y="278" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-88" x="863.375" y="278" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-89" x="877.25" y="278" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-90" x="891.125" y="278" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-91" x="794" y="288" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-92" x="807.875" y="288" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-93" x="821.75" y="288" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-94" x="835.625" y="288" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-95" x="849.5" y="288" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-96" x="863.375" y="288" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-97" x="877.25" y="288" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-98" x="891.125" y="288" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-99" x="794" y="298" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-100" x="807.875" y="298" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-101" x="821.75" y="298" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-102" x="835.625" y="298" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-103" x="849.5" y="298" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-104" x="863.375" y="298" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-105" x="877.25" y="298" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-106" x="891.125" y="298" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-107" x="794" y="308" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-108" x="807.875" y="308" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-109" x="821.75" y="308" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-110" x="835.625" y="308" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-111" x="849.5" y="308" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-112" x="863.375" y="308" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-113" x="877.25" y="308" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-114" x="891.125" y="308" width="10.875" height="7" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<polyline id="chip-115" points="848,186 848,228.52" fill="none" stroke="#644795" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="848,237 852.74,227.52 843.26,227.52" fill="#644795" />
+<rect id="vfu" x="944" y="237" width="136" height="102" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.8" stroke-dasharray="none" />
+<text id="chip-117" x="1012" y="265.546" fill="#245DA6" font-size="22" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VFU</text>
+<rect id="chip-118" x="958" y="278" width="10.875" height="38" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-119" x="971.875" y="278" width="10.875" height="38" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-120" x="985.75" y="278" width="10.875" height="38" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-121" x="999.625" y="278" width="10.875" height="38" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-122" x="1013.5" y="278" width="10.875" height="38" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-123" x="1027.38" y="278" width="10.875" height="38" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-124" x="1041.25" y="278" width="10.875" height="38" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-125" x="1055.12" y="278" width="10.875" height="38" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
+<polyline id="chip-126" points="1012,186 1012,228.52" fill="none" stroke="#644795" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="1012,237 1016.74,227.52 1007.26,227.52" fill="#644795" />
+<text id="chip-127" x="930" y="215.831" fill="#644795" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">issue</text>
+<rect id="wram" x="780" y="420" width="136" height="94" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.8" stroke-dasharray="none" />
+<text id="chip-129" x="848" y="450.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">WRAM</text>
+<rect id="chip-130" x="794" y="465" width="24" height="14" rx="0" fill="#8ACEBF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-131" x="822" y="465" width="24" height="14" rx="0" fill="#8ACEBF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-132" x="850" y="465" width="24" height="14" rx="0" fill="#8ACEBF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-133" x="878" y="465" width="24" height="14" rx="0" fill="#8ACEBF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-134" x="794" y="483" width="24" height="14" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-135" x="822" y="483" width="24" height="14" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-136" x="850" y="483" width="24" height="14" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-137" x="878" y="483" width="24" height="14" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="nram" x="944" y="420" width="136" height="94" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.8" stroke-dasharray="none" />
+<text id="chip-139" x="1012" y="450.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">NRAM</text>
+<rect id="chip-140" x="958" y="465" width="10.875" height="32" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-141" x="971.875" y="465" width="10.875" height="32" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-142" x="985.75" y="465" width="10.875" height="32" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-143" x="999.625" y="465" width="10.875" height="32" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-144" x="1013.5" y="465" width="10.875" height="32" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-145" x="1027.38" y="465" width="10.875" height="32" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-146" x="1041.25" y="465" width="10.875" height="32" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<rect id="chip-147" x="1055.12" y="465" width="10.875" height="32" rx="0" fill="#FFFFFF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
+<polyline id="chip-148" points="822,420 822,348.35" fill="none" stroke="#096D6C" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="822,339 816.825,349.35 827.175,349.35" fill="#096D6C" />
+<polyline id="chip-149" points="974,410.215 974,380 888,380 888,348.785" fill="none" stroke="#CC5621" stroke-width="3.3" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="974,420 979.393,409.215 968.607,409.215" fill="#CC5621" />
+<polygon points="888,339 882.607,349.785 893.393,349.785" fill="#CC5621" />
+<polyline id="chip-150" points="1045,410.65 1045,348.35" fill="none" stroke="#096D6C" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="1045,420 1050.17,409.65 1039.83,409.65" fill="#096D6C" />
+<polygon points="1045,339 1039.83,349.35 1050.17,349.35" fill="#096D6C" />
+<text id="chip-151" x="932" y="368.488" fill="#A33E15" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">256 b</text>
+<text id="chip-152" x="796" y="385.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W</text>
+<text id="chip-153" x="1010" y="385.488" fill="#096D6C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A, B</text>
+<polyline id="chip-154" points="20,553 1100,553" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="chip-155" points="26,578 62.94,578" fill="none" stroke="#644795" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="72,578 61.94,572.97 61.94,583.03" fill="#644795" />
+<text id="chip-156" x="83" y="584.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Issue control</text>
+<polyline id="chip-157" points="254.06,578 281.94,578" fill="none" stroke="#096D6C" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="245,578 255.06,583.03 255.06,572.97" fill="#096D6C" />
+<polygon points="291,578 280.94,572.97 280.94,583.03" fill="#096D6C" />
+<text id="chip-158" x="302" y="584.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Memory data</text>
+<polyline id="chip-159" points="478,578 514.94,578" fill="none" stroke="#CC5621" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="524,578 513.94,572.97 513.94,583.03" fill="#CC5621" />
+<text id="chip-160" x="535" y="584.174" fill="#CC5621" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Broadcast / tensor data</text>
+<polyline id="chip-161" points="847.06,578 874.94,578" fill="none" stroke="#162F49" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="838,578 848.06,583.03 848.06,572.97" fill="#162F49" />
+<polygon points="884,578 873.94,572.97 873.94,583.03" fill="#162F49" />
+<text id="chip-162" x="895" y="584.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">128-bit flits</text>
+</svg>

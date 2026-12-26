@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 670" width="1120" height="670" role="img" aria-labelledby="title desc">
+<title id="title">Instruction and scoreboard</title>
+<desc id="desc">The project instruction has a 32-bit header, two addresses and two 16-bit fields. Five command destinations share eight scoreboard slots. The lower panel shows a hypothetical MFU dependency.</desc>
+<rect id="page" x="0" y="0" width="1120" height="670" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="issue-2" x="20" y="16" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="issue-3" x="37" y="37.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
+<text id="issue-4" x="66" y="38.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Instruction word</text>
+<text id="issue-5" x="1100" y="37.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">mlu_inst_t   /   128 bits</text>
+<rect id="f65-127" x="20" y="65" width="270" height="58" rx="0" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
+<text id="issue-7" x="155" y="90.657" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Control + tag</text>
+<text id="issue-8" x="155" y="112.828" fill="#644795" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">127–96</text>
+<rect id="f65-95" x="290" y="65" width="270" height="58" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="issue-10" x="425" y="90.657" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Destination</text>
+<text id="issue-11" x="425" y="112.828" fill="#096D6C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">95–64</text>
+<rect id="f65-63" x="560" y="65" width="270" height="58" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="issue-13" x="695" y="90.657" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Source 0</text>
+<text id="issue-14" x="695" y="112.828" fill="#096D6C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">63–32</text>
+<rect id="f65-31" x="830" y="65" width="135" height="58" rx="0" fill="#F4F8FB" stroke="#162F49" stroke-width="1.6" stroke-dasharray="none" />
+<text id="issue-16" x="897.5" y="90.314" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Src 1 / stride</text>
+<text id="issue-17" x="897.5" y="112.828" fill="#162F49" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">31–16</text>
+<rect id="f65-15" x="965" y="65" width="135" height="58" rx="0" fill="#F4F8FB" stroke="#162F49" stroke-width="1.6" stroke-dasharray="none" />
+<text id="issue-19" x="1032.5" y="90.314" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Len / dims</text>
+<text id="issue-20" x="1032.5" y="112.828" fill="#162F49" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">15–0</text>
+<polyline id="issue-21" points="20,123 20,162" fill="none" stroke="#644795" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polyline id="issue-22" points="290,123 1100,162" fill="none" stroke="#644795" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" />
+<text id="issue-23" x="36" y="147.488" fill="#644795" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Header detail</text>
+<rect id="f162-127" x="20" y="162" width="202.5" height="58" rx="0" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
+<text id="issue-25" x="121.25" y="187.657" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Opcode</text>
+<text id="issue-26" x="121.25" y="209.828" fill="#644795" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">127–122</text>
+<rect id="f162-121" x="222.5" y="162" width="101.25" height="58" rx="0" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
+<text id="issue-28" x="273.125" y="187.314" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Engine</text>
+<text id="issue-29" x="273.125" y="209.828" fill="#644795" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">121–119</text>
+<rect id="f162-118" x="323.75" y="162" width="101.25" height="58" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
+<text id="issue-31" x="374.375" y="187.314" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Prec.</text>
+<text id="issue-32" x="374.375" y="209.828" fill="#245DA6" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">118–116</text>
+<rect id="f162-115" x="425" y="162" width="67.5" height="58" rx="0" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
+<text id="issue-34" x="458.75" y="187.314" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Sp.</text>
+<text id="issue-35" x="458.75" y="209.828" fill="#245DA6" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">115–114</text>
+<rect id="f162-113" x="492.5" y="162" width="101.25" height="58" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="issue-37" x="543.125" y="187.314" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Src</text>
+<text id="issue-38" x="543.125" y="209.828" fill="#096D6C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">113–111</text>
+<rect id="f162-110" x="593.75" y="162" width="101.25" height="58" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="issue-40" x="644.375" y="187.314" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Dst</text>
+<text id="issue-41" x="644.375" y="209.828" fill="#096D6C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">110–108</text>
+<rect id="f162-107" x="695" y="162" width="135" height="58" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
+<text id="issue-43" x="762.5" y="187.314" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Dep.</text>
+<text id="issue-44" x="762.5" y="209.828" fill="#A33E15" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">107–104</text>
+<rect id="f162-103" x="830" y="162" width="270" height="58" rx="0" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
+<text id="issue-46" x="965" y="187.657" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Tag</text>
+<text id="issue-47" x="965" y="209.828" fill="#644795" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">103–96</text>
+<rect id="issue-48" x="20" y="251" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="issue-49" x="37" y="272.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
+<text id="issue-50" x="66" y="273.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Non-control issue</text>
+<text id="issue-51" x="1100" y="271.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">An engine ID selects one destination</text>
+<rect id="scoreboard" x="20" y="300" width="285" height="112" rx="5" fill="#F0EBFA" stroke="#644795" stroke-width="1.8" stroke-dasharray="none" />
+<text id="issue-53" x="162" y="330.86" fill="#644795" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Scoreboard</text>
+<rect id="issue-54" x="40" y="346" width="26.25" height="22" rx="0" fill="#FFFFFF" stroke="#644795" stroke-width="1" stroke-dasharray="none" />
+<rect id="issue-55" x="71.25" y="346" width="26.25" height="22" rx="0" fill="#FFFFFF" stroke="#644795" stroke-width="1" stroke-dasharray="none" />
+<rect id="issue-56" x="102.5" y="346" width="26.25" height="22" rx="0" fill="#F6C79D" stroke="#A33E15" stroke-width="1" stroke-dasharray="none" />
+<rect id="issue-57" x="133.75" y="346" width="26.25" height="22" rx="0" fill="#FFFFFF" stroke="#644795" stroke-width="1" stroke-dasharray="none" />
+<rect id="issue-58" x="165" y="346" width="26.25" height="22" rx="0" fill="#FFFFFF" stroke="#644795" stroke-width="1" stroke-dasharray="none" />
+<rect id="issue-59" x="196.25" y="346" width="26.25" height="22" rx="0" fill="#FFFFFF" stroke="#644795" stroke-width="1" stroke-dasharray="none" />
+<rect id="issue-60" x="227.5" y="346" width="26.25" height="22" rx="0" fill="#FFFFFF" stroke="#644795" stroke-width="1" stroke-dasharray="none" />
+<rect id="issue-61" x="258.75" y="346" width="26.25" height="22" rx="0" fill="#FFFFFF" stroke="#644795" stroke-width="1" stroke-dasharray="none" />
+<text id="issue-62" x="162" y="394.831" fill="#644795" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8 slots   /   1 occupied</text>
+<rect id="hazards" x="384" y="300" width="323" height="112" rx="5" fill="#F4F8FB" stroke="#162F49" stroke-width="1.8" stroke-dasharray="none" />
+<text id="issue-64" x="545" y="330.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Issue checks</text>
+<text id="issue-65" x="545" y="362.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Free slot  ·  distinct tag</text>
+<text id="issue-66" x="545" y="391.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Regions  ·  dependency mask</text>
+<polyline id="issue-67" points="305,356 375.23,356" fill="none" stroke="#644795" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="384,356 374.23,351.115 374.23,360.885" fill="#644795" />
+<rect id="engines" x="790" y="300" width="310" height="112" rx="5" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.8" stroke-dasharray="none" />
+<text id="issue-69" x="945" y="330.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Command destinations</text>
+<rect id="issue-70" x="802" y="347" width="54" height="42" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="issue-71" x="829" y="373.488" fill="#245DA6" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU</text>
+<rect id="issue-72" x="860" y="347" width="54" height="42" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="issue-73" x="887" y="373.488" fill="#245DA6" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VFU</text>
+<rect id="issue-74" x="918" y="347" width="54" height="42" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
+<text id="issue-75" x="945" y="373.488" fill="#A33E15" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">MFU</text>
+<rect id="issue-76" x="976" y="347" width="54" height="42" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="issue-77" x="1003" y="373.488" fill="#245DA6" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">COL</text>
+<rect id="issue-78" x="1034" y="347" width="54" height="42" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="issue-79" x="1061" y="373.488" fill="#245DA6" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">KV</text>
+<polyline id="issue-80" points="707,356 781.23,356" fill="none" stroke="#644795" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="790,356 780.23,351.115 780.23,360.885" fill="#644795" />
+<text id="issue-81" x="748" y="339.488" fill="#644795" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">valid</text>
+<polyline id="issue-82" points="946,412 946,451 162,451 162,420.625" fill="none" stroke="#644795" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="162,412 157.188,421.625 166.812,421.625" fill="#644795" />
+<rect id="issue-83" x="364" y="433" width="370" height="36" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="issue-84" x="549" y="457.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Completion matches engine and tag</text>
+<rect id="issue-85" x="20" y="486" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="issue-86" x="37" y="507.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">c</text>
+<text id="issue-87" x="66" y="508.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">A waiting tensor instruction</text>
+<text id="issue-88" x="1100" y="507.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Illustrative trace   /   dep_mask = 0100</text>
+<rect id="issue-89" x="20" y="535" width="1080" height="113" rx="5" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1.2" stroke-dasharray="none" />
+<text id="issue-90" x="195" y="565.86" fill="#A33E15" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">MFU active</text>
+<text id="issue-91" x="195" y="597.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">DMA tag 7 is live</text>
+<text id="issue-92" x="195" y="628.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU waits</text>
+<polyline id="issue-93" points="330,590 411.085,590" fill="none" stroke="#9AAFC0" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="420,590 410.085,585.043 410.085,594.957" fill="#9AAFC0" />
+<text id="issue-94" x="555" y="565.86" fill="#644795" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Completion edge</text>
+<text id="issue-95" x="555" y="597.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">MFU returns tag 7</text>
+<text id="issue-96" x="555" y="628.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Slot clears</text>
+<polyline id="issue-97" points="690,590 771.085,590" fill="none" stroke="#9AAFC0" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="780,590 770.085,585.043 770.085,594.957" fill="#9AAFC0" />
+<text id="issue-98" x="915" y="565.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Next cycle</text>
+<text id="issue-99" x="915" y="597.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Mask bit 2 no longer blocks</text>
+<text id="issue-100" x="915" y="628.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU issues if ready</text>
+</svg>
