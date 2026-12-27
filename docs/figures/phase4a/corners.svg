@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" width="1120" height="480" role="img" aria-labelledby="title desc">
+<title id="title">1 GHz • Minimum slack after routing</title>
+<desc id="desc">SS limits setup at +3.846 ps for TFU and +5.557 ps for VFU. FF limits hold at +1.302 ps for TFU and +1.331 ps for VFU. Both scales start at zero.</desc>
+<rect id="page" x="0" y="0" width="1120" height="480" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="corners-2" x="20" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-3" x="37" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
+<text id="corners-4" x="66" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Minimum setup slack (ps)</text>
+<rect id="corners-5" x="625" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-6" x="642" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
+<text id="corners-7" x="671" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Minimum hold slack (ps)</text>
+<text id="corners-8" x="1100" y="37.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1 GHz   /   SPEF</text>
+<polyline id="corners-9" points="598,16 598,408" fill="none" stroke="#CEDBE4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-10" x="20" y="164.203" fill="#162F49" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU</text>
+<text id="corners-11" x="108" y="117.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">SS</text>
+<text id="corners-12" x="108" y="163.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TT</text>
+<text id="corners-13" x="108" y="209.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">FF</text>
+<rect id="corners-14" x="12" y="244" width="1096" height="149" rx="0" fill="#F4F8FB" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-15" x="20" y="326.203" fill="#162F49" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VFU</text>
+<text id="corners-16" x="108" y="279.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">SS</text>
+<text id="corners-17" x="108" y="325.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TT</text>
+<text id="corners-18" x="108" y="371.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">FF</text>
+<text id="corners-19" x="151" y="77.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="corners-20" points="151,89 151,406" fill="none" stroke="#162F49" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-21" x="218.6" y="77.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">30</text>
+<polyline id="corners-22" points="218.6,89 218.6,406" fill="none" stroke="#CEDBE4" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-23" x="286.2" y="77.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">60</text>
+<polyline id="corners-24" points="286.2,89 286.2,406" fill="none" stroke="#CEDBE4" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-25" x="353.8" y="77.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">90</text>
+<polyline id="corners-26" points="353.8,89 353.8,406" fill="none" stroke="#CEDBE4" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-27" x="421.4" y="77.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">120</text>
+<polyline id="corners-28" points="421.4,89 421.4,406" fill="none" stroke="#CEDBE4" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-29" x="489" y="77.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">150</text>
+<polyline id="corners-30" points="489,89 489,406" fill="none" stroke="#CEDBE4" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="corners-31" points="151,111 159.666,111" fill="none" stroke="#A33E15" stroke-width="3.3" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="159.666" cy="111" r="5.4" stroke="#A33E15" fill="#FFFFFF" stroke-width="2.3" />
+<text id="corners-32" x="173.666" y="117.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+3.846</text>
+<polyline id="corners-33" points="151,157 293.724,157" fill="none" stroke="#245DA6" stroke-width="3.3" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="293.724" cy="157" r="5.4" stroke="#245DA6" fill="#245DA6" stroke-width="2.3" />
+<text id="corners-34" x="307.724" y="163.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+63.339</text>
+<polyline id="corners-35" points="151,203 295.673,203" fill="none" stroke="#245DA6" stroke-width="3.3" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="295.673" cy="203" r="5.4" stroke="#245DA6" fill="#245DA6" stroke-width="2.3" />
+<text id="corners-36" x="309.673" y="209.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+64.204</text>
+<polyline id="corners-37" points="151,273 163.522,273" fill="none" stroke="#A33E15" stroke-width="3.3" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="163.522" cy="273" r="5.4" stroke="#A33E15" fill="#FFFFFF" stroke-width="2.3" />
+<text id="corners-38" x="177.522" y="279.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+5.557</text>
+<polyline id="corners-39" points="151,319 454.912,319" fill="none" stroke="#245DA6" stroke-width="3.3" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="454.912" cy="319" r="5.4" stroke="#245DA6" fill="#245DA6" stroke-width="2.3" />
+<text id="corners-40" x="468.912" y="325.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+134.872</text>
+<polyline id="corners-41" points="151,365 464.238,365" fill="none" stroke="#245DA6" stroke-width="3.3" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="464.238" cy="365" r="5.4" stroke="#245DA6" fill="#245DA6" stroke-width="2.3" />
+<text id="corners-42" x="478.238" y="371.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+139.011</text>
+<text id="corners-43" x="650" y="77.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="corners-44" points="650,89 650,406" fill="none" stroke="#162F49" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-45" x="718.4" y="77.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4</text>
+<polyline id="corners-46" points="718.4,89 718.4,406" fill="none" stroke="#CEDBE4" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-47" x="786.8" y="77.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8</text>
+<polyline id="corners-48" points="786.8,89 786.8,406" fill="none" stroke="#CEDBE4" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-49" x="855.2" y="77.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">12</text>
+<polyline id="corners-50" points="855.2,89 855.2,406" fill="none" stroke="#CEDBE4" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-51" x="923.6" y="77.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">16</text>
+<polyline id="corners-52" points="923.6,89 923.6,406" fill="none" stroke="#CEDBE4" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-53" x="992" y="77.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">20</text>
+<polyline id="corners-54" points="992,89 992,406" fill="none" stroke="#CEDBE4" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="corners-55" points="650,111 701.864,111" fill="none" stroke="#096D6C" stroke-width="3.3" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="701.864" cy="111" r="5.4" stroke="#096D6C" fill="#096D6C" stroke-width="2.3" />
+<text id="corners-56" x="715.864" y="117.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+3.033</text>
+<polyline id="corners-57" points="650,157 748.154,157" fill="none" stroke="#096D6C" stroke-width="3.3" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="748.154" cy="157" r="5.4" stroke="#096D6C" fill="#096D6C" stroke-width="2.3" />
+<text id="corners-58" x="762.154" y="163.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+5.740</text>
+<polyline id="corners-59" points="650,203 672.264,203" fill="none" stroke="#A33E15" stroke-width="3.3" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="672.264" cy="203" r="5.4" stroke="#A33E15" fill="#FFFFFF" stroke-width="2.3" />
+<text id="corners-60" x="686.264" y="209.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+1.302</text>
+<polyline id="corners-61" points="650,273 983.946,273" fill="none" stroke="#096D6C" stroke-width="3.3" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="983.946" cy="273" r="5.4" stroke="#096D6C" fill="#096D6C" stroke-width="2.3" />
+<text id="corners-62" x="997.946" y="279.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+19.529</text>
+<polyline id="corners-63" points="650,319 777.925,319" fill="none" stroke="#096D6C" stroke-width="3.3" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="777.925" cy="319" r="5.4" stroke="#096D6C" fill="#096D6C" stroke-width="2.3" />
+<text id="corners-64" x="791.925" y="325.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+7.481</text>
+<polyline id="corners-65" points="650,365 672.76,365" fill="none" stroke="#A33E15" stroke-width="3.3" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="672.76" cy="365" r="5.4" stroke="#A33E15" fill="#FFFFFF" stroke-width="2.3" />
+<text id="corners-66" x="686.76" y="371.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+1.331</text>
+<polyline id="corners-67" points="20,431 1100,431" fill="none" stroke="#CEDBE4" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-68" x="20" y="459.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Open circles mark the smallest margin per block and check.   SS   0.63 V, 100 °C      TT   0.70 V, 25 °C      FF   0.77 V, 0 °C</text>
+</svg>

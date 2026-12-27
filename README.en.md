@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 architecture study
 
-[中文主页](README.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
+[中文主页](README.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
 
 Follow a 128-bit instruction from a Python reference model to a SystemVerilog scoreboard, banked memories and tensor writeback. A separate four-rank design lets you trace two AllReduce schedules and inspect how link replay stalls progress.
 
@@ -9,6 +9,34 @@ Follow a 128-bit instruction from a Python reference model to a SystemVerilog sc
 **Figure 1.** The [chip top](rtl/mlu_chip_top.sv) instantiates one [cluster](rtl/mlu_mtp_cluster.sv). Its four IPUs access a shared SRAM through the MPU and global memory through a separate arbiter. The inset shows two [IPU](rtl/mlu_ipu_core.sv) datapaths. Orange marks the MPU broadcast and the tensor interface.
 
 > This independent project studies `MLUarch05` and `MLUarch06`. The instruction encoding, storage dimensions and cycle behavior describe this repository. Compatibility with vendor binaries and timing on commercial silicon remain unverified.
+
+## Phase 4A · Development measurements
+
+**Both compute blocks met the 1 GHz constraint at SS, TT and FF after routing.** SS setup slack reached **+3.846 ps** on TFU and **+5.557 ps** on VFU. The narrowest hold margin was **+1.302 ps** on TFU at FF.
+
+> These block-level ASAP7 results come from an unmerged `…/oam-flow-control` working tree based on [`70f711c`](https://github.com/docluka77/cambricon-mlu-arch/tree/70f711c300210c177a104e925f57156d987294d9). The public commit is the control revision. The measured RTL changes are absent from both that commit and `main`.
+
+[Measurements and methods (Chinese)](docs/PHASE4A.md) · [Eight figures in English (PDF)](docs/figures/phase4a/phase4a.pdf) · [Editable pipelines](docs/figures/phase4a/pipelines.drawio) · [Run the main branch](#first-run)
+
+![Final DEF signal and clock centerlines on TFU and VFU, with separate 20 micrometre scale bars.](docs/figures/phase4a/routed.png)
+
+**Detailed routes.** Line widths are enlarged. Supply grids, pins and via shapes are omitted. The [TFU placement](docs/figures/phase4a/tfu-layout.png) and [VFU placement](docs/figures/phase4a/vfu-layout.png) show individual cell footprints and a 14 × 14 µm routing window per block.
+
+![Three TFU MAC stages feed a shared two-stage quantizer. Eight lanes take nine quantization cycles.](docs/figures/phase4a/tfu.svg)
+
+**TFU.** Once the MAC drains, `QUANT_MM` rotates eight lanes through one multiplier. The pack stage emits the first byte in cycle two and the last in cycle nine.
+
+![Seven VFU steps. VREQUANT splits a 48-bit arithmetic shift between the S2B and S2C stages.](docs/figures/phase4a/vfu.svg)
+
+**VFU.** S2B combines two products, adds the rounding bias and shifts by whole bytes. S2C handles the remaining bits and saturation. The command port accepts work only in `IDLE`.
+
+![Minimum setup and hold slack at SS, TT and FF with extracted parasitics and propagated clocks.](docs/figures/phase4a/corners.svg)
+
+**Timing.** Each routed block uses one SPEF across three cell corners. Buffer changes eliminated 214 failing TFU endpoints and 365 failing VFU endpoints at SS. [Compare the 400 worst endpoints in each run.](docs/figures/phase4a/tail.svg)
+
+![Matched RTL comparison at TT without wire RC, followed by a separate fixed-RTL comparison at SS after routing.](docs/figures/phase4a/ppa.svg)
+
+**PPA.** In the controlled RVT comparison after clock tree synthesis, cell area fell 40.6% on TFU and 24.9% on VFU. Estimated power rose 7.5% on TFU and fell 77.0% on VFU. The top panel excludes wire RC. The bottom panel holds RTL fixed and includes extracted parasitics. Both use default switching activity. [Full results](docs/PHASE4A.md#ppa)
 
 ## First run
 

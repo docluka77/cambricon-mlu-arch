@@ -6,6 +6,8 @@
 
 [芯片层次](#cluster)　/　[发射](#issue)　/　[张量计算](#tensor)　/　[存储](#memory)　/　[多芯片](#collective)　/　[编译与 CDC](#development)
 
+**沿着图 3 继续看计算核。** [Phase 4A 图解与实测](PHASE4A.md) 单独记录开发工作树中的 TFU、VFU 深流水、详细布线和三个单元角的时序。图 1 至图 5 仍按 `main` 的实现解读。
+
 ## Cluster
 
 ![单簇顶层、共享端口与单核的张量和向量计算接口](figures/chip.svg)

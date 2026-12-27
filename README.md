@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 架构复现
 
-[English](README.en.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
+[English](README.en.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
 
 这个项目用 **SystemVerilog 和 Python** 研究寒武纪思元系列可编程 AI 加速器。你可以从一条 128 位指令出发，沿着记分牌、片上存储和计算单元追到写回，也可以用四个输入值逐步复算两种 AllReduce。
 
@@ -9,6 +9,58 @@
 **图 1　从芯片到计算核。** 左图是 [芯片顶层](rtl/mlu_chip_top.sv) 的默认实例，右图选取 [IPU](rtl/mlu_ipu_core.sv) 的两条计算通路。橙色向上箭头表示 MPU 广播，右侧橙色双向箭头表示张量读写。方格示意并行结构，实际容量见[存储表](docs/ARCHITECTURE.md#memory)。
 
 > **复现范围**　本项目由社区独立实现。`MLUarch05` 和 `MLUarch06` 是研究目标。下文的指令编码、存储规模与时序行为均以仓库代码为准，尚未验证原厂二进制兼容性、逐周期一致性或商用芯片性能。
+
+## Phase 4A · 开发分支实测
+
+**TFU 和 VFU 在 1 GHz 下通过了 SS、TT、FF 三个单元角的布线后时序检查。** 最紧的建立时间出现在 SS，两个模块分别余 **3.846 ps** 和 **5.557 ps**。保持时间最紧的是 FF 下的 TFU，仅余 **1.302 ps**。
+
+> 这组 ASAP7 结果来自开发分支 `…/oam-flow-control` 基于 [`70f711c`](https://github.com/docluka77/cambricon-mlu-arch/tree/70f711c300210c177a104e925f57156d987294d9) 的未合入工作树。公开基点用于对照。这份快照的 RTL 改动尚未合入 `main`，本文仅报告两个独立模块的结果。
+
+[实测报告与数据表](docs/PHASE4A.md) · [八页图册 PDF](docs/figures/phase4a/phase4a.pdf) · [可编辑流水线图](docs/figures/phase4a/pipelines.drawio) · [运行 main 参考模型](#先运行一次)
+
+![从最终 DEF 提取的 TFU 和 VFU 信号及时钟布线。两图各有 20 微米标尺，蓝、青、金色区分三组金属层。](docs/figures/phase4a/routed.png)
+
+**布线全景。** 左右图分别来自 TFU A396 和 VFU A399 的详细布线。两图使用独立标尺。图中加粗了走线中心线，省略供电网、引脚与通孔形状。下方的线长和通孔数来自对应设计。
+
+<details>
+<summary>展开查看两块的单元布局和 14 × 14 µm 局部走线</summary>
+
+![TFU 实例布局和右侧局部布线，红色标记 325 个新增缓冲器。](docs/figures/phase4a/tfu-layout.png)
+
+![VFU 实例布局和右侧局部布线，红色标记 1,003 个新增缓冲器。](docs/figures/phase4a/vfu-layout.png)
+
+左图白框对应右图窗口。红色标记放大了新增缓冲器的位置，面积统计按实际单元计算。
+
+</details>
+
+### 两条计算通路怎样拆分
+
+![TFU 三级乘累加与两级共享量化器。8 个累加值依次进入 Q1，Q2 在第 2 至 9 拍写出结果。](docs/figures/phase4a/tfu.svg)
+
+**TFU。** 三级乘累加排空后，`QUANT_MM` 让 8 路结果轮流使用一个乘法器。第 2 拍处理第 2 个输入的同时写出第 1 个字节，第 9 拍写出最后一个字节。这是共享量化器的时间开销。
+
+![VFU 七个寄存步骤，重点展示 VREQUANT 如何把 48 位重组、舍入、按字节粗移和剩余位细移分开。](docs/figures/phase4a/vfu.svg)
+
+**VFU。** `VREQUANT` 在 S2A 拆分乘法，S2B 重组乘积、加入舍入偏置并按整字节右移，S2C 再移剩余位并饱和。七个步骤描述一条指令的执行过程，端口仅在 `IDLE` 接收新指令。
+
+### 三角时序和优化代价
+
+![TFU 和 VFU 在 SS、TT、FF 各角的最小 setup 和 hold 裕量。SS 限制 setup，FF 限制 hold。](docs/figures/phase4a/corners.svg)
+
+**布线后时序。** 每个模块使用一份提取的 SPEF 切换三个单元库角。时钟与信号缓冲修复后，SS 建立时间违规端点从 TFU 的 214 个和 VFU 的 365 个降至 0。[查看最差 400 个端点的分布](docs/PHASE4A.md#timing)
+
+<details>
+<summary>展开查看 SS 下建立时间违规端点如何收敛</summary>
+
+![SS 下最差 400 个端点各自按裕量排序，修复后两块曲线均回到零线上方。](docs/figures/phase4a/tail.svg)
+
+红色虚线为修复前，青色实线为修复后。每条曲线单独排序，同一横坐标表示相同名次。
+
+</details>
+
+![上图比较同一 TT 流程下两版 RTL 的频率估计、单元面积和估算功耗。下图给出固定 RTL 的 SS 布线修复前后数据。](docs/figures/phase4a/ppa.svg)
+
+**读图时分两组看。** 上图固定 RVT 库和 TT 条件，时钟树综合后尚未计入线网 RC。TFU、VFU 的单元面积分别减少 **40.6%** 和 **24.9%**，估算功耗分别上升 **7.5%** 和下降 **77.0%**。下图固定 RTL，比较混合阈值库下提取寄生后的物理修复。两组均使用默认翻转活动。[对照条件与逐角数据](docs/PHASE4A.md#ppa)
 
 ## 先运行一次
 
