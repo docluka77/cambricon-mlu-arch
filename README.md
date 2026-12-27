@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 架构复现
 
-[English](README.en.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
+[English](README.en.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
 
 这个项目用 **SystemVerilog 和 Python** 研究寒武纪思元系列可编程 AI 加速器。你可以从一条 128 位指令出发，沿着记分牌、片上存储和计算单元追到写回，也可以用四个输入值逐步复算两种 AllReduce。
 
@@ -9,6 +9,71 @@
 **图 1　从芯片到计算核。** 左图是 [芯片顶层](rtl/mlu_chip_top.sv) 的默认实例，右图选取 [IPU](rtl/mlu_ipu_core.sv) 的两条计算通路。橙色向上箭头表示 MPU 广播，右侧橙色双向箭头表示张量读写。方格示意并行结构，实际容量见[存储表](docs/ARCHITECTURE.md#memory)。
 
 > **复现范围**　本项目由社区独立实现。`MLUarch05` 和 `MLUarch06` 是研究目标。下文的指令编码、存储规模与时序行为均以仓库代码为准，尚未验证原厂二进制兼容性、逐周期一致性或商用芯片性能。
+
+## 从 PyTorch 到四芯片执行
+
+**如果在 Transformer 运行时反复切断链路，四颗芯片还会得到相同的结果吗？** 开发分支的单层实验中，注入故障后多用了 312 个周期（+2.69%）。四颗芯片各自的 GDRAM 转储与正常运行逐字节一致。后续两层自回归实验的 **32 组配对**也全部一致。
+
+[完整实验与逐项数据](docs/MODEL_EXECUTION.md) · [九页 PDF](docs/figures/models/execution.pdf) · [五张可编辑架构图](docs/figures/models/execution.drawio) · [运行 main 示例](#先运行一次)
+
+> **开发分支实测**　[公开提交 `70f711c`](https://github.com/docluka77/cambricon-mlu-arch/tree/70f711c300210c177a104e925f57156d987294d9) 的 8 次运行包括 6 个单芯片程序，以及同一四芯片 Transformer 的正常和注故障两次运行。后文单列的两层 Decoder 来自尚未合入的开发快照。两组都使用 VCS RTL 仿真。
+
+### 两条编译路径
+
+![FX 前端跟踪 PyTorch 模块，融合算子并完成量化与分配。图中展开了门控前馈网络的两条分支及第 48 号指令。](docs/figures/models/fx.svg)
+
+**单芯片 · `torch.fx`。** [FX 前端](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/compiler/mlu_fx_frontend.py) 将 SwiGLU 前馈网络的 7 个 FX 节点降为 5 个中间表示节点，生成 68 条指令。两路投影都就绪后，编译器在 `mul` 处发射融合算子。图中可按 PC 48 的地址追到 NRAM 的第 9、11 和 13 行。
+
+<details>
+<summary>展开查看 6 个单芯片模型的周期、检查点和 FX 输出分数</summary>
+
+![六项单芯片运行的周期与输出检查数量。残差 MLP、卷积池化和 SwiGLU 的八维输出分别与 FP32 对照。](docs/figures/models/single.svg)
+
+三个 FX 样例的输出余弦相似度分别为 0.99999、0.99994 和 0.99969。六个程序共核对 448 个定点通道。
+
+</details>
+
+![四个 rank 各处理一个宽度为 8 的注意力头。输出投影和 FFN 下投影各触发一次 128 元素的 AllReduce。](docs/figures/models/transformer.svg)
+
+**四芯片 · 单层 Transformer。** [专用编译器](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/compiler/mlu_transformer_compiler.py) 将 4 个 token、32 个通道分到 4 个 rank。各 rank 执行 1,049 条指令，分别在 PC 537 和 887 归约注意力输出和前馈网络的部分和。每次运行核对 4 × 800 个通道。加上单芯片程序，共 **6,848 / 6,848 个通道与定点参考逐位一致**。
+
+<details>
+<summary>展开查看 RTL 实际算出的四个注意力矩阵和 4 × 32 最终输出</summary>
+
+![从 GDRAM 解出的四组注意力概率各不相同。归约和残差计算结束时，四颗芯片得到相同的最终张量。](docs/figures/models/tensors.svg)
+
+热图直接使用 GDRAM 的 Q8.8 整数。第一个 rank 的首行有效值为 87、58、46、62，另外四个填充通道均为零。
+
+</details>
+
+### CNCL AllReduce 与 PCS 恢复
+
+![四个 rank 经三轮 ReduceScatter 和三轮 AllGather 处理八个元素。橙色通路跟踪第一个分块。](docs/figures/models/ring.svg)
+
+**沿第一个通道走一圈。** 从权重和 RTL 中间值重算的四个局部贡献按环序相加，得到 `−64 + 34 − 11 + 51 = 10`。随后三轮把 10 分发到所有 rank。两次归约共交付 **1,536 个有效 flit**，与 [RTL 计数器](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/rtl/mlu_programmable_soc.sv) 一致。
+
+![链路用五位物理序号和四位逻辑序号处理重放。确认丢失后发生局部复位时，接收端吸收重复分组，避免再次累加。](docs/figures/models/recovery.svg)
+
+**确认丢失时怎样避免重复相加？** [可靠链路](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/rtl/mlu_reliable_pcs_link.sv) 在 PCS 局部复位时保留发送窗口和接收端期望的逻辑序号。重放帧可以有新的物理序号，接收端只把首次按序到达且有空间接收的数据交给归约器。
+
+![每 47 拍安排翻转、反馈丢失、断链与局部复位。正常运行 11,607 周期，故障运行 11,919 周期。](docs/figures/models/faults.svg)
+
+**故障注入实测。** 两次运行各完成 71,680 次 MAC。故障运行记录 6 次有效传输上的翻转注入、70 次重传和 769 个链路复位指示。复位计数合并了外部请求与看门狗重同步。[查看注入时刻、计数口径与转储校验](docs/MODEL_EXECUTION.md#recovery)
+
+### 两层自回归 Decoder · 未合入快照
+
+![两个因果层跨四个 rank 执行，缓存跨步保留。主机读回分数、选择下一个 ID，并在第 4 步前切换指令页。](docs/figures/models/decoder.svg)
+
+**C77 编译镜像 · C79 四芯片运行 · C86 配对复核。** 后续 FX 前端校验两层因果图。主机每步读取 32 个分数，选择 ID，再反馈对应嵌入。8 个种子、4 种配置各跑正常和注故障两次。两种模式的 **883,712 个 GDRAM 字、128 个生成 ID** 均逐项相同。
+
+<details>
+<summary>展开查看 32 组配对，以及定点生成与独立 FP32 生成出现分歧的种子</summary>
+
+![四组配置的故障配对结果均为 8/8，与独立 FP32 生成序列完全一致的数量依次为 6、6、4、7。](docs/figures/models/paired.svg)
+
+种子 4911 的组合配置中，正常和注故障的 RTL 均生成 `0, 22, 1, 21`，独立 FP32 生成 `0, 22, 12, 12`。传输恢复和数值精度分别评估。[逐组对照与适用范围](docs/MODEL_EXECUTION.md#decoder)
+
+</details>
 
 ## Phase 4A · 开发分支实测
 

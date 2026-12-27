@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 713" width="1120" height="713" role="img" aria-labelledby="title desc">
+<title id="title">PCS recovery • Two sequence spaces</title>
+<desc id="desc">A logical window survives PCS-local reset. A five-bit physical sequence is regenerated. If an acknowledgment was lost, the retransmission is absorbed without a second update to the sum.</desc>
+<rect id="page" x="0" y="0" width="1120" height="713" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="recovery-2" x="20" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="recovery-3" x="37" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
+<text id="recovery-4" x="66" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Reliable link    /    two sequence spaces</text>
+<text id="recovery-5" x="1100" y="37.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Stream 0    ·    one hop of the four-rank ring</text>
+<rect id="recovery-6" x="20" y="72" width="201" height="68" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
+<text id="recovery-7" x="120.5" y="99.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Route + seq</text>
+<text id="recovery-8" x="120.5" y="125.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">127–112</text>
+<rect id="recovery-9" x="227" y="72" width="165" height="68" rx="4" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
+<text id="recovery-10" x="309.5" y="99.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">CRC-16</text>
+<text id="recovery-11" x="309.5" y="125.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">111–96</text>
+<rect id="recovery-12" x="398" y="72" width="156" height="68" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="recovery-13" x="476" y="99.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Tag</text>
+<text id="recovery-14" x="476" y="125.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">95–64</text>
+<rect id="recovery-15" x="560" y="72" width="163" height="68" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
+<text id="recovery-16" x="641.5" y="99.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Stream, dseq</text>
+<text id="recovery-17" x="641.5" y="125.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">63–56</text>
+<rect id="recovery-18" x="729" y="72" width="200" height="68" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="recovery-19" x="829" y="99.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Op, epoch, step, idx</text>
+<text id="recovery-20" x="829" y="125.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">55–34</text>
+<rect id="recovery-21" x="935" y="72" width="165" height="68" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="recovery-22" x="1017.5" y="99.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Payload</text>
+<text id="recovery-23" x="1017.5" y="125.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">33–0</text>
+<rect id="tx" x="20" y="170" width="260" height="205" rx="5" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
+<text id="recovery-25" x="150" y="204.86" fill="#644795" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Logical TX window</text>
+<text id="recovery-26" x="150" y="240.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4 slots   ·   4-bit dseq</text>
+<rect id="slot0" x="40" y="258" width="51" height="41" rx="3" fill="#FFFFFF" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="recovery-28" x="65.5" y="284.674" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="slot1" x="96" y="258" width="51" height="41" rx="3" fill="#FFFFFF" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="recovery-30" x="121.5" y="284.674" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="slot2" x="152" y="258" width="51" height="41" rx="3" fill="#FFFFFF" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="recovery-32" x="177.5" y="284.674" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="slot3" x="208" y="258" width="51" height="41" rx="3" fill="#FFFFFF" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="recovery-34" x="233.5" y="284.674" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<text id="recovery-35" x="150" y="344.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Flit + owner per slot</text>
+<rect id="phy" x="321" y="170" width="457" height="205" rx="5" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
+<text id="recovery-37" x="549" y="204.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Physical PCS    /    5-bit sequence</text>
+<rect id="wire" x="338" y="234" width="178" height="81" rx="4" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
+<text id="recovery-39" x="427" y="268.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TX + replay</text>
+<text id="recovery-40" x="427" y="294.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">16 entries</text>
+<rect id="verify" x="582" y="234" width="179" height="81" rx="4" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
+<text id="recovery-42" x="671.5" y="268.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">RX check</text>
+<text id="recovery-43" x="671.5" y="294.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">CRC + sequence</text>
+<polyline id="recovery-44" points="516,259 573.52,259" fill="none" stroke="#245DA6" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="582,259 572.52,254.26 572.52,263.74" fill="#245DA6" />
+<polyline id="recovery-45" points="582,292 524.48,292" fill="none" stroke="#A33E15" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="516,292 525.48,296.74 525.48,287.26" fill="#A33E15" />
+<text id="recovery-46" x="549" y="347.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">NACK triggers Go-Back-N replay</text>
+<rect id="rx" x="819" y="170" width="281" height="205" rx="5" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="recovery-48" x="959" y="204.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Logical RX filter</text>
+<text id="recovery-49" x="959" y="243.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Expected dseq + room</text>
+<rect id="recovery-50" x="840" y="258" width="239" height="41" rx="3" fill="#FFFFFF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="recovery-51" x="959.5" y="284.674" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Deliver and advance</text>
+<text id="recovery-52" x="959" y="343.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Absorb duplicates</text>
+<polyline id="recovery-53" points="280,275 312.52,275" fill="none" stroke="#644795" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="321,275 311.52,270.26 311.52,279.74" fill="#644795" />
+<polyline id="recovery-54" points="778,275 810.52,275" fill="none" stroke="#096D6C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="819,275 809.52,270.26 809.52,279.74" fill="#096D6C" />
+<polyline id="recovery-55" points="959,375 959,404 150,404 150,383.48" fill="none" stroke="#644795" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="150,375 145.26,384.48 154.74,384.48" fill="#644795" />
+<text id="recovery-56" x="550" y="434.831" fill="#644795" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Registered cumulative acknowledgment retires owners in order</text>
+<rect id="recovery-57" x="20" y="466" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="recovery-58" x="37" y="487.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
+<text id="recovery-59" x="66" y="488.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Lost ACK followed by a local reset</text>
+<text id="recovery-60" x="1100" y="486.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Illustrative trace    ·    one unconfirmed flit</text>
+<rect id="event0" x="20" y="526" width="232" height="84" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="recovery-62" x="136" y="561.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Deliver dseq 5</text>
+<text id="recovery-63" x="136" y="587.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">RX now expects 6</text>
+<rect id="event1" x="286" y="526" width="239" height="84" rx="4" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
+<text id="recovery-65" x="405.5" y="561.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ACK lost</text>
+<text id="recovery-66" x="405.5" y="587.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">TX still holds 5</text>
+<polyline id="recovery-67" points="252,568 277.52,568" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="286,568 276.52,563.26 276.52,572.74" fill="#162F49" />
+<rect id="event2" x="559" y="526" width="241" height="84" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
+<text id="recovery-69" x="679.5" y="561.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Reset physical PCS</text>
+<text id="recovery-70" x="679.5" y="587.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Replay 5 with seq 0</text>
+<polyline id="recovery-71" points="525,568 550.52,568" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="559,568 549.52,563.26 549.52,572.74" fill="#162F49" />
+<rect id="event3" x="834" y="526" width="266" height="84" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
+<text id="recovery-73" x="967" y="561.517" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Duplicate at RX</text>
+<text id="recovery-74" x="967" y="587.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Skip SUM, confirm 6</text>
+<polyline id="recovery-75" points="800,568 825.52,568" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="834,568 824.52,563.26 824.52,572.74" fill="#162F49" />
+<text id="recovery-76" x="20" y="645.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Explicit link reset or a watchdog request resets the PCS. The logical TX window and RX expectation survive.</text>
+<polyline id="recovery-77" points="20,666 1100,666" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="recovery-78" x="20" y="694.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">CRC-16 covers 112 bits. The 8-cycle timeout setting triggers a request only under stall conditions.</text>
+</svg>

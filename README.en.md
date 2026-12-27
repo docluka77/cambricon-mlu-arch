@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 architecture study
 
-[中文主页](README.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
+[中文主页](README.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
 
 Follow a 128-bit instruction from a Python reference model to a SystemVerilog scoreboard, banked memories and tensor writeback. A separate four-rank design lets you trace two AllReduce schedules and inspect how link replay stalls progress.
 
@@ -9,6 +9,43 @@ Follow a 128-bit instruction from a Python reference model to a SystemVerilog sc
 **Figure 1.** The [chip top](rtl/mlu_chip_top.sv) instantiates one [cluster](rtl/mlu_mtp_cluster.sv). Its four IPUs access a shared SRAM through the MPU and global memory through a separate arbiter. The inset shows two [IPU](rtl/mlu_ipu_core.sv) datapaths. Orange marks the MPU broadcast and the tensor interface.
 
 > This independent project studies `MLUarch05` and `MLUarch06`. The instruction encoding, storage dimensions and cycle behavior describe this repository. Compatibility with vendor binaries and timing on commercial silicon remain unverified.
+
+## From PyTorch to four chips
+
+**Did live link faults change the output?** The single-layer Transformer needed 312 additional rank 0 cycles (+2.69%). All four GDRAM dumps matched their clean counterparts byte for byte. The later two-layer decoder also matched across all **32 clean and fault-injected pairs**.
+
+[Results and methods in Chinese](docs/MODEL_EXECUTION.md) · [Nine figures in English (PDF)](docs/figures/models/execution.pdf) · [Editable diagrams](docs/figures/models/execution.drawio) · [Run the main branch](#first-run)
+
+> [Development commit `70f711c`](https://github.com/docluka77/cambricon-mlu-arch/tree/70f711c300210c177a104e925f57156d987294d9) contains six single-chip programs and one four-chip layer run in two modes. The later autoregressive results use a separate unmerged development snapshot. Both experiments used VCS RTL simulation.
+
+![FX graph lowering and fusion at the multiply node. The instruction at PC 48 reads NRAM rows 9 and 11 and writes row 13.](docs/figures/models/fx.svg)
+
+**Single-chip FX.** The [frontend](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/compiler/mlu_fx_frontend.py) defers SiLU until both projections are available. Seven FX nodes lower to five IR nodes and 68 instructions for the SwiGLU example. [View the single-chip cycles and logits.](docs/figures/models/single.svg)
+
+![Four ranks run a single Transformer layer with one attention head each. Projections feed two 128-element AllReduces.](docs/figures/models/transformer.svg)
+
+**Four-chip Transformer.** The [dedicated compiler](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/compiler/mlu_transformer_compiler.py) partitions four tokens of width 32 across four ranks. The two sums occur at PCs 537 and 887. Across all eight runs, **6,848 of 6,848 lanes** matched the fixed-point reference. [Inspect the attention matrices and final tensor.](docs/figures/models/tensors.svg)
+
+![Six ring rounds. For token 0 and channel 0, the running sum reaches 10 before AllGather.](docs/figures/models/ring.svg)
+
+**CNCL-style ring.** The first projected channel gives `−64 + 34 − 11 + 51 = 10` in ring order. Two AllReduces deliver 1,536 fresh flits. The [reliable link](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/rtl/mlu_reliable_pcs_link.sv) retains its logical sequence state across a local PCS reset.
+
+![Separate logical and physical sequence spaces prevent a replayed duplicate from updating the sum twice.](docs/figures/models/recovery.svg)
+
+![The injection schedule repeats every 47 cycles. The measured layer takes 11,607 clean cycles and 11,919 with faults.](docs/figures/models/faults.svg)
+
+**Fault injection.** The injected run recorded 6 active-link corruptions, 70 retries and 769 asserted reset samples across links, including watchdog requests. Each run completed 71,680 MACs. [Counter definitions](docs/MODEL_EXECUTION.md#recovery)
+
+<details>
+<summary>Unmerged development snapshot · Two-layer causal decoder and 32 paired trials</summary>
+
+![C77 images and C79 RTL dispatch two layers four times. The host feeds back greedy IDs and replaces IMEM before the last step.](docs/figures/models/decoder.svg)
+
+![All paired runs match. Exact four-step agreement with independent FP32 is 6/8, 6/8, 4/8 and 7/8 across configurations.](docs/figures/models/paired.svg)
+
+The C86 comparison covered 883,712 GDRAM words and 128 generated IDs. Clean and injected RTL agreed throughout. The four-step FP32 comparison used a separate greedy feedback loop. Eight seeds per configuration give a small diagnostic sample.
+
+</details>
 
 ## Phase 4A · Development measurements
 
