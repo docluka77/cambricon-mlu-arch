@@ -140,6 +140,8 @@ WRAM 的活动组供 TFU 读，另一组接收 DMA 写，`ping_pong_sel_i` 决�
 
 ## Verification
 
+开发分支的[验证图册](VERIFICATION.md)给出了[异步 FIFO 与复位](VERIFICATION.md#cdc)、[电源状态](VERIFICATION.md#power)、[扫描链](VERIFICATION.md#scan)、[ECC 与布线](VERIFICATION.md#ecc)和[属性与等价检查](VERIFICATION.md#equivalence)。下表对应 `main` 的实现。
+
 验证对象不同，建议先确定要检查的边界，再选择入口。
 
 | 目标 | 入口 | 查阅范围 |

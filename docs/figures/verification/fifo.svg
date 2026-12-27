@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 725" width="1120" height="725" role="img" aria-labelledby="title desc">
+<title id="title">FIFO • Pointer crossing and independent reset release</title>
+<desc id="desc">The read and write domains exchange Gray pointers. Bounded checks use four 8-bit entries. Each dot marks the first reported cover step, not a simulated time.</desc>
+<rect id="page" x="0" y="0" width="1120" height="725" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="fifo-2" x="20" y="15" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="fifo-3" x="37" y="36.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
+<text id="fifo-4" x="66" y="37.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">How one first-word fall-through FIFO crosses clocks</text>
+<text id="fifo-5" x="1100" y="35.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Two synchronizers    /    one shared payload array</text>
+<rect id="ram0" x="20" y="70" width="204" height="69" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fifo-7" x="122" y="98.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Write handshake</text>
+<text id="fifo-8" x="122" y="124.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">valid AND ready</text>
+<rect id="ram1" x="277" y="70" width="193" height="69" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fifo-10" x="373.5" y="98.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Write port</text>
+<text id="fifo-11" x="373.5" y="124.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Binary index</text>
+<polyline id="fifo-12" points="224,104.5 268.52,104.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="277,104.5 267.52,99.76 267.52,109.24" fill="#162F49" />
+<rect id="ram2" x="522" y="70" width="256" height="69" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fifo-14" x="650" y="98.017" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Payload array</text>
+<text id="fifo-15" x="650" y="124.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">First word visible</text>
+<polyline id="fifo-16" points="470,104.5 513.52,104.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="522,104.5 512.52,99.76 512.52,109.24" fill="#162F49" />
+<rect id="ram3" x="831" y="70" width="269" height="69" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fifo-18" x="965.5" y="98.017" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Read port</text>
+<text id="fifo-19" x="965.5" y="124.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Read index selects data</text>
+<polyline id="fifo-20" points="778,104.5 822.52,104.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="831,104.5 821.52,99.76 821.52,109.24" fill="#162F49" />
+<rect id="fifo-21" x="20" y="179" width="204" height="48" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="fifo-22" x="122" y="209.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Write Gray pointer</text>
+<rect id="fifo-23" x="277" y="179" width="193" height="48" rx="3" fill="#F0EBFA" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="fifo-24" x="373.5" y="209.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2 read-clock FFs</text>
+<polyline id="fifo-25" points="224,203 268.52,203" fill="none" stroke="#644795" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="277,203 267.52,198.26 267.52,207.74" fill="#644795" />
+<rect id="fifo-26" x="522" y="179" width="256" height="48" rx="3" fill="#F0EBFA" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="fifo-27" x="650" y="209.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Empty test</text>
+<polyline id="fifo-28" points="470,203 513.52,203" fill="none" stroke="#644795" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="522,203 512.52,198.26 512.52,207.74" fill="#644795" />
+<rect id="fifo-29" x="831" y="179" width="269" height="48" rx="3" fill="#F0EBFA" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="fifo-30" x="965.5" y="209.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Read valid</text>
+<polyline id="fifo-31" points="778,203 822.52,203" fill="none" stroke="#644795" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="831,203 821.52,198.26 821.52,207.74" fill="#644795" />
+<rect id="fifo-32" x="20" y="252" width="204" height="48" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="fifo-33" x="122" y="282.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Write ready</text>
+<rect id="fifo-34" x="277" y="252" width="193" height="48" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="fifo-35" x="373.5" y="282.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Full test</text>
+<polyline id="fifo-36" points="277,276 232.48,276" fill="none" stroke="#245DA6" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="224,276 233.48,280.74 233.48,271.26" fill="#245DA6" />
+<rect id="fifo-37" x="522" y="252" width="256" height="48" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
+<text id="fifo-38" x="650" y="282.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2 write-clock FFs</text>
+<polyline id="fifo-39" points="522,276 478.48,276" fill="none" stroke="#245DA6" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="470,276 479.48,280.74 479.48,271.26" fill="#245DA6" />
+<rect id="fifo-40" x="831" y="252" width="269" height="48" rx="3" fill="#F0EBFA" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
+<text id="fifo-41" x="965.5" y="282.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Read Gray pointer</text>
+<polyline id="fifo-42" points="831,276 786.48,276" fill="none" stroke="#245DA6" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="778,276 787.48,280.74 787.48,271.26" fill="#245DA6" />
+<text id="fifo-43" x="20" y="336.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Both pointers cross in Gray code. Empty uses the next read pointer. Full compares with the top two bits inverted.</text>
+<polyline id="fifo-44" points="20,360 1100,360" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="fifo-45" x="20" y="380" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="fifo-46" x="37" y="401.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
+<text id="fifo-47" x="66" y="402.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">When the cover statements first fired</text>
+<text id="fifo-48" x="1100" y="400.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">R14    /    8 bits × 4 words    /    multiclock</text>
+<text id="fifo-49" x="24" y="443.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Reset model</text>
+<text id="fifo-50" x="260" y="443.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">BMC</text>
+<text id="fifo-51" x="344" y="443.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cover</text>
+<text id="fifo-52" x="471" y="443.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Read A5</text>
+<text id="fifo-53" x="621" y="443.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Full</text>
+<text id="fifo-54" x="770" y="443.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">5th read</text>
+<rect id="fifo-55" x="451" y="430" width="13" height="13" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="fifo-56" x="601" y="430" width="13" height="13" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="fifo-57" x="750" y="430" width="13" height="13" rx="0" fill="#644795" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="fifo-58" x="24" y="502.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Shared reset</text>
+<text id="fifo-59" x="278" y="502.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">16</text>
+<text id="fifo-60" x="369" y="502.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">24</text>
+<polyline id="fifo-61" points="436,496 868,496" fill="none" stroke="#CEDBE4" stroke-width="6" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="fifo-62" x="556" y="490" width="12" height="12" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="fifo-63" x="562" y="481.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<rect id="fifo-64" x="574" y="490" width="12" height="12" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="fifo-65" x="580" y="522.831" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8</text>
+<rect id="fifo-66" x="844" y="490" width="12" height="12" rx="0" fill="#644795" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="fifo-67" x="850" y="481.831" fill="#644795" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">23</text>
+<text id="fifo-68" x="24" y="569.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Local release</text>
+<text id="fifo-69" x="278" y="569.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">28</text>
+<text id="fifo-70" x="369" y="569.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">36</text>
+<polyline id="fifo-71" points="436,563 1084,563" fill="none" stroke="#CEDBE4" stroke-width="6" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="fifo-72" x="628" y="557" width="12" height="12" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="fifo-73" x="634" y="548.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">11</text>
+<rect id="fifo-74" x="646" y="557" width="12" height="12" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="fifo-75" x="652" y="589.831" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">12</text>
+<rect id="fifo-76" x="916" y="557" width="12" height="12" rx="0" fill="#644795" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="fifo-77" x="922" y="548.831" fill="#644795" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">27</text>
+<polyline id="fifo-78" points="436,599 436,606" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="fifo-79" x="436" y="627.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="fifo-80" points="544,599 544,606" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="fifo-81" x="544" y="627.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">6</text>
+<polyline id="fifo-82" points="652,599 652,606" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="fifo-83" x="652" y="627.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">12</text>
+<polyline id="fifo-84" points="760,599 760,606" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="fifo-85" x="760" y="627.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">18</text>
+<polyline id="fifo-86" points="868,599 868,606" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="fifo-87" x="868" y="627.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">24</text>
+<polyline id="fifo-88" points="976,599 976,606" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="fifo-89" x="976" y="627.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">30</text>
+<polyline id="fifo-90" points="1084,599 1084,606" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="fifo-91" x="1084" y="627.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">36</text>
+<polyline id="fifo-92" points="436,599 1084,599" fill="none" stroke="#9AAFC0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="fifo-93" x="24" y="628.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Solver step   /   zero-based</text>
+<text id="fifo-94" x="20" y="660.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Local release also reached read-first at 4, write-first with full at 12 and a read after a reset flush at 23.</text>
+<polyline id="fifo-95" points="20,678 1100,678" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="fifo-96" x="20" y="706.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">BMC checks safety within the listed bound. Cover witnesses show reachability and do not extend the safety proof.</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 736" width="1120" height="736" role="img" aria-labelledby="title desc">
+<title id="title">Timing • The cost of a faster ECC path</title>
+<desc id="desc">Clock estimates use measured post-route setup slack at 667 ps. The revised SRAM is faster in all three corners and uses fewer vias. Its TT power estimate increases.</desc>
+<rect id="page" x="0" y="0" width="1120" height="736" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="corners-2" x="20" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-3" x="37" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
+<text id="corners-4" x="66" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Estimated frequency after routing</text>
+<text id="corners-5" x="1100" y="37.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">ASAP7    /    OpenSTA with SPEF    /    MHz</text>
+<rect id="corners-6" x="278" y="70" width="27" height="15" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-7" x="313" y="84.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SS</text>
+<rect id="corners-8" x="389" y="70" width="27" height="15" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-9" x="424" y="84.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TT</text>
+<rect id="corners-10" x="500" y="70" width="27" height="15" rx="0" fill="#644795" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-11" x="535" y="84.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">FF</text>
+<text id="corners-12" x="1098" y="84.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">All nine setup slacks are negative at 667 ps.</text>
+<polyline id="corners-13" points="278,108 278,456" fill="none" stroke="#9AAFC0" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-14" x="278" y="485.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="corners-15" points="405.5,108 405.5,456" fill="none" stroke="#CEDBE4" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-16" x="405.5" y="485.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">250</text>
+<polyline id="corners-17" points="533,108 533,456" fill="none" stroke="#CEDBE4" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-18" x="533" y="485.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">500</text>
+<polyline id="corners-19" points="660.5,108 660.5,456" fill="none" stroke="#CEDBE4" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-20" x="660.5" y="485.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">750</text>
+<polyline id="corners-21" points="788,108 788,456" fill="none" stroke="#CEDBE4" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-22" x="788" y="485.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1,000</text>
+<polyline id="corners-23" points="915.5,108 915.5,456" fill="none" stroke="#CEDBE4" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-24" x="915.5" y="485.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1,250</text>
+<polyline id="corners-25" points="1043,108 1043,456" fill="none" stroke="#CEDBE4" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-26" x="1043" y="485.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1,500</text>
+<text id="corners-27" x="20" y="151.203" fill="#162F49" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Dual-clock FIFO</text>
+<text id="corners-28" x="20" y="179.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">64 bits × 16 words</text>
+<rect id="corners-29" x="278" y="118" width="475.83" height="20" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-30" x="762.83" y="134.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">933</text>
+<rect id="corners-31" x="278" y="148" width="607.92" height="20" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-32" x="894.92" y="164.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1,192</text>
+<rect id="corners-33" x="278" y="178" width="715.02" height="20" rx="0" fill="#644795" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-34" x="1002.02" y="194.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1,402</text>
+<text id="corners-35" x="20" y="264.203" fill="#162F49" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">ECC SRAM</text>
+<text id="corners-36" x="20" y="292.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Original datapath</text>
+<rect id="corners-37" x="278" y="231" width="131.07" height="20" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-38" x="418.07" y="247.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">257</text>
+<rect id="corners-39" x="278" y="261" width="192.27" height="20" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-40" x="479.27" y="277.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">377</text>
+<rect id="corners-41" x="278" y="291" width="257.55" height="20" rx="0" fill="#644795" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-42" x="544.55" y="307.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">505</text>
+<text id="corners-43" x="20" y="377.203" fill="#162F49" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">ECC SRAM</text>
+<text id="corners-44" x="20" y="405.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Revised datapath</text>
+<rect id="corners-45" x="278" y="344" width="272.85" height="20" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-46" x="559.85" y="360.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">535</text>
+<rect id="corners-47" x="278" y="374" width="395.25" height="20" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-48" x="682.25" y="390.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">775</text>
+<rect id="corners-49" x="278" y="404" width="512.04" height="20" rx="0" fill="#644795" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-50" x="799.04" y="420.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1,004</text>
+<polyline id="corners-51" points="20,509 1100,509" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="corners-52" x="20" y="528" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-53" x="37" y="549.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
+<text id="corners-54" x="66" y="550.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">What changed in the SRAM block</text>
+<text id="corners-55" x="1100" y="548.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Original to revised    /    same 667 ps constraint</text>
+<rect id="corners-56" x="20" y="578" width="256" height="91" rx="2" fill="#DDF3EF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-57" x="148" y="606.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TT clock estimate</text>
+<text id="corners-58" x="148" y="636.889" fill="#096D6C" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2.06×</text>
+<text id="corners-59" x="148" y="659.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">377 to 775 MHz</text>
+<rect id="corners-60" x="294" y="578" width="256" height="91" rx="2" fill="#E4EEFB" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-61" x="422" y="606.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Design area</text>
+<text id="corners-62" x="422" y="636.889" fill="#245DA6" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−4.7%</text>
+<text id="corners-63" x="422" y="659.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">7,744 to 7,378 µm²</text>
+<rect id="corners-64" x="568" y="578" width="256" height="91" rx="2" fill="#E4EEFB" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-65" x="696" y="606.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Via count</text>
+<text id="corners-66" x="696" y="636.889" fill="#245DA6" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−35.0%</text>
+<text id="corners-67" x="696" y="659.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">55,694 to 36,182</text>
+<rect id="corners-68" x="842" y="578" width="256" height="91" rx="2" fill="#FFF0E2" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="corners-69" x="970" y="606.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TT power estimate</text>
+<text id="corners-70" x="970" y="636.889" fill="#A33E15" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+92.5%</text>
+<text id="corners-71" x="970" y="659.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">10.6 to 20.4 mW</text>
+<polyline id="corners-72" points="20,689 1100,689" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="corners-73" x="20" y="717.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Frequency estimate in MHz = 1,000,000 / (667 − setup slack in ps). Power is a tool estimate at the constrained clock.</text>
+</svg>

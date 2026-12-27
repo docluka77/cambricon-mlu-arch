@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 architecture study
 
-[中文主页](README.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
+[中文主页](README.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
 
 Follow a 128-bit instruction from a Python reference model to a SystemVerilog scoreboard, banked memories and tensor writeback. A separate four-rank design lets you trace two AllReduce schedules and inspect how link replay stalls progress.
 
@@ -9,6 +9,65 @@ Follow a 128-bit instruction from a Python reference model to a SystemVerilog sc
 **Figure 1.** The [chip top](rtl/mlu_chip_top.sv) instantiates one [cluster](rtl/mlu_mtp_cluster.sv). Its four IPUs access a shared SRAM through the MPU and global memory through a separate arbiter. The inset shows two [IPU](rtl/mlu_ipu_core.sv) datapaths. Orange marks the MPU broadcast and the tensor interface.
 
 > This independent project studies `MLUarch05` and `MLUarch06`. The instruction encoding, storage dimensions and cycle behavior describe this repository. Compatibility with vendor binaries and timing on commercial silicon remain unverified.
+
+## From an asynchronous request to gate equivalence
+
+**Would the checker catch a wrong answer?** Both backpressured runs returned 960. A third run changed only the expected dot product to 777. The UVM scoreboard raised one `CDC_GEMM` error.
+
+[Development evidence in Chinese](docs/VERIFICATION.md) · [Nine-page PDF](docs/figures/verification/verification.pdf) · [Five editable diagrams](docs/figures/verification/verification.drawio) · [Model execution](#from-pytorch-to-four-chips) · [First run](#first-run)
+
+> The figures distinguish [development commit `70f711c`](https://github.com/docluka77/cambricon-mlu-arch/tree/70f711c300210c177a104e925f57156d987294d9) from the later R14 regression snapshot and individual B-series experiments. The later engineering changes remain outside `main`. See [checks on main](#what-the-published-checks-cover) for the shipped code.
+
+![Four queues carry requests and responses between three clocks. Reset bypass and clock gating have separate test controls.](docs/figures/verification/cdc.svg)
+
+Host, core and HBM periods changed from 3.7 / 1.0 / 2.3 ns to 1.1 / 4.3 / 1.7 ns. Both tests recorded 12 reads, three writes, 32 MACs and zero GDRAM request drops. The six status bits synchronize independently.
+
+<details>
+<summary>Inspect the pointer crossings, reset witnesses and 66 VCS cases</summary>
+
+![Two Gray pointers cross in opposite directions. Solver steps identify the first witnesses under two reset models.](docs/figures/verification/fifo.svg)
+
+![The 17 VCS suites include 54 normal passes and 12 expected failures. Two SRAM macro tests run separately.](docs/figures/verification/regression.svg)
+
+The [bounded FIFO checks](docs/VERIFICATION.md#cdc) use four 8-bit words. The first read after a reset flush appears at solver step 23 with local release.
+
+</details>
+
+### Power, scan and memory
+
+![The five UPF states expose more source-off to sink-on connections in standby than in deep sleep because the MPU stays powered in standby.](docs/figures/verification/power.svg)
+
+**Standby exposes 3,375 driver–load pairs. Deep sleep exposes 1,251.** The MPU powers down in deep sleep, removing 2,440 IPU-to-MPU pairs from that count. The UPF structure passed its audit. Both DC checks still flagged 3,691 driver–load pairs without isolation and 2,884 retention targets without mapping.
+
+<details>
+<summary>Inspect the 723-stage ICU scan chain and the Hsiao parity matrix</summary>
+
+![The isolated wrapper includes 721 ICU bits and two reset stages. One gate latch stays outside the chain.](docs/figures/verification/scan.svg)
+
+TestMAX reports **99.91% stuck-at test coverage** for the isolated ICU wrapper. Each mode independently replayed 926 patterns through VCS. Chip-wide scan coverage remains unmeasured.
+
+![Each of eight Hsiao equations combines 26 data bits with one check bit. Only a correctable error triggers a scrub write.](docs/figures/verification/ecc.svg)
+
+The matrix audit enumerates all 72 single-bit and 2,556 double-bit masks. Separate VCS simulations exercised read/write, SEC, DED and March C− on ASAP7 and SG13G2 macro models.
+
+</details>
+
+![The enlarged asynchronous FIFO and two same-scale SRAM layouts show actual signal segments reconstructed from three routed DEF files.](docs/figures/verification/routes.svg)
+
+The three routed blocks contain **107,410 signal segments** and each finished with zero detailed routing violations. The revised ECC SRAM reached a TT estimate of 775 MHz, up from 377 MHz. Via count fell by 35.0% while estimated TT power at the same period rose from 10.6 to 20.4 mW.
+
+<details>
+<summary>Compare SS, TT and FF estimates and read the original slacks</summary>
+
+![Setup slack at 667 ps gives 1,192 MHz for the FIFO and 775 MHz for the revised SRAM at TT.](docs/figures/verification/corners.svg)
+
+All nine [setup slacks](docs/VERIFICATION.md#physical) are negative at 667 ps. Frequencies are derived from the post-route reports.
+
+</details>
+
+![The 39 core SBY tasks and the 16 Formality block reports answer different questions. Three strict replacements added 186 passing pairs.](docs/figures/verification/equivalence.svg)
+
+[Formality](docs/VERIFICATION.md#equivalence) compared **30,582 passing pairs** after replacing three original reports with stricter results. This excludes 100 unpaired reference bits and 152 reference-only unread objects.
 
 ## From PyTorch to four chips
 

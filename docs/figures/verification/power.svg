@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 747" width="1120" height="747" role="img" aria-labelledby="title desc">
+<title id="title">Power • One table, five supply states</title>
+<desc id="desc">The declared states combine one always-on domain with six switched domains. Directional bars count driver-to-load pairs whose source is off while their sink is on. They are not counts of inserted cells.</desc>
+<rect id="page" x="0" y="0" width="1120" height="747" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="power-2" x="20" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="power-3" x="37" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
+<text id="power-4" x="66" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Where an output needs isolation</text>
+<text id="power-5" x="1100" y="37.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">UPF 2.1    /    declared states and DC diagnostics</text>
+<text id="power-6" x="20" y="89.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Supply state</text>
+<text id="power-7" x="244" y="88.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AON</text>
+<text id="power-8" x="299" y="88.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I0</text>
+<text id="power-9" x="354" y="88.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I1</text>
+<text id="power-10" x="409" y="88.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I2</text>
+<text id="power-11" x="464" y="88.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I3</text>
+<text id="power-12" x="519" y="88.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">MPU</text>
+<text id="power-13" x="574" y="88.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">NoC</text>
+<text id="power-14" x="652" y="89.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Source off, sink on</text>
+<text id="power-15" x="1098" y="89.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Pairs</text>
+<text id="power-16" x="20" y="136.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Full activity</text>
+<rect id="power-17" x="220" y="111" width="48" height="38" rx="2" fill="#245DA6" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-18" x="244" y="135.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-19" x="275" y="111" width="48" height="38" rx="2" fill="#096D6C" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-20" x="299" y="135.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-21" x="330" y="111" width="48" height="38" rx="2" fill="#096D6C" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-22" x="354" y="135.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-23" x="385" y="111" width="48" height="38" rx="2" fill="#096D6C" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-24" x="409" y="135.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-25" x="440" y="111" width="48" height="38" rx="2" fill="#096D6C" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-26" x="464" y="135.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-27" x="495" y="111" width="48" height="38" rx="2" fill="#096D6C" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-28" x="519" y="135.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-29" x="550" y="111" width="48" height="38" rx="2" fill="#096D6C" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-30" x="574" y="135.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<text id="power-31" x="1098" y="136.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">0</text>
+<text id="power-32" x="20" y="190.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Two IPUs</text>
+<rect id="power-33" x="220" y="165" width="48" height="38" rx="2" fill="#245DA6" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-34" x="244" y="189.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-35" x="275" y="165" width="48" height="38" rx="2" fill="#096D6C" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-36" x="299" y="189.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-37" x="330" y="165" width="48" height="38" rx="2" fill="#096D6C" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-38" x="354" y="189.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-39" x="385" y="165" width="48" height="38" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-40" x="409" y="189.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">off</text>
+<rect id="power-41" x="440" y="165" width="48" height="38" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-42" x="464" y="189.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">off</text>
+<rect id="power-43" x="495" y="165" width="48" height="38" rx="2" fill="#096D6C" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-44" x="519" y="189.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-45" x="550" y="165" width="48" height="38" rx="2" fill="#096D6C" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-46" x="574" y="189.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-47" x="652" y="170" width="50.794" height="28" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="power-48" x="702.794" y="170" width="132.98" height="28" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="power-49" x="1098" y="190.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1,686</text>
+<text id="power-50" x="20" y="244.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One IPU</text>
+<rect id="power-51" x="220" y="219" width="48" height="38" rx="2" fill="#245DA6" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-52" x="244" y="243.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-53" x="275" y="219" width="48" height="38" rx="2" fill="#096D6C" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-54" x="299" y="243.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-55" x="330" y="219" width="48" height="38" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-56" x="354" y="243.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">off</text>
+<rect id="power-57" x="385" y="219" width="48" height="38" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-58" x="409" y="243.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">off</text>
+<rect id="power-59" x="440" y="219" width="48" height="38" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-60" x="464" y="243.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">off</text>
+<rect id="power-61" x="495" y="219" width="48" height="38" rx="2" fill="#096D6C" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-62" x="519" y="243.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-63" x="550" y="219" width="48" height="38" rx="2" fill="#096D6C" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-64" x="574" y="243.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-65" x="652" y="224" width="76.191" height="28" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="power-66" x="728.191" y="224" width="199.47" height="28" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="power-67" x="1098" y="244.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2,529</text>
+<text id="power-68" x="20" y="298.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cluster standby</text>
+<rect id="power-69" x="220" y="273" width="48" height="38" rx="2" fill="#245DA6" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-70" x="244" y="297.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-71" x="275" y="273" width="48" height="38" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-72" x="299" y="297.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">off</text>
+<rect id="power-73" x="330" y="273" width="48" height="38" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-74" x="354" y="297.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">off</text>
+<rect id="power-75" x="385" y="273" width="48" height="38" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-76" x="409" y="297.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">off</text>
+<rect id="power-77" x="440" y="273" width="48" height="38" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-78" x="464" y="297.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">off</text>
+<rect id="power-79" x="495" y="273" width="48" height="38" rx="2" fill="#096D6C" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-80" x="519" y="297.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-81" x="550" y="273" width="48" height="38" rx="2" fill="#096D6C" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-82" x="574" y="297.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-83" x="652" y="278" width="101.915" height="28" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="power-84" x="753.915" y="278" width="265.96" height="28" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="power-85" x="1098" y="298.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">3,375</text>
+<text id="power-86" x="20" y="352.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Deep sleep</text>
+<rect id="power-87" x="220" y="327" width="48" height="38" rx="2" fill="#245DA6" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-88" x="244" y="351.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ON</text>
+<rect id="power-89" x="275" y="327" width="48" height="38" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-90" x="299" y="351.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">off</text>
+<rect id="power-91" x="330" y="327" width="48" height="38" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-92" x="354" y="351.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">off</text>
+<rect id="power-93" x="385" y="327" width="48" height="38" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-94" x="409" y="351.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">off</text>
+<rect id="power-95" x="440" y="327" width="48" height="38" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-96" x="464" y="351.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">off</text>
+<rect id="power-97" x="495" y="327" width="48" height="38" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-98" x="519" y="351.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">off</text>
+<rect id="power-99" x="550" y="327" width="48" height="38" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
+<text id="power-100" x="574" y="351.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">off</text>
+<rect id="power-101" x="652" y="332" width="101.915" height="28" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="power-102" x="753.915" y="332" width="8.611" height="28" rx="0" fill="#644795" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="power-103" x="762.526" y="332" width="25.833" height="28" rx="0" fill="#CC5621" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="power-104" x="1098" y="352.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1,251</text>
+<polyline id="power-105" points="652,105 652,369" fill="none" stroke="#9AAFC0" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="power-106" x="20" y="407.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">I0–I3 are IPUs. Each ON supply is 0.70 V.</text>
+<rect id="power-107" x="493" y="394" width="15" height="15" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="power-108" x="516" y="407.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">IPU to AON</text>
+<rect id="power-109" x="641" y="394" width="15" height="15" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="power-110" x="664" y="407.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">IPU to MPU</text>
+<rect id="power-111" x="791" y="394" width="15" height="15" rx="0" fill="#644795" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="power-112" x="814" y="407.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">MPU to AON</text>
+<rect id="power-113" x="948" y="394" width="15" height="15" rx="0" fill="#CC5621" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="power-114" x="971" y="407.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">NoC to AON</text>
+<polyline id="power-115" points="20,434 1100,434" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="power-116" x="20" y="456" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="power-117" x="37" y="477.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
+<text id="power-118" x="66" y="478.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">What the two DC checks found</text>
+<text id="power-119" x="1100" y="476.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">B143 + B311    /    SRAM depth 16</text>
+<rect id="iso0" x="20" y="506" width="199" height="72" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
+<text id="power-121" x="119.5" y="535.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6 switched rails</text>
+<text id="power-122" x="119.5" y="561.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4 IPUs, MPU, NoC</text>
+<rect id="iso1" x="265" y="506" width="210" height="72" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
+<text id="power-124" x="370" y="535.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6 clamp policies</text>
+<text id="power-125" x="370" y="561.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Drive outputs low</text>
+<polyline id="power-126" points="219,542 256.52,542" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="265,542 255.52,537.26 255.52,546.74" fill="#162F49" />
+<rect id="iso2" x="520" y="506" width="240" height="72" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
+<text id="power-128" x="640" y="535.517" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1,548 net names</text>
+<text id="power-129" x="640" y="561.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1,543 driver pins</text>
+<polyline id="power-130" points="475,542 511.52,542" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="520,542 510.52,537.26 510.52,546.74" fill="#162F49" />
+<rect id="iso3" x="806" y="506" width="294" height="72" rx="4" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
+<text id="power-132" x="953" y="535.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3,691 driver–load pairs</text>
+<text id="power-133" x="953" y="561.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Isolation unresolved</text>
+<polyline id="power-134" points="760,542 797.52,542" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="806,542 796.52,537.26 796.52,546.74" fill="#162F49" />
+<rect id="ret0" x="20" y="600" width="199" height="72" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
+<text id="power-136" x="119.5" y="629.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4 IPUs</text>
+<text id="power-137" x="119.5" y="655.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1 ICU per core</text>
+<rect id="ret1" x="265" y="600" width="210" height="72" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
+<text id="power-139" x="370" y="629.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4 retention rules</text>
+<text id="power-140" x="370" y="655.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">One rule per ICU</text>
+<polyline id="power-141" points="219,636 256.52,636" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="265,636 255.52,631.26 255.52,640.74" fill="#162F49" />
+<rect id="ret2" x="520" y="600" width="240" height="72" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
+<text id="power-143" x="640" y="629.517" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">721 bits per ICU</text>
+<text id="power-144" x="640" y="655.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">648 + 64 + 9</text>
+<polyline id="power-145" points="475,636 511.52,636" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="520,636 510.52,631.26 510.52,640.74" fill="#162F49" />
+<rect id="ret3" x="806" y="600" width="294" height="72" rx="4" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
+<text id="power-147" x="953" y="629.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2,884 target bits</text>
+<text id="power-148" x="953" y="655.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Retention unresolved</text>
+<polyline id="power-149" points="760,636 797.52,636" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="806,636 796.52,631.26 796.52,640.74" fill="#162F49" />
+<polyline id="power-150" points="20,700 1100,700" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="power-151" x="20" y="728.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">State rows overlap. Both checks stopped before chip compilation. The counts describe unresolved boundaries.</text>
+</svg>

@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 架构复现
 
-[English](README.en.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
+[English](README.en.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
 
 这个项目用 **SystemVerilog 和 Python** 研究寒武纪思元系列可编程 AI 加速器。你可以从一条 128 位指令出发，沿着记分牌、片上存储和计算单元追到写回，也可以用四个输入值逐步复算两种 AllReduce。
 
@@ -9,6 +9,73 @@
 **图 1　从芯片到计算核。** 左图是 [芯片顶层](rtl/mlu_chip_top.sv) 的默认实例，右图选取 [IPU](rtl/mlu_ipu_core.sv) 的两条计算通路。橙色向上箭头表示 MPU 广播，右侧橙色双向箭头表示张量读写。方格示意并行结构，实际容量见[存储表](docs/ARCHITECTURE.md#memory)。
 
 > **复现范围**　本项目由社区独立实现。`MLUarch05` 和 `MLUarch06` 是研究目标。下文的指令编码、存储规模与时序行为均以仓库代码为准，尚未验证原厂二进制兼容性、逐周期一致性或商用芯片性能。
+
+## 从跨时钟请求到门级验证
+
+**点积应该等于 960。如果把期望值改成 777，验证环境能发现吗？** 在三时钟域 SoC 上，两组带背压的正常用例都返回 960。第三组只改记分板的期望值，UVM 报出一次 `CDC_GEMM` 错误。这个负例检验了记分板能否识别错误答案。
+
+[开发分支实测详解](docs/VERIFICATION.md) · [九页矢量图册](docs/figures/verification/verification.pdf) · [五张可编辑图](docs/figures/verification/verification.drawio) · [四芯片执行](#从-pytorch-到四芯片执行) · [运行 main 示例](#先运行一次)
+
+> 图中数据来自开发分支的[公开版本 `70f711c`](https://github.com/docluka77/cambricon-mlu-arch/tree/70f711c300210c177a104e925f57156d987294d9) 和后续冻结实验。R14 是回归快照，B 系列编号标识独立的实现与验证实验。后续工程代码未合入 `main`。本分支随代码发布的结果见[验证记录](#验证记录)。
+
+![Host 经两条异步 FIFO 连接 Core，Core 再经两条异步 FIFO 访问 HBM。三域独立释放复位，扫描复位旁路与时钟门控各有控制信号。](docs/figures/verification/cdc.svg)
+
+**时钟与复位。** Host / Core / HBM 周期从 3.7 / 1.0 / 2.3 ns 换到 1.1 / 4.3 / 1.7 ns，两次都完成 12 读、3 写和 32 次 MAC，GDRAM 请求丢弃计数均为 0。六位状态逐位同步，队列负责需要保序的数据。
+
+<details>
+<summary>展开 FIFO 指针与复位证明，以及 17 套 VCS 的 66 个用例</summary>
+
+![异步 FIFO 的两个 Gray 指针分别跨入对侧时钟域。共享复位和本地释放两种模型的安全检查深度分别是 16 与 28 步。](docs/figures/verification/fifo.svg)
+
+[CDC 逐步核对](docs/VERIFICATION.md#cdc)用 8 位、深度 4 的缩小实例检查队列顺序。独立释放复位时，求解器在第 23 步找到了清空后再次读出的轨迹。
+
+![17 套 VCS 回归的 54 个正常通过用例和 12 个预期失败用例，右侧为三组 CDC 种子。](docs/figures/verification/regression.svg)
+
+每格代表一个用例。两种工艺的硬 SRAM 宏仿真和[模型回归](docs/MODEL_EXECUTION.md)另计。
+
+</details>
+
+### 断电时哪些输出需要隔离
+
+**四核待机时，需要检查的跨域连接比深睡时多。** 待机时 MPU 仍有电，四颗 IPU 到 MPU 的 2,440 对驱动与负载需要检查。进入深睡，MPU 也掉电，这一组不再满足“源关、目的开”的条件。
+
+![UPF 七域五态供电表。待机有 3,375 对连接源关而目的开，深睡有 1,251 对。两次 DC 检查均留下隔离与保持映射缺口。](docs/figures/verification/power.svg)
+
+[UPF 2.1 结构审计](docs/VERIFICATION.md#power)通过。DC 的两次多电压检查仍报出 **3,691 对未隔离连接、2,884 个未映射保持位**。独立 ICU 扫描壳的 TestMAX 卡死故障测试覆盖率为 **99.91%**，全芯片扫描覆盖率尚未测定。
+
+<details>
+<summary>展开 DFT 扫描链、926 个向量的串行回放与 SRAM 的 8 × 72 校验矩阵</summary>
+
+![721 个 ICU 位和 2 个复位同步器构成 723 级扫描链。每种模式回放 672,076 周期。](docs/figures/verification/scan.svg)
+
+[扫描链逐位核对](docs/VERIFICATION.md#scan)把保持目标对应到链位置，区分未入链的门控锁存器。每种模式独立回放 669,498 个卸载位和 202,794 个输出位。
+
+![RTL 中的 Hsiao 列、八条五级异或树和后台巡检状态转换。仅单错触发纠正写回。](docs/figures/verification/ecc.svg)
+
+[ECC 矩阵复算](docs/VERIFICATION.md#ecc)覆盖 72 个单错位置和 2,556 种双错组合。ASAP7 与 IHP SG13G2 的宏模型另经 VCS 验证读写、单错纠正、双错检测与 March C− 自测。
+
+</details>
+
+### 从真实布线看 ECC 改动
+
+![从三份 OpenROAD DEF 重绘的信号走线。左为独立双时钟 FIFO，中、右为相同比例的旧版和新版双宏 SRAM。](docs/figures/verification/routes.svg)
+
+**ASAP7 模块级布线。** 三份 DEF 共提取 107,410 条非零信号线段，最终详细布线 DRC 均为 0。五级异或树与分拍巡检等改动使 SRAM 的 TT 估频从 **377 升至 775 MHz**，过孔减少 **35.0%**。同一时钟约束下，TT 功耗估计从 10.6 增至 20.4 mW。
+
+<details>
+<summary>展开 FIFO 与两版 SRAM 的 SS、TT、FF 时序和功耗对照</summary>
+
+![按 667 ps 约束和布线后建立裕量折算频率。FIFO 的 TT 估频为 1,192 MHz，优化后 SRAM 为 775 MHz。](docs/figures/verification/corners.svg)
+
+[原始裕量与换算方法](docs/VERIFICATION.md#physical)列出九组建立与保持裕量。三版设计在 667 ps 下均有建立违例，图中频率由裕量折算。
+
+</details>
+
+### 属性证明与门级等价
+
+![R14 的 39 项核心 SBY 任务按模块分布。16 个模块的 Formality 比对用三份严格重验报告替换原结果，合计 30,582 对。](docs/figures/verification/equivalence.svg)
+
+[Formality 逐模块核算](docs/VERIFICATION.md#equivalence)显示，同一批网表的三份严格复查报告增加 38 对常量与 148 对此前未读的状态。16 个模块共通过 **30,582 对**。另有 100 个未配对参考位和 152 个仅参考侧存在的未读对象，均未计入。
 
 ## 从 PyTorch 到四芯片执行
 
