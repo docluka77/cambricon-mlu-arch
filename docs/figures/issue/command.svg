@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-labelledby="title desc">
+<title id="title">Command processor</title>
+<desc id="desc">A descriptor opens a fetch window. Partially accepted broadcasts keep only pending cores. Control paths wait for drain.</desc>
+<rect id="page" x="0" y="0" width="1120" height="640" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="command-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="command-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">From the doorbell to an instruction handshake</text>
+<text id="command-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">One chip    /    four IPU destinations</text>
+<rect id="in0" x="20" y="58" width="202" height="68" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="command-6" x="121" y="85.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">MMIO write</text>
+<text id="command-7" x="121" y="111.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0x000C · 32 bits</text>
+<rect id="in1" x="258" y="58" width="228" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="command-9" x="372" y="85.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">16-entry CMDQ</text>
+<text id="command-10" x="372" y="111.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">limit  |  base PC</text>
+<polyline id="command-11" points="222,92 249.52,92" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="258,92 248.52,87.26 248.52,96.74" fill="#222629" />
+<rect id="in2" x="524" y="58" width="232" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="command-13" x="640" y="85.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IDLE → FETCH</text>
+<text id="command-14" x="640" y="111.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">11-bit word index</text>
+<polyline id="command-15" points="486,92 515.52,92" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="524,92 514.52,87.26 514.52,96.74" fill="#222629" />
+<rect id="in3" x="795" y="58" width="305" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="command-17" x="947.5" y="85.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2,048 × 128-bit IMEM</text>
+<text id="command-18" x="947.5" y="111.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">opcode check and route</text>
+<polyline id="command-19" points="756,92 786.52,92" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="795,92 785.52,87.26 785.52,96.74" fill="#222629" />
+<rect id="ipu" x="795" y="162" width="305" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="command-21" x="947.5" y="189.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU instruction</text>
+<text id="command-22" x="947.5" y="215.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">valid = effective mask</text>
+<polyline id="command-23" points="945,126 945,153.52" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="945,162 949.74,152.52 940.26,152.52" fill="#222629" />
+<rect id="rem" x="524" y="162" width="232" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="command-25" x="640" y="189.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Remaining cores</text>
+<text id="command-26" x="640" y="215.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">mask AND ~ready</text>
+<polyline id="command-27" points="795,196 764.48,196" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="756,196 765.48,200.74 765.48,191.26" fill="#222629" />
+<rect id="next" x="258" y="162" width="228" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="command-29" x="372" y="189.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Remainder = 0</text>
+<text id="command-30" x="372" y="215.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">advance the PC</text>
+<polyline id="command-31" points="524,196 494.48,196" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="486,196 495.48,200.74 495.48,191.26" fill="#222629" />
+<polyline id="command-32" points="640,230 640,260 948,260 948,238.48" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="948,230 943.26,239.48 952.74,239.48" fill="#8E462C" />
+<text id="command-33" x="20" y="265.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">A nonzero remainder holds the PC and retries only those cores.</text>
+<polyline id="command-34" points="20,284 1100,284" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="command-35" x="20" y="318.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="command-36" x="63" y="318.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Other routes out of FETCH</text>
+<text id="command-37" x="1100" y="316.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">On a fault, latch the cause, PC and low 32 bits</text>
+<polyline id="command-38" points="20,343 1100,343" fill="none" stroke="#222629" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="command-39" x="28" y="368.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Operation</text>
+<text id="command-40" x="298" y="368.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">State or local action</text>
+<text id="command-41" x="610" y="368.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Condition to proceed</text>
+<text id="command-42" x="891" y="368.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Effect</text>
+<polyline id="command-43" points="20,382 1100,382" fill="none" stroke="#878D90" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="command-44" x="28" y="408.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">LOOP_BEGIN / END</text>
+<text id="command-45" x="298" y="408.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Four-level loop stack</text>
+<text id="command-46" x="610" y="408.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Push or decrement</text>
+<text id="command-47" x="891" y="408.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Branch or step</text>
+<polyline id="command-48" points="20,421.5 1100,421.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="command-49" x="28" y="447.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Local MPU</text>
+<text id="command-50" x="298" y="447.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Present command to MPU</text>
+<text id="command-51" x="610" y="447.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">MPU ready</text>
+<text id="command-52" x="891" y="447.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Advance PC</text>
+<polyline id="command-53" points="20,460.5 1100,460.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="command-54" x="28" y="486.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SET_CFG</text>
+<text id="command-55" x="298" y="486.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">DRAIN_CFG</text>
+<text id="command-56" x="610" y="486.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Chip idle</text>
+<text id="command-57" x="891" y="486.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Apply and step</text>
+<polyline id="command-58" points="20,499.5 1100,499.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="command-59" x="28" y="525.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">External AllReduce</text>
+<text id="command-60" x="298" y="525.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">DRAIN_CFG → COLL_WAIT</text>
+<text id="command-61" x="610" y="525.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Chip idle, then fabric done</text>
+<text id="command-62" x="891" y="525.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Advance PC</text>
+<polyline id="command-63" points="20,538.5 1100,538.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="command-64" x="28" y="564.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">HALT</text>
+<text id="command-65" x="298" y="564.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">DRAIN_END</text>
+<text id="command-66" x="610" y="564.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Chip idle</text>
+<text id="command-67" x="891" y="564.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Pop and set IRQ bit</text>
+<polyline id="command-68" points="20,577.5 1100,577.5" fill="none" stroke="#222629" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="command-69" points="20,593 1100,593" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="command-70" x="20" y="621.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">SwiGLU replay    /    68 IMEM words = 58 IPU operations + 9 SET_CFG + HALT. The CP issued counter ends at 67.</text>
+</svg>

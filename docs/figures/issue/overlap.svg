@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 671" width="1120" height="671" role="img" aria-labelledby="title desc">
+<title id="title">Controlled scheduling experiment</title>
+<desc id="desc">Only two dependency bits change. Same inputs, four weight banks, same outputs. Bars cover edges with a live slot. Triple occupancy does not imply three computations every cycle.</desc>
+<rect id="page" x="0" y="0" width="1120" height="671" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="overlap-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="overlap-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Two explicit dependencies serialize the three operations</text>
+<text id="overlap-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Directed program    /    324 cycles</text>
+<text id="overlap-5" x="180" y="72.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">224</text>
+<polyline id="overlap-6" points="180,85 180,198" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-7" x="248" y="72.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">228</text>
+<polyline id="overlap-8" points="248,85 248,198" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-9" x="316" y="72.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">232</text>
+<polyline id="overlap-10" points="316,85 316,198" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-11" x="384" y="72.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">236</text>
+<polyline id="overlap-12" points="384,85 384,198" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-13" x="452" y="72.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">240</text>
+<polyline id="overlap-14" points="452,85 452,198" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-15" x="520" y="72.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">244</text>
+<polyline id="overlap-16" points="520,85 520,198" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-17" x="588" y="72.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">248</text>
+<polyline id="overlap-18" points="588,85 588,198" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-19" x="656" y="72.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">252</text>
+<polyline id="overlap-20" points="656,85 656,198" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-21" x="724" y="72.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">256</text>
+<polyline id="overlap-22" points="724,85 724,198" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-23" x="792" y="72.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">260</text>
+<polyline id="overlap-24" points="792,85 792,198" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-25" x="860" y="72.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">264</text>
+<polyline id="overlap-26" points="860,85 860,198" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-27" x="928" y="72.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">268</text>
+<polyline id="overlap-28" points="928,85 928,198" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-29" x="996" y="72.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">272</text>
+<polyline id="overlap-30" points="996,85 996,198" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-31" x="1064" y="72.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">276</text>
+<polyline id="overlap-32" points="1064,85 1064,198" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-33" x="20" y="110.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU    tag 6</text>
+<rect id="overlap-34" x="197" y="90" width="187" height="28" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="overlap-35" x="290.5" y="109.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">225–235</text>
+<text id="overlap-36" x="20" y="147.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VFU    tag 7</text>
+<rect id="overlap-37" x="401" y="127" width="221" height="28" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.6" stroke-dasharray="none" />
+<text id="overlap-38" x="511.5" y="146.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">237–249</text>
+<text id="overlap-39" x="20" y="184.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">MFU   tag 8</text>
+<rect id="overlap-40" x="639" y="164" width="425" height="28" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="overlap-41" x="851.5" y="183.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">251–275</text>
+<polyline id="overlap-42" points="180,198 1098,198" fill="none" stroke="#878D90" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-43" x="20" y="234.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="overlap-44" x="63" y="234.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Clearing two bits lets the same three operations overlap</text>
+<text id="overlap-45" x="1100" y="232.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">15-word probe    /    300 cycles</text>
+<text id="overlap-46" x="180" y="271.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">224</text>
+<polyline id="overlap-47" points="180,284 180,397" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-48" x="248" y="271.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">228</text>
+<polyline id="overlap-49" points="248,284 248,397" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-50" x="316" y="271.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">232</text>
+<polyline id="overlap-51" points="316,284 316,397" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-52" x="384" y="271.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">236</text>
+<polyline id="overlap-53" points="384,284 384,397" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-54" x="452" y="271.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">240</text>
+<polyline id="overlap-55" points="452,284 452,397" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-56" x="520" y="271.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">244</text>
+<polyline id="overlap-57" points="520,284 520,397" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-58" x="588" y="271.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">248</text>
+<polyline id="overlap-59" points="588,284 588,397" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-60" x="656" y="271.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">252</text>
+<polyline id="overlap-61" points="656,284 656,397" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-62" x="724" y="271.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">256</text>
+<polyline id="overlap-63" points="724,284 724,397" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-64" x="792" y="271.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">260</text>
+<polyline id="overlap-65" points="792,284 792,397" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-66" x="860" y="271.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">264</text>
+<polyline id="overlap-67" points="860,284 860,397" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-68" x="928" y="271.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">268</text>
+<polyline id="overlap-69" points="928,284 928,397" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-70" x="996" y="271.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">272</text>
+<polyline id="overlap-71" points="996,284 996,397" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-72" x="1064" y="271.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">276</text>
+<polyline id="overlap-73" points="1064,284 1064,397" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-74" x="20" y="309.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU    tag 6</text>
+<rect id="overlap-75" x="197" y="289" width="221" height="28" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="overlap-76" x="307.5" y="308.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">225–237</text>
+<text id="overlap-77" x="20" y="346.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VFU    tag 7</text>
+<rect id="overlap-78" x="214" y="326" width="391" height="28" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.6" stroke-dasharray="none" />
+<text id="overlap-79" x="409.5" y="345.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">226–248</text>
+<text id="overlap-80" x="20" y="383.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">MFU   tag 8</text>
+<rect id="overlap-81" x="231" y="363" width="425" height="28" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="overlap-82" x="472.5" y="382.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">227–251</text>
+<polyline id="overlap-83" points="180,397 1098,397" fill="none" stroke="#878D90" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="overlap-84" points="231,280 231,411" fill="none" stroke="#222629" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polyline id="overlap-85" points="418,280 418,411" fill="none" stroke="#222629" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polyline id="overlap-86" points="231,410 418,410" fill="none" stroke="#222629" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="overlap-87" x="228" y="407" width="6" height="6" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="overlap-88" x="415" y="407" width="6" height="6" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="overlap-89" x="431" y="415.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">11 samples with all three slots live</text>
+<polyline id="overlap-90" points="20,437 1100,437" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-91" x="20" y="474.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(c)</text>
+<text id="overlap-92" x="63" y="474.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Write grants at the end of the overlap window</text>
+<text id="overlap-93" x="1100" y="472.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Logical lane masks    /    hexadecimal</text>
+<text id="overlap-94" x="252.344" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">236</text>
+<polyline id="overlap-95" points="225,524 225,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-96" x="307.031" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">237</text>
+<polyline id="overlap-97" points="279.688,524 279.688,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-98" x="361.719" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">238</text>
+<polyline id="overlap-99" points="334.375,524 334.375,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-100" x="416.406" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">239</text>
+<polyline id="overlap-101" points="389.062,524 389.062,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-102" x="471.094" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">240</text>
+<polyline id="overlap-103" points="443.75,524 443.75,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-104" x="525.781" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">241</text>
+<polyline id="overlap-105" points="498.438,524 498.438,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-106" x="580.469" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">242</text>
+<polyline id="overlap-107" points="553.125,524 553.125,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-108" x="635.156" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">243</text>
+<polyline id="overlap-109" points="607.812,524 607.812,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-110" x="689.844" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">244</text>
+<polyline id="overlap-111" points="662.5,524 662.5,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-112" x="744.531" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">245</text>
+<polyline id="overlap-113" points="717.188,524 717.188,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-114" x="799.219" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">246</text>
+<polyline id="overlap-115" points="771.875,524 771.875,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-116" x="853.906" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">247</text>
+<polyline id="overlap-117" points="826.562,524 826.562,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-118" x="908.594" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">248</text>
+<polyline id="overlap-119" points="881.25,524 881.25,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-120" x="963.281" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">249</text>
+<polyline id="overlap-121" points="935.938,524 935.938,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-122" x="1017.97" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">250</text>
+<polyline id="overlap-123" points="990.625,524 990.625,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-124" x="1072.66" y="510.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">251</text>
+<polyline id="overlap-125" points="1045.31,524 1045.31,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="overlap-126" points="1100,524 1100,611" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-127" x="20" y="544.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU result</text>
+<rect id="overlap-128" x="280.288" y="527.2" width="53.4875" height="22.6" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overlap-129" x="307.031" y="543.988" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0F</text>
+<text id="overlap-130" x="20" y="573.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VFU result</text>
+<rect id="overlap-131" x="827.163" y="556.2" width="53.4875" height="22.6" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overlap-132" x="853.906" y="572.988" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">03</text>
+<text id="overlap-133" x="20" y="602.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">DMA load</text>
+<rect id="overlap-134" x="334.975" y="585.2" width="53.4875" height="22.6" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overlap-135" x="361.719" y="601.988" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">08</text>
+<rect id="overlap-136" x="499.038" y="585.2" width="53.4875" height="22.6" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overlap-137" x="525.781" y="601.988" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">10</text>
+<rect id="overlap-138" x="663.1" y="585.2" width="53.4875" height="22.6" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overlap-139" x="689.844" y="601.988" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">20</text>
+<rect id="overlap-140" x="827.163" y="585.2" width="53.4875" height="22.6" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overlap-141" x="853.906" y="601.988" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">40</text>
+<rect id="overlap-142" x="991.225" y="585.2" width="53.4875" height="22.6" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overlap-143" x="1017.97" y="601.988" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">80</text>
+<polyline id="overlap-144" points="20,524 1100,524" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="overlap-145" points="20,611 1100,611" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="overlap-146" points="20,624 1100,624" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overlap-147" x="20" y="652.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C247 combines masks 03 and 40. The two runs match on all 14 output words. Saving 24 cycles here is specific to this probe.</text>
+</svg>

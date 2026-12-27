@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 610" width="1120" height="610" role="img" aria-labelledby="title desc">
+<title id="title">Hazard comparisons</title>
+<desc id="desc">Raw, anti and output dependencies on scratchpad regions are independent of explicit dependency bits and tag reuse.</desc>
+<rect id="page" x="0" y="0" width="1120" height="610" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="hazards-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="hazards-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Compare the incoming instruction with each live slot</text>
+<text id="hazards-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">R14    /    eight slots in parallel</text>
+<rect id="l0" x="20" y="59" width="220" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hazards-6" x="130" y="86.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">New operand</text>
+<text id="hazards-7" x="130" y="112.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">space + byte address</text>
+<rect id="l1" x="276" y="59" width="247" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hazards-9" x="399.5" y="86.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Region key</text>
+<text id="hazards-10" x="399.5" y="112.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">space  |  address &gt;&gt; 6</text>
+<polyline id="hazards-11" points="240,93 267.52,93" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="276,93 266.52,88.26 266.52,97.74" fill="#222629" />
+<rect id="l2" x="580" y="59" width="227" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hazards-13" x="693.5" y="86.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Compare</text>
+<text id="hazards-14" x="693.5" y="112.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">incoming vs. live</text>
+<polyline id="hazards-15" points="523,93 571.52,93" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="580,93 570.52,88.26 570.52,97.74" fill="#222629" />
+<rect id="l3" x="865" y="59" width="235" height="68" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hazards-17" x="982.5" y="86.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Block on any hit</text>
+<text id="hazards-18" x="982.5" y="112.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">including equal tags</text>
+<polyline id="hazards-19" points="807,93 856.52,93" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="865,93 855.52,88.26 855.52,97.74" fill="#222629" />
+<text id="hazards-20" x="20" y="161.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Primary address keys cover NRAM, WRAM and shared SRAM. TFU adds a WRAM key from bits 15–6 of source 1.</text>
+<polyline id="hazards-21" points="20,187 1100,187" fill="none" stroke="#222629" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="hazards-22" x="28" y="212.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Comparison</text>
+<text id="hazards-23" x="223" y="212.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Older slot</text>
+<text id="hazards-24" x="437" y="212.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Incoming op</text>
+<text id="hazards-25" x="674" y="212.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Observed example</text>
+<text id="hazards-26" x="909" y="212.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Blocked cycles</text>
+<polyline id="hazards-27" points="20,226 1100,226" fill="none" stroke="#878D90" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="hazards-28" x="28" y="251.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">RAW</text>
+<text id="hazards-29" x="223" y="251.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">writes N 0x0080</text>
+<text id="hazards-30" x="437" y="251.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">reads N 0x0080</text>
+<text id="hazards-31" x="674" y="251.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">SwiGLU   6 → 7</text>
+<text id="hazards-32" x="909" y="251.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">212–222</text>
+<polyline id="hazards-33" points="20,264 1100,264" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="hazards-34" x="28" y="289.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">WAW</text>
+<text id="hazards-35" x="223" y="289.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">writes N 0x0240</text>
+<text id="hazards-36" x="437" y="289.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">writes N 0x0248</text>
+<text id="hazards-37" x="674" y="289.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">SwiGLU   12 → 13</text>
+<text id="hazards-38" x="909" y="289.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">281–284</text>
+<polyline id="hazards-39" points="20,302 1100,302" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="hazards-40" x="28" y="327.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">WAR</text>
+<text id="hazards-41" x="223" y="327.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">reads N 0x0080</text>
+<text id="hazards-42" x="437" y="327.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">writes N 0x0080</text>
+<text id="hazards-43" x="674" y="327.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">ResMLP   98 → 99</text>
+<text id="hazards-44" x="909" y="327.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1539–1551</text>
+<polyline id="hazards-45" points="20,340 1100,340" fill="none" stroke="#222629" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="hazards-46" points="20,365 1100,365" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="hazards-47" x="20" y="399.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="hazards-48" x="63" y="399.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">A single stalled cycle can have two causes</text>
+<text id="hazards-49" x="1100" y="397.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">PC 7    /    store from NRAM to GDRAM</text>
+<rect id="z0" x="20" y="422" width="214" height="68" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hazards-51" x="127" y="449.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">dep_mask = 1</text>
+<text id="hazards-52" x="127" y="475.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">q0 still busy</text>
+<rect id="z1" x="274" y="422" width="220" height="68" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hazards-54" x="384" y="449.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Explicit wait</text>
+<text id="hazards-55" x="384" y="475.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">dep_mask_hazard</text>
+<polyline id="hazards-56" points="234,456 265.52,456" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="274,456 264.52,451.26 264.52,460.74" fill="#222629" />
+<rect id="z2" x="534" y="422" width="222" height="68" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hazards-58" x="645" y="449.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Hold PC 7</text>
+<text id="hazards-59" x="645" y="475.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">C212 through C222</text>
+<polyline id="hazards-60" points="494,456 525.52,456" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="534,456 524.52,451.26 524.52,460.74" fill="#222629" />
+<rect id="raw" x="817" y="422" width="283" height="68" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hazards-62" x="958.5" y="449.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">RAW on NRAM region 2</text>
+<text id="hazards-63" x="958.5" y="475.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0x0080 &gt;&gt; 6 = 2</text>
+<polyline id="hazards-64" points="817,456 764.48,456" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="756,456 765.48,460.74 765.48,451.26" fill="#8E462C" />
+<text id="hazards-65" x="20" y="534.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Both predicates are high for 11 cycles. The wait counter advances once per cycle. PC 7 issues at C223.</text>
+<polyline id="hazards-66" points="20,563 1100,563" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="hazards-67" x="20" y="591.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">These are base-region checks. A long DMA span and a second VFU source are not fully covered by those comparisons.</text>
+</svg>

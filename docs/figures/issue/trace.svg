@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 607" width="1120" height="607" role="img" aria-labelledby="title desc">
+<title id="title">Gate projection instruction trace</title>
+<desc id="desc">One row per program counter in the first gate projection. Each bar runs from acceptance through completion. The CP configuration drains prior work.</desc>
+<rect id="page" x="0" y="0" width="1120" height="607" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="trace-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="trace-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">The first gate projection, one instruction at a time</text>
+<text id="trace-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">fx_swiglu_ffn    /    C210–C319</text>
+<rect id="trace-5" x="20" y="65" width="16" height="14" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="trace-6" x="44" y="77.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU</text>
+<rect id="trace-7" x="112" y="65" width="16" height="14" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="trace-8" x="136" y="77.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VFU</text>
+<rect id="trace-9" x="204" y="65" width="16" height="14" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="trace-10" x="228" y="77.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">MFU</text>
+<rect id="trace-11" x="300" y="65" width="16" height="14" rx="0" fill="#F0EFED" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="trace-12" x="324" y="77.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">CP control</text>
+<polyline id="trace-13" points="463,72 503,72" fill="none" stroke="#535B60" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="trace-14" x="460" y="69" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="trace-15" x="500" y="69" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="trace-16" x="519" y="77.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">ICU wait</text>
+<text id="trace-17" x="1100" y="77.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">First sample C0    /    one grid interval = 10 cycles</text>
+<polyline id="trace-18" points="236,124 236,511" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-19" x="236" y="113.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">210</text>
+<polyline id="trace-20" points="296,124 296,511" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-21" x="296" y="113.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">220</text>
+<polyline id="trace-22" points="356,124 356,511" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-23" x="356" y="113.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">230</text>
+<polyline id="trace-24" points="416,124 416,511" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-25" x="416" y="113.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">240</text>
+<polyline id="trace-26" points="476,124 476,511" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-27" x="476" y="113.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">250</text>
+<polyline id="trace-28" points="536,124 536,511" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-29" x="536" y="113.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">260</text>
+<polyline id="trace-30" points="596,124 596,511" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-31" x="596" y="113.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">270</text>
+<polyline id="trace-32" points="656,124 656,511" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-33" x="656" y="113.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">280</text>
+<polyline id="trace-34" points="716,124 716,511" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-35" x="716" y="113.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">290</text>
+<polyline id="trace-36" points="776,124 776,511" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-37" x="776" y="113.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">300</text>
+<polyline id="trace-38" points="836,124 836,511" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-39" x="836" y="113.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">310</text>
+<polyline id="trace-40" points="896,124 896,511" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-41" x="896" y="113.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">320</text>
+<text id="trace-42" x="40" y="113.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">PC</text>
+<text id="trace-43" x="186" y="113.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Tag</text>
+<text id="trace-44" x="949" y="113.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Issue</text>
+<text id="trace-45" x="1018" y="113.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Done</text>
+<text id="trace-46" x="1076" y="113.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Wait</text>
+<polyline id="trace-47" points="20,125 1100,125" fill="none" stroke="#222629" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-48" x="40" y="150.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<text id="trace-49" x="72" y="150.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">GEMM</text>
+<rect id="trace-50" x="242" y="133" width="72" height="22" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<rect id="trace-51" x="242" y="133" width="5" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="trace-52" x="280" y="149.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">12</text>
+<text id="trace-53" x="186" y="150.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">6</text>
+<text id="trace-54" x="949" y="150.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">211</text>
+<text id="trace-55" x="1018" y="150.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">222</text>
+<text id="trace-56" x="1076" y="150.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<text id="trace-57" x="40" y="185.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<text id="trace-58" x="72" y="185.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Copy</text>
+<polyline id="trace-59" points="248,179 314,179" fill="none" stroke="#535B60" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="trace-60" x="245" y="176" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="trace-61" x="311" y="176" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="trace-62" x="314" y="168" width="84" height="22" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<rect id="trace-63" x="314" y="168" width="5" height="22" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="trace-64" x="358" y="184.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">14</text>
+<text id="trace-65" x="186" y="185.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">7</text>
+<text id="trace-66" x="949" y="185.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">223</text>
+<text id="trace-67" x="1018" y="185.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">236</text>
+<text id="trace-68" x="1076" y="185.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">11</text>
+<text id="trace-69" x="40" y="220.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8</text>
+<text id="trace-70" x="72" y="220.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Copy</text>
+<polyline id="trace-71" points="320,214 392,214" fill="none" stroke="#535B60" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="trace-72" x="317" y="211" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="trace-73" x="389" y="211" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="trace-74" x="392" y="203" width="84" height="22" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<rect id="trace-75" x="392" y="203" width="5" height="22" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="trace-76" x="436" y="219.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">14</text>
+<text id="trace-77" x="186" y="220.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8</text>
+<text id="trace-78" x="949" y="220.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">236</text>
+<text id="trace-79" x="1018" y="220.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">249</text>
+<text id="trace-80" x="1076" y="220.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">12</text>
+<text id="trace-81" x="40" y="255.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<text id="trace-82" x="72" y="255.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SET_CFG</text>
+<rect id="trace-83" x="398" y="238" width="84" height="22" rx="0" fill="#F0EFED" stroke="#565257" stroke-width="1.6" stroke-dasharray="none" />
+<rect id="trace-84" x="398" y="238" width="5" height="22" rx="0" fill="#565257" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="trace-85" x="442" y="254.488" fill="#565257" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">14</text>
+<text id="trace-86" x="186" y="255.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">–</text>
+<text id="trace-87" x="949" y="255.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">–</text>
+<text id="trace-88" x="1018" y="255.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">–</text>
+<text id="trace-89" x="1076" y="255.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">–</text>
+<text id="trace-90" x="40" y="290.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">10</text>
+<text id="trace-91" x="72" y="290.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Requant</text>
+<rect id="trace-92" x="482" y="273" width="90" height="22" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.6" stroke-dasharray="none" />
+<rect id="trace-93" x="482" y="273" width="5" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="trace-94" x="529" y="289.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<text id="trace-95" x="186" y="290.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">9</text>
+<text id="trace-96" x="949" y="290.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">251</text>
+<text id="trace-97" x="1018" y="290.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">265</text>
+<text id="trace-98" x="1076" y="290.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<text id="trace-99" x="40" y="325.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">11</text>
+<text id="trace-100" x="72" y="325.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Requant</text>
+<polyline id="trace-101" points="488,319 566,319" fill="none" stroke="#535B60" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="trace-102" x="485" y="316" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="trace-103" x="563" y="316" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="trace-104" x="566" y="308" width="90" height="22" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.6" stroke-dasharray="none" />
+<rect id="trace-105" x="566" y="308" width="5" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="trace-106" x="613" y="324.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<text id="trace-107" x="186" y="325.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">10</text>
+<text id="trace-108" x="949" y="325.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">265</text>
+<text id="trace-109" x="1018" y="325.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">279</text>
+<text id="trace-110" x="1076" y="325.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">13</text>
+<text id="trace-111" x="40" y="360.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">12</text>
+<text id="trace-112" x="72" y="360.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Copy</text>
+<polyline id="trace-113" points="572,354 656,354" fill="none" stroke="#535B60" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="trace-114" x="569" y="351" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="trace-115" x="653" y="351" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="trace-116" x="656" y="343" width="30" height="22" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<rect id="trace-117" x="656" y="343" width="5" height="22" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="trace-118" x="186" y="360.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">11</text>
+<text id="trace-119" x="949" y="360.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">280</text>
+<text id="trace-120" x="1018" y="360.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">284</text>
+<text id="trace-121" x="1076" y="360.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">14</text>
+<text id="trace-122" x="40" y="395.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">13</text>
+<text id="trace-123" x="72" y="395.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Copy</text>
+<polyline id="trace-124" points="662,389 686,389" fill="none" stroke="#535B60" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="trace-125" x="659" y="386" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="trace-126" x="683" y="386" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="trace-127" x="686" y="378" width="30" height="22" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<rect id="trace-128" x="686" y="378" width="5" height="22" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="trace-129" x="186" y="395.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">12</text>
+<text id="trace-130" x="949" y="395.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">285</text>
+<text id="trace-131" x="1018" y="395.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">289</text>
+<text id="trace-132" x="1076" y="395.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4</text>
+<text id="trace-133" x="40" y="430.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">14</text>
+<text id="trace-134" x="72" y="430.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Copy</text>
+<polyline id="trace-135" points="692,424 716,424" fill="none" stroke="#535B60" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="trace-136" x="689" y="421" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="trace-137" x="713" y="421" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="trace-138" x="716" y="413" width="48" height="22" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<rect id="trace-139" x="716" y="413" width="5" height="22" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="trace-140" x="186" y="430.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">13</text>
+<text id="trace-141" x="949" y="430.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">290</text>
+<text id="trace-142" x="1018" y="430.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">297</text>
+<text id="trace-143" x="1076" y="430.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4</text>
+<text id="trace-144" x="40" y="465.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<text id="trace-145" x="72" y="465.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">GEMM</text>
+<rect id="trace-146" x="722" y="448" width="84" height="22" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<rect id="trace-147" x="722" y="448" width="5" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="trace-148" x="766" y="464.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">14</text>
+<text id="trace-149" x="186" y="465.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">14</text>
+<text id="trace-150" x="949" y="465.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">291</text>
+<text id="trace-151" x="1018" y="465.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">304</text>
+<text id="trace-152" x="1076" y="465.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<text id="trace-153" x="40" y="500.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">16</text>
+<text id="trace-154" x="72" y="500.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Copy</text>
+<polyline id="trace-155" points="728,494 806,494" fill="none" stroke="#535B60" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="trace-156" x="725" y="491" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="trace-157" x="803" y="491" width="6" height="6" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="trace-158" x="806" y="483" width="84" height="22" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<rect id="trace-159" x="806" y="483" width="5" height="22" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="trace-160" x="850" y="499.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">14</text>
+<text id="trace-161" x="186" y="500.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">15</text>
+<text id="trace-162" x="949" y="500.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">305</text>
+<text id="trace-163" x="1018" y="500.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">318</text>
+<text id="trace-164" x="1076" y="500.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">13</text>
+<polyline id="trace-165" points="20,512 1100,512" fill="none" stroke="#222629" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-166" x="20" y="542.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">PC 15 starts at C291 while PC 14 is still live. The next store waits for the tensor result through C304.</text>
+<polyline id="trace-167" points="20,560 1100,560" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-168" x="20" y="588.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Bar labels count samples including both ends. SET_CFG occupies C237–250 in the CP and takes no ICU slot.</text>
+</svg>

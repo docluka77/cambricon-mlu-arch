@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 651" width="1120" height="651" role="img" aria-labelledby="title desc">
+<title id="title">ICU issue and completion</title>
+<desc id="desc">One instruction can enter per IPU per cycle. A completion releases its old slot at the edge. A new issue uses a previously free slot.</desc>
+<rect id="page" x="0" y="0" width="1120" height="651" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="scoreboard-2" x="20" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="scoreboard-3" x="63" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">A single issue port feeds five queue indices</text>
+<text id="scoreboard-4" x="1100" y="34.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Non-control path    /    R14</text>
+<rect id="a0" x="20" y="59" width="180" height="68" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scoreboard-6" x="110" y="86.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Instruction</text>
+<text id="scoreboard-7" x="110" y="112.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">valid · 128 bits</text>
+<rect id="a1" x="232" y="59" width="227" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scoreboard-9" x="345.5" y="86.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Dependency gate</text>
+<text id="scoreboard-10" x="345.5" y="112.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">mask + region + tag</text>
+<polyline id="scoreboard-11" points="200,93 223.52,93" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="232,93 222.52,88.26 222.52,97.74" fill="#222629" />
+<rect id="a2" x="494" y="59" width="181" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scoreboard-13" x="584.5" y="86.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Free slot?</text>
+<text id="scoreboard-14" x="584.5" y="112.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">lowest index</text>
+<polyline id="scoreboard-15" points="459,93 485.52,93" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="494,93 484.52,88.26 484.52,97.74" fill="#222629" />
+<rect id="a3" x="709" y="59" width="173" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scoreboard-17" x="795.5" y="86.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">One-hot valid</text>
+<text id="scoreboard-18" x="795.5" y="112.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">target queue</text>
+<polyline id="scoreboard-19" points="675,93 700.52,93" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="709,93 699.52,88.26 699.52,97.74" fill="#222629" />
+<rect id="a4" x="916" y="59" width="184" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scoreboard-21" x="1008" y="86.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Handshake</text>
+<text id="scoreboard-22" x="1008" y="112.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">target ready</text>
+<polyline id="scoreboard-23" points="882,93 907.52,93" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="916,93 906.52,88.26 906.52,97.74" fill="#222629" />
+<rect id="alloc" x="916" y="182" width="184" height="66" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scoreboard-25" x="1008" y="208.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Allocate</text>
+<text id="scoreboard-26" x="1008" y="234.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">on acceptance</text>
+<polyline id="scoreboard-27" points="1008,127 1008,173.52" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="1008,182 1012.74,172.52 1003.26,172.52" fill="#556443" />
+<rect id="slots" x="494" y="182" width="388" height="66" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scoreboard-29" x="688" y="208.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8 scoreboard entries</text>
+<text id="scoreboard-30" x="688" y="234.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">valid · queue · tag · source / dest · WRAM</text>
+<polyline id="scoreboard-31" points="916,215 890.48,215" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="882,215 891.48,219.74 891.48,210.26" fill="#222629" />
+<rect id="cmp" x="232" y="182" width="227" height="66" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scoreboard-33" x="345.5" y="208.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Compare live slots</text>
+<text id="scoreboard-34" x="345.5" y="234.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">busy OR + matches</text>
+<polyline id="scoreboard-35" points="494,215 467.48,215" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="459,215 468.48,219.74 468.48,210.26" fill="#304F71" />
+<polyline id="scoreboard-36" points="345,182 345,135.48" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="345,127 340.26,136.48 349.74,136.48" fill="#304F71" />
+<polyline id="scoreboard-37" points="584,182 584,135.48" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="584,127 579.26,136.48 588.74,136.48" fill="#304F71" />
+<rect id="return" x="20" y="182" width="180" height="66" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scoreboard-39" x="110" y="208.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Completion</text>
+<text id="scoreboard-40" x="110" y="234.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">queue + tag</text>
+<polyline id="scoreboard-41" points="110,248 110,278 685,278 685,256.48" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="685,248 680.26,257.48 689.74,257.48" fill="#8E462C" />
+<text id="scoreboard-42" x="1100" y="281.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Clear every matching valid entry</text>
+<polyline id="scoreboard-43" points="20,301 1100,301" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="scoreboard-44" x="20" y="337.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="scoreboard-45" x="63" y="337.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Queue bits and slot indices answer different questions</text>
+<text id="scoreboard-46" x="1100" y="335.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">IPU 0    /    before the rising edge</text>
+<rect id="scoreboard-47" x="20" y="358" width="204" height="59" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scoreboard-48" x="122" y="381.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q0   TFU</text>
+<text id="scoreboard-49" x="122" y="407.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">dep_mask bit 0</text>
+<rect id="scoreboard-50" x="239" y="358" width="204" height="59" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scoreboard-51" x="341" y="381.017" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q1   VFU</text>
+<text id="scoreboard-52" x="341" y="407.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">dep_mask bit 1</text>
+<rect id="scoreboard-53" x="458" y="358" width="204" height="59" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scoreboard-54" x="560" y="381.017" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q2   MFU</text>
+<text id="scoreboard-55" x="560" y="407.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">dep_mask bit 2</text>
+<rect id="scoreboard-56" x="677" y="358" width="204" height="59" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scoreboard-57" x="779" y="381.017" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q3   MPU</text>
+<text id="scoreboard-58" x="779" y="407.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">dep_mask bit 3</text>
+<rect id="scoreboard-59" x="896" y="358" width="204" height="59" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scoreboard-60" x="998" y="381.017" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q4   KV</text>
+<text id="scoreboard-61" x="998" y="407.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">dep_mask bit 3</text>
+<text id="scoreboard-62" x="20" y="453.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C265</text>
+<text id="scoreboard-63" x="107" y="453.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">SwiGLU program, PC 11</text>
+<text id="scoreboard-64" x="1100" y="453.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">VREQUANT · q1 busy before and after the edge</text>
+<text id="scoreboard-65" x="20" y="494.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C265   /   q1</text>
+<rect id="scoreboard-66" x="163" y="467" width="111" height="42" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-67" x="218.5" y="494.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">tag 9</text>
+<rect id="scoreboard-68" x="280" y="467" width="111" height="42" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-69" x="335.5" y="494.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">s1</text>
+<rect id="scoreboard-70" x="397" y="467" width="111" height="42" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-71" x="452.5" y="494.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">s2</text>
+<rect id="scoreboard-72" x="514" y="467" width="111" height="42" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-73" x="569.5" y="494.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">s3</text>
+<rect id="scoreboard-74" x="631" y="467" width="111" height="42" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-75" x="686.5" y="494.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">s4</text>
+<rect id="scoreboard-76" x="748" y="467" width="111" height="42" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-77" x="803.5" y="494.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">s5</text>
+<rect id="scoreboard-78" x="865" y="467" width="111" height="42" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-79" x="920.5" y="494.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">s6</text>
+<rect id="scoreboard-80" x="982" y="467" width="111" height="42" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-81" x="1037.5" y="494.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">s7</text>
+<text id="scoreboard-82" x="20" y="548.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C266   /   q1</text>
+<rect id="scoreboard-83" x="163" y="521" width="111" height="42" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-84" x="218.5" y="548.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">s0</text>
+<rect id="scoreboard-85" x="280" y="521" width="111" height="42" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-86" x="335.5" y="548.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">tag 10</text>
+<rect id="scoreboard-87" x="397" y="521" width="111" height="42" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-88" x="452.5" y="548.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">s2</text>
+<rect id="scoreboard-89" x="514" y="521" width="111" height="42" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-90" x="569.5" y="548.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">s3</text>
+<rect id="scoreboard-91" x="631" y="521" width="111" height="42" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-92" x="686.5" y="548.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">s4</text>
+<rect id="scoreboard-93" x="748" y="521" width="111" height="42" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-94" x="803.5" y="548.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">s5</text>
+<rect id="scoreboard-95" x="865" y="521" width="111" height="42" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-96" x="920.5" y="548.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">s6</text>
+<rect id="scoreboard-97" x="982" y="521" width="111" height="42" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="scoreboard-98" x="1037.5" y="548.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">s7</text>
+<text id="scoreboard-99" x="20" y="589.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Slot 0 returns tag 9. Slot 1 takes tag 10 on the same edge. The old slot becomes free on the next sample.</text>
+<polyline id="scoreboard-100" points="20,604 1100,604" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="scoreboard-101" x="20" y="632.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Queue busy is the OR of live entries per index. A set bit blocks a dependent instruction. It does not by itself block issue.</text>
+</svg>

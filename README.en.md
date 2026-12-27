@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 architecture study
 
-[中文主页](README.md) · [Memory and layout](docs/MEMORY_PHYSICAL.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
+[中文主页](README.md) · [Issue and writeback](docs/ISSUE_WRITEBACK.md) · [Memory and layout](docs/MEMORY_PHYSICAL.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
 
 Follow a 128-bit instruction from a Python reference model to a SystemVerilog scoreboard, banked memories and tensor writeback. A separate four-rank design lets you trace two AllReduce schedules and inspect how link replay stalls progress.
 
@@ -9,6 +9,61 @@ Follow a 128-bit instruction from a Python reference model to a SystemVerilog sc
 **Figure 1.** The [chip top](rtl/mlu_chip_top.sv) instantiates one [cluster](rtl/mlu_mtp_cluster.sv). Its four IPUs access a shared SRAM through the MPU and global memory through a separate arbiter. The inset shows two [IPU](rtl/mlu_ipu_core.sv) datapaths. Orange marks the MPU broadcast and the tensor interface.
 
 > This independent project studies `MLUarch05` and `MLUarch06`. The instruction encoding, storage dimensions and cycle behavior describe this repository. Compatibility with vendor binaries and timing on commercial silicon remain unverified.
+
+## From a 128-bit BANG word to writeback
+
+**Why does the copy wait until cycle 223 if the TFU writes at cycle 222?** In the R14 replay of `fx_swiglu_ffn`, the ICU accepts `GEMM_TILE` at C211. The next instruction copies its result from NRAM to GDRAM. Both the explicit TFU dependency and a read of the pending destination at `0x0080` see the old slot at C222. The slot is clear at C223.
+
+[Issue and writeback guide (Chinese)](docs/ISSUE_WRITEBACK.md) · [All 68 instructions](docs/ISSUE_WRITEBACK.md#trace) · [11-page PDF](docs/figures/issue/issue.pdf) · [Six editable diagrams](docs/figures/issue/issue.drawio) · [Evidence](docs/ISSUE_WRITEBACK.md#evidence)
+
+![Word at PC 6 with a magnified header and three interpretations of the low bits.](docs/figures/issue/encoding.svg)
+
+![Two 16-cycle windows show a dependent copy after a tensor result and independent requantization at vector completion.](docs/figures/issue/edges.svg)
+
+**An independent operation can enter on the completion edge.** The vector result appears at C263. Both writes win at C264. At C265, tag 9 returns and tag 10 enters a different slot. C0 marks the first fetch. Numbers after T, V and M are tags.
+
+<details>
+<summary><strong>Command routing and the eight scoreboard slots</strong></summary>
+
+![Command descriptors, IMEM, pending core masks, branch handling and drain states.](docs/figures/issue/command.svg)
+
+![A single issue port, five queue indices and two slots used on successive samples.](docs/figures/issue/scoreboard.svg)
+
+![Measured RAW, WAW and WAR examples in SwiGLU and ResMLP.](docs/figures/issue/hazards.svg)
+
+The [public development ICU](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/rtl/mlu_bang_icu.sv#L130-L189) and R14 compare **64-byte** regions. The [existing main example](docs/ARCHITECTURE.md#issue) compares **1 KiB** regions.
+
+</details>
+
+<details>
+<summary><strong>Gate projection, overlapping DMA, writeback and bank grants</strong></summary>
+
+![PC 6 through 16 with first issue, wait and done cycles.](docs/figures/issue/trace.svg)
+
+![Tensor, vector and DMA requests, arbitration and tag returns.](docs/figures/issue/writeback.svg)
+
+![Twelve cycles with VFU and MFU work in flight. Two vector results reach GDRAM unchanged.](docs/figures/issue/swiglu.svg)
+
+![An operand retry in the model and simultaneous writes to three banks in a separate experiment.](docs/figures/issue/ports.svg)
+
+</details>
+
+### Where the cycles go
+
+Across six single-chip replays, **6,026 cycles** split into 372 accepts, 1,302 cycles without an IPU request and 4,352 with a request held. Of the latter, **2,526** were copies waiting only for MFU readiness. The 768 cycles with both explicit and address dependencies count once.
+
+![Six cycle counts and four mutually exclusive explanations for stalled requests.](docs/figures/issue/cycles.svg)
+
+<details>
+<summary><strong>Two dependency bits and eleven cycles with three queues live</strong></summary>
+
+![A controlled 15-word program takes 324 or 300 cycles depending on two wait bits.](docs/figures/issue/overlap.svg)
+
+In a [separate directed experiment](docs/ISSUE_WRITEBACK.md#experiment), changing two dependency bits on independent operations reduced the total from **324 to 300 cycles**. All 14 output words matched. The six unmodified models had 102 cycles with two queues live and none with three.
+
+</details>
+
+These VCS/UVM traces use the **frozen R14 development snapshot**. All six memory dumps match their archives byte for byte. All 448 values across 25 checkpoints match the fixed-point references.
 
 ## From 32 weights in HBM to 144 SRAM macros
 

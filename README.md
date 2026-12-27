@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 架构复现
 
-[English](README.en.md) · [存储与物理实现](docs/MEMORY_PHYSICAL.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
+[English](README.en.md) · [指令与写回](docs/ISSUE_WRITEBACK.md) · [存储与物理实现](docs/MEMORY_PHYSICAL.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
 
 这个项目用 **SystemVerilog 和 Python** 研究寒武纪思元系列可编程 AI 加速器。你可以从一条 128 位指令出发，沿着记分牌、片上存储和计算单元追到写回，也可以用四个输入值逐步复算两种 AllReduce。
 
@@ -9,6 +9,61 @@
 **图 1　从芯片到计算核。** 左图是 [芯片顶层](rtl/mlu_chip_top.sv) 的默认实例，右图选取 [IPU](rtl/mlu_ipu_core.sv) 的两条计算通路。橙色向上箭头表示 MPU 广播，右侧橙色双向箭头表示张量读写。方格示意并行结构，实际容量见[存储表](docs/ARCHITECTURE.md#memory)。
 
 > **复现范围**　本项目由社区独立实现。`MLUarch05` 和 `MLUarch06` 是研究目标。下文的指令编码、存储规模与时序行为均以仓库代码为准，尚未验证原厂二进制兼容性、逐周期一致性或商用芯片性能。
+
+## 从 128 位 BANG 指令到写回
+
+**TFU 在第 222 拍写完，为什么下一条拷贝要等到第 223 拍？** 开发分支 R14 的 `fx_swiglu_ffn` 在第 211 拍发射 `GEMM_TILE`。下一条指令要把结果从 NRAM 搬到 GDRAM。它同时等着 TFU 的队列清空和地址 `0x0080` 的写入完成。第 222 拍的发射逻辑仍看到旧槽位，这两项条件到下一拍才同时解除。
+
+[指令与写回详解](docs/ISSUE_WRITEBACK.md) · [全部 68 条指令](docs/ISSUE_WRITEBACK.md#trace) · [11 页矢量图册](docs/figures/issue/issue.pdf) · [6 张可编辑架构图](docs/figures/issue/issue.drawio) · [采样和版本](docs/ISSUE_WRITEBACK.md#evidence)
+
+![PC 6 的 128 位指令，展开高 32 位的八个字段，再对照 GEMM、DMA 与 SwiGLU 的操作数。](docs/figures/issue/encoding.svg)
+
+![两个 16 拍窗口。TFU 的完成和写回同拍，VFU 在输出、写回、完成三拍间依次交接。](docs/figures/issue/edges.svg)
+
+**同拍也能接下一条。** 下半图中，VFU 在 C263 给出结果，C264 的两个写请求都获准。到 C265，标签 9 返回，独立的标签 10 同拍占用另一个槽。图中 C0 是首次取指，T、V、M 后的数字是标签。
+
+<details>
+<summary><strong>从命令队列追到 IPU，查看 8 个槽位怎样处理 RAW、WAW 和 WAR</strong></summary>
+
+![写入命令描述符、IMEM 取指、只重试尚未接收的核、控制流和 HALT 排空。](docs/figures/issue/command.svg)
+
+![ICU 单发射门控和完成回路，标签 9 与 10 在相邻两拍占用不同槽位。](docs/figures/issue/scoreboard.svg)
+
+![三个来自 SwiGLU 和 ResMLP 的地址相关实例。新旧写地址虽相差八字节，仍可能属于同一块。](docs/figures/issue/hazards.svg)
+
+R14 和[开发分支公开版的 ICU](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/rtl/mlu_bang_icu.sv#L130-L189) 按 **64 B** 比较片上主地址。`main` 的[原有实例](docs/ARCHITECTURE.md#issue) 按 **1 KiB** 比较。这里只更新图文，两个版本各自的 RTL 保持原样。
+
+</details>
+
+<details>
+<summary><strong>沿门投影追到 SwiGLU 的两个输出字，查看三条写回路径和 NRAM 端口仲裁</strong></summary>
+
+![门投影 PC 6 至 16 的等待、发射和完成时刻。PC 15 在上一条 DMA 返回前发射。](docs/figures/issue/trace.svg)
+
+![TFU、VFU、MFU 如何发起 NRAM 写请求、获得授权并返回标签。](docs/figures/issue/writeback.svg)
+
+![VFU 与 MFU 并行在途 12 拍。C758 写入 NRAM 的两个字和随后从 GDRAM 读回的结果一致。](docs/figures/issue/swiglu.svg)
+
+![两次实测的 bank 仲裁。模型在 C252 请求四个字，两个字在 C253 重试。定向实验在 C247 同时写入三个 bank。](docs/figures/issue/ports.svg)
+
+</details>
+
+### 哪些等待占用了周期
+
+六个单芯片模型共运行 **6,026 拍**。其中 372 拍接收指令，1,302 拍没有向 IPU 提交请求，4,352 拍有请求但未获接收。单看最后一类，有 **2,526 拍**是拷贝指令只等 MFU 就绪。显式依赖和地址比较同时命中的 768 拍另列一次。
+
+![六个模型的真实周期分布、队列重叠和四种互斥的等待原因。](docs/figures/issue/cycles.svg)
+
+<details>
+<summary><strong>只改两个依赖位的对照实验，三条队列同时在途 11 拍</strong></summary>
+
+![同一段 15 条指令的定向程序。去掉两次等待后，周期数从 324 减到 300，三路写入中有两路在 C247 同拍获准。](docs/figures/issue/overlap.svg)
+
+[这段定向程序](docs/ISSUE_WRITEBACK.md#experiment)把三个互不依赖的操作排在一起。总周期从 **324 降到 300**，14 个输出字逐位相同。六个模型本身共有 102 拍双队列在途，未观察到三队列同时在途。
+
+</details>
+
+以上记录来自开发分支 **R14 冻结快照**的 VCS/UVM 重放。六份输出转储与原记录逐字节相同，25 个检查点的 448 个数值与定点参考逐位一致。下文给出存储路径和物理实现数据。
 
 ## 从 HBM 的 32 个权重到片上的 144 颗宏
 

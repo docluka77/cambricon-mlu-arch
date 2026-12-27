@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 627" width="1120" height="627" role="img" aria-labelledby="title desc">
+<title id="title">Request lanes and physical banks</title>
+<desc id="desc">Two traces show a read retry and three concurrent writes after the XOR bank mapping. Addresses are in bytes.</desc>
+<rect id="page" x="0" y="0" width="1120" height="627" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="ports-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="ports-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Four requested words compete for two banks</text>
+<text id="ports-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">SwiGLU program    /    PC 10    /    VREQUANT</text>
+<text id="ports-5" x="20" y="73.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The lane identifies the requesting port. The word index is the byte address divided by 8. Bank = word[2:0] XOR word[5:3].</text>
+<text id="ports-6" x="20" y="116.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Vector request</text>
+<text id="ports-7" x="272" y="116.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Bank calculation</text>
+<text id="ports-8" x="515" y="116.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C252   /   mask 03</text>
+<text id="ports-9" x="790" y="116.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C253   /   mask 0C</text>
+<text id="ports-10" x="971" y="116.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Operand</text>
+<rect id="r0a" x="20" y="136" width="209" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ports-12" x="124.5" y="161.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Lane 0     0x0080</text>
+<rect id="r0b" x="272" y="136" width="194" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ports-14" x="369" y="161.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0 XOR 2 = 2</text>
+<rect id="r0c" x="515" y="136" width="215" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ports-16" x="622.5" y="161.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Bank 2 grants</text>
+<polyline id="ports-17" points="229,155 263.52,155" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="272,155 262.52,150.26 262.52,159.74" fill="#222629" />
+<polyline id="ports-18" points="466,155 506.52,155" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="515,155 505.52,150.26 505.52,159.74" fill="#222629" />
+<text id="ports-19" x="860" y="161.86" fill="#535B60" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">–</text>
+<text id="ports-20" x="971" y="161.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">A low</text>
+<rect id="r1a" x="20" y="187" width="209" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ports-22" x="124.5" y="212.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Lane 1     0x0088</text>
+<rect id="r1b" x="272" y="187" width="194" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ports-24" x="369" y="212.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1 XOR 2 = 3</text>
+<rect id="r1c" x="515" y="187" width="215" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ports-26" x="622.5" y="212.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Bank 3 grants</text>
+<polyline id="ports-27" points="229,206 263.52,206" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="272,206 262.52,201.26 262.52,210.74" fill="#222629" />
+<polyline id="ports-28" points="466,206 506.52,206" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="515,206 505.52,201.26 505.52,210.74" fill="#222629" />
+<text id="ports-29" x="860" y="212.86" fill="#535B60" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">–</text>
+<text id="ports-30" x="971" y="212.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">A high</text>
+<rect id="r2a" x="20" y="238" width="209" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ports-32" x="124.5" y="263.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Lane 2     0x00C0</text>
+<rect id="r2b" x="272" y="238" width="194" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ports-34" x="369" y="263.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0 XOR 3 = 3</text>
+<rect id="r2c" x="515" y="238" width="215" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ports-36" x="622.5" y="263.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Lost to lane 1</text>
+<polyline id="ports-37" points="229,257 263.52,257" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="272,257 262.52,252.26 262.52,261.74" fill="#222629" />
+<polyline id="ports-38" points="466,257 506.52,257" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="515,257 505.52,252.26 505.52,261.74" fill="#222629" />
+<rect id="r2z" x="790" y="238" width="145" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ports-40" x="862.5" y="263.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Bank 3</text>
+<polyline id="ports-41" points="730,257 781.52,257" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="790,257 780.52,252.26 780.52,261.74" fill="#8E462C" />
+<text id="ports-42" x="971" y="263.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">B low</text>
+<rect id="r3a" x="20" y="289" width="209" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ports-44" x="124.5" y="314.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Lane 3     0x00C8</text>
+<rect id="r3b" x="272" y="289" width="194" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ports-46" x="369" y="314.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1 XOR 3 = 2</text>
+<rect id="r3c" x="515" y="289" width="215" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ports-48" x="622.5" y="314.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Lost to lane 0</text>
+<polyline id="ports-49" points="229,308 263.52,308" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="272,308 262.52,303.26 262.52,312.74" fill="#222629" />
+<polyline id="ports-50" points="466,308 506.52,308" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="515,308 505.52,303.26 505.52,312.74" fill="#222629" />
+<rect id="r3z" x="790" y="289" width="145" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ports-52" x="862.5" y="314.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Bank 2</text>
+<polyline id="ports-53" points="730,308 781.52,308" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="790,308 780.52,303.26 780.52,312.74" fill="#8E462C" />
+<text id="ports-54" x="971" y="314.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">B high</text>
+<polyline id="ports-55" points="20,356 1100,356" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ports-56" x="20" y="391.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="ports-57" x="63" y="391.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Three writes land in distinct banks on one edge</text>
+<text id="ports-58" x="1100" y="389.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Directed overlap    /    C247    /    mask 43</text>
+<polyline id="ports-59" points="20,418 1100,418" fill="none" stroke="#222629" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ports-60" x="30" y="443.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Owner</text>
+<text id="ports-61" x="216" y="443.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Lane</text>
+<text id="ports-62" x="346" y="443.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Byte address</text>
+<text id="ports-63" x="501" y="443.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Swizzle</text>
+<text id="ports-64" x="724" y="443.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Bank</text>
+<text id="ports-65" x="827" y="443.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">64-bit write data</text>
+<polyline id="ports-66" points="20,457 1100,457" fill="none" stroke="#878D90" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ports-67" x="30" y="482.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VFU low</text>
+<text id="ports-68" x="216" y="482.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0</text>
+<text id="ports-69" x="346" y="482.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0x0140</text>
+<text id="ports-70" x="501" y="482.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0 XOR 5</text>
+<text id="ports-71" x="724" y="482.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">5</text>
+<text id="ports-72" x="827" y="482.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">5FE1CD298F313B90</text>
+<polyline id="ports-73" points="20,495 1100,495" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ports-74" x="30" y="520.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VFU high</text>
+<text id="ports-75" x="216" y="520.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1</text>
+<text id="ports-76" x="346" y="520.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0x0148</text>
+<text id="ports-77" x="501" y="520.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1 XOR 5</text>
+<text id="ports-78" x="724" y="520.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">4</text>
+<text id="ports-79" x="827" y="520.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0EF7C7E33C176DDE</text>
+<polyline id="ports-80" points="20,533 1100,533" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ports-81" x="30" y="558.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">MFU I/O</text>
+<text id="ports-82" x="216" y="558.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">6</text>
+<text id="ports-83" x="346" y="558.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0x0430</text>
+<text id="ports-84" x="501" y="558.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">6 XOR 0</text>
+<text id="ports-85" x="724" y="558.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">6</text>
+<text id="ports-86" x="827" y="558.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">3152A519AB45C6E7</text>
+<polyline id="ports-87" points="20,571 1100,571" fill="none" stroke="#222629" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="ports-88" points="20,580 1100,580" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ports-89" x="20" y="608.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">A lane is a request port. The bank is chosen from the address. When requests collide, the lowest numbered lane wins.</text>
+</svg>

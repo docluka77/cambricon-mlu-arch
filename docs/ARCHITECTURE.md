@@ -28,6 +28,8 @@
 
 ## Issue
 
+> 下图对应 `main` 的 1 KiB 地址比较。开发分支把粒度改为 64 B。参见[从指令到写回](ISSUE_WRITEBACK.md)、[两个 16 拍窗口](ISSUE_WRITEBACK.md#edges)和[六模型逐拍统计](ISSUE_WRITEBACK.md#cycles)。
+
 ![128 位编码的字段与范围、8 个记分牌槽位、5 个发射目标及一条等待 DMA 的指令](figures/issue.svg)
 
 **图 2　怎样读出一条指令的依赖。** 上方按位宽绘制，两行分别表示完整指令与高 32 位。`Sp.` 是稀疏模式，`Src` 和 `Dst` 是地址空间。下方示例假定当前只有一条 MFU 指令占用槽位。

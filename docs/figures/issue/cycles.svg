@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 642" width="1120" height="642" role="img" aria-labelledby="title desc">
+<title id="title">Cycle accounting across six replays</title>
+<desc id="desc">Observed cycles are mutually exclusive. In-flight queue overlap is measured separately. The aggregate is weighted by actual cycle count.</desc>
+<rect id="page" x="0" y="0" width="1120" height="642" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="cycles-2" x="20" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="cycles-3" x="63" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Where six single-chip programs spend their cycles</text>
+<text id="cycles-4" x="1100" y="34.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">R14    /    6,026 CP cycles</text>
+<rect id="cycles-5" x="20" y="69" width="16" height="14" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="cycles-6" x="44" y="81.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">ICU accepts</text>
+<rect id="cycles-7" x="203" y="69" width="16" height="14" rx="0" fill="#F0EFED" stroke="#535B60" stroke-width="1.4" stroke-dasharray="none" />
+<text id="cycles-8" x="227" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">No IPU request</text>
+<rect id="cycles-9" x="450" y="69" width="16" height="14" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="cycles-10" x="474" y="81.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">ICU waits</text>
+<text id="cycles-11" x="1100" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">Counts at right follow the same order</text>
+<text id="cycles-12" x="705" y="121.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Accept</text>
+<text id="cycles-13" x="791" y="121.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">No req.</text>
+<text id="cycles-14" x="881" y="121.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Wait</text>
+<text id="cycles-15" x="973" y="121.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Total</text>
+<text id="cycles-16" x="1065" y="121.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Overlap</text>
+<text id="cycles-17" x="182" y="121.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="cycles-18" points="182,131 182,388" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cycles-19" x="293" y="121.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">500</text>
+<polyline id="cycles-20" points="293,131 293,388" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cycles-21" x="404" y="121.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1000</text>
+<polyline id="cycles-22" points="404,131 404,388" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cycles-23" x="515" y="121.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1500</text>
+<polyline id="cycles-24" points="515,131 515,388" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cycles-25" x="626" y="121.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2000</text>
+<polyline id="cycles-26" points="626,131 626,388" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cycles-27" x="20" y="161.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">mlp_3layer</text>
+<rect id="cycles-28" x="182" y="143" width="12.654" height="24" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<rect id="cycles-29" x="194.654" y="143" width="47.952" height="24" rx="0" fill="#F0EFED" stroke="#535B60" stroke-width="1.4" stroke-dasharray="none" />
+<rect id="cycles-30" x="242.606" y="143" width="150.294" height="24" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="cycles-31" x="705" y="161.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">57</text>
+<text id="cycles-32" x="791" y="161.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">216</text>
+<text id="cycles-33" x="881" y="161.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">677</text>
+<text id="cycles-34" x="973" y="161.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">950</text>
+<text id="cycles-35" x="1065" y="161.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">6</text>
+<text id="cycles-36" x="20" y="203.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">cnn_2d</text>
+<rect id="cycles-37" x="182" y="185" width="11.988" height="24" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<rect id="cycles-38" x="193.988" y="185" width="35.52" height="24" rx="0" fill="#F0EFED" stroke="#535B60" stroke-width="1.4" stroke-dasharray="none" />
+<rect id="cycles-39" x="229.508" y="185" width="137.862" height="24" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="cycles-40" x="705" y="203.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">54</text>
+<text id="cycles-41" x="791" y="203.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">160</text>
+<text id="cycles-42" x="881" y="203.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">621</text>
+<text id="cycles-43" x="973" y="203.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">835</text>
+<text id="cycles-44" x="1065" y="203.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">6</text>
+<text id="cycles-45" x="20" y="245.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">quant_int4</text>
+<rect id="cycles-46" x="182" y="227" width="7.104" height="24" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<rect id="cycles-47" x="189.104" y="227" width="28.416" height="24" rx="0" fill="#F0EFED" stroke="#535B60" stroke-width="1.4" stroke-dasharray="none" />
+<rect id="cycles-48" x="217.52" y="227" width="85.692" height="24" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="cycles-49" x="705" y="245.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32</text>
+<text id="cycles-50" x="791" y="245.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">128</text>
+<text id="cycles-51" x="881" y="245.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">386</text>
+<text id="cycles-52" x="973" y="245.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">546</text>
+<text id="cycles-53" x="1065" y="245.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">3</text>
+<text id="cycles-54" x="20" y="287.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">fx_resmlp</text>
+<rect id="cycles-55" x="182" y="269" width="26.862" height="24" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<rect id="cycles-56" x="208.862" y="269" width="90.576" height="24" rx="0" fill="#F0EFED" stroke="#535B60" stroke-width="1.4" stroke-dasharray="none" />
+<rect id="cycles-57" x="299.438" y="269" width="317.016" height="24" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="cycles-58" x="705" y="287.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">121</text>
+<text id="cycles-59" x="791" y="287.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">408</text>
+<text id="cycles-60" x="881" y="287.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1,428</text>
+<text id="cycles-61" x="973" y="287.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1,957</text>
+<text id="cycles-62" x="1065" y="287.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">48</text>
+<text id="cycles-63" x="20" y="329.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">fx_convpool</text>
+<rect id="cycles-64" x="182" y="311" width="11.1" height="24" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<rect id="cycles-65" x="193.1" y="311" width="39.516" height="24" rx="0" fill="#F0EFED" stroke="#535B60" stroke-width="1.4" stroke-dasharray="none" />
+<rect id="cycles-66" x="232.616" y="311" width="122.766" height="24" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="cycles-67" x="705" y="329.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">50</text>
+<text id="cycles-68" x="791" y="329.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">178</text>
+<text id="cycles-69" x="881" y="329.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">553</text>
+<text id="cycles-70" x="973" y="329.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">781</text>
+<text id="cycles-71" x="1065" y="329.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">12</text>
+<text id="cycles-72" x="20" y="371.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">fx_swiglu_ffn</text>
+<rect id="cycles-73" x="182" y="353" width="12.876" height="24" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<rect id="cycles-74" x="194.876" y="353" width="47.064" height="24" rx="0" fill="#F0EFED" stroke="#535B60" stroke-width="1.4" stroke-dasharray="none" />
+<rect id="cycles-75" x="241.94" y="353" width="152.514" height="24" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="cycles-76" x="705" y="371.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">58</text>
+<text id="cycles-77" x="791" y="371.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">212</text>
+<text id="cycles-78" x="881" y="371.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">687</text>
+<text id="cycles-79" x="973" y="371.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">957</text>
+<text id="cycles-80" x="1065" y="371.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">27</text>
+<polyline id="cycles-81" points="20,390 1100,390" fill="none" stroke="#222629" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cycles-82" x="20" y="421.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Total</text>
+<text id="cycles-83" x="182" y="420.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Overlap counts cycles with at least two queues live.</text>
+<text id="cycles-84" x="705" y="421.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">372</text>
+<text id="cycles-85" x="791" y="421.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1,302</text>
+<text id="cycles-86" x="881" y="421.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4,352</text>
+<text id="cycles-87" x="973" y="421.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6,026</text>
+<text id="cycles-88" x="1065" y="421.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">102</text>
+<polyline id="cycles-89" points="20,442 1100,442" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cycles-90" x="20" y="478.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="cycles-91" x="63" y="478.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Which gate held the instruction?</text>
+<text id="cycles-92" x="1100" y="476.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Four disjoint classes    /    4,352 wait cycles</text>
+<rect id="cycles-93" x="20" y="506" width="715.699" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="cycles-94" x="377.849" y="531.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2,884</text>
+<rect id="cycles-95" x="735.699" y="506" width="118.373" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="cycles-96" x="794.885" y="531.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">477</text>
+<rect id="cycles-97" x="854.072" y="506" width="55.3401" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.6" stroke-dasharray="none" />
+<text id="cycles-98" x="881.742" y="531.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">223</text>
+<rect id="cycles-99" x="909.412" y="506" width="190.588" height="38" rx="0" fill="#F0EFED" stroke="#565257" stroke-width="1.6" stroke-dasharray="none" />
+<text id="cycles-100" x="1004.71" y="531.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">768</text>
+<rect id="cycles-101" x="20" y="564" width="16" height="14" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="cycles-102" x="44" y="576.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Ready low only</text>
+<rect id="cycles-103" x="367" y="564" width="16" height="14" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="cycles-104" x="391" y="576.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Mask only</text>
+<rect id="cycles-105" x="597" y="564" width="16" height="14" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="cycles-106" x="621" y="576.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Address only</text>
+<rect id="cycles-107" x="866" y="564" width="16" height="14" rx="0" fill="#F0EFED" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="cycles-108" x="890" y="576.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Mask + address</text>
+<polyline id="cycles-109" points="20,595 1100,595" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cycles-110" x="20" y="623.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Wait means valid without ready. A mask hit and an address hit on the same cycle count once. Overlap is a separate measure.</text>
+</svg>

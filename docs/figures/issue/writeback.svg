@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 670" width="1120" height="670" role="img" aria-labelledby="title desc">
+<title id="title">IPU writeback and completion</title>
+<desc id="desc">Request priority, swizzled bank grant and completion signals have distinct roles. Single-cycle snapshots refer to an overlap probe.</desc>
+<rect id="page" x="0" y="0" width="1120" height="670" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="writeback-2" x="20" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="writeback-3" x="63" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">How results reach the NRAM request lanes</text>
+<text id="writeback-4" x="1100" y="34.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">R14 IPU    /    one column per execution path</text>
+<text id="writeback-5" x="191" y="80.86" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU    /    GEMM_TILE</text>
+<rect id="c0x0" x="20" y="98" width="342" height="66" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="writeback-7" x="191" y="124.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Stream handshake</text>
+<text id="writeback-8" x="191" y="150.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">NRAM activation + WRAM</text>
+<rect id="c0x1" x="20" y="192" width="342" height="66" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="writeback-10" x="191" y="218.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Tensor result valid</text>
+<text id="writeback-11" x="191" y="244.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">256-bit tile, lanes 0–3</text>
+<polyline id="writeback-12" points="191,164 191,183.52" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="191,192 195.74,182.52 186.26,182.52" fill="#304F71" />
+<rect id="c0x2" x="20" y="286" width="342" height="66" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="writeback-14" x="191" y="312.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU done + tag</text>
+<text id="writeback-15" x="191" y="338.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">same edge in this trace</text>
+<polyline id="writeback-16" points="191,258 191,277.52" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="191,286 195.74,276.52 186.26,276.52" fill="#304F71" />
+<text id="writeback-17" x="560" y="80.86" fill="#556443" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VFU    /    vector op</text>
+<rect id="c1x0" x="389" y="98" width="342" height="66" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="writeback-19" x="560" y="124.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">FETCH → ISSUE → EXEC</text>
+<text id="writeback-20" x="560" y="150.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">retry missing read lanes</text>
+<rect id="c1x1" x="389" y="192" width="342" height="66" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="writeback-22" x="560" y="218.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Latch 128-bit result</text>
+<text id="writeback-23" x="560" y="244.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">WRITE until both lanes grant</text>
+<polyline id="writeback-24" points="560,164 560,183.52" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="560,192 564.74,182.52 555.26,182.52" fill="#556443" />
+<rect id="c1x2" x="389" y="286" width="342" height="66" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="writeback-26" x="560" y="312.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Registered done + tag</text>
+<text id="writeback-27" x="560" y="338.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">one edge after final grant</text>
+<polyline id="writeback-28" points="560,258 560,277.52" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="560,286 564.74,276.52 555.26,276.52" fill="#556443" />
+<text id="writeback-29" x="929" y="80.86" fill="#8E462C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">MFU    /    1D copy</text>
+<rect id="c2x0" x="758" y="98" width="342" height="66" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="writeback-31" x="929" y="124.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I/O or Move DMA</text>
+<text id="writeback-32" x="929" y="150.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">GDRAM endpoint selects I/O</text>
+<rect id="c2x1" x="758" y="192" width="342" height="66" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="writeback-34" x="929" y="218.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">One 64-bit write per beat</text>
+<text id="writeback-35" x="929" y="244.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">retry denied NRAM requests</text>
+<polyline id="writeback-36" points="929,164 929,183.52" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="929,192 933.74,182.52 924.26,182.52" fill="#8E462C" />
+<rect id="c2x2" x="758" y="286" width="342" height="66" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="writeback-38" x="929" y="312.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Merged q2 done + tag</text>
+<text id="writeback-39" x="929" y="338.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">I/O first, defer Move on tie</text>
+<polyline id="writeback-40" points="929,258 929,277.52" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="929,286 933.74,276.52 924.26,276.52" fill="#8E462C" />
+<polyline id="writeback-41" points="20,375 1100,375" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="writeback-42" x="20" y="411.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="writeback-43" x="63" y="411.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Arbitrate logical lanes, then resolve physical bank conflicts</text>
+<text id="writeback-44" x="1100" y="409.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Earlier requests reserve their lanes</text>
+<rect id="ar0" x="20" y="437" width="232" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="writeback-46" x="136" y="464.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Broadcast / TFU / KV</text>
+<text id="writeback-47" x="136" y="490.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">first matching branch</text>
+<rect id="ar1" x="290" y="437" width="217" height="68" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="writeback-49" x="398.5" y="464.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">DMA lanes</text>
+<text id="writeback-50" x="398.5" y="490.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">writes before reads</text>
+<polyline id="writeback-51" points="252,471 281.52,471" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="290,471 280.52,466.26 280.52,475.74" fill="#222629" />
+<rect id="ar2" x="547" y="437" width="265" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="writeback-53" x="679.5" y="464.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Vector or tensor</text>
+<text id="writeback-54" x="679.5" y="490.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">V write → T read → V read</text>
+<polyline id="writeback-55" points="507,471 538.52,471" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="547,471 537.52,466.26 537.52,475.74" fill="#222629" />
+<rect id="ar3" x="851" y="437" width="249" height="68" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="writeback-57" x="975.5" y="464.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">NRAM crossbar</text>
+<text id="writeback-58" x="975.5" y="490.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">first lane per bank</text>
+<polyline id="writeback-59" points="812,471 842.52,471" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="851,471 841.52,466.26 841.52,475.74" fill="#222629" />
+<text id="writeback-60" x="20" y="543.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Physical bank = word[2:0] XOR word[5:3]. Each granted write requires valid, write enable and grant on the same lane.</text>
+<text id="writeback-61" x="20" y="580.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C247</text>
+<text id="writeback-62" x="100" y="580.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">VFU writes 0x0140 and 0x0148 to banks 5 and 4. DMA writes 0x0430 to bank 6.</text>
+<text id="writeback-63" x="100" y="608.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">The combined lane mask is 0x43. Three words reach three different banks on one edge.</text>
+<polyline id="writeback-64" points="20,623 1100,623" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="writeback-65" x="20" y="651.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Solid arrows show data or priority. Dashed arrows show completion. C247 is from the directed run with two waits removed.</text>
+</svg>

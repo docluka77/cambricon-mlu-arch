@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 685" width="1120" height="685" role="img" aria-labelledby="title desc">
+<title id="title">Two completion boundaries</title>
+<desc id="desc">The tensor result and its done coincide. A vector output is captured two edges before its done. Both traces are from one replay.</desc>
+<rect id="page" x="0" y="0" width="1120" height="685" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="edges-2" x="20" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="edges-3" x="63" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">A dependent copy waits through the TFU completion edge</text>
+<text id="edges-4" x="1100" y="32.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">PC 6 → 7    /    fx_swiglu_ffn</text>
+<text id="edges-5" x="252.344" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">210</text>
+<polyline id="edges-6" points="225,84 225,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-7" x="307.031" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">211</text>
+<polyline id="edges-8" points="279.688,84 279.688,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-9" x="361.719" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">212</text>
+<polyline id="edges-10" points="334.375,84 334.375,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-11" x="416.406" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">213</text>
+<polyline id="edges-12" points="389.062,84 389.062,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-13" x="471.094" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">214</text>
+<polyline id="edges-14" points="443.75,84 443.75,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-15" x="525.781" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">215</text>
+<polyline id="edges-16" points="498.438,84 498.438,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-17" x="580.469" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">216</text>
+<polyline id="edges-18" points="553.125,84 553.125,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-19" x="635.156" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">217</text>
+<polyline id="edges-20" points="607.812,84 607.812,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-21" x="689.844" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">218</text>
+<polyline id="edges-22" points="662.5,84 662.5,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-23" x="744.531" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">219</text>
+<polyline id="edges-24" points="717.188,84 717.188,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-25" x="799.219" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">220</text>
+<polyline id="edges-26" points="771.875,84 771.875,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-27" x="853.906" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">221</text>
+<polyline id="edges-28" points="826.562,84 826.562,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-29" x="908.594" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">222</text>
+<polyline id="edges-30" points="881.25,84 881.25,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-31" x="963.281" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">223</text>
+<polyline id="edges-32" points="935.938,84 935.938,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-33" x="1017.97" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">224</text>
+<polyline id="edges-34" points="990.625,84 990.625,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-35" x="1072.66" y="70.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">225</text>
+<polyline id="edges-36" points="1045.31,84 1045.31,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="edges-37" points="1100,84 1100,276" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-38" x="20" y="105.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">CP word index</text>
+<rect id="edges-39" x="225.6" y="87.2" width="53.4875" height="25.6" rx="0" fill="#F0EFED" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-40" x="252.344" y="105.488" fill="#565257" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<rect id="edges-41" x="280.288" y="87.2" width="53.4875" height="25.6" rx="0" fill="#F0EFED" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-42" x="307.031" y="105.488" fill="#565257" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="edges-43" x="334.975" y="87.2" width="655.05" height="25.6" rx="0" fill="#F0EFED" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-44" x="662.5" y="105.488" fill="#565257" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<rect id="edges-45" x="991.225" y="87.2" width="108.175" height="25.6" rx="0" fill="#F0EFED" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-46" x="1045.31" y="105.488" fill="#565257" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8</text>
+<text id="edges-47" x="20" y="137.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">ICU accepts</text>
+<rect id="edges-48" x="280.288" y="119.2" width="53.4875" height="25.6" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-49" x="307.031" y="137.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">T6</text>
+<rect id="edges-50" x="936.538" y="119.2" width="53.4875" height="25.6" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-51" x="963.281" y="137.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">M7</text>
+<text id="edges-52" x="20" y="169.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU data handshake</text>
+<rect id="edges-53" x="334.975" y="151.2" width="436.3" height="25.6" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-54" x="553.125" y="169.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8 input beats</text>
+<text id="edges-55" x="20" y="201.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Dependency + RAW</text>
+<rect id="edges-56" x="334.975" y="183.2" width="600.362" height="25.6" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-57" x="635.156" y="201.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">PC 7 blocked for 11 cycles</text>
+<text id="edges-58" x="20" y="233.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">NRAM write mask</text>
+<rect id="edges-59" x="881.85" y="215.2" width="53.4875" height="25.6" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-60" x="908.594" y="233.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0F</text>
+<text id="edges-61" x="20" y="265.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Engine done</text>
+<rect id="edges-62" x="881.85" y="247.2" width="53.4875" height="25.6" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-63" x="908.594" y="265.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">T6</text>
+<polyline id="edges-64" points="20,84 1100,84" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="edges-65" points="20,276 1100,276" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-66" x="20" y="308.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C222</text>
+<text id="edges-67" x="95" y="308.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">TFU tag 6 writes four words. The store sees the old slot at this edge and enters the MFU at C223.</text>
+<polyline id="edges-68" points="20,330 1100,330" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-69" x="20" y="364.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="edges-70" x="63" y="364.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">An independent vector op can enter on the done edge</text>
+<text id="edges-71" x="1100" y="362.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">PC 10 → 11    /    two VREQUANT instructions</text>
+<text id="edges-72" x="252.344" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">251</text>
+<polyline id="edges-73" points="225,412 225,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-74" x="307.031" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">252</text>
+<polyline id="edges-75" points="279.688,412 279.688,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-76" x="361.719" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">253</text>
+<polyline id="edges-77" points="334.375,412 334.375,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-78" x="416.406" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">254</text>
+<polyline id="edges-79" points="389.062,412 389.062,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-80" x="471.094" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">255</text>
+<polyline id="edges-81" points="443.75,412 443.75,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-82" x="525.781" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">256</text>
+<polyline id="edges-83" points="498.438,412 498.438,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-84" x="580.469" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">257</text>
+<polyline id="edges-85" points="553.125,412 553.125,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-86" x="635.156" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">258</text>
+<polyline id="edges-87" points="607.812,412 607.812,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-88" x="689.844" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">259</text>
+<polyline id="edges-89" points="662.5,412 662.5,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-90" x="744.531" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">260</text>
+<polyline id="edges-91" points="717.188,412 717.188,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-92" x="799.219" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">261</text>
+<polyline id="edges-93" points="771.875,412 771.875,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-94" x="853.906" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">262</text>
+<polyline id="edges-95" points="826.562,412 826.562,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-96" x="908.594" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">263</text>
+<polyline id="edges-97" points="881.25,412 881.25,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-98" x="963.281" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">264</text>
+<polyline id="edges-99" points="935.938,412 935.938,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-100" x="1017.97" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">265</text>
+<polyline id="edges-101" points="990.625,412 990.625,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-102" x="1072.66" y="398.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">266</text>
+<polyline id="edges-103" points="1045.31,412 1045.31,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="edges-104" points="1100,412 1100,598" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-105" x="20" y="433.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">ICU accepts</text>
+<rect id="edges-106" x="225.6" y="415.2" width="53.4875" height="24.6" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-107" x="252.344" y="432.988" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">V9</text>
+<rect id="edges-108" x="991.225" y="415.2" width="53.4875" height="24.6" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-109" x="1017.97" y="432.988" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">V10</text>
+<text id="edges-110" x="20" y="464.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Operand read grants</text>
+<rect id="edges-111" x="280.288" y="446.2" width="53.4875" height="24.6" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-112" x="307.031" y="463.988" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">03</text>
+<rect id="edges-113" x="334.975" y="446.2" width="53.4875" height="24.6" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-114" x="361.719" y="463.988" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0C</text>
+<rect id="edges-115" x="1045.91" y="446.2" width="53.4875" height="24.6" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-116" x="1072.66" y="463.988" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">03</text>
+<text id="edges-117" x="20" y="495.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VFU controller</text>
+<rect id="edges-118" x="280.288" y="477.2" width="162.863" height="24.6" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-119" x="361.719" y="494.988" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Fetch</text>
+<rect id="edges-120" x="444.35" y="477.2" width="53.4875" height="24.6" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-121" x="471.094" y="494.988" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I</text>
+<rect id="edges-122" x="499.038" y="477.2" width="436.3" height="24.6" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-123" x="717.188" y="494.988" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Execute</text>
+<rect id="edges-124" x="936.538" y="477.2" width="53.4875" height="24.6" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-125" x="963.281" y="494.988" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W</text>
+<rect id="edges-126" x="1045.91" y="477.2" width="53.4875" height="24.6" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-127" x="1072.66" y="494.988" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Fetch</text>
+<text id="edges-128" x="20" y="526.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Vector output valid</text>
+<rect id="edges-129" x="881.85" y="508.2" width="53.4875" height="24.6" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-130" x="908.594" y="525.988" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<text id="edges-131" x="20" y="557.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">NRAM write mask</text>
+<rect id="edges-132" x="936.538" y="539.2" width="53.4875" height="24.6" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-133" x="963.281" y="556.988" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">03</text>
+<text id="edges-134" x="20" y="588.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Engine done</text>
+<rect id="edges-135" x="991.225" y="570.2" width="53.4875" height="24.6" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="edges-136" x="1017.97" y="587.988" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">V9</text>
+<polyline id="edges-137" points="20,412 1100,412" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="edges-138" points="20,598 1100,598" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-139" x="20" y="627.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C265</text>
+<text id="edges-140" x="95" y="627.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Tag 9 returns as tag 10 enters. At C252, two of the four read lanes win. The others retry at C253.</text>
+<polyline id="edges-141" points="20,638 1100,638" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="edges-142" x="20" y="666.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">T, V and M prefix decimal tags. Masks are hexadecimal. I = issue to vector pipe, W = write. Blanks indicate no event.</text>
+</svg>
