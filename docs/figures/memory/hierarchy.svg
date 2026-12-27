@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 744" width="1120" height="744" role="img" aria-labelledby="title desc">
+<title id="title">Memory hierarchy • One cluster</title>
+<desc id="desc">Each of four IPUs holds 8 KiB of NRAM and two 4 KiB WRAM buffers. A 16 KiB shared SRAM connects them through the MPU. The SoC wrapper converts the global port to 64-bit AXI.</desc>
+<rect id="page" x="0" y="0" width="1120" height="744" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="hierarchy-2" x="20" y="39.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="hierarchy-3" x="63" y="39.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Explicit transfers across one four-IPU cluster</text>
+<text id="hierarchy-4" x="1100" y="37.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Default RTL   /   data only</text>
+<rect id="group" x="20" y="73" width="1080" height="274" rx="0" fill="#FFFFFF" stroke="#878D90" stroke-width="1" stroke-dasharray="none" />
+<text id="hierarchy-6" x="36" y="105.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One IPU</text>
+<text id="hierarchy-7" x="1085" y="105.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">Four instances per cluster</text>
+<rect id="io" x="41" y="130" width="236" height="75" rx="0" fill="#F4F4F1" stroke="#222629" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hierarchy-9" x="159" y="161.017" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I/O DMA</text>
+<text id="hierarchy-10" x="159" y="187.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">GDRAM endpoint</text>
+<rect id="mv" x="41" y="247" width="236" height="75" rx="0" fill="#F4F4F1" stroke="#222629" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hierarchy-12" x="159" y="278.017" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Move DMA</text>
+<text id="hierarchy-13" x="159" y="304.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Local transfers</text>
+<rect id="arb" x="336" y="130" width="159" height="192" rx="0" fill="#F4F4F1" stroke="#222629" stroke-width="1.7" stroke-dasharray="none" />
+<text id="hierarchy-15" x="415.5" y="232.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Arbitration</text>
+<rect id="nr" x="559" y="130" width="279" height="75" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hierarchy-17" x="698.5" y="161.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">NRAM     /     8 KiB</text>
+<text id="hierarchy-18" x="698.5" y="187.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8 banks × 128 rows</text>
+<rect id="wr" x="559" y="247" width="279" height="75" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hierarchy-20" x="698.5" y="278.017" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">WRAM     /     8 KiB</text>
+<text id="hierarchy-21" x="698.5" y="304.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2 buffers × 4 banks</text>
+<rect id="alu" x="905" y="130" width="173" height="75" rx="0" fill="#FFFFFF" stroke="#222629" stroke-width="1.7" stroke-dasharray="none" />
+<text id="hierarchy-23" x="991.5" y="173.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VFU and TFU</text>
+<rect id="mul" x="905" y="247" width="173" height="75" rx="0" fill="#FFFFFF" stroke="#222629" stroke-width="1.7" stroke-dasharray="none" />
+<text id="hierarchy-25" x="991.5" y="290.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU weights</text>
+<polyline id="hierarchy-26" points="284.9,167 328.1,167" fill="none" stroke="#222629" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="277,167 285.9,171.45 285.9,162.55" fill="#222629" />
+<polygon points="336,167 327.1,162.55 327.1,171.45" fill="#222629" />
+<polyline id="hierarchy-27" points="502.9,167 551.1,167" fill="none" stroke="#304F71" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="495,167 503.9,171.45 503.9,162.55" fill="#304F71" />
+<polygon points="559,167 550.1,162.55 550.1,171.45" fill="#304F71" />
+<polyline id="hierarchy-28" points="284.9,284 328.1,284" fill="none" stroke="#222629" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="277,284 285.9,288.45 285.9,279.55" fill="#222629" />
+<polygon points="336,284 327.1,279.55 327.1,288.45" fill="#222629" />
+<polyline id="hierarchy-29" points="495,284 551.1,284" fill="none" stroke="#8E462C" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="559,284 550.1,279.55 550.1,288.45" fill="#8E462C" />
+<polyline id="hierarchy-30" points="845.9,167 897.1,167" fill="none" stroke="#304F71" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="838,167 846.9,171.45 846.9,162.55" fill="#304F71" />
+<polygon points="905,167 896.1,162.55 896.1,171.45" fill="#304F71" />
+<polyline id="hierarchy-31" points="838,284 896.52,284" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="905,284 895.52,279.26 895.52,288.74" fill="#8E462C" />
+<rect id="port" x="40" y="406" width="237" height="76" rx="0" fill="#F4F4F1" stroke="#222629" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hierarchy-33" x="158.5" y="437.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">GDRAM port</text>
+<text id="hierarchy-34" x="158.5" y="463.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Cluster arbitration</text>
+<rect id="axi" x="40" y="536" width="237" height="77" rx="0" fill="#FFFFFF" stroke="#222629" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hierarchy-36" x="158.5" y="568.017" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AXI4 to HBM</text>
+<text id="hierarchy-37" x="158.5" y="594.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">64-bit, single beat</text>
+<polyline id="hierarchy-38" points="37.49,166 30,166 30,370 158,370 158,398.1" fill="none" stroke="#222629" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="41,166 36.49,163.745 36.49,168.255" fill="#222629" />
+<polygon points="158,406 162.45,397.1 153.55,397.1" fill="#222629" />
+<polyline id="hierarchy-39" points="158,489.9 158,528.1" fill="none" stroke="#222629" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="158,482 153.55,490.9 162.45,490.9" fill="#222629" />
+<polygon points="158,536 162.45,527.1 153.55,527.1" fill="#222629" />
+<rect id="sr" x="336" y="406" width="302" height="76" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hierarchy-41" x="487" y="437.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">MPU shared SRAM</text>
+<text id="hierarchy-42" x="487" y="463.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8 banks × 256 rows</text>
+<polyline id="hierarchy-43" points="415,329.9 415,398.1" fill="none" stroke="#556443" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="415,322 410.55,330.9 419.45,330.9" fill="#556443" />
+<polygon points="415,406 419.45,397.1 410.55,397.1" fill="#556443" />
+<rect id="peers" x="741" y="406" width="337" height="76" rx="0" fill="#F4F4F1" stroke="#222629" stroke-width="1.4" stroke-dasharray="none" />
+<text id="hierarchy-45" x="909.5" y="437.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Three peer IPUs</text>
+<text id="hierarchy-46" x="909.5" y="463.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Each has two DMA engines</text>
+<polyline id="hierarchy-47" points="645.9,444 733.1,444" fill="none" stroke="#556443" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="638,444 646.9,448.45 646.9,439.55" fill="#556443" />
+<polygon points="741,444 732.1,439.55 732.1,448.45" fill="#556443" />
+<polyline id="hierarchy-48" points="593,406 593,367 688,367 688,329.9" fill="none" stroke="#556443" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="688,322 683.55,330.9 692.45,330.9" fill="#556443" />
+<text id="hierarchy-49" x="707" y="372.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Broadcast bypass</text>
+<text id="hierarchy-50" x="336" y="524.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">64-bit SRAM ports     /     separate 256-bit MPU broadcast</text>
+<text id="hierarchy-51" x="336" y="562.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The broadcast writes four NRAM words and the low word of WRAM.</text>
+<text id="hierarchy-52" x="336" y="599.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The AXI bridge and asynchronous queues sit in the SoC wrapper.</text>
+<polyline id="hierarchy-53" points="20,638 1100,638" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="hierarchy-54" x="20" y="671.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Per cluster</text>
+<text id="hierarchy-55" x="179" y="671.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">4 × 8 KiB NRAM</text>
+<text id="hierarchy-56" x="426" y="671.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">4 × 8 KiB WRAM</text>
+<text id="hierarchy-57" x="659" y="671.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">16 KiB shared</text>
+<text id="hierarchy-58" x="925" y="671.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">80 KiB total</text>
+<polyline id="hierarchy-59" points="20,697 1100,697" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="hierarchy-60" x="20" y="725.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The 80 KiB payload excludes ECC, spare rows, sparse metadata and external memory. Broadcast detail appears in Fig. 2.</text>
+</svg>

@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 架构复现
 
-[English](README.en.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
+[English](README.en.md) · [存储与物理实现](docs/MEMORY_PHYSICAL.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
 
 这个项目用 **SystemVerilog 和 Python** 研究寒武纪思元系列可编程 AI 加速器。你可以从一条 128 位指令出发，沿着记分牌、片上存储和计算单元追到写回，也可以用四个输入值逐步复算两种 AllReduce。
 
@@ -9,6 +9,82 @@
 **图 1　从芯片到计算核。** 左图是 [芯片顶层](rtl/mlu_chip_top.sv) 的默认实例，右图选取 [IPU](rtl/mlu_ipu_core.sv) 的两条计算通路。橙色向上箭头表示 MPU 广播，右侧橙色双向箭头表示张量读写。方格示意并行结构，实际容量见[存储表](docs/ARCHITECTURE.md#memory)。
 
 > **复现范围**　本项目由社区独立实现。`MLUarch05` 和 `MLUarch06` 是研究目标。下文的指令编码、存储规模与时序行为均以仓库代码为准，尚未验证原厂二进制兼容性、逐周期一致性或商用芯片性能。
+
+## 从 HBM 的 32 个权重到片上的 144 颗宏
+
+**为什么读权重时地址连续，写入时却要相隔 1,024 字节？** 在三时钟域的 VCS 用例中，程序把 32 个 INT8 权重从 HBM 搬到共享 SRAM，再用四条指令写进 WRAM。每次跨过 128 个 64 位字，刚好换一个 bank。TFU 随后能在同一行并行读齐四个字。
+
+[存储与物理实现详解](docs/MEMORY_PHYSICAL.md) · [11 页图册](docs/figures/memory/memory.pdf) · [4 张可编辑架构图](docs/figures/memory/memory.drawio) · [验证体系](#从跨时钟请求到门级验证) · [运行 main 示例](#先运行一次)
+
+> **开发分支实测。** 存储接口可对照[公开版本 `70f711c`](https://github.com/docluka77/cambricon-mlu-arch/tree/70f711c300210c177a104e925f57156d987294d9)。R14 是后续回归快照，B 系列为独立物理实验。这里只发布文档与图稿。下文区分默认 RTL、缩减深度的综合配置，以及各阶段工具的估计值。
+
+![每个 IPU 的 I/O DMA 和 Move DMA 共用本地存储端口，四核经 MPU 访问共享 SRAM，并经 SoC 桥接外部 HBM。](docs/figures/memory/hierarchy.svg)
+
+**一个四核簇的默认数据容量为 80 KiB。** 每核有 8 KiB NRAM 和两组各 4 KiB 的 WRAM，四核共享 16 KiB SRAM。I/O DMA 处理涉及 GDRAM 的指令，Move DMA 负责片内搬运。外部 HBM 不计入片上容量。
+
+<details>
+<summary>展开三种 bank 地址、MPU 广播和 MFU 的六种搬运模式</summary>
+
+![NRAM 用行号低位异或，WRAM 和共享 SRAM 用高位选 bank。一次广播读取四个 64 位字并写到两种本地存储。](docs/figures/memory/banks.svg)
+
+[广播例子](docs/MEMORY_PHYSICAL.md#banks)从共享 SRAM 的 bank 4–7 读同一行，NRAM 的四个目标 bank 依次是 5、4、7、6。WRAM 的非活动组同时接收最低的 64 位。
+
+![DMA 空闲、发读、等响应、发写四态控制，以及读写行距不同的二维拷贝。](docs/figures/memory/dma.svg)
+
+[MFU 的地址生成](docs/MEMORY_PHYSICAL.md#dma)逐项列出一维、二维、Gather、Scatter、转置与位图解压。二维例子的源行距为 40 字节，目的行距为 32 字节。
+
+</details>
+
+### 9 条搬运指令如何供给 TFU 和 VFU
+
+![16 条指令中 9 条属于 DMA。4 条片内命令把共享 SRAM 的 4 个连续字放入 WRAM 的 4 个 bank，点积写回 HBM 的 0x400。](docs/figures/memory/trace.svg)
+
+[逐条对照指令与 VCS 输出](docs/MEMORY_PHYSICAL.md#trace)，9 条 DMA 指令共搬运 **19 个 64 位字**，其中 12 个从外存读出，4 个在片内转移，3 个写回外存。32 次乘加得到 `32 × 5 × 6 = 960`，另外两次写回保存向量和 `11, 22, …, 88`。
+
+<details>
+<summary>展开 MFU 独立模块的真实详细布线、寄生提取和三角时序</summary>
+
+![从 routed DEF 提取的 49,359 条 MFU 信号线段。SS、TT、FF 的折算频率为 495、652、795 MHz。](docs/figures/memory/mfu.svg)
+
+[独立 MFU](docs/MEMORY_PHYSICAL.md#mfu)最终详细布线 DRC 为 0，SPEF 为 8.66 MB。TT 在 667 ps 约束下的建立裕量为 −866.09 ps，折算约 652 MHz。
+
+</details>
+
+### 从独立 IPU 到整片宏布局
+
+![B139 的整片 144 颗宏分六行放置，独立 IPU 的 32 颗宏分上下两排放置。实心与空心分别标出每个 bank 的高低半字。](docs/figures/memory/floorplan.svg)
+
+**每个 bank 用两颗宏存放一个 72 位 ECC 码字。** 四颗 IPU 各有 32 颗宏，MPU 的共享 SRAM 另有 16 颗。整片重新排布全部 144 颗宏，占映射面积的 **71.1%**。这次综合把每个 bank 的寻址深度缩到 16 行，不能从宏数量反推默认数据容量。
+
+<details>
+<summary>展开整片电源网、IPU 放置、时钟树与全局布线的面积、时序及功耗</summary>
+
+![同一 36 微米方窗内的 VDD 和 VSS 走线，以及 IPU 与整片电源网的线段、过孔和连通性统计。](docs/figures/memory/grid.svg)
+
+[电源网检查](docs/MEMORY_PHYSICAL.md#grid)中，两个层级的 VDD 和 VSS 各自只有一个连通分量，未发现单侧或孤立过孔。压降与电迁移仍待验证。
+
+![IPU 和整片的宏与标准单元面积组成，以及 1500 ps 约束下 IPU 的三个物理实现阶段。](docs/figures/memory/stages.svg)
+
+[同一版 IPU 的 TT 对照](docs/MEMORY_PHYSICAL.md#ppa)保留了负裕量。全局布线后工具报告面积 162,943 µm²，建立裕量 −3,331.713 ps，无向量功耗估计 2.014478 W。
+
+</details>
+
+### IPU 信号线集中在哪里
+
+![Z3 版 IPU 以 10 微米网格投影 374,655 条网络的全局走线，并列出 M1 至 M9 的资源占用。](docs/figures/memory/route.svg)
+
+**深色表示网格内的线更长。** 此次 IPU 全局布线的九层溢出均为 0，TT 建立裕量仍为 −3,118.7603 ps。整片 B139 的结果止于宏布局与电源网，尚无该版整片详细布线或提取后时序。
+
+<details>
+<summary>展开同一坐标下的时钟网、复位网和 SS 下的 WRAM 到 TFU 关键路径</summary>
+
+![Z3 同一 IPU 版图上的 1,462 条时钟网和 2,114 条复位网。](docs/figures/memory/trees.svg)
+
+![三角复位与功能裕量，以及 SS 从 WRAM 双缓冲选择到 TFU 寄存器的逐段延迟。](docs/figures/memory/timing.svg)
+
+[关键路径拆解](docs/MEMORY_PHYSICAL.md#timing)显示，SS 数据到达时间为 6.257 ns，其中最后一段通向 TFU 寄存器的逻辑用了 2.652 ns。三角的复位恢复、撤除检查均有正裕量，功能建立与保持仍有违例。
+
+</details>
 
 ## 从跨时钟请求到门级验证
 

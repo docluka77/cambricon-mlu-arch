@@ -2,93 +2,93 @@
 <title id="title">DFT • From retention candidates to scan replay</title>
 <desc id="desc">A scan-chain index links 721 bits of one ICU to the retention audit. Two reset flip-flops are outside the ICU. A clock-gate latch is outside the chain. VCS replays TestMAX patterns per mode.</desc>
 <rect id="page" x="0" y="0" width="1120" height="770" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="scan-2" x="20" y="15" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scan-2" x="20" y="15" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="scan-3" x="37" y="36.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
-<text id="scan-4" x="66" y="37.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Which of the 723 scan positions belong to an ICU?</text>
-<text id="scan-5" x="1100" y="35.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">LSI10K    /    isolated wrapper</text>
-<rect id="chain0" x="20" y="68" width="132" height="72" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="scan-7" x="86" y="97.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Scan in</text>
-<text id="scan-8" x="86" y="123.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Serial</text>
-<rect id="chain1" x="190" y="68" width="295" height="72" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="scan-10" x="337.5" y="97.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Indices 0–719</text>
-<text id="scan-11" x="337.5" y="123.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">720 ICU flip-flops</text>
-<polyline id="scan-12" points="152,104 181.52,104" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="190,104 180.52,99.26 180.52,108.74" fill="#162F49" />
-<rect id="chain2" x="523" y="68" width="217" height="72" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
-<text id="scan-14" x="631.5" y="97.517" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">720–721</text>
-<text id="scan-15" x="631.5" y="123.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Reset synchronizer</text>
-<polyline id="scan-16" points="485,104 514.52,104" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="523,104 513.52,99.26 513.52,108.74" fill="#162F49" />
-<rect id="chain3" x="778" y="68" width="150" height="72" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="scan-18" x="853" y="97.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">722</text>
-<text id="scan-19" x="853" y="123.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">ICU config</text>
-<polyline id="scan-20" points="740,104 769.52,104" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="778,104 768.52,99.26 768.52,108.74" fill="#162F49" />
-<rect id="chain4" x="966" y="68" width="134" height="72" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="scan-22" x="1033" y="97.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Scan out</text>
-<text id="scan-23" x="1033" y="123.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Serial</text>
-<polyline id="scan-24" points="928,104 957.52,104" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="966,104 956.52,99.26 956.52,108.74" fill="#162F49" />
-<text id="scan-25" x="20" y="180.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">721 ICU positions by function</text>
-<text id="scan-26" x="1099" y="179.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">The low-level gate latch stays outside the chain.</text>
-<rect id="scan-27" x="20" y="202" width="970.652" height="26" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="scan-28" x="990.652" y="202" width="95.8669" height="26" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="scan-29" x="1086.52" y="202" width="13.4813" height="26" rx="0" fill="#644795" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="scan-30" x="20" y="249" width="15" height="15" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="scan-31" x="46" y="263.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">648 scoreboard bits</text>
-<rect id="scan-32" x="415" y="249" width="15" height="15" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="scan-33" x="441" y="263.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">64 counter bits</text>
-<rect id="scan-34" x="782" y="249" width="15" height="15" rx="0" fill="#644795" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="scan-35" x="808" y="263.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">9 configuration / control bits</text>
-<polyline id="scan-36" points="20,289 1100,289" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<rect id="scan-37" x="20" y="310" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="scan-4" x="66" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Which of the 723 scan positions belong to an ICU?</text>
+<text id="scan-5" x="1100" y="35.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">LSI10K    /    isolated wrapper</text>
+<rect id="chain0" x="20" y="68" width="132" height="72" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="scan-7" x="86" y="97.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Scan in</text>
+<text id="scan-8" x="86" y="123.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Serial</text>
+<rect id="chain1" x="190" y="68" width="295" height="72" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="scan-10" x="337.5" y="97.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Indices 0–719</text>
+<text id="scan-11" x="337.5" y="123.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">720 ICU flip-flops</text>
+<polyline id="scan-12" points="152,104 181.52,104" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="190,104 180.52,99.26 180.52,108.74" fill="#222629" />
+<rect id="chain2" x="523" y="68" width="217" height="72" rx="4" fill="#EEECEF" stroke="#60596A" stroke-width="1.6" stroke-dasharray="none" />
+<text id="scan-14" x="631.5" y="97.517" fill="#60596A" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">720–721</text>
+<text id="scan-15" x="631.5" y="123.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Reset synchronizer</text>
+<polyline id="scan-16" points="485,104 514.52,104" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="523,104 513.52,99.26 513.52,108.74" fill="#222629" />
+<rect id="chain3" x="778" y="68" width="150" height="72" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="scan-18" x="853" y="97.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">722</text>
+<text id="scan-19" x="853" y="123.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">ICU config</text>
+<polyline id="scan-20" points="740,104 769.52,104" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="778,104 768.52,99.26 768.52,108.74" fill="#222629" />
+<rect id="chain4" x="966" y="68" width="134" height="72" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="scan-22" x="1033" y="97.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Scan out</text>
+<text id="scan-23" x="1033" y="123.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Serial</text>
+<polyline id="scan-24" points="928,104 957.52,104" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="966,104 956.52,99.26 956.52,108.74" fill="#222629" />
+<text id="scan-25" x="20" y="180.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">721 ICU positions by function</text>
+<text id="scan-26" x="1099" y="179.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">The low-level gate latch stays outside the chain.</text>
+<rect id="scan-27" x="20" y="202" width="970.652" height="26" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scan-28" x="990.652" y="202" width="95.8669" height="26" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scan-29" x="1086.52" y="202" width="13.4813" height="26" rx="0" fill="#60596A" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scan-30" x="20" y="249" width="15" height="15" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="scan-31" x="46" y="263.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">648 scoreboard bits</text>
+<rect id="scan-32" x="415" y="249" width="15" height="15" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="scan-33" x="441" y="263.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">64 counter bits</text>
+<rect id="scan-34" x="782" y="249" width="15" height="15" rx="0" fill="#60596A" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="scan-35" x="808" y="263.174" fill="#60596A" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">9 configuration / control bits</text>
+<polyline id="scan-36" points="20,289 1100,289" fill="none" stroke="#CACFD0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="scan-37" x="20" y="310" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="scan-38" x="37" y="331.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
-<text id="scan-39" x="66" y="332.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Stuck-at test coverage on the wrapper</text>
-<text id="scan-40" x="1100" y="330.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">TestMAX    /    uncollapsed faults</text>
-<rect id="atpg0" x="20" y="362" width="196" height="79" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="scan-42" x="118" y="395.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">31,796 faults</text>
-<text id="scan-43" x="118" y="421.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1 undetectable</text>
-<rect id="atpg1" x="258" y="362" width="263" height="79" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
-<text id="scan-45" x="389.5" y="395.017" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">31,795 in denominator</text>
-<text id="scan-46" x="389.5" y="421.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">29 ATPG untestable</text>
-<polyline id="scan-47" points="216,401.5 249.52,401.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="258,401.5 248.52,396.76 248.52,406.24" fill="#162F49" />
-<rect id="atpg2" x="563" y="362" width="209" height="79" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="scan-49" x="667.5" y="395.017" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">31,766 detected</text>
-<text id="scan-50" x="667.5" y="421.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0 possibly detected</text>
-<polyline id="scan-51" points="521,401.5 554.52,401.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="563,401.5 553.52,396.76 553.52,406.24" fill="#162F49" />
-<rect id="atpg3" x="813" y="362" width="287" height="79" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="scan-53" x="956.5" y="395.017" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">99.91% test coverage</text>
-<text id="scan-54" x="956.5" y="421.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">31,766 / 31,795</text>
-<polyline id="scan-55" points="772,401.5 804.52,401.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="813,401.5 803.52,396.76 803.52,406.24" fill="#162F49" />
-<polyline id="scan-56" points="20,474 1100,474" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<rect id="scan-57" x="20" y="494" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="scan-39" x="66" y="332.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Stuck-at test coverage on the wrapper</text>
+<text id="scan-40" x="1100" y="330.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">TestMAX    /    uncollapsed faults</text>
+<rect id="atpg0" x="20" y="362" width="196" height="79" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="scan-42" x="118" y="395.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">31,796 faults</text>
+<text id="scan-43" x="118" y="421.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1 undetectable</text>
+<rect id="atpg1" x="258" y="362" width="263" height="79" rx="4" fill="#EEECEF" stroke="#60596A" stroke-width="1.6" stroke-dasharray="none" />
+<text id="scan-45" x="389.5" y="395.017" fill="#60596A" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">31,795 in denominator</text>
+<text id="scan-46" x="389.5" y="421.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">29 ATPG untestable</text>
+<polyline id="scan-47" points="216,401.5 249.52,401.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="258,401.5 248.52,396.76 248.52,406.24" fill="#222629" />
+<rect id="atpg2" x="563" y="362" width="209" height="79" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="scan-49" x="667.5" y="395.017" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">31,766 detected</text>
+<text id="scan-50" x="667.5" y="421.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0 possibly detected</text>
+<polyline id="scan-51" points="521,401.5 554.52,401.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="563,401.5 553.52,396.76 553.52,406.24" fill="#222629" />
+<rect id="atpg3" x="813" y="362" width="287" height="79" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="scan-53" x="956.5" y="395.017" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">99.91% test coverage</text>
+<text id="scan-54" x="956.5" y="421.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">31,766 / 31,795</text>
+<polyline id="scan-55" points="772,401.5 804.52,401.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="813,401.5 803.52,396.76 803.52,406.24" fill="#222629" />
+<polyline id="scan-56" points="20,474 1100,474" fill="none" stroke="#CACFD0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="scan-57" x="20" y="494" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="scan-58" x="37" y="515.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">c</text>
-<text id="scan-59" x="66" y="516.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Independent serial replay, per mode</text>
-<text id="scan-60" x="1100" y="514.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">VCS    /    zero delay</text>
-<rect id="sim0" x="20" y="548" width="185" height="77" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="scan-62" x="112.5" y="580.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">926 patterns</text>
-<text id="scan-63" x="112.5" y="606.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">STIL vectors</text>
-<rect id="sim1" x="251" y="548" width="216" height="77" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="scan-65" x="359" y="580.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">672,076 clocks</text>
-<text id="scan-66" x="359" y="606.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Gate bypassed</text>
-<polyline id="scan-67" points="205,586.5 242.52,586.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="251,586.5 241.52,581.76 241.52,591.24" fill="#162F49" />
-<rect id="sim2" x="513" y="548" width="250" height="77" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="scan-69" x="638" y="580.017" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">669,498 unload bits</text>
-<text id="scan-70" x="638" y="606.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">926 × 723 stages</text>
-<polyline id="scan-71" points="467,586.5 504.52,586.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="513,586.5 503.52,581.76 503.52,591.24" fill="#162F49" />
-<rect id="sim3" x="809" y="548" width="291" height="77" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="scan-73" x="954.5" y="580.017" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">202,794 output bits</text>
-<text id="scan-74" x="954.5" y="606.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">926 × 219 pins</text>
-<polyline id="scan-75" points="763,586.5 800.52,586.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="809,586.5 799.52,581.76 799.52,591.24" fill="#162F49" />
-<text id="scan-76" x="20" y="668.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Negative controls</text>
-<text id="scan-77" x="215" y="668.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">A flipped pin and a flipped scan bit each triggered a mismatch on pattern 0.</text>
-<text id="scan-78" x="20" y="702.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Mode 0 and mode 1 replay the same commands. Each reports zero scan DRC violations.</text>
-<polyline id="scan-79" points="20,723 1100,723" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="scan-80" x="20" y="751.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The wrapper bypasses the functional gated clock during scan. This experiment does not measure chip-wide coverage.</text>
+<text id="scan-59" x="66" y="516.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Independent serial replay, per mode</text>
+<text id="scan-60" x="1100" y="514.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">VCS    /    zero delay</text>
+<rect id="sim0" x="20" y="548" width="185" height="77" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="scan-62" x="112.5" y="580.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">926 patterns</text>
+<text id="scan-63" x="112.5" y="606.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">STIL vectors</text>
+<rect id="sim1" x="251" y="548" width="216" height="77" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="scan-65" x="359" y="580.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">672,076 clocks</text>
+<text id="scan-66" x="359" y="606.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Gate bypassed</text>
+<polyline id="scan-67" points="205,586.5 242.52,586.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="251,586.5 241.52,581.76 241.52,591.24" fill="#222629" />
+<rect id="sim2" x="513" y="548" width="250" height="77" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="scan-69" x="638" y="580.017" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">669,498 unload bits</text>
+<text id="scan-70" x="638" y="606.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">926 × 723 stages</text>
+<polyline id="scan-71" points="467,586.5 504.52,586.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="513,586.5 503.52,581.76 503.52,591.24" fill="#222629" />
+<rect id="sim3" x="809" y="548" width="291" height="77" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="scan-73" x="954.5" y="580.017" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">202,794 output bits</text>
+<text id="scan-74" x="954.5" y="606.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">926 × 219 pins</text>
+<polyline id="scan-75" points="763,586.5 800.52,586.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="809,586.5 799.52,581.76 799.52,591.24" fill="#222629" />
+<text id="scan-76" x="20" y="668.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Negative controls</text>
+<text id="scan-77" x="215" y="668.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">A flipped pin and a flipped scan bit each triggered a mismatch on pattern 0.</text>
+<text id="scan-78" x="20" y="702.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Mode 0 and mode 1 replay the same commands. Each reports zero scan DRC violations.</text>
+<polyline id="scan-79" points="20,723 1100,723" fill="none" stroke="#CACFD0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="scan-80" x="20" y="751.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The wrapper bypasses the functional gated clock during scan. This experiment does not measure chip-wide coverage.</text>
 </svg>

@@ -2,102 +2,102 @@
 <title id="title">Controlled PPA comparisons</title>
 <desc id="desc">The upper panels compare RTL revisions at TT after clock tree synthesis without wire RC. The lower table compares routed buffer ECOs at SS with extracted parasitics.</desc>
 <rect id="page" x="0" y="0" width="1120" height="602" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="ppa-2" x="20" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="ppa-2" x="20" y="17" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="ppa-3" x="37" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
-<text id="ppa-4" x="66" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">RTL revisions    /    TT, RVT, post-CTS without wire RC</text>
-<rect id="ppa-5" x="756" y="24" width="32" height="16" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ppa-6" x="798" y="38.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">70f711c</text>
-<rect id="ppa-7" x="932" y="24" width="32" height="16" rx="0" fill="#096D6C" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ppa-8" x="974" y="38.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Phase 4A</text>
-<text id="ppa-9" x="241" y="93.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Setup estimate (MHz)</text>
-<polyline id="ppa-10" points="85,135 85,301" fill="none" stroke="#162F49" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="ppa-11" x="85" y="121.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
-<polyline id="ppa-12" points="187.273,135 187.273,301" fill="none" stroke="#CEDBE4" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="ppa-13" x="187.273" y="121.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">500</text>
-<polyline id="ppa-14" points="289.545,135 289.545,301" fill="none" stroke="#CEDBE4" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="ppa-15" x="289.545" y="121.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1,000</text>
-<text id="ppa-16" x="15" y="178.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU</text>
-<rect id="ppa-17" x="85" y="149" width="112.423" height="16" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ppa-18" x="206.423" y="162.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">549.6</text>
-<rect id="ppa-19" x="85" y="179" width="205.056" height="16" rx="0" fill="#096D6C" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ppa-20" x="299.056" y="192.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1,002.5</text>
-<text id="ppa-21" x="151" y="337.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU    +82.4%</text>
-<text id="ppa-22" x="15" y="264.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VFU</text>
-<rect id="ppa-23" x="85" y="235" width="102.107" height="16" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ppa-24" x="196.107" y="248.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">499.2</text>
-<rect id="ppa-25" x="85" y="265" width="205.642" height="16" rx="0" fill="#096D6C" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ppa-26" x="299.642" y="278.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1,005.4</text>
-<text id="ppa-27" x="310" y="337.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VFU    +101.4%</text>
-<text id="ppa-28" x="593" y="93.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Cell area (µm²)</text>
-<polyline id="ppa-29" points="437,135 437,301" fill="none" stroke="#162F49" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="ppa-30" x="437" y="121.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
-<polyline id="ppa-31" points="549.5,135 549.5,301" fill="none" stroke="#CEDBE4" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="ppa-32" x="549.5" y="121.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">10,000</text>
-<polyline id="ppa-33" points="662,135 662,301" fill="none" stroke="#CEDBE4" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="ppa-34" x="662" y="121.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">20,000</text>
-<rect id="ppa-35" x="437" y="149" width="156.938" height="16" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ppa-36" x="602.938" y="162.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">13,950</text>
-<rect id="ppa-37" x="437" y="179" width="93.2625" height="16" rx="0" fill="#096D6C" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ppa-38" x="539.263" y="192.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">8,290</text>
-<text id="ppa-39" x="503" y="337.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU    -40.6%</text>
-<rect id="ppa-40" x="437" y="235" width="212.918" height="16" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ppa-41" x="658.918" y="248.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">18,926</text>
-<rect id="ppa-42" x="437" y="265" width="159.829" height="16" rx="0" fill="#096D6C" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ppa-43" x="605.829" y="278.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">14,207</text>
-<text id="ppa-44" x="662" y="337.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VFU    -24.9%</text>
-<text id="ppa-45" x="945" y="93.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Power est. (mW)</text>
-<polyline id="ppa-46" points="789,135 789,301" fill="none" stroke="#162F49" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="ppa-47" x="789" y="121.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
-<polyline id="ppa-48" points="901.5,135 901.5,301" fill="none" stroke="#CEDBE4" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="ppa-49" x="901.5" y="121.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">300</text>
-<polyline id="ppa-50" points="1014,135 1014,301" fill="none" stroke="#CEDBE4" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="ppa-51" x="1014" y="121.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">600</text>
-<rect id="ppa-52" x="789" y="149" width="50.25" height="16" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ppa-53" x="848.25" y="162.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">134</text>
-<rect id="ppa-54" x="789" y="179" width="54" height="16" rx="0" fill="#096D6C" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ppa-55" x="852" y="192.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">144</text>
-<text id="ppa-56" x="855" y="337.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU    +7.5%</text>
-<rect id="ppa-57" x="789" y="235" width="203.625" height="16" rx="0" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ppa-58" x="1001.62" y="248.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">543</text>
-<rect id="ppa-59" x="789" y="265" width="46.875" height="16" rx="0" fill="#096D6C" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ppa-60" x="844.875" y="278.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">125</text>
-<text id="ppa-61" x="1014" y="337.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VFU    -77.0%</text>
-<polyline id="ppa-62" points="20,360 1100,360" fill="none" stroke="#CEDBE4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<rect id="ppa-63" x="20" y="380" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="ppa-4" x="66" y="39.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">RTL revisions    /    TT, RVT, post-CTS without wire RC</text>
+<rect id="ppa-5" x="756" y="24" width="32" height="16" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ppa-6" x="798" y="38.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">70f711c</text>
+<rect id="ppa-7" x="932" y="24" width="32" height="16" rx="0" fill="#355F5D" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ppa-8" x="974" y="38.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Phase 4A</text>
+<text id="ppa-9" x="241" y="93.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Setup estimate (MHz)</text>
+<polyline id="ppa-10" points="85,135 85,301" fill="none" stroke="#222629" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ppa-11" x="85" y="121.488" fill="#50595F" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="ppa-12" points="187.273,135 187.273,301" fill="none" stroke="#CACFD0" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ppa-13" x="187.273" y="121.488" fill="#50595F" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">500</text>
+<polyline id="ppa-14" points="289.545,135 289.545,301" fill="none" stroke="#CACFD0" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ppa-15" x="289.545" y="121.488" fill="#50595F" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1,000</text>
+<text id="ppa-16" x="15" y="178.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU</text>
+<rect id="ppa-17" x="85" y="149" width="112.423" height="16" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ppa-18" x="206.423" y="162.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">549.6</text>
+<rect id="ppa-19" x="85" y="179" width="205.056" height="16" rx="0" fill="#355F5D" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ppa-20" x="299.056" y="192.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1,002.5</text>
+<text id="ppa-21" x="151" y="337.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU    +82.4%</text>
+<text id="ppa-22" x="15" y="264.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VFU</text>
+<rect id="ppa-23" x="85" y="235" width="102.107" height="16" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ppa-24" x="196.107" y="248.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">499.2</text>
+<rect id="ppa-25" x="85" y="265" width="205.642" height="16" rx="0" fill="#355F5D" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ppa-26" x="299.642" y="278.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1,005.4</text>
+<text id="ppa-27" x="310" y="337.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VFU    +101.4%</text>
+<text id="ppa-28" x="593" y="93.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Cell area (µm²)</text>
+<polyline id="ppa-29" points="437,135 437,301" fill="none" stroke="#222629" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ppa-30" x="437" y="121.488" fill="#50595F" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="ppa-31" points="549.5,135 549.5,301" fill="none" stroke="#CACFD0" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ppa-32" x="549.5" y="121.488" fill="#50595F" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">10,000</text>
+<polyline id="ppa-33" points="662,135 662,301" fill="none" stroke="#CACFD0" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ppa-34" x="662" y="121.488" fill="#50595F" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">20,000</text>
+<rect id="ppa-35" x="437" y="149" width="156.938" height="16" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ppa-36" x="602.938" y="162.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">13,950</text>
+<rect id="ppa-37" x="437" y="179" width="93.2625" height="16" rx="0" fill="#355F5D" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ppa-38" x="539.263" y="192.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">8,290</text>
+<text id="ppa-39" x="503" y="337.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU    -40.6%</text>
+<rect id="ppa-40" x="437" y="235" width="212.918" height="16" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ppa-41" x="658.918" y="248.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">18,926</text>
+<rect id="ppa-42" x="437" y="265" width="159.829" height="16" rx="0" fill="#355F5D" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ppa-43" x="605.829" y="278.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">14,207</text>
+<text id="ppa-44" x="662" y="337.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VFU    -24.9%</text>
+<text id="ppa-45" x="945" y="93.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Power est. (mW)</text>
+<polyline id="ppa-46" points="789,135 789,301" fill="none" stroke="#222629" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ppa-47" x="789" y="121.488" fill="#50595F" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="ppa-48" points="901.5,135 901.5,301" fill="none" stroke="#CACFD0" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ppa-49" x="901.5" y="121.488" fill="#50595F" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">300</text>
+<polyline id="ppa-50" points="1014,135 1014,301" fill="none" stroke="#CACFD0" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ppa-51" x="1014" y="121.488" fill="#50595F" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">600</text>
+<rect id="ppa-52" x="789" y="149" width="50.25" height="16" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ppa-53" x="848.25" y="162.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">134</text>
+<rect id="ppa-54" x="789" y="179" width="54" height="16" rx="0" fill="#355F5D" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ppa-55" x="852" y="192.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">144</text>
+<text id="ppa-56" x="855" y="337.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU    +7.5%</text>
+<rect id="ppa-57" x="789" y="235" width="203.625" height="16" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ppa-58" x="1001.62" y="248.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">543</text>
+<rect id="ppa-59" x="789" y="265" width="46.875" height="16" rx="0" fill="#355F5D" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ppa-60" x="844.875" y="278.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">125</text>
+<text id="ppa-61" x="1014" y="337.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VFU    -77.0%</text>
+<polyline id="ppa-62" points="20,360 1100,360" fill="none" stroke="#CACFD0" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="ppa-63" x="20" y="380" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="ppa-64" x="37" y="401.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
-<text id="ppa-65" x="66" y="402.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Buffer ECO    /    SS, mixed Vt, routed with SPEF</text>
-<text id="ppa-66" x="1100" y="401.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Same RTL    ·    1 GHz</text>
-<rect id="ppa-67" x="20" y="464" width="1080" height="40" rx="0" fill="#F4F8FB" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="ppa-68" x="42" y="490.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU</text>
-<text id="ppa-69" x="280" y="450.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Setup slack (ps)</text>
-<text id="ppa-70" x="256" y="490.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">-98.235</text>
-<polyline id="ppa-71" points="267,484 285.1,484" fill="none" stroke="#162F49" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="293,484 284.1,479.55 284.1,488.45" fill="#162F49" />
-<text id="ppa-72" x="304" y="490.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+3.846</text>
-<text id="ppa-73" x="596" y="450.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Cell area (µm²)</text>
-<text id="ppa-74" x="572" y="490.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">8,450</text>
-<polyline id="ppa-75" points="583,484 601.1,484" fill="none" stroke="#162F49" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="609,484 600.1,479.55 600.1,488.45" fill="#162F49" />
-<text id="ppa-76" x="620" y="490.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">8,474</text>
-<text id="ppa-77" x="924" y="450.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Power est. (mW)</text>
-<text id="ppa-78" x="900" y="490.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">194.9643</text>
-<polyline id="ppa-79" points="911,484 929.1,484" fill="none" stroke="#162F49" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="937,484 928.1,479.55 928.1,488.45" fill="#162F49" />
-<text id="ppa-80" x="948" y="490.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">195.2456</text>
+<text id="ppa-65" x="66" y="402.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Buffer ECO    /    SS, mixed Vt, routed with SPEF</text>
+<text id="ppa-66" x="1100" y="401.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Same RTL    ·    1 GHz</text>
+<rect id="ppa-67" x="20" y="464" width="1080" height="40" rx="0" fill="#F5F5F2" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="ppa-68" x="42" y="490.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU</text>
+<text id="ppa-69" x="280" y="450.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Setup slack (ps)</text>
+<text id="ppa-70" x="256" y="490.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">-98.235</text>
+<polyline id="ppa-71" points="267,484 285.1,484" fill="none" stroke="#222629" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="293,484 284.1,479.55 284.1,488.45" fill="#222629" />
+<text id="ppa-72" x="304" y="490.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+3.846</text>
+<text id="ppa-73" x="596" y="450.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Cell area (µm²)</text>
+<text id="ppa-74" x="572" y="490.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">8,450</text>
+<polyline id="ppa-75" points="583,484 601.1,484" fill="none" stroke="#222629" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="609,484 600.1,479.55 600.1,488.45" fill="#222629" />
+<text id="ppa-76" x="620" y="490.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">8,474</text>
+<text id="ppa-77" x="924" y="450.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Power est. (mW)</text>
+<text id="ppa-78" x="900" y="490.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">194.9643</text>
+<polyline id="ppa-79" points="911,484 929.1,484" fill="none" stroke="#222629" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="937,484 928.1,479.55 928.1,488.45" fill="#222629" />
+<text id="ppa-80" x="948" y="490.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">195.2456</text>
 <rect id="ppa-81" x="20" y="506" width="1080" height="40" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="ppa-82" x="42" y="532.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VFU</text>
-<text id="ppa-83" x="256" y="532.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">-92.072</text>
-<polyline id="ppa-84" points="267,526 285.1,526" fill="none" stroke="#162F49" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="293,526 284.1,521.55 284.1,530.45" fill="#162F49" />
-<text id="ppa-85" x="304" y="532.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+5.557</text>
-<text id="ppa-86" x="572" y="532.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">14,642</text>
-<polyline id="ppa-87" points="583,526 601.1,526" fill="none" stroke="#162F49" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="609,526 600.1,521.55 600.1,530.45" fill="#162F49" />
-<text id="ppa-88" x="620" y="532.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">14,715</text>
-<text id="ppa-89" x="900" y="532.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">182.2512</text>
-<polyline id="ppa-90" points="911,526 929.1,526" fill="none" stroke="#162F49" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="937,526 928.1,521.55 928.1,530.45" fill="#162F49" />
-<text id="ppa-91" x="948" y="532.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">183.2795</text>
-<polyline id="ppa-92" points="20,553 1100,553" fill="none" stroke="#CEDBE4" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="ppa-93" x="20" y="581.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Frequency is inferred from setup slack only. Power uses default activity at 1 GHz. Compare values within each panel.</text>
+<text id="ppa-82" x="42" y="532.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VFU</text>
+<text id="ppa-83" x="256" y="532.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">-92.072</text>
+<polyline id="ppa-84" points="267,526 285.1,526" fill="none" stroke="#222629" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="293,526 284.1,521.55 284.1,530.45" fill="#222629" />
+<text id="ppa-85" x="304" y="532.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+5.557</text>
+<text id="ppa-86" x="572" y="532.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">14,642</text>
+<polyline id="ppa-87" points="583,526 601.1,526" fill="none" stroke="#222629" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="609,526 600.1,521.55 600.1,530.45" fill="#222629" />
+<text id="ppa-88" x="620" y="532.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">14,715</text>
+<text id="ppa-89" x="900" y="532.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">182.2512</text>
+<polyline id="ppa-90" points="911,526 929.1,526" fill="none" stroke="#222629" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="937,526 928.1,521.55 928.1,530.45" fill="#222629" />
+<text id="ppa-91" x="948" y="532.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">183.2795</text>
+<polyline id="ppa-92" points="20,553 1100,553" fill="none" stroke="#CACFD0" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ppa-93" x="20" y="581.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Frequency is inferred from setup slack only. Power uses default activity at 1 GHz. Compare values within each panel.</text>
 </svg>

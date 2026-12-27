@@ -78,6 +78,8 @@ PY
 
 ## Memory
 
+开发分支的[存储与物理实现图册](MEMORY_PHYSICAL.md)跟踪[九条 DMA 指令](MEMORY_PHYSICAL.md#trace)，再把下表中的每个 bank 对应到[IPU 和整片宏坐标](MEMORY_PHYSICAL.md#floorplan)。默认 RTL 的容量和缩减深度的物理实验分别列出。
+
 ![相隔八个字的八个请求，未经变换时争用 bank 0，启用行号异或后分别命中八个 bank，右侧给出仍会冲突的反例](figures/banks.svg)
 
 **图 4　从字地址到物理 bank。** 两个矩阵的纵轴是字地址，横轴是 bank 编号，格内数字是发起请求的 lane 编号。图 4b 在独立模块中关闭异或作对照，图 4c 对应 IPU 把 `swizzle_en_i` 接高时的行为。

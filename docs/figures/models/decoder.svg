@@ -2,89 +2,89 @@
 <title id="title">Causal decode • Four host dispatches</title>
 <desc id="desc">An FX-checked two-layer decoder executes on four ranks. The host chooses the lowest-index maximum, feeds its embedding back, and replaces instruction memory before step 3.</desc>
 <rect id="page" x="0" y="0" width="1120" height="697" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="decoder-2" x="20" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="decoder-2" x="20" y="17" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="decoder-3" x="37" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
-<text id="decoder-4" x="66" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Two-layer causal decoder</text>
-<text id="decoder-5" x="1100" y="37.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Development snapshot   /   C77 images, C79 RTL</text>
-<rect id="path0" x="20" y="78" width="161" height="77" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
-<text id="decoder-7" x="100.5" y="110.017" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">torch.fx</text>
-<text id="decoder-8" x="100.5" y="136.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Check graph</text>
-<rect id="path1" x="213" y="78" width="173" height="77" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="decoder-10" x="299.5" y="110.017" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Input</text>
-<text id="decoder-11" x="299.5" y="136.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1 × 32, Q8.8</text>
-<polyline id="decoder-12" points="181,116.5 204.52,116.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="213,116.5 203.52,111.76 203.52,121.24" fill="#162F49" />
-<rect id="path2" x="418" y="78" width="214" height="77" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="decoder-14" x="525" y="110.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Decoder layer 0</text>
-<text id="decoder-15" x="525" y="136.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4 ranks, 2 sums</text>
-<polyline id="decoder-16" points="386,116.5 409.52,116.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="418,116.5 408.52,111.76 408.52,121.24" fill="#162F49" />
-<rect id="path3" x="664" y="78" width="212" height="77" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="decoder-18" x="770" y="110.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Decoder layer 1</text>
-<text id="decoder-19" x="770" y="136.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4 ranks, 2 sums</text>
-<polyline id="decoder-20" points="632,116.5 655.52,116.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="664,116.5 654.52,111.76 654.52,121.24" fill="#162F49" />
-<rect id="path4" x="908" y="78" width="192" height="77" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="decoder-22" x="1004" y="110.017" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">HALT</text>
-<text id="decoder-23" x="1004" y="136.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 output scores</text>
-<polyline id="decoder-24" points="876,116.5 899.52,116.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="908,116.5 898.52,111.76 898.52,121.24" fill="#162F49" />
-<rect id="cache0" x="418" y="200" width="214" height="74" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
-<text id="decoder-26" x="525" y="230.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">KV store 0</text>
-<text id="decoder-27" x="525" y="256.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">K INT4, V INT4 / E4M3</text>
-<polyline id="decoder-28" points="525,163.625 525,191.375" fill="none" stroke="#644795" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="525,155 520.188,164.625 529.812,164.625" fill="#644795" />
-<polygon points="525,200 529.812,190.375 520.188,190.375" fill="#644795" />
-<rect id="cache1" x="664" y="200" width="212" height="74" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
-<text id="decoder-30" x="770" y="230.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">KV store 1</text>
-<text id="decoder-31" x="770" y="256.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">E4M3 for K and V</text>
-<polyline id="decoder-32" points="770,163.625 770,191.375" fill="none" stroke="#644795" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="770,155 765.188,164.625 774.812,164.625" fill="#644795" />
-<polygon points="770,200 774.812,190.375 765.188,190.375" fill="#644795" />
-<rect id="host" x="908" y="200" width="192" height="74" rx="4" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
-<text id="decoder-34" x="1004" y="230.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Host argmax</text>
-<text id="decoder-35" x="1004" y="256.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">First maximum</text>
-<polyline id="decoder-36" points="1004,155 1004,191.52" fill="none" stroke="#A33E15" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="1004,200 1008.74,190.52 999.26,190.52" fill="#A33E15" />
-<polyline id="decoder-37" points="1004,274 1004,309 299,309 299,163.48" fill="none" stroke="#A33E15" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
-<polygon points="299,155 294.26,164.48 303.74,164.48" fill="#A33E15" />
-<text id="decoder-38" x="20" y="228.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cache persists</text>
-<text id="decoder-39" x="20" y="255.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">across dispatches</text>
-<text id="decoder-40" x="641" y="340.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Next input   ←   embedding table [selected ID]    /    host feedback after steps 0–2</text>
-<rect id="decoder-41" x="20" y="374" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="decoder-4" x="66" y="39.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Two-layer causal decoder</text>
+<text id="decoder-5" x="1100" y="37.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Development snapshot   /   C77 images, C79 RTL</text>
+<rect id="path0" x="20" y="78" width="161" height="77" rx="4" fill="#EEECEF" stroke="#60596A" stroke-width="1.6" stroke-dasharray="none" />
+<text id="decoder-7" x="100.5" y="110.017" fill="#60596A" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">torch.fx</text>
+<text id="decoder-8" x="100.5" y="136.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Check graph</text>
+<rect id="path1" x="213" y="78" width="173" height="77" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="decoder-10" x="299.5" y="110.017" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Input</text>
+<text id="decoder-11" x="299.5" y="136.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1 × 32, Q8.8</text>
+<polyline id="decoder-12" points="181,116.5 204.52,116.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="213,116.5 203.52,111.76 203.52,121.24" fill="#222629" />
+<rect id="path2" x="418" y="78" width="214" height="77" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="decoder-14" x="525" y="110.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Decoder layer 0</text>
+<text id="decoder-15" x="525" y="136.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4 ranks, 2 sums</text>
+<polyline id="decoder-16" points="386,116.5 409.52,116.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="418,116.5 408.52,111.76 408.52,121.24" fill="#222629" />
+<rect id="path3" x="664" y="78" width="212" height="77" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="decoder-18" x="770" y="110.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Decoder layer 1</text>
+<text id="decoder-19" x="770" y="136.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4 ranks, 2 sums</text>
+<polyline id="decoder-20" points="632,116.5 655.52,116.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="664,116.5 654.52,111.76 654.52,121.24" fill="#222629" />
+<rect id="path4" x="908" y="78" width="192" height="77" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="decoder-22" x="1004" y="110.017" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">HALT</text>
+<text id="decoder-23" x="1004" y="136.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 output scores</text>
+<polyline id="decoder-24" points="876,116.5 899.52,116.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="908,116.5 898.52,111.76 898.52,121.24" fill="#222629" />
+<rect id="cache0" x="418" y="200" width="214" height="74" rx="4" fill="#EEECEF" stroke="#60596A" stroke-width="1.6" stroke-dasharray="none" />
+<text id="decoder-26" x="525" y="230.174" fill="#60596A" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">KV store 0</text>
+<text id="decoder-27" x="525" y="256.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">K INT4, V INT4 / E4M3</text>
+<polyline id="decoder-28" points="525,163.625 525,191.375" fill="none" stroke="#60596A" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="525,155 520.188,164.625 529.812,164.625" fill="#60596A" />
+<polygon points="525,200 529.812,190.375 520.188,190.375" fill="#60596A" />
+<rect id="cache1" x="664" y="200" width="212" height="74" rx="4" fill="#EEECEF" stroke="#60596A" stroke-width="1.6" stroke-dasharray="none" />
+<text id="decoder-30" x="770" y="230.174" fill="#60596A" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">KV store 1</text>
+<text id="decoder-31" x="770" y="256.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">E4M3 for K and V</text>
+<polyline id="decoder-32" points="770,163.625 770,191.375" fill="none" stroke="#60596A" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="770,155 765.188,164.625 774.812,164.625" fill="#60596A" />
+<polygon points="770,200 774.812,190.375 765.188,190.375" fill="#60596A" />
+<rect id="host" x="908" y="200" width="192" height="74" rx="4" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="decoder-34" x="1004" y="230.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Host argmax</text>
+<text id="decoder-35" x="1004" y="256.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">First maximum</text>
+<polyline id="decoder-36" points="1004,155 1004,191.52" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="1004,200 1008.74,190.52 999.26,190.52" fill="#8E462C" />
+<polyline id="decoder-37" points="1004,274 1004,309 299,309 299,163.48" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="299,155 294.26,164.48 303.74,164.48" fill="#8E462C" />
+<text id="decoder-38" x="20" y="228.174" fill="#60596A" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cache persists</text>
+<text id="decoder-39" x="20" y="255.174" fill="#60596A" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">across dispatches</text>
+<text id="decoder-40" x="641" y="340.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Next input   ←   embedding table [selected ID]    /    host feedback after steps 0–2</text>
+<rect id="decoder-41" x="20" y="374" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="decoder-42" x="37" y="395.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
-<text id="decoder-43" x="66" y="396.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">IMEM pages and greedy readback</text>
-<text id="decoder-44" x="1100" y="394.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Seed 4910    /    control, fault injection enabled</text>
-<rect id="decoder-45" x="20" y="427" width="785" height="38" rx="3" fill="#E4EEFB" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="decoder-46" x="412" y="452.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Page 0     /     1,671 instructions</text>
-<rect id="decoder-47" x="838" y="427" width="262" height="38" rx="3" fill="#FFF0E2" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="decoder-48" x="969" y="452.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Page 1     /     629</text>
-<rect id="exec0" x="20" y="482" width="247" height="72" rx="4" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="decoder-50" x="143.5" y="511.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Step 0    ·    PC 0</text>
-<text id="decoder-51" x="143.5" y="537.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">521 instructions</text>
-<rect id="id0" x="20" y="573" width="247" height="44" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="decoder-53" x="143.5" y="601.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ID 16    /    score 690</text>
-<rect id="exec1" x="289" y="482" width="247" height="72" rx="4" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="decoder-55" x="412.5" y="511.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Step 1    ·    PC 521</text>
-<text id="decoder-56" x="412.5" y="537.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">557 instructions</text>
-<rect id="id1" x="289" y="573" width="247" height="44" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="decoder-58" x="412.5" y="601.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ID 4    /    score 344</text>
-<polyline id="decoder-59" points="267,518 280.52,518" fill="none" stroke="#245DA6" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="289,518 279.52,513.26 279.52,522.74" fill="#245DA6" />
-<rect id="exec2" x="558" y="482" width="247" height="72" rx="4" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="decoder-61" x="681.5" y="511.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Step 2    ·    PC 1078</text>
-<text id="decoder-62" x="681.5" y="537.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">593 instructions</text>
-<rect id="id2" x="558" y="573" width="247" height="44" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="decoder-64" x="681.5" y="601.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ID 5    /    score 350</text>
-<polyline id="decoder-65" points="536,518 549.52,518" fill="none" stroke="#245DA6" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="558,518 548.52,513.26 548.52,522.74" fill="#245DA6" />
-<rect id="exec3" x="838" y="482" width="262" height="72" rx="4" fill="#FFFFFF" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
-<text id="decoder-67" x="969" y="511.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Step 3    ·    PC 0</text>
-<text id="decoder-68" x="969" y="537.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">629 instructions</text>
-<rect id="id3" x="838" y="573" width="262" height="44" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="decoder-70" x="969" y="601.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ID 29    /    score 292</text>
-<polyline id="decoder-71" points="805,518 829.52,518" fill="none" stroke="#A33E15" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="838,518 828.52,513.26 828.52,522.74" fill="#A33E15" />
-<polyline id="decoder-72" points="20,650 1100,650" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="decoder-73" x="20" y="678.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Scores are raw Q8.8 integers. The host reloads IMEM after step 2. Each complete sequence runs 16 AllReduce operations.</text>
+<text id="decoder-43" x="66" y="396.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">IMEM pages and greedy readback</text>
+<text id="decoder-44" x="1100" y="394.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Seed 4910    /    control, fault injection enabled</text>
+<rect id="decoder-45" x="20" y="427" width="785" height="38" rx="3" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="decoder-46" x="412" y="452.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Page 0     /     1,671 instructions</text>
+<rect id="decoder-47" x="838" y="427" width="262" height="38" rx="3" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="decoder-48" x="969" y="452.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Page 1     /     629</text>
+<rect id="exec0" x="20" y="482" width="247" height="72" rx="4" fill="#FFFFFF" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="decoder-50" x="143.5" y="511.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Step 0    ·    PC 0</text>
+<text id="decoder-51" x="143.5" y="537.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">521 instructions</text>
+<rect id="id0" x="20" y="573" width="247" height="44" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="decoder-53" x="143.5" y="601.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ID 16    /    score 690</text>
+<rect id="exec1" x="289" y="482" width="247" height="72" rx="4" fill="#FFFFFF" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="decoder-55" x="412.5" y="511.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Step 1    ·    PC 521</text>
+<text id="decoder-56" x="412.5" y="537.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">557 instructions</text>
+<rect id="id1" x="289" y="573" width="247" height="44" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="decoder-58" x="412.5" y="601.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ID 4    /    score 344</text>
+<polyline id="decoder-59" points="267,518 280.52,518" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="289,518 279.52,513.26 279.52,522.74" fill="#304F71" />
+<rect id="exec2" x="558" y="482" width="247" height="72" rx="4" fill="#FFFFFF" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="decoder-61" x="681.5" y="511.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Step 2    ·    PC 1078</text>
+<text id="decoder-62" x="681.5" y="537.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">593 instructions</text>
+<rect id="id2" x="558" y="573" width="247" height="44" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="decoder-64" x="681.5" y="601.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ID 5    /    score 350</text>
+<polyline id="decoder-65" points="536,518 549.52,518" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="558,518 548.52,513.26 548.52,522.74" fill="#304F71" />
+<rect id="exec3" x="838" y="482" width="262" height="72" rx="4" fill="#FFFFFF" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="decoder-67" x="969" y="511.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Step 3    ·    PC 0</text>
+<text id="decoder-68" x="969" y="537.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">629 instructions</text>
+<rect id="id3" x="838" y="573" width="262" height="44" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="decoder-70" x="969" y="601.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ID 29    /    score 292</text>
+<polyline id="decoder-71" points="805,518 829.52,518" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="838,518 828.52,513.26 828.52,522.74" fill="#8E462C" />
+<polyline id="decoder-72" points="20,650 1100,650" fill="none" stroke="#CACFD0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="decoder-73" x="20" y="678.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Scores are raw Q8.8 integers. The host reloads IMEM after step 2. Each complete sequence runs 16 AllReduce operations.</text>
 </svg>

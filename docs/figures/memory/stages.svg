@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 737" width="1120" height="737" role="img" aria-labelledby="title desc">
+<title id="title">Implementation • Mapped area and IPU stages</title>
+<desc id="desc">The mapped area is dominated by fixed SRAM footprints. A separate placement, CTS and global-routing sequence measures the same IPU at 1500 ps. Timing is not closed.</desc>
+<rect id="page" x="0" y="0" width="1120" height="737" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-2" x="20" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="stages-3" x="63" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">How much of the mapped area is SRAM?</text>
+<text id="stages-4" x="1100" y="34.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">B139   /   square micrometres</text>
+<rect id="stages-5" x="194" y="71" width="30" height="16" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-6" x="238" y="85.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Fixed SRAM</text>
+<rect id="stages-7" x="425" y="71" width="30" height="16" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-8" x="469" y="85.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Standard cells</text>
+<text id="stages-9" x="1100" y="85.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Total area</text>
+<text id="stages-10" x="20" y="147.203" fill="#222629" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">IPU</text>
+<rect id="stages-11" x="194" y="125.5" width="111.201" height="29" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="stages-12" x="305.201" y="125.5" width="45.8579" height="29" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-13" x="1100" y="146.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">153,079.059</text>
+<text id="stages-14" x="194" y="179.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">32 macros    /    70.8% of mapped area</text>
+<text id="stages-15" x="20" y="224.203" fill="#222629" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Chip</text>
+<rect id="stages-16" x="194" y="202.5" width="500.406" height="29" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="stages-17" x="694.406" y="202.5" width="203.358" height="29" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-18" x="1100" y="223.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">685,929.114</text>
+<text id="stages-19" x="194" y="256.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">144 macros    /    71.1% of mapped area</text>
+<polyline id="stages-20" points="20,282 1100,282" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="stages-21" x="20" y="322.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="stages-22" x="63" y="322.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">What changed between IPU placement and global routing?</text>
+<text id="stages-23" x="1100" y="320.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">TT   /   1,500 ps</text>
+<text id="stages-24" x="488" y="377.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Placement</text>
+<text id="stages-25" x="488" y="404.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">B140</text>
+<text id="stages-26" x="721" y="377.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Clock tree</text>
+<text id="stages-27" x="721" y="404.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">B144 reload</text>
+<text id="stages-28" x="954" y="377.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Global route</text>
+<text id="stages-29" x="954" y="404.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">B146</text>
+<polyline id="stages-30" points="586,373 606.535,373" fill="none" stroke="#535B60" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="614,373 605.535,368.767 605.535,377.233" fill="#535B60" />
+<polyline id="stages-31" points="819,373 839.535,373" fill="none" stroke="#535B60" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="847,373 838.535,368.767 838.535,377.233" fill="#535B60" />
+<polyline id="stages-32" points="20,425 1100,425" fill="none" stroke="#222629" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="stages-33" x="27" y="458.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Design area</text>
+<text id="stages-34" x="322" y="457.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">µm²</text>
+<text id="stages-35" x="551" y="458.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">162,399</text>
+<text id="stages-36" x="784" y="458.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">162,943</text>
+<text id="stages-37" x="1017" y="458.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">162,943</text>
+<rect id="stages-38" x="20" y="475" width="1080" height="38" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-39" x="27" y="500.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Setup slack</text>
+<text id="stages-40" x="322" y="499.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">ps</text>
+<text id="stages-41" x="551" y="500.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">−3,751.049</text>
+<text id="stages-42" x="784" y="500.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">−3,121.373</text>
+<text id="stages-43" x="1017" y="500.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">−3,331.713</text>
+<text id="stages-44" x="27" y="542.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Hold slack</text>
+<text id="stages-45" x="322" y="541.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">ps</text>
+<text id="stages-46" x="551" y="542.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">+23.959</text>
+<text id="stages-47" x="784" y="542.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">−544.678</text>
+<text id="stages-48" x="1017" y="542.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">−573.604</text>
+<rect id="stages-49" x="20" y="559" width="1080" height="38" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-50" x="27" y="584.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Recovery slack</text>
+<text id="stages-51" x="322" y="583.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">ps</text>
+<text id="stages-52" x="551" y="584.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">−530.740</text>
+<text id="stages-53" x="784" y="584.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">+308.004</text>
+<text id="stages-54" x="1017" y="584.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">+59.431</text>
+<text id="stages-55" x="27" y="626.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Removal slack</text>
+<text id="stages-56" x="322" y="625.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">ps</text>
+<text id="stages-57" x="551" y="626.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">+255.032</text>
+<text id="stages-58" x="784" y="626.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">−600.549</text>
+<text id="stages-59" x="1017" y="626.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">−631.197</text>
+<rect id="stages-60" x="20" y="643" width="1080" height="38" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-61" x="27" y="668.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Vectorless power</text>
+<text id="stages-62" x="322" y="667.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">W</text>
+<text id="stages-63" x="551" y="668.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">1.92</text>
+<text id="stages-64" x="784" y="668.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">1.951141</text>
+<text id="stages-65" x="1017" y="668.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">2.014478</text>
+<polyline id="stages-66" points="20,690 1100,690" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="stages-67" x="20" y="718.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">These figures use a reduced address depth. Power is estimated under the timing constraint. The chip stops at floorplan.</text>
+</svg>

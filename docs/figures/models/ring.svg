@@ -2,113 +2,113 @@
 <title id="title">Ring AllReduce • Six rounds on four ranks</title>
 <desc id="desc">A transfer sends two elements per link. Three ReduceScatter rounds and three AllGather rounds produce 48 accepted flits for one 8-element slice. The numeric trace reconstructs one real element.</desc>
 <rect id="page" x="0" y="0" width="1120" height="696" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="ring-2" x="20" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="ring-2" x="20" y="17" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="ring-3" x="37" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
-<text id="ring-4" x="66" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Ring AllReduce    /    one 8-element slice</text>
-<text id="ring-5" x="1100" y="37.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">R0   →   R1   →   R2   →   R3   →   R0</text>
-<text id="ring-6" x="20" y="85.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Source</text>
-<rect id="ring-7" x="161" y="61" width="458" height="39" rx="3" fill="#E4EEFB" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="ring-8" x="390" y="86.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ReduceScatter    /    add</text>
-<rect id="ring-9" x="642" y="61" width="458" height="39" rx="3" fill="#DDF3EF" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="ring-10" x="871" y="86.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AllGather    /    copy</text>
-<text id="ring-11" x="235" y="130.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Round 1</text>
-<text id="ring-12" x="20" y="174.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R0   →   R1</text>
-<rect id="r0-0" x="161" y="148" width="148" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-14" x="235" y="173.831" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C3   [6, 7]</text>
-<text id="ring-15" x="20" y="222.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R1   →   R2</text>
-<rect id="r1-0" x="161" y="196" width="148" height="40" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-17" x="235" y="221.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C0   [0, 1]</text>
-<text id="ring-18" x="20" y="270.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R2   →   R3</text>
-<rect id="r2-0" x="161" y="244" width="148" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-20" x="235" y="269.831" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1   [2, 3]</text>
-<text id="ring-21" x="20" y="318.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R3   →   R0</text>
-<rect id="r3-0" x="161" y="292" width="148" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-23" x="235" y="317.831" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2   [4, 5]</text>
-<text id="ring-24" x="390" y="130.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Round 2</text>
-<rect id="r0-1" x="316" y="148" width="148" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-26" x="390" y="173.831" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2   [4, 5]</text>
-<rect id="r1-1" x="316" y="196" width="148" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-28" x="390" y="221.831" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C3   [6, 7]</text>
-<rect id="r2-1" x="316" y="244" width="148" height="40" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-30" x="390" y="269.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C0   [0, 1]</text>
-<rect id="r3-1" x="316" y="292" width="148" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-32" x="390" y="317.831" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1   [2, 3]</text>
-<text id="ring-33" x="545" y="130.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Round 3</text>
-<rect id="r0-2" x="471" y="148" width="148" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-35" x="545" y="173.831" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1   [2, 3]</text>
-<rect id="r1-2" x="471" y="196" width="148" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-37" x="545" y="221.831" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2   [4, 5]</text>
-<rect id="r2-2" x="471" y="244" width="148" height="40" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-39" x="545" y="269.831" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C3   [6, 7]</text>
-<rect id="r3-2" x="471" y="292" width="148" height="40" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-41" x="545" y="317.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C0   [0, 1]</text>
-<text id="ring-42" x="716" y="130.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Round 4</text>
-<rect id="r0-3" x="642" y="148" width="148" height="40" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-44" x="716" y="173.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C0   [0, 1]</text>
-<rect id="r1-3" x="642" y="196" width="148" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-46" x="716" y="221.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1   [2, 3]</text>
-<rect id="r2-3" x="642" y="244" width="148" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-48" x="716" y="269.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2   [4, 5]</text>
-<rect id="r3-3" x="642" y="292" width="148" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-50" x="716" y="317.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C3   [6, 7]</text>
-<text id="ring-51" x="871" y="130.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Round 5</text>
-<rect id="r0-4" x="797" y="148" width="148" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-53" x="871" y="173.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C3   [6, 7]</text>
-<rect id="r1-4" x="797" y="196" width="148" height="40" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-55" x="871" y="221.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C0   [0, 1]</text>
-<rect id="r2-4" x="797" y="244" width="148" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-57" x="871" y="269.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1   [2, 3]</text>
-<rect id="r3-4" x="797" y="292" width="148" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-59" x="871" y="317.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2   [4, 5]</text>
-<text id="ring-60" x="1026" y="130.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Round 6</text>
-<rect id="r0-5" x="952" y="148" width="148" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-62" x="1026" y="173.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2   [4, 5]</text>
-<rect id="r1-5" x="952" y="196" width="148" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-64" x="1026" y="221.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C3   [6, 7]</text>
-<rect id="r2-5" x="952" y="244" width="148" height="40" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-66" x="1026" y="269.831" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C0   [0, 1]</text>
-<rect id="r3-5" x="952" y="292" width="148" height="40" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-68" x="1026" y="317.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1   [2, 3]</text>
-<text id="ring-69" x="20" y="372.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Cells show the outgoing chunk and its two lane indices. At the end of round 3, rank r owns reduced chunk Cr.</text>
-<rect id="ring-70" x="20" y="404" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="ring-4" x="66" y="39.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Ring AllReduce    /    one 8-element slice</text>
+<text id="ring-5" x="1100" y="37.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">R0   →   R1   →   R2   →   R3   →   R0</text>
+<text id="ring-6" x="20" y="85.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Source</text>
+<rect id="ring-7" x="161" y="61" width="458" height="39" rx="3" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="ring-8" x="390" y="86.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ReduceScatter    /    add</text>
+<rect id="ring-9" x="642" y="61" width="458" height="39" rx="3" fill="#E6EFEB" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="ring-10" x="871" y="86.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AllGather    /    copy</text>
+<text id="ring-11" x="235" y="130.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Round 1</text>
+<text id="ring-12" x="20" y="174.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R0   →   R1</text>
+<rect id="r0-0" x="161" y="148" width="148" height="40" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-14" x="235" y="173.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C3   [6, 7]</text>
+<text id="ring-15" x="20" y="222.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R1   →   R2</text>
+<rect id="r1-0" x="161" y="196" width="148" height="40" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-17" x="235" y="221.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C0   [0, 1]</text>
+<text id="ring-18" x="20" y="270.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R2   →   R3</text>
+<rect id="r2-0" x="161" y="244" width="148" height="40" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-20" x="235" y="269.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1   [2, 3]</text>
+<text id="ring-21" x="20" y="318.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R3   →   R0</text>
+<rect id="r3-0" x="161" y="292" width="148" height="40" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-23" x="235" y="317.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2   [4, 5]</text>
+<text id="ring-24" x="390" y="130.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Round 2</text>
+<rect id="r0-1" x="316" y="148" width="148" height="40" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-26" x="390" y="173.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2   [4, 5]</text>
+<rect id="r1-1" x="316" y="196" width="148" height="40" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-28" x="390" y="221.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C3   [6, 7]</text>
+<rect id="r2-1" x="316" y="244" width="148" height="40" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-30" x="390" y="269.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C0   [0, 1]</text>
+<rect id="r3-1" x="316" y="292" width="148" height="40" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-32" x="390" y="317.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1   [2, 3]</text>
+<text id="ring-33" x="545" y="130.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Round 3</text>
+<rect id="r0-2" x="471" y="148" width="148" height="40" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-35" x="545" y="173.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1   [2, 3]</text>
+<rect id="r1-2" x="471" y="196" width="148" height="40" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-37" x="545" y="221.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2   [4, 5]</text>
+<rect id="r2-2" x="471" y="244" width="148" height="40" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-39" x="545" y="269.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C3   [6, 7]</text>
+<rect id="r3-2" x="471" y="292" width="148" height="40" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-41" x="545" y="317.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C0   [0, 1]</text>
+<text id="ring-42" x="716" y="130.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Round 4</text>
+<rect id="r0-3" x="642" y="148" width="148" height="40" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-44" x="716" y="173.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C0   [0, 1]</text>
+<rect id="r1-3" x="642" y="196" width="148" height="40" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-46" x="716" y="221.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1   [2, 3]</text>
+<rect id="r2-3" x="642" y="244" width="148" height="40" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-48" x="716" y="269.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2   [4, 5]</text>
+<rect id="r3-3" x="642" y="292" width="148" height="40" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-50" x="716" y="317.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C3   [6, 7]</text>
+<text id="ring-51" x="871" y="130.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Round 5</text>
+<rect id="r0-4" x="797" y="148" width="148" height="40" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-53" x="871" y="173.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C3   [6, 7]</text>
+<rect id="r1-4" x="797" y="196" width="148" height="40" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-55" x="871" y="221.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C0   [0, 1]</text>
+<rect id="r2-4" x="797" y="244" width="148" height="40" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-57" x="871" y="269.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1   [2, 3]</text>
+<rect id="r3-4" x="797" y="292" width="148" height="40" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-59" x="871" y="317.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2   [4, 5]</text>
+<text id="ring-60" x="1026" y="130.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Round 6</text>
+<rect id="r0-5" x="952" y="148" width="148" height="40" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-62" x="1026" y="173.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2   [4, 5]</text>
+<rect id="r1-5" x="952" y="196" width="148" height="40" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-64" x="1026" y="221.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C3   [6, 7]</text>
+<rect id="r2-5" x="952" y="244" width="148" height="40" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-66" x="1026" y="269.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C0   [0, 1]</text>
+<rect id="r3-5" x="952" y="292" width="148" height="40" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-68" x="1026" y="317.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1   [2, 3]</text>
+<text id="ring-69" x="20" y="372.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Cells show the outgoing chunk and its two lane indices. At the end of round 3, rank r owns reduced chunk Cr.</text>
+<rect id="ring-70" x="20" y="404" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="ring-71" x="37" y="425.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
-<text id="ring-72" x="66" y="426.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Follow C0    /    first attention output</text>
-<text id="ring-73" x="1100" y="424.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Token 0, channel 0    ·    reconstructed from RTL data</text>
-<rect id="sum0" x="20" y="462" width="244" height="76" rx="4" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ring-75" x="142" y="493.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R1   starts</text>
-<text id="ring-76" x="142" y="519.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Running sum   -64</text>
-<rect id="sum1" x="298" y="462" width="244" height="76" rx="4" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ring-78" x="420" y="493.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R2   adds +34</text>
-<text id="ring-79" x="420" y="519.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Running sum   -30</text>
-<polyline id="ring-80" points="264,500 289.52,500" fill="none" stroke="#A33E15" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="298,500 288.52,495.26 288.52,504.74" fill="#A33E15" />
-<rect id="sum2" x="576" y="462" width="244" height="76" rx="4" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ring-82" x="698" y="493.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R3   adds -11</text>
-<text id="ring-83" x="698" y="519.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Running sum   -41</text>
-<polyline id="ring-84" points="542,500 567.52,500" fill="none" stroke="#A33E15" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="576,500 566.52,495.26 566.52,504.74" fill="#A33E15" />
-<rect id="sum3" x="854" y="462" width="244" height="76" rx="4" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
-<text id="ring-86" x="976" y="493.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R0   adds +51</text>
-<text id="ring-87" x="976" y="519.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Running sum   10</text>
-<polyline id="ring-88" points="820,500 845.52,500" fill="none" stroke="#A33E15" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="854,500 844.52,495.26 844.52,504.74" fill="#A33E15" />
-<text id="ring-89" x="20" y="577.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AllGather forwards the completed value</text>
-<rect id="g0" x="449" y="552" width="141" height="42" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-91" x="519.5" y="579.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R0    10</text>
-<rect id="g1" x="619" y="552" width="141" height="42" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-93" x="689.5" y="579.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R1    10</text>
-<polyline id="ring-94" points="590,573 610.52,573" fill="none" stroke="#096D6C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="619,573 609.52,568.26 609.52,577.74" fill="#096D6C" />
-<rect id="g2" x="789" y="552" width="141" height="42" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-96" x="859.5" y="579.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R2    10</text>
-<polyline id="ring-97" points="760,573 780.52,573" fill="none" stroke="#096D6C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="789,573 779.52,568.26 779.52,577.74" fill="#096D6C" />
-<rect id="g3" x="959" y="552" width="141" height="42" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="ring-99" x="1029.5" y="579.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R3    10</text>
-<polyline id="ring-100" points="930,573 950.52,573" fill="none" stroke="#096D6C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="959,573 949.52,568.26 949.52,577.74" fill="#096D6C" />
-<text id="ring-101" x="20" y="629.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One slice     4 links × 6 rounds × 2 elements = 48 flits</text>
-<text id="ring-102" x="1100" y="629.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Full run     2 sums × 16 slices × 48 = 1,536 flits</text>
-<polyline id="ring-103" points="20,649 1100,649" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="ring-104" x="20" y="677.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Only fresh deliveries count. Each rank waits for two transmit acknowledgments and two received elements per round.</text>
+<text id="ring-72" x="66" y="426.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Follow C0    /    first attention output</text>
+<text id="ring-73" x="1100" y="424.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Token 0, channel 0    ·    reconstructed from RTL data</text>
+<rect id="sum0" x="20" y="462" width="244" height="76" rx="4" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ring-75" x="142" y="493.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R1   starts</text>
+<text id="ring-76" x="142" y="519.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Running sum   -64</text>
+<rect id="sum1" x="298" y="462" width="244" height="76" rx="4" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ring-78" x="420" y="493.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R2   adds +34</text>
+<text id="ring-79" x="420" y="519.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Running sum   -30</text>
+<polyline id="ring-80" points="264,500 289.52,500" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="298,500 288.52,495.26 288.52,504.74" fill="#8E462C" />
+<rect id="sum2" x="576" y="462" width="244" height="76" rx="4" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ring-82" x="698" y="493.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R3   adds -11</text>
+<text id="ring-83" x="698" y="519.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Running sum   -41</text>
+<polyline id="ring-84" points="542,500 567.52,500" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="576,500 566.52,495.26 566.52,504.74" fill="#8E462C" />
+<rect id="sum3" x="854" y="462" width="244" height="76" rx="4" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="ring-86" x="976" y="493.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R0   adds +51</text>
+<text id="ring-87" x="976" y="519.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Running sum   10</text>
+<polyline id="ring-88" points="820,500 845.52,500" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="854,500 844.52,495.26 844.52,504.74" fill="#8E462C" />
+<text id="ring-89" x="20" y="577.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AllGather forwards the completed value</text>
+<rect id="g0" x="449" y="552" width="141" height="42" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-91" x="519.5" y="579.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R0    10</text>
+<rect id="g1" x="619" y="552" width="141" height="42" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-93" x="689.5" y="579.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R1    10</text>
+<polyline id="ring-94" points="590,573 610.52,573" fill="none" stroke="#355F5D" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="619,573 609.52,568.26 609.52,577.74" fill="#355F5D" />
+<rect id="g2" x="789" y="552" width="141" height="42" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-96" x="859.5" y="579.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R2    10</text>
+<polyline id="ring-97" points="760,573 780.52,573" fill="none" stroke="#355F5D" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="789,573 779.52,568.26 779.52,577.74" fill="#355F5D" />
+<rect id="g3" x="959" y="552" width="141" height="42" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="ring-99" x="1029.5" y="579.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R3    10</text>
+<polyline id="ring-100" points="930,573 950.52,573" fill="none" stroke="#355F5D" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="959,573 949.52,568.26 949.52,577.74" fill="#355F5D" />
+<text id="ring-101" x="20" y="629.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One slice     4 links × 6 rounds × 2 elements = 48 flits</text>
+<text id="ring-102" x="1100" y="629.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Full run     2 sums × 16 slices × 48 = 1,536 flits</text>
+<polyline id="ring-103" points="20,649 1100,649" fill="none" stroke="#CACFD0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ring-104" x="20" y="677.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Only fresh deliveries count. Each rank waits for two transmit acknowledgments and two received elements per round.</text>
 </svg>

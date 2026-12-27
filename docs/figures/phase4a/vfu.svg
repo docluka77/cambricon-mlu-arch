@@ -2,101 +2,101 @@
 <title id="title">VFU • Seven registered steps</title>
 <desc id="desc">A valid command leaves IDLE, traverses S1A to S2C and commits a result and tag. Requantization uses a signed high half and an unsigned low half, followed by coarse and fine arithmetic shifts.</desc>
 <rect id="page" x="0" y="0" width="1120" height="667" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="vfu-2" x="20" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="vfu-2" x="20" y="17" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="vfu-3" x="37" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
-<text id="vfu-4" x="66" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VFU / SFU    /    Seven registered steps</text>
-<text id="vfu-5" x="1100" y="38.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Phase 4A    ·    DEEP_PIPE = 1</text>
-<rect id="S1A" x="20" y="79" width="138" height="125" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<rect id="S1A-title" x="20" y="79" width="138" height="43" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.5" stroke-dasharray="none" />
-<text id="vfu-8" x="89" y="106.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S1A</text>
-<text id="vfu-9" x="89" y="153.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Extrema</text>
-<text id="vfu-10" x="89" y="183.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Squares</text>
-<rect id="S1B" x="177" y="79" width="138" height="125" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<rect id="S1B-title" x="177" y="79" width="138" height="43" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.5" stroke-dasharray="none" />
-<text id="vfu-13" x="246" y="106.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S1B</text>
-<text id="vfu-14" x="246" y="153.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Exp, sigmoid</text>
-<text id="vfu-15" x="246" y="183.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">RMS prep</text>
-<polyline id="vfu-16" points="158,141 168.81,141" fill="none" stroke="#162F49" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="177,141 167.81,136.405 167.81,145.595" fill="#162F49" />
-<rect id="S1C" x="334" y="79" width="138" height="125" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<rect id="S1C-title" x="334" y="79" width="138" height="43" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.5" stroke-dasharray="none" />
-<text id="vfu-19" x="403" y="106.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S1C</text>
-<text id="vfu-20" x="403" y="153.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Sum + mass</text>
-<text id="vfu-21" x="403" y="183.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">RMS terms</text>
-<polyline id="vfu-22" points="315,141 325.81,141" fill="none" stroke="#162F49" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="334,141 324.81,136.405 324.81,145.595" fill="#162F49" />
-<rect id="S1D" x="491" y="79" width="138" height="125" rx="3" fill="#FFFFFF" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<rect id="S1D-title" x="491" y="79" width="138" height="43" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.5" stroke-dasharray="none" />
-<text id="vfu-25" x="560" y="106.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S1D</text>
-<text id="vfu-26" x="560" y="153.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Reciprocal</text>
-<text id="vfu-27" x="560" y="183.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Operands</text>
-<polyline id="vfu-28" points="472,141 482.81,141" fill="none" stroke="#162F49" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="491,141 481.81,136.405 481.81,145.595" fill="#162F49" />
-<rect id="S2A" x="648" y="79" width="138" height="125" rx="3" fill="#FFFFFF" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<rect id="S2A-title" x="648" y="79" width="138" height="43" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.5" stroke-dasharray="none" />
-<text id="vfu-31" x="717" y="106.86" fill="#A33E15" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2A</text>
-<text id="vfu-32" x="717" y="153.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Products</text>
-<text id="vfu-33" x="717" y="183.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Bias</text>
-<polyline id="vfu-34" points="629,141 639.81,141" fill="none" stroke="#162F49" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="648,141 638.81,136.405 638.81,145.595" fill="#162F49" />
-<rect id="S2B" x="805" y="79" width="138" height="125" rx="3" fill="#FFFFFF" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<rect id="S2B-title" x="805" y="79" width="138" height="43" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.5" stroke-dasharray="none" />
-<text id="vfu-37" x="874" y="106.86" fill="#A33E15" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2B</text>
-<text id="vfu-38" x="874" y="153.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Combine</text>
-<text id="vfu-39" x="874" y="183.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Coarse shift</text>
-<polyline id="vfu-40" points="786,141 796.81,141" fill="none" stroke="#162F49" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="805,141 795.81,136.405 795.81,145.595" fill="#162F49" />
-<rect id="S2C" x="962" y="79" width="138" height="125" rx="3" fill="#FFFFFF" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<rect id="S2C-title" x="962" y="79" width="138" height="43" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.5" stroke-dasharray="none" />
-<text id="vfu-43" x="1031" y="106.86" fill="#A33E15" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2C</text>
-<text id="vfu-44" x="1031" y="153.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Fine shift</text>
-<text id="vfu-45" x="1031" y="183.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Commit</text>
-<polyline id="vfu-46" points="943,141 953.81,141" fill="none" stroke="#162F49" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="962,141 952.81,136.405 952.81,145.595" fill="#162F49" />
-<polyline id="vfu-47" points="1089,204 1089,244 31,244 31,211.9" fill="none" stroke="#644795" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4" />
-<polygon points="31,204 26.55,212.9 35.45,212.9" fill="#644795" />
-<text id="vfu-48" x="560" y="274.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Return to IDLE after commit. The command port accepts only in IDLE.</text>
-<rect id="vfu-49" x="20" y="307" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="vfu-4" x="66" y="39.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VFU / SFU    /    Seven registered steps</text>
+<text id="vfu-5" x="1100" y="38.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Phase 4A    ·    DEEP_PIPE = 1</text>
+<rect id="S1A" x="20" y="79" width="138" height="125" rx="3" fill="#FFFFFF" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<rect id="S1A-title" x="20" y="79" width="138" height="43" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.5" stroke-dasharray="none" />
+<text id="vfu-8" x="89" y="106.86" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S1A</text>
+<text id="vfu-9" x="89" y="153.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Extrema</text>
+<text id="vfu-10" x="89" y="183.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Squares</text>
+<rect id="S1B" x="177" y="79" width="138" height="125" rx="3" fill="#FFFFFF" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<rect id="S1B-title" x="177" y="79" width="138" height="43" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.5" stroke-dasharray="none" />
+<text id="vfu-13" x="246" y="106.86" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S1B</text>
+<text id="vfu-14" x="246" y="153.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Exp, sigmoid</text>
+<text id="vfu-15" x="246" y="183.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">RMS prep</text>
+<polyline id="vfu-16" points="158,141 168.81,141" fill="none" stroke="#222629" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="177,141 167.81,136.405 167.81,145.595" fill="#222629" />
+<rect id="S1C" x="334" y="79" width="138" height="125" rx="3" fill="#FFFFFF" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<rect id="S1C-title" x="334" y="79" width="138" height="43" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.5" stroke-dasharray="none" />
+<text id="vfu-19" x="403" y="106.86" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S1C</text>
+<text id="vfu-20" x="403" y="153.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Sum + mass</text>
+<text id="vfu-21" x="403" y="183.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">RMS terms</text>
+<polyline id="vfu-22" points="315,141 325.81,141" fill="none" stroke="#222629" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="334,141 324.81,136.405 324.81,145.595" fill="#222629" />
+<rect id="S1D" x="491" y="79" width="138" height="125" rx="3" fill="#FFFFFF" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<rect id="S1D-title" x="491" y="79" width="138" height="43" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.5" stroke-dasharray="none" />
+<text id="vfu-25" x="560" y="106.86" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S1D</text>
+<text id="vfu-26" x="560" y="153.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Reciprocal</text>
+<text id="vfu-27" x="560" y="183.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Operands</text>
+<polyline id="vfu-28" points="472,141 482.81,141" fill="none" stroke="#222629" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="491,141 481.81,136.405 481.81,145.595" fill="#222629" />
+<rect id="S2A" x="648" y="79" width="138" height="125" rx="3" fill="#FFFFFF" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<rect id="S2A-title" x="648" y="79" width="138" height="43" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.5" stroke-dasharray="none" />
+<text id="vfu-31" x="717" y="106.86" fill="#8E462C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2A</text>
+<text id="vfu-32" x="717" y="153.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Products</text>
+<text id="vfu-33" x="717" y="183.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Bias</text>
+<polyline id="vfu-34" points="629,141 639.81,141" fill="none" stroke="#222629" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="648,141 638.81,136.405 638.81,145.595" fill="#222629" />
+<rect id="S2B" x="805" y="79" width="138" height="125" rx="3" fill="#FFFFFF" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<rect id="S2B-title" x="805" y="79" width="138" height="43" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.5" stroke-dasharray="none" />
+<text id="vfu-37" x="874" y="106.86" fill="#8E462C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2B</text>
+<text id="vfu-38" x="874" y="153.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Combine</text>
+<text id="vfu-39" x="874" y="183.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Coarse shift</text>
+<polyline id="vfu-40" points="786,141 796.81,141" fill="none" stroke="#222629" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="805,141 795.81,136.405 795.81,145.595" fill="#222629" />
+<rect id="S2C" x="962" y="79" width="138" height="125" rx="3" fill="#FFFFFF" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<rect id="S2C-title" x="962" y="79" width="138" height="43" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.5" stroke-dasharray="none" />
+<text id="vfu-43" x="1031" y="106.86" fill="#8E462C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2C</text>
+<text id="vfu-44" x="1031" y="153.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Fine shift</text>
+<text id="vfu-45" x="1031" y="183.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Commit</text>
+<polyline id="vfu-46" points="943,141 953.81,141" fill="none" stroke="#222629" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="962,141 952.81,136.405 952.81,145.595" fill="#222629" />
+<polyline id="vfu-47" points="1089,204 1089,244 31,244 31,211.9" fill="none" stroke="#60596A" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="31,204 26.55,212.9 35.45,212.9" fill="#60596A" />
+<text id="vfu-48" x="560" y="274.174" fill="#60596A" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Return to IDLE after commit. The command port accepts only in IDLE.</text>
+<rect id="vfu-49" x="20" y="307" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="vfu-50" x="37" y="328.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
-<text id="vfu-51" x="66" y="329.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VREQUANT    /    Four INT32 inputs</text>
-<text id="vfu-52" x="1100" y="328.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">48-bit reconstruction path</text>
-<rect id="S2A-detail" x="20" y="363" width="339" height="209" rx="5" fill="#F4F8FB" stroke="#9AAFC0" stroke-width="1.5" stroke-dasharray="none" />
-<text id="vfu-54" x="189.5" y="395.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2A    /    Split multiply</text>
-<rect id="S2B-detail" x="396" y="363" width="342" height="209" rx="5" fill="#F4F8FB" stroke="#9AAFC0" stroke-width="1.5" stroke-dasharray="none" />
-<text id="vfu-56" x="567" y="395.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2B    /    Merge and round</text>
-<rect id="S2C-detail" x="775" y="363" width="325" height="209" rx="5" fill="#F4F8FB" stroke="#9AAFC0" stroke-width="1.5" stroke-dasharray="none" />
-<text id="vfu-58" x="937.5" y="395.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2C    /    Shift and saturate</text>
-<rect id="lo" x="36" y="422" width="145" height="48" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="vfu-60" x="108.5" y="452.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">lo16 × M</text>
-<rect id="hi" x="198" y="422" width="145" height="48" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="vfu-62" x="270.5" y="452.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">hi16 × M</text>
-<text id="vfu-63" x="108" y="498.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Unsigned low</text>
-<text id="vfu-64" x="270" y="498.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Signed high</text>
-<text id="vfu-65" x="189" y="545.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Bias and shift control</text>
-<rect id="recombine" x="415" y="422" width="304" height="48" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="vfu-67" x="567" y="452.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Plo + (Phi &lt;&lt; 16) + bias</text>
-<polyline id="vfu-68" points="567,470 567,491.81" fill="none" stroke="#162F49" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="567,500 571.595,490.81 562.405,490.81" fill="#162F49" />
-<rect id="octet" x="415" y="500" width="304" height="48" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="vfu-70" x="567" y="530.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">&gt;&gt;&gt; 0, 8, 16 or 24</text>
-<rect id="tail" x="793" y="422" width="289" height="48" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="vfu-72" x="937.5" y="452.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">&gt;&gt;&gt; 0 to 7</text>
-<polyline id="vfu-73" points="937,470 937,491.81" fill="none" stroke="#162F49" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="937,500 941.595,490.81 932.405,490.81" fill="#162F49" />
-<rect id="vfu-74" x="793" y="500" width="116" height="48" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="vfu-75" x="851" y="529.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">INT16</text>
-<rect id="vfu-76" x="915" y="500" width="91" height="48" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="vfu-77" x="960.5" y="529.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">INT8</text>
-<rect id="vfu-78" x="1012" y="500" width="70" height="48" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="vfu-79" x="1047" y="529.831" fill="#096D6C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">INT4</text>
-<polyline id="vfu-80" points="359,445 387.52,445" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="396,445 386.52,440.26 386.52,449.74" fill="#162F49" />
-<polyline id="vfu-81" points="719,524 756,524 756,446 784.23,446" fill="none" stroke="#A33E15" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="793,446 783.23,441.115 783.23,450.885" fill="#A33E15" />
-<text id="vfu-82" x="20" y="608.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Example    s = 19</text>
-<text id="vfu-83" x="256" y="608.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">S2A   bias = 2¹⁸</text>
-<text id="vfu-84" x="549" y="608.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">S2B   shift by 16</text>
-<text id="vfu-85" x="850" y="608.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">S2C   shift by 3</text>
-<polyline id="vfu-86" points="20,619 1100,619" fill="none" stroke="#CEDBE4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="vfu-87" x="20" y="646.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">M is the effective 16-bit multiplier. The arithmetic shift is split at the S2B register. Saturation follows the fine shift.</text>
+<text id="vfu-51" x="66" y="329.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VREQUANT    /    Four INT32 inputs</text>
+<text id="vfu-52" x="1100" y="328.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">48-bit reconstruction path</text>
+<rect id="S2A-detail" x="20" y="363" width="339" height="209" rx="5" fill="#F5F5F2" stroke="#8B9296" stroke-width="1.5" stroke-dasharray="none" />
+<text id="vfu-54" x="189.5" y="395.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2A    /    Split multiply</text>
+<rect id="S2B-detail" x="396" y="363" width="342" height="209" rx="5" fill="#F5F5F2" stroke="#8B9296" stroke-width="1.5" stroke-dasharray="none" />
+<text id="vfu-56" x="567" y="395.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2B    /    Merge and round</text>
+<rect id="S2C-detail" x="775" y="363" width="325" height="209" rx="5" fill="#F5F5F2" stroke="#8B9296" stroke-width="1.5" stroke-dasharray="none" />
+<text id="vfu-58" x="937.5" y="395.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2C    /    Shift and saturate</text>
+<rect id="lo" x="36" y="422" width="145" height="48" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="vfu-60" x="108.5" y="452.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">lo16 × M</text>
+<rect id="hi" x="198" y="422" width="145" height="48" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="vfu-62" x="270.5" y="452.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">hi16 × M</text>
+<text id="vfu-63" x="108" y="498.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Unsigned low</text>
+<text id="vfu-64" x="270" y="498.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Signed high</text>
+<text id="vfu-65" x="189" y="545.174" fill="#60596A" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Bias and shift control</text>
+<rect id="recombine" x="415" y="422" width="304" height="48" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="vfu-67" x="567" y="452.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Plo + (Phi &lt;&lt; 16) + bias</text>
+<polyline id="vfu-68" points="567,470 567,491.81" fill="none" stroke="#222629" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="567,500 571.595,490.81 562.405,490.81" fill="#222629" />
+<rect id="octet" x="415" y="500" width="304" height="48" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="vfu-70" x="567" y="530.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">&gt;&gt;&gt; 0, 8, 16 or 24</text>
+<rect id="tail" x="793" y="422" width="289" height="48" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="vfu-72" x="937.5" y="452.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">&gt;&gt;&gt; 0 to 7</text>
+<polyline id="vfu-73" points="937,470 937,491.81" fill="none" stroke="#222629" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="937,500 941.595,490.81 932.405,490.81" fill="#222629" />
+<rect id="vfu-74" x="793" y="500" width="116" height="48" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="vfu-75" x="851" y="529.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">INT16</text>
+<rect id="vfu-76" x="915" y="500" width="91" height="48" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="vfu-77" x="960.5" y="529.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">INT8</text>
+<rect id="vfu-78" x="1012" y="500" width="70" height="48" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="vfu-79" x="1047" y="529.831" fill="#355F5D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">INT4</text>
+<polyline id="vfu-80" points="359,445 387.52,445" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="396,445 386.52,440.26 386.52,449.74" fill="#222629" />
+<polyline id="vfu-81" points="719,524 756,524 756,446 784.23,446" fill="none" stroke="#8E462C" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="793,446 783.23,441.115 783.23,450.885" fill="#8E462C" />
+<text id="vfu-82" x="20" y="608.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Example    s = 19</text>
+<text id="vfu-83" x="256" y="608.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">S2A   bias = 2¹⁸</text>
+<text id="vfu-84" x="549" y="608.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">S2B   shift by 16</text>
+<text id="vfu-85" x="850" y="608.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">S2C   shift by 3</text>
+<polyline id="vfu-86" points="20,619 1100,619" fill="none" stroke="#CACFD0" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="vfu-87" x="20" y="646.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">M is the effective 16-bit multiplier. The arithmetic shift is split at the S2B register. Saturation follows the fine shift.</text>
 </svg>

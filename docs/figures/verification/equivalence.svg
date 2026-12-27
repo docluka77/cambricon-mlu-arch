@@ -2,132 +2,132 @@
 <title id="title">Verification • Properties and gate equivalence</title>
 <desc id="desc">Property checks and gate comparisons use different units. Substituting three stricter reports for their initial results raises the sum from 30,396 to 30,582 passing compare points.</desc>
 <rect id="page" x="0" y="0" width="1120" height="820" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-2" x="20" y="16" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-2" x="20" y="16" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="equivalence-3" x="37" y="37.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
-<text id="equivalence-4" x="66" y="38.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Property checks on frozen RTL</text>
-<text id="equivalence-5" x="1100" y="36.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">R14    /    SymbiYosys + Bitwuzla</text>
-<rect id="equivalence-6" x="20" y="73" width="20" height="29" rx="0" fill="#644795" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-7" x="44" y="73" width="20" height="29" rx="0" fill="#644795" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-8" x="79" y="73" width="20" height="29" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-9" x="103" y="73" width="20" height="29" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-10" x="138" y="73" width="20" height="29" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-11" x="162" y="73" width="20" height="29" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-12" x="186" y="73" width="20" height="29" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-13" x="210" y="73" width="20" height="29" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-14" x="234" y="73" width="20" height="29" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-15" x="258" y="73" width="20" height="29" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-16" x="282" y="73" width="20" height="29" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-17" x="306" y="73" width="20" height="29" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-18" x="330" y="73" width="20" height="29" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-19" x="354" y="73" width="20" height="29" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-20" x="378" y="73" width="20" height="29" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-21" x="402" y="73" width="20" height="29" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-22" x="426" y="73" width="20" height="29" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-23" x="450" y="73" width="20" height="29" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-24" x="474" y="73" width="20" height="29" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-25" x="509" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-26" x="533" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-27" x="557" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-28" x="581" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-29" x="605" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-30" x="629" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-31" x="653" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-32" x="677" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-33" x="701" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-34" x="725" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-35" x="749" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-36" x="773" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-37" x="797" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-38" x="821" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-39" x="845" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-40" x="869" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-41" x="893" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-42" x="917" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-43" x="941" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="equivalence-44" x="965" y="73" width="20" height="29" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-45" x="1100" y="95.203" fill="#162F49" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">39 tasks</text>
-<rect id="equivalence-46" x="20" y="127" width="14" height="14" rx="0" fill="#644795" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-47" x="44" y="140.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AXI4 bridge  2</text>
-<rect id="equivalence-48" x="218" y="127" width="14" height="14" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-49" x="242" y="140.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">CDC FIFO  2</text>
-<rect id="equivalence-50" x="415" y="127" width="14" height="14" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-51" x="439" y="140.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Pipelined TFU  15</text>
-<rect id="equivalence-52" x="650" y="127" width="14" height="14" rx="0" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-53" x="674" y="140.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Deep VFU  20</text>
-<text id="equivalence-54" x="20" y="179.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Separate checks covered 11 multi-chip suites, 8 direct checks, 2 compressor compositions and 5 additional tasks.</text>
-<polyline id="equivalence-55" points="20,207 1100,207" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<rect id="equivalence-56" x="20" y="229" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-4" x="66" y="38.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Property checks on frozen RTL</text>
+<text id="equivalence-5" x="1100" y="36.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">R14    /    SymbiYosys + Bitwuzla</text>
+<rect id="equivalence-6" x="20" y="73" width="20" height="29" rx="0" fill="#60596A" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-7" x="44" y="73" width="20" height="29" rx="0" fill="#60596A" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-8" x="79" y="73" width="20" height="29" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-9" x="103" y="73" width="20" height="29" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-10" x="138" y="73" width="20" height="29" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-11" x="162" y="73" width="20" height="29" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-12" x="186" y="73" width="20" height="29" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-13" x="210" y="73" width="20" height="29" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-14" x="234" y="73" width="20" height="29" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-15" x="258" y="73" width="20" height="29" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-16" x="282" y="73" width="20" height="29" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-17" x="306" y="73" width="20" height="29" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-18" x="330" y="73" width="20" height="29" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-19" x="354" y="73" width="20" height="29" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-20" x="378" y="73" width="20" height="29" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-21" x="402" y="73" width="20" height="29" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-22" x="426" y="73" width="20" height="29" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-23" x="450" y="73" width="20" height="29" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-24" x="474" y="73" width="20" height="29" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-25" x="509" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-26" x="533" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-27" x="557" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-28" x="581" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-29" x="605" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-30" x="629" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-31" x="653" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-32" x="677" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-33" x="701" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-34" x="725" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-35" x="749" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-36" x="773" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-37" x="797" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-38" x="821" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-39" x="845" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-40" x="869" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-41" x="893" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-42" x="917" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-43" x="941" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="equivalence-44" x="965" y="73" width="20" height="29" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-45" x="1100" y="95.203" fill="#222629" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">39 tasks</text>
+<rect id="equivalence-46" x="20" y="127" width="14" height="14" rx="0" fill="#60596A" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-47" x="44" y="140.174" fill="#60596A" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AXI4 bridge  2</text>
+<rect id="equivalence-48" x="218" y="127" width="14" height="14" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-49" x="242" y="140.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">CDC FIFO  2</text>
+<rect id="equivalence-50" x="415" y="127" width="14" height="14" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-51" x="439" y="140.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Pipelined TFU  15</text>
+<rect id="equivalence-52" x="650" y="127" width="14" height="14" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-53" x="674" y="140.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Deep VFU  20</text>
+<text id="equivalence-54" x="20" y="179.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Separate checks covered 11 multi-chip suites, 8 direct checks, 2 compressor compositions and 5 additional tasks.</text>
+<polyline id="equivalence-55" points="20,207 1100,207" fill="none" stroke="#CACFD0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="equivalence-56" x="20" y="229" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="equivalence-57" x="37" y="250.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
-<text id="equivalence-58" x="66" y="251.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Which gate comparisons did the strict replay add?</text>
-<text id="equivalence-59" x="1100" y="249.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Formality    /    16 blocks</text>
-<text id="equivalence-60" x="20" y="295.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Passing compare points</text>
-<text id="equivalence-61" x="666" y="294.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">Linear scale</text>
-<text id="equivalence-62" x="20" y="333.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Command processor</text>
-<rect id="equivalence-63" x="224" y="320" width="368.287" height="14" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-64" x="666" y="333.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">9,821</text>
-<text id="equivalence-65" x="20" y="360.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">VFU</text>
-<rect id="equivalence-66" x="224" y="347" width="153.3" height="14" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-67" x="666" y="360.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">4,088</text>
-<text id="equivalence-68" x="20" y="387.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Reliable PCS</text>
-<rect id="equivalence-69" x="224" y="374" width="110.325" height="14" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-70" x="666" y="387.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2,942</text>
-<text id="equivalence-71" x="20" y="414.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU</text>
-<rect id="equivalence-72" x="224" y="401" width="107.362" height="14" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-73" x="666" y="414.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2,863</text>
-<text id="equivalence-74" x="20" y="441.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">NoC router</text>
-<rect id="equivalence-75" x="224" y="428" width="79.9875" height="14" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-76" x="666" y="441.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2,133</text>
-<text id="equivalence-77" x="20" y="468.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Flash-KV</text>
-<rect id="equivalence-78" x="224" y="455" width="60.7125" height="14" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-79" x="666" y="468.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1,619</text>
-<text id="equivalence-80" x="20" y="495.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">SerDes PCS</text>
-<rect id="equivalence-81" x="224" y="482" width="58.5" height="14" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-82" x="666" y="495.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1,560</text>
-<text id="equivalence-83" x="20" y="522.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">SRAM macro wrapper</text>
-<rect id="equivalence-84" x="224" y="509" width="58.35" height="14" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-85" x="666" y="522.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1,556</text>
-<text id="equivalence-86" x="20" y="549.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Async FIFO</text>
-<rect id="equivalence-87" x="224" y="536" width="42.525" height="14" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-88" x="666" y="549.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1,134</text>
-<text id="equivalence-89" x="20" y="576.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Lifecycle tracker</text>
-<rect id="equivalence-90" x="224" y="563" width="39.375" height="14" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-91" x="666" y="576.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1,050</text>
-<text id="equivalence-92" x="20" y="603.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">ICU</text>
-<rect id="equivalence-93" x="224" y="590" width="35.25" height="14" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-94" x="666" y="603.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">940</text>
-<text id="equivalence-95" x="20" y="630.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">DMA</text>
-<rect id="equivalence-96" x="224" y="617" width="21.6" height="14" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-97" x="666" y="630.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">576</text>
-<text id="equivalence-98" x="20" y="657.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Clock / power control</text>
-<rect id="equivalence-99" x="224" y="644" width="10.95" height="14" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-100" x="666" y="657.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">292</text>
-<text id="equivalence-101" x="20" y="684.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">CDC synchronizer</text>
-<rect id="equivalence-102" x="224" y="671" width="0.1125" height="14" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-103" x="666" y="684.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">3</text>
-<text id="equivalence-104" x="20" y="711.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Reset synchronizer</text>
-<rect id="equivalence-105" x="224" y="698" width="0.1125" height="14" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-106" x="666" y="711.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">3</text>
-<text id="equivalence-107" x="20" y="738.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Clock gate</text>
-<rect id="equivalence-108" x="224" y="725" width="0.075" height="14" rx="0" fill="#245DA6" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-109" x="666" y="738.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2</text>
-<polyline id="equivalence-110" points="224,312 224,746" fill="none" stroke="#9AAFC0" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="equivalence-111" points="703,285 703,748" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="equivalence-112" x="736" y="310.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Initial run</text>
-<text id="equivalence-113" x="1087" y="311.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">30,396</text>
-<text id="equivalence-114" x="736" y="360.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU</text>
-<text id="equivalence-115" x="1087" y="361.889" fill="#096D6C" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">+3</text>
-<text id="equivalence-116" x="736" y="410.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Flash-KV</text>
-<text id="equivalence-117" x="1087" y="411.889" fill="#096D6C" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">+3</text>
-<text id="equivalence-118" x="736" y="460.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Reliable PCS</text>
-<text id="equivalence-119" x="1087" y="461.889" fill="#096D6C" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">+180</text>
-<rect id="equivalence-120" x="724" y="481" width="376" height="46" rx="0" fill="#DDF3EF" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="equivalence-121" x="736" y="510.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Revised total</text>
-<text id="equivalence-122" x="1087" y="511.889" fill="#096D6C" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">30,582</text>
-<text id="equivalence-123" x="736" y="572.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">38 constant pairs</text>
-<text id="equivalence-124" x="736" y="602.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">3 + 3 + 32 across three blocks</text>
-<text id="equivalence-125" x="736" y="648.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">148 previously unread pairs</text>
-<text id="equivalence-126" x="736" y="678.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">All from Reliable PCS</text>
-<text id="equivalence-127" x="736" y="733.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0 failed, aborted or unverified pairs</text>
-<polyline id="equivalence-128" points="20,773 1100,773" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="equivalence-129" x="20" y="801.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The strict reports replace three original counts. The 100 unpaired bits and 152 reference-only unread objects are excluded.</text>
+<text id="equivalence-58" x="66" y="251.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Which gate comparisons did the strict replay add?</text>
+<text id="equivalence-59" x="1100" y="249.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Formality    /    16 blocks</text>
+<text id="equivalence-60" x="20" y="295.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Passing compare points</text>
+<text id="equivalence-61" x="666" y="294.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">Linear scale</text>
+<text id="equivalence-62" x="20" y="333.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Command processor</text>
+<rect id="equivalence-63" x="224" y="320" width="368.287" height="14" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-64" x="666" y="333.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">9,821</text>
+<text id="equivalence-65" x="20" y="360.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">VFU</text>
+<rect id="equivalence-66" x="224" y="347" width="153.3" height="14" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-67" x="666" y="360.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">4,088</text>
+<text id="equivalence-68" x="20" y="387.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Reliable PCS</text>
+<rect id="equivalence-69" x="224" y="374" width="110.325" height="14" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-70" x="666" y="387.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2,942</text>
+<text id="equivalence-71" x="20" y="414.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU</text>
+<rect id="equivalence-72" x="224" y="401" width="107.362" height="14" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-73" x="666" y="414.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2,863</text>
+<text id="equivalence-74" x="20" y="441.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">NoC router</text>
+<rect id="equivalence-75" x="224" y="428" width="79.9875" height="14" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-76" x="666" y="441.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2,133</text>
+<text id="equivalence-77" x="20" y="468.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Flash-KV</text>
+<rect id="equivalence-78" x="224" y="455" width="60.7125" height="14" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-79" x="666" y="468.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1,619</text>
+<text id="equivalence-80" x="20" y="495.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">SerDes PCS</text>
+<rect id="equivalence-81" x="224" y="482" width="58.5" height="14" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-82" x="666" y="495.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1,560</text>
+<text id="equivalence-83" x="20" y="522.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">SRAM macro wrapper</text>
+<rect id="equivalence-84" x="224" y="509" width="58.35" height="14" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-85" x="666" y="522.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1,556</text>
+<text id="equivalence-86" x="20" y="549.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Async FIFO</text>
+<rect id="equivalence-87" x="224" y="536" width="42.525" height="14" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-88" x="666" y="549.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1,134</text>
+<text id="equivalence-89" x="20" y="576.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Lifecycle tracker</text>
+<rect id="equivalence-90" x="224" y="563" width="39.375" height="14" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-91" x="666" y="576.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1,050</text>
+<text id="equivalence-92" x="20" y="603.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">ICU</text>
+<rect id="equivalence-93" x="224" y="590" width="35.25" height="14" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-94" x="666" y="603.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">940</text>
+<text id="equivalence-95" x="20" y="630.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">DMA</text>
+<rect id="equivalence-96" x="224" y="617" width="21.6" height="14" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-97" x="666" y="630.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">576</text>
+<text id="equivalence-98" x="20" y="657.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Clock / power control</text>
+<rect id="equivalence-99" x="224" y="644" width="10.95" height="14" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-100" x="666" y="657.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">292</text>
+<text id="equivalence-101" x="20" y="684.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">CDC synchronizer</text>
+<rect id="equivalence-102" x="224" y="671" width="0.1125" height="14" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-103" x="666" y="684.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">3</text>
+<text id="equivalence-104" x="20" y="711.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Reset synchronizer</text>
+<rect id="equivalence-105" x="224" y="698" width="0.1125" height="14" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-106" x="666" y="711.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">3</text>
+<text id="equivalence-107" x="20" y="738.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Clock gate</text>
+<rect id="equivalence-108" x="224" y="725" width="0.075" height="14" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-109" x="666" y="738.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2</text>
+<polyline id="equivalence-110" points="224,312 224,746" fill="none" stroke="#8B9296" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="equivalence-111" points="703,285 703,748" fill="none" stroke="#CACFD0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="equivalence-112" x="736" y="310.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Initial run</text>
+<text id="equivalence-113" x="1087" y="311.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">30,396</text>
+<text id="equivalence-114" x="736" y="360.86" fill="#355F5D" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU</text>
+<text id="equivalence-115" x="1087" y="361.889" fill="#355F5D" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">+3</text>
+<text id="equivalence-116" x="736" y="410.86" fill="#355F5D" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Flash-KV</text>
+<text id="equivalence-117" x="1087" y="411.889" fill="#355F5D" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">+3</text>
+<text id="equivalence-118" x="736" y="460.86" fill="#355F5D" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Reliable PCS</text>
+<text id="equivalence-119" x="1087" y="461.889" fill="#355F5D" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">+180</text>
+<rect id="equivalence-120" x="724" y="481" width="376" height="46" rx="0" fill="#E6EFEB" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="equivalence-121" x="736" y="510.86" fill="#355F5D" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Revised total</text>
+<text id="equivalence-122" x="1087" y="511.889" fill="#355F5D" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">30,582</text>
+<text id="equivalence-123" x="736" y="572.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">38 constant pairs</text>
+<text id="equivalence-124" x="736" y="602.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">3 + 3 + 32 across three blocks</text>
+<text id="equivalence-125" x="736" y="648.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">148 previously unread pairs</text>
+<text id="equivalence-126" x="736" y="678.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">All from Reliable PCS</text>
+<text id="equivalence-127" x="736" y="733.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0 failed, aborted or unverified pairs</text>
+<polyline id="equivalence-128" points="20,773 1100,773" fill="none" stroke="#CACFD0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="equivalence-129" x="20" y="801.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The strict reports replace three original counts. The 100 unpaired bits and 152 reference-only unread objects are excluded.</text>
 </svg>

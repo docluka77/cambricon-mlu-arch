@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 789" width="1120" height="789" role="img" aria-labelledby="title desc">
+<title id="title">Floorplans • 32 and 144 fixed macros</title>
+<desc id="desc">The IPU and full chip were floorplanned separately. Every pair of filled and open rectangles is one 72-bit bank. The chip has six occupied macro rows with a wider central gap.</desc>
+<rect id="page" x="0" y="0" width="1120" height="789" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="floorplan-2" x="20" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="floorplan-3" x="63" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Full chip</text>
+<text id="floorplan-4" x="590" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)    Standalone IPU</text>
+<text id="floorplan-5" x="1100" y="35.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">B139    /    ASAP7</text>
+<rect id="floorplan-6" x="22" y="71" width="526" height="593.56" rx="0" fill="#FFFFFF" stroke="#222629" stroke-width="1.4" stroke-dasharray="none" />
+<rect id="floorplan-7" x="26.8257" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-8" x="48.5413" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-9" x="70.2569" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-10" x="91.9725" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-11" x="113.688" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-12" x="135.404" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-13" x="157.119" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-14" x="178.835" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-15" x="200.55" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-16" x="222.266" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-17" x="243.982" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-18" x="265.697" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-19" x="287.413" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-20" x="309.128" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-21" x="330.844" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-22" x="352.56" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-23" x="374.275" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-24" x="395.991" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-25" x="417.706" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-26" x="439.422" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-27" x="461.138" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-28" x="482.853" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-29" x="504.569" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-30" x="526.284" y="592.737" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-31" x="26.8257" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-32" x="48.5413" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-33" x="70.2569" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-34" x="91.9725" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-35" x="113.688" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-36" x="135.404" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-37" x="157.119" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-38" x="178.835" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-39" x="200.55" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-40" x="222.266" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-41" x="243.982" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-42" x="265.697" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-43" x="287.413" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-44" x="309.128" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-45" x="330.844" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-46" x="352.56" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-47" x="374.275" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-48" x="395.991" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-49" x="417.706" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-50" x="439.422" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-51" x="461.138" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-52" x="482.853" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-53" x="504.569" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-54" x="526.284" y="507.091" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-55" x="26.8257" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-56" x="48.5413" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-57" x="70.2569" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-58" x="91.9725" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-59" x="113.688" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-60" x="135.404" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-61" x="157.119" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-62" x="178.835" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-63" x="200.55" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-64" x="222.266" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-65" x="243.982" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-66" x="265.697" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-67" x="287.413" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-68" x="309.128" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-69" x="330.844" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-70" x="352.56" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-71" x="374.275" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-72" x="395.991" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-73" x="417.706" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-74" x="439.422" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-75" x="461.138" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-76" x="482.853" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-77" x="504.569" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-78" x="526.284" y="421.425" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-79" x="26.8257" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-80" x="48.5413" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-81" x="70.2569" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-82" x="91.9725" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-83" x="113.688" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-84" x="135.404" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-85" x="157.119" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-86" x="178.835" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-87" x="200.55" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-88" x="222.266" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-89" x="243.982" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-90" x="265.697" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-91" x="287.413" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-92" x="309.128" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-93" x="330.844" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-94" x="352.56" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-95" x="374.275" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-96" x="395.991" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-97" x="417.706" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-98" x="439.422" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-99" x="461.138" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-100" x="482.853" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-101" x="504.569" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-102" x="526.284" y="247.701" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-103" x="26.8257" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-104" x="48.5413" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-105" x="70.2569" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-106" x="91.9725" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-107" x="113.688" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-108" x="135.404" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-109" x="157.119" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-110" x="178.835" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-111" x="200.55" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-112" x="222.266" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-113" x="243.982" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-114" x="265.697" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-115" x="287.413" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-116" x="309.128" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-117" x="330.844" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-118" x="352.56" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-119" x="374.275" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-120" x="395.991" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-121" x="417.706" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-122" x="439.422" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-123" x="461.138" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-124" x="482.853" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-125" x="504.569" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-126" x="526.284" y="162.054" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-127" x="26.8257" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-128" x="48.5413" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-129" x="70.2569" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-130" x="91.9725" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-131" x="113.688" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-132" x="135.404" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-133" x="157.119" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-134" x="178.835" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-135" x="200.55" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#556443" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-136" x="222.266" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-137" x="243.982" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#556443" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-138" x="265.697" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-139" x="287.413" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#556443" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-140" x="309.128" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-141" x="330.844" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#556443" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-142" x="352.56" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-143" x="374.275" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#556443" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-144" x="395.991" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-145" x="417.706" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#556443" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-146" x="439.422" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-147" x="461.138" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#556443" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-148" x="482.853" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-149" x="504.569" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#556443" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-150" x="526.284" y="76.3887" width="8.17552" height="66.9966" rx="0" fill="#FFFFFF" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<text id="floorplan-151" x="193.78" y="589.225" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I0  NRAM</text>
+<text id="floorplan-152" x="454.368" y="589.225" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I0  W0</text>
+<text id="floorplan-153" x="106.918" y="503.579" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I0  W1</text>
+<text id="floorplan-154" x="367.505" y="503.579" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I1  NRAM</text>
+<text id="floorplan-155" x="106.918" y="417.913" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I1  W0</text>
+<text id="floorplan-156" x="280.643" y="417.913" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I1  W1</text>
+<text id="floorplan-157" x="454.368" y="417.913" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I2  NRAM</text>
+<text id="floorplan-158" x="106.918" y="329.185" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I2  NRAM</text>
+<text id="floorplan-159" x="280.643" y="329.185" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I2  W0</text>
+<text id="floorplan-160" x="454.368" y="329.185" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I2  W1</text>
+<text id="floorplan-161" x="193.78" y="243.539" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I3  NRAM</text>
+<text id="floorplan-162" x="454.368" y="243.539" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I3  W0</text>
+<text id="floorplan-163" x="106.918" y="157.873" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">I3  W1</text>
+<text id="floorplan-164" x="367.505" y="157.873" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">MPU SRAM</text>
+<text id="floorplan-165" x="285" y="373.954" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1,308 × 1,476 µm     /     144 fixed macros</text>
+<rect id="floorplan-166" x="592" y="71" width="505" height="429.971" rx="0" fill="#FFFFFF" stroke="#222629" stroke-width="1.4" stroke-dasharray="none" />
+<rect id="floorplan-167" x="600.657" y="372.124" width="14.6666" height="120.19" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-168" x="631.823" y="372.124" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-169" x="662.989" y="372.124" width="14.6666" height="120.19" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-170" x="694.154" y="372.124" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-171" x="725.32" y="372.124" width="14.6666" height="120.19" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-172" x="756.486" y="372.124" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-173" x="787.651" y="372.124" width="14.6666" height="120.19" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-174" x="818.817" y="372.124" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-175" x="849.983" y="372.124" width="14.6666" height="120.19" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-176" x="881.149" y="372.124" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-177" x="912.314" y="372.124" width="14.6666" height="120.19" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-178" x="943.48" y="372.124" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-179" x="974.646" y="372.124" width="14.6666" height="120.19" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-180" x="1005.81" y="372.124" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-181" x="1036.98" y="372.124" width="14.6666" height="120.19" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-182" x="1068.14" y="372.124" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-183" x="600.657" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-184" x="631.823" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-185" x="662.989" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-186" x="694.154" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-187" x="725.32" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-188" x="756.486" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-189" x="787.651" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-190" x="818.817" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-191" x="849.983" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-192" x="881.149" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-193" x="912.314" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-194" x="943.48" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-195" x="974.646" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-196" x="1005.81" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-197" x="1036.98" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#AE6039" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<rect id="floorplan-198" x="1068.14" y="80.6902" width="14.6666" height="120.19" rx="0" fill="#FFFFFF" stroke="#AE6039" stroke-width="1.3" stroke-dasharray="none" />
+<text id="floorplan-199" x="841.733" y="360.641" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">NRAM</text>
+<text id="floorplan-200" x="717.07" y="225.397" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W0</text>
+<text id="floorplan-201" x="966.396" y="225.397" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W1</text>
+<text id="floorplan-202" x="844.5" y="276.16" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">700 × 596 µm     /     32 fixed macros</text>
+<text id="floorplan-203" x="844.5" y="308.817" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">16 NRAM macros below, 16 WRAM above</text>
+<text id="floorplan-204" x="592" y="547.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One logical bank</text>
+<rect id="floorplan-205" x="592" y="569" width="12" height="43" rx="0" fill="#222629" stroke="#222629" stroke-width="1.4" stroke-dasharray="none" />
+<text id="floorplan-206" x="617" y="596.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">High half   36 b</text>
+<rect id="floorplan-207" x="787" y="569" width="12" height="43" rx="0" fill="#FFFFFF" stroke="#222629" stroke-width="1.4" stroke-dasharray="none" />
+<text id="floorplan-208" x="812" y="596.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Low half   36 b</text>
+<text id="floorplan-209" x="592" y="647.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Each rectangle is a 20.33 × 166.60 µm macro.</text>
+<text id="floorplan-210" x="592" y="677.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">W0 and W1 identify the two WRAM buffers.</text>
+<text id="floorplan-211" x="20" y="715.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">I0–I3 identify IPUs.</text>
+<rect id="floorplan-212" x="244" y="701.5" width="29" height="15" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="floorplan-213" x="284" y="715.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">NRAM    64</text>
+<rect id="floorplan-214" x="500" y="701.5" width="29" height="15" rx="0" fill="#AE6039" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="floorplan-215" x="540" y="715.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">WRAM    64</text>
+<rect id="floorplan-216" x="756" y="701.5" width="29" height="15" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="floorplan-217" x="796" y="715.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Shared SRAM    16</text>
+<polyline id="floorplan-218" points="20,742 1100,742" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="floorplan-219" x="20" y="770.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Macro coordinates follow the DEF. Each panel has its own scale. Chip placement redistributes the banks across six rows.</text>
+</svg>

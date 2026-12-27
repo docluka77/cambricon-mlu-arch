@@ -2,184 +2,184 @@
 <title id="title">TFU • Three-stage MAC and shared quantization</title>
 <desc id="desc">The three stages register Booth products, pair sums, then accumulated results. The shared quantizer issues eight lanes and drains the last byte in nine quantization cycles.</desc>
 <rect id="page" x="0" y="0" width="1120" height="674" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="tfu-2" x="20" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tfu-2" x="20" y="17" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="tfu-3" x="37" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
-<text id="tfu-4" x="66" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU    /    Three-stage tensor MAC</text>
-<text id="tfu-5" x="1100" y="38.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Phase 4A    ·    PIPE_STAGES = 3</text>
-<rect id="mul" x="212" y="78" width="276" height="178" rx="4" fill="#F4F8FB" stroke="#9AAFC0" stroke-width="1.5" stroke-dasharray="none" />
-<rect id="mul-cap" x="212" y="78" width="276" height="42" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.4" stroke-dasharray="none" />
-<text id="tfu-8" x="350" y="105.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1    Multiply</text>
-<rect id="pair" x="518" y="78" width="276" height="178" rx="4" fill="#F4F8FB" stroke="#9AAFC0" stroke-width="1.5" stroke-dasharray="none" />
-<rect id="pair-cap" x="518" y="78" width="276" height="42" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.4" stroke-dasharray="none" />
-<text id="tfu-11" x="656" y="105.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2    Align and pair</text>
-<rect id="commit" x="824" y="78" width="276" height="178" rx="4" fill="#F4F8FB" stroke="#9AAFC0" stroke-width="1.5" stroke-dasharray="none" />
-<rect id="commit-cap" x="824" y="78" width="276" height="42" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.4" stroke-dasharray="none" />
-<text id="tfu-14" x="962" y="105.86" fill="#245DA6" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3    Reduce and commit</text>
-<rect id="act" x="20" y="93" width="154" height="46" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-16" x="97" y="122.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A   /   256 b</text>
-<rect id="wt" x="20" y="160" width="154" height="46" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-18" x="97" y="189.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W   /   256 b</text>
-<rect id="meta" x="20" y="227" width="154" height="38" rx="3" fill="#F0EBFA" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-20" x="97" y="251.831" fill="#644795" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Metadata</text>
-<polyline id="tfu-21" points="174,116 203.23,116" fill="none" stroke="#096D6C" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="212,116 202.23,111.115 202.23,120.885" fill="#096D6C" />
-<polyline id="tfu-22" points="174,183 203.23,183" fill="none" stroke="#096D6C" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="212,183 202.23,178.115 202.23,187.885" fill="#096D6C" />
-<polyline id="tfu-23" points="174,246 203.23,246" fill="none" stroke="#644795" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="6 4" />
-<polygon points="212,246 202.23,241.115 202.23,250.885" fill="#644795" />
-<text id="tfu-24" x="350" y="150.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Sparse gather + decode</text>
-<rect id="tfu-25" x="232" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-26" x="246.938" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-27" x="261.875" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-28" x="276.812" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-29" x="291.75" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-30" x="306.688" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-31" x="321.625" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-32" x="336.562" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-33" x="351.5" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-34" x="366.438" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-35" x="381.375" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-36" x="396.312" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-37" x="411.25" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-38" x="426.188" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-39" x="441.125" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-40" x="456.062" y="165" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-41" x="232" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-42" x="246.938" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-43" x="261.875" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-44" x="276.812" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-45" x="291.75" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-46" x="306.688" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-47" x="321.625" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-48" x="336.562" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-49" x="351.5" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-50" x="366.438" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-51" x="381.375" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-52" x="396.312" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-53" x="411.25" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-54" x="426.188" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-55" x="441.125" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-56" x="456.062" y="181" width="11.9375" height="11" rx="0" fill="#ADC8EB" stroke="#245DA6" stroke-width="1" stroke-dasharray="none" />
-<text id="tfu-57" x="350" y="228.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">32 × Booth (9 × 9 b)</text>
-<text id="tfu-58" x="656" y="150.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Sign and exponent align</text>
-<polyline id="tfu-59" points="532,168 532,178 540,178 540,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-60" points="536,178 536,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-61" points="548,168 548,178 556,178 556,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-62" points="552,178 552,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-63" points="564,168 564,178 572,178 572,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-64" points="568,178 568,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-65" points="580,168 580,178 588,178 588,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-66" points="584,178 584,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-67" points="596,168 596,178 604,178 604,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-68" points="600,178 600,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-69" points="612,168 612,178 620,178 620,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-70" points="616,178 616,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-71" points="628,168 628,178 636,178 636,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-72" points="632,178 632,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-73" points="644,168 644,178 652,178 652,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-74" points="648,178 648,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-75" points="660,168 660,178 668,178 668,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-76" points="664,178 664,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-77" points="676,168 676,178 684,178 684,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-78" points="680,178 680,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-79" points="692,168 692,178 700,178 700,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-80" points="696,178 696,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-81" points="708,168 708,178 716,178 716,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-82" points="712,178 712,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-83" points="724,168 724,178 732,178 732,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-84" points="728,178 728,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-85" points="740,168 740,178 748,178 748,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-86" points="744,178 744,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-87" points="756,168 756,178 764,178 764,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-88" points="760,178 760,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-89" points="772,168 772,178 780,178 780,168" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="tfu-90" points="776,178 776,193" fill="none" stroke="#245DA6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="tfu-91" x="656" y="228.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">16 partial sums</text>
-<text id="tfu-92" x="962" y="150.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3:2 carry-save tree</text>
-<rect id="tfu-93" x="847" y="168" width="24.375" height="24" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-94" x="876.375" y="168" width="24.375" height="24" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-95" x="905.75" y="168" width="24.375" height="24" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-96" x="935.125" y="168" width="24.375" height="24" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-97" x="964.5" y="168" width="24.375" height="24" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-98" x="993.875" y="168" width="24.375" height="24" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-99" x="1023.25" y="168" width="24.375" height="24" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
-<rect id="tfu-100" x="1052.62" y="168" width="24.375" height="24" rx="0" fill="#DDF3EF" stroke="#096D6C" stroke-width="1" stroke-dasharray="none" />
-<text id="tfu-101" x="962" y="228.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8 × 32-bit accumulators</text>
-<polyline id="tfu-102" points="488,175 509.23,175" fill="none" stroke="#162F49" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="518,175 508.23,170.115 508.23,179.885" fill="#162F49" />
-<text id="tfu-103" x="503" y="150.488" fill="#162F49" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">p0</text>
-<polyline id="tfu-104" points="794,175 815.23,175" fill="none" stroke="#162F49" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="824,175 814.23,170.115 814.23,179.885" fill="#162F49" />
-<text id="tfu-105" x="809" y="150.488" fill="#162F49" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">p1</text>
-<text id="tfu-106" x="20" y="308.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">INT4 also uses the odd-nibble array. Valid bits gate updates across bubbles and drain.</text>
-<rect id="tfu-107" x="20" y="337" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="tfu-4" x="66" y="39.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU    /    Three-stage tensor MAC</text>
+<text id="tfu-5" x="1100" y="38.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Phase 4A    ·    PIPE_STAGES = 3</text>
+<rect id="mul" x="212" y="78" width="276" height="178" rx="4" fill="#F5F5F2" stroke="#8B9296" stroke-width="1.5" stroke-dasharray="none" />
+<rect id="mul-cap" x="212" y="78" width="276" height="42" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="tfu-8" x="350" y="105.86" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1    Multiply</text>
+<rect id="pair" x="518" y="78" width="276" height="178" rx="4" fill="#F5F5F2" stroke="#8B9296" stroke-width="1.5" stroke-dasharray="none" />
+<rect id="pair-cap" x="518" y="78" width="276" height="42" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="tfu-11" x="656" y="105.86" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2    Align and pair</text>
+<rect id="commit" x="824" y="78" width="276" height="178" rx="4" fill="#F5F5F2" stroke="#8B9296" stroke-width="1.5" stroke-dasharray="none" />
+<rect id="commit-cap" x="824" y="78" width="276" height="42" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="tfu-14" x="962" y="105.86" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3    Reduce and commit</text>
+<rect id="act" x="20" y="93" width="154" height="46" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-16" x="97" y="122.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A   /   256 b</text>
+<rect id="wt" x="20" y="160" width="154" height="46" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-18" x="97" y="189.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W   /   256 b</text>
+<rect id="meta" x="20" y="227" width="154" height="38" rx="3" fill="#EEECEF" stroke="#60596A" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-20" x="97" y="251.831" fill="#60596A" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Metadata</text>
+<polyline id="tfu-21" points="174,116 203.23,116" fill="none" stroke="#355F5D" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="212,116 202.23,111.115 202.23,120.885" fill="#355F5D" />
+<polyline id="tfu-22" points="174,183 203.23,183" fill="none" stroke="#355F5D" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="212,183 202.23,178.115 202.23,187.885" fill="#355F5D" />
+<polyline id="tfu-23" points="174,246 203.23,246" fill="none" stroke="#60596A" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="212,246 202.23,241.115 202.23,250.885" fill="#60596A" />
+<text id="tfu-24" x="350" y="150.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Sparse gather + decode</text>
+<rect id="tfu-25" x="232" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-26" x="246.938" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-27" x="261.875" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-28" x="276.812" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-29" x="291.75" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-30" x="306.688" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-31" x="321.625" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-32" x="336.562" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-33" x="351.5" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-34" x="366.438" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-35" x="381.375" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-36" x="396.312" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-37" x="411.25" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-38" x="426.188" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-39" x="441.125" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-40" x="456.062" y="165" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-41" x="232" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-42" x="246.938" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-43" x="261.875" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-44" x="276.812" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-45" x="291.75" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-46" x="306.688" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-47" x="321.625" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-48" x="336.562" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-49" x="351.5" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-50" x="366.438" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-51" x="381.375" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-52" x="396.312" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-53" x="411.25" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-54" x="426.188" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-55" x="441.125" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-56" x="456.062" y="181" width="11.9375" height="11" rx="0" fill="#9DB2C7" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="tfu-57" x="350" y="228.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">32 × Booth (9 × 9 b)</text>
+<text id="tfu-58" x="656" y="150.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Sign and exponent align</text>
+<polyline id="tfu-59" points="532,168 532,178 540,178 540,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-60" points="536,178 536,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-61" points="548,168 548,178 556,178 556,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-62" points="552,178 552,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-63" points="564,168 564,178 572,178 572,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-64" points="568,178 568,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-65" points="580,168 580,178 588,178 588,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-66" points="584,178 584,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-67" points="596,168 596,178 604,178 604,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-68" points="600,178 600,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-69" points="612,168 612,178 620,178 620,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-70" points="616,178 616,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-71" points="628,168 628,178 636,178 636,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-72" points="632,178 632,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-73" points="644,168 644,178 652,178 652,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-74" points="648,178 648,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-75" points="660,168 660,178 668,178 668,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-76" points="664,178 664,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-77" points="676,168 676,178 684,178 684,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-78" points="680,178 680,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-79" points="692,168 692,178 700,178 700,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-80" points="696,178 696,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-81" points="708,168 708,178 716,178 716,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-82" points="712,178 712,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-83" points="724,168 724,178 732,178 732,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-84" points="728,178 728,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-85" points="740,168 740,178 748,178 748,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-86" points="744,178 744,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-87" points="756,168 756,178 764,178 764,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-88" points="760,178 760,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-89" points="772,168 772,178 780,178 780,168" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="tfu-90" points="776,178 776,193" fill="none" stroke="#304F71" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="tfu-91" x="656" y="228.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">16 partial sums</text>
+<text id="tfu-92" x="962" y="150.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3:2 carry-save tree</text>
+<rect id="tfu-93" x="847" y="168" width="24.375" height="24" rx="0" fill="#E6EFEB" stroke="#355F5D" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-94" x="876.375" y="168" width="24.375" height="24" rx="0" fill="#E6EFEB" stroke="#355F5D" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-95" x="905.75" y="168" width="24.375" height="24" rx="0" fill="#E6EFEB" stroke="#355F5D" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-96" x="935.125" y="168" width="24.375" height="24" rx="0" fill="#E6EFEB" stroke="#355F5D" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-97" x="964.5" y="168" width="24.375" height="24" rx="0" fill="#E6EFEB" stroke="#355F5D" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-98" x="993.875" y="168" width="24.375" height="24" rx="0" fill="#E6EFEB" stroke="#355F5D" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-99" x="1023.25" y="168" width="24.375" height="24" rx="0" fill="#E6EFEB" stroke="#355F5D" stroke-width="1" stroke-dasharray="none" />
+<rect id="tfu-100" x="1052.62" y="168" width="24.375" height="24" rx="0" fill="#E6EFEB" stroke="#355F5D" stroke-width="1" stroke-dasharray="none" />
+<text id="tfu-101" x="962" y="228.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8 × 32-bit accumulators</text>
+<polyline id="tfu-102" points="488,175 509.23,175" fill="none" stroke="#222629" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="518,175 508.23,170.115 508.23,179.885" fill="#222629" />
+<text id="tfu-103" x="503" y="150.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">p0</text>
+<polyline id="tfu-104" points="794,175 815.23,175" fill="none" stroke="#222629" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="824,175 814.23,170.115 814.23,179.885" fill="#222629" />
+<text id="tfu-105" x="809" y="150.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">p1</text>
+<text id="tfu-106" x="20" y="308.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">INT4 also uses the odd-nibble array. Valid bits gate updates across bubbles and drain.</text>
+<rect id="tfu-107" x="20" y="337" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="tfu-108" x="37" y="358.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
-<text id="tfu-109" x="66" y="359.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">QUANT_MM    /    Two shared stages after drain</text>
-<text id="tfu-110" x="1100" y="357.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Eight lanes, one issue per cycle</text>
-<rect id="rot" x="20" y="391" width="200" height="86" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="tfu-112" x="120" y="427.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Rotate A0…A7</text>
-<text id="tfu-113" x="120" y="452.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Select low word</text>
-<rect id="prep" x="268" y="391" width="246" height="86" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="tfu-115" x="391" y="427.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Q1   /   prepare</text>
-<text id="tfu-116" x="391" y="452.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">17 × 17 b + clip flag</text>
-<rect id="pack" x="564" y="391" width="249" height="86" rx="4" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
-<text id="tfu-118" x="688.5" y="427.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Q2   /   pack</text>
-<text id="tfu-119" x="688.5" y="452.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">RNE + zero point + sat.</text>
-<rect id="write" x="865" y="391" width="235" height="86" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="tfu-121" x="982.5" y="427.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Writeback</text>
-<text id="tfu-122" x="982.5" y="452.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">6 raw + 8 INT8</text>
-<polyline id="tfu-123" points="220,434 259.52,434" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="268,434 258.52,429.26 258.52,438.74" fill="#162F49" />
-<polyline id="tfu-124" points="514,434 555.52,434" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="564,434 554.52,429.26 554.52,438.74" fill="#162F49" />
-<polyline id="tfu-125" points="813,434 856.52,434" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="865,434 855.52,429.26 855.52,438.74" fill="#162F49" />
-<text id="tfu-126" x="20" y="520.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Quant cycle</text>
-<text id="tfu-127" x="20" y="558.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Q1    Prepare</text>
-<text id="tfu-128" x="20" y="599.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Q2    Pack</text>
-<text id="tfu-129" x="242" y="519.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
-<rect id="q0-0" x="195" y="534" width="94" height="35" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-131" x="242" y="557.331" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A0</text>
-<rect id="tfu-132" x="195" y="575" width="94" height="35" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
-<text id="tfu-133" x="343" y="519.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
-<rect id="q0-1" x="296" y="534" width="94" height="35" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-135" x="343" y="557.331" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A1</text>
-<rect id="q1-1" x="296" y="575" width="94" height="35" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-137" x="343" y="598.331" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q0</text>
-<text id="tfu-138" x="444" y="519.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
-<rect id="q0-2" x="397" y="534" width="94" height="35" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-140" x="444" y="557.331" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A2</text>
-<rect id="q1-2" x="397" y="575" width="94" height="35" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-142" x="444" y="598.331" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q1</text>
-<text id="tfu-143" x="545" y="519.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
-<rect id="q0-3" x="498" y="534" width="94" height="35" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-145" x="545" y="557.331" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A3</text>
-<rect id="q1-3" x="498" y="575" width="94" height="35" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-147" x="545" y="598.331" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q2</text>
-<text id="tfu-148" x="646" y="519.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
-<rect id="q0-4" x="599" y="534" width="94" height="35" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-150" x="646" y="557.331" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A4</text>
-<rect id="q1-4" x="599" y="575" width="94" height="35" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-152" x="646" y="598.331" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q3</text>
-<text id="tfu-153" x="747" y="519.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
-<rect id="q0-5" x="700" y="534" width="94" height="35" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-155" x="747" y="557.331" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A5</text>
-<rect id="q1-5" x="700" y="575" width="94" height="35" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-157" x="747" y="598.331" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q4</text>
-<text id="tfu-158" x="848" y="519.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
-<rect id="q0-6" x="801" y="534" width="94" height="35" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-160" x="848" y="557.331" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A6</text>
-<rect id="q1-6" x="801" y="575" width="94" height="35" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-162" x="848" y="598.331" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q5</text>
-<text id="tfu-163" x="949" y="519.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8</text>
-<rect id="q0-7" x="902" y="534" width="94" height="35" rx="3" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-165" x="949" y="557.331" fill="#245DA6" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A7</text>
-<rect id="q1-7" x="902" y="575" width="94" height="35" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-167" x="949" y="598.331" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q6</text>
-<text id="tfu-168" x="1050" y="519.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
-<rect id="tfu-169" x="1003" y="534" width="94" height="35" rx="2" fill="#F4F8FB" stroke="#CEDBE4" stroke-width="1" stroke-dasharray="none" />
-<rect id="q1-8" x="1003" y="575" width="94" height="35" rx="3" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="tfu-171" x="1050" y="598.331" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q7</text>
-<polyline id="tfu-172" points="20,625 1100,625" fill="none" stroke="#CEDBE4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="tfu-173" x="20" y="652.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The normal quantization path takes nine cycles. A single skipped block can bypass it and emit eight zero points.</text>
+<text id="tfu-109" x="66" y="359.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">QUANT_MM    /    Two shared stages after drain</text>
+<text id="tfu-110" x="1100" y="357.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Eight lanes, one issue per cycle</text>
+<rect id="rot" x="20" y="391" width="200" height="86" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="tfu-112" x="120" y="427.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Rotate A0…A7</text>
+<text id="tfu-113" x="120" y="452.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Select low word</text>
+<rect id="prep" x="268" y="391" width="246" height="86" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="tfu-115" x="391" y="427.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Q1   /   prepare</text>
+<text id="tfu-116" x="391" y="452.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">17 × 17 b + clip flag</text>
+<rect id="pack" x="564" y="391" width="249" height="86" rx="4" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="tfu-118" x="688.5" y="427.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Q2   /   pack</text>
+<text id="tfu-119" x="688.5" y="452.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">RNE + zero point + sat.</text>
+<rect id="write" x="865" y="391" width="235" height="86" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="tfu-121" x="982.5" y="427.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Writeback</text>
+<text id="tfu-122" x="982.5" y="452.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">6 raw + 8 INT8</text>
+<polyline id="tfu-123" points="220,434 259.52,434" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="268,434 258.52,429.26 258.52,438.74" fill="#222629" />
+<polyline id="tfu-124" points="514,434 555.52,434" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="564,434 554.52,429.26 554.52,438.74" fill="#222629" />
+<polyline id="tfu-125" points="813,434 856.52,434" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="865,434 855.52,429.26 855.52,438.74" fill="#222629" />
+<text id="tfu-126" x="20" y="520.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Quant cycle</text>
+<text id="tfu-127" x="20" y="558.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Q1    Prepare</text>
+<text id="tfu-128" x="20" y="599.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Q2    Pack</text>
+<text id="tfu-129" x="242" y="519.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="q0-0" x="195" y="534" width="94" height="35" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-131" x="242" y="557.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A0</text>
+<rect id="tfu-132" x="195" y="575" width="94" height="35" rx="2" fill="#F5F5F2" stroke="#CACFD0" stroke-width="1" stroke-dasharray="none" />
+<text id="tfu-133" x="343" y="519.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="q0-1" x="296" y="534" width="94" height="35" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-135" x="343" y="557.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A1</text>
+<rect id="q1-1" x="296" y="575" width="94" height="35" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-137" x="343" y="598.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q0</text>
+<text id="tfu-138" x="444" y="519.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="q0-2" x="397" y="534" width="94" height="35" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-140" x="444" y="557.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A2</text>
+<rect id="q1-2" x="397" y="575" width="94" height="35" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-142" x="444" y="598.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q1</text>
+<text id="tfu-143" x="545" y="519.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<rect id="q0-3" x="498" y="534" width="94" height="35" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-145" x="545" y="557.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A3</text>
+<rect id="q1-3" x="498" y="575" width="94" height="35" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-147" x="545" y="598.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q2</text>
+<text id="tfu-148" x="646" y="519.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<rect id="q0-4" x="599" y="534" width="94" height="35" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-150" x="646" y="557.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A4</text>
+<rect id="q1-4" x="599" y="575" width="94" height="35" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-152" x="646" y="598.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q3</text>
+<text id="tfu-153" x="747" y="519.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="q0-5" x="700" y="534" width="94" height="35" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-155" x="747" y="557.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A5</text>
+<rect id="q1-5" x="700" y="575" width="94" height="35" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-157" x="747" y="598.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q4</text>
+<text id="tfu-158" x="848" y="519.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<rect id="q0-6" x="801" y="534" width="94" height="35" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-160" x="848" y="557.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A6</text>
+<rect id="q1-6" x="801" y="575" width="94" height="35" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-162" x="848" y="598.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q5</text>
+<text id="tfu-163" x="949" y="519.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8</text>
+<rect id="q0-7" x="902" y="534" width="94" height="35" rx="3" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-165" x="949" y="557.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A7</text>
+<rect id="q1-7" x="902" y="575" width="94" height="35" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-167" x="949" y="598.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q6</text>
+<text id="tfu-168" x="1050" y="519.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<rect id="tfu-169" x="1003" y="534" width="94" height="35" rx="2" fill="#F5F5F2" stroke="#CACFD0" stroke-width="1" stroke-dasharray="none" />
+<rect id="q1-8" x="1003" y="575" width="94" height="35" rx="3" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="tfu-171" x="1050" y="598.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">q7</text>
+<polyline id="tfu-172" points="20,625 1100,625" fill="none" stroke="#CACFD0" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="tfu-173" x="20" y="652.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The normal quantization path takes nine cycles. A single skipped block can bypass it and emit eight zero points.</text>
 </svg>

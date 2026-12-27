@@ -2,92 +2,92 @@
 <title id="title">CDC • Three clocks, four queues</title>
 <desc id="desc">Host MMIO and HBM traffic cross in separate request and return FIFOs. Two stages synchronize each Gray pointer and each status bit. The command processor and chip use the gated core clock.</desc>
 <rect id="page" x="0" y="0" width="1120" height="765" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="cdc-2" x="20" y="15" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="cdc-2" x="20" y="15" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="cdc-3" x="37" y="36.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
-<text id="cdc-4" x="66" y="37.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Four asynchronous queues separate three clock domains</text>
-<text id="cdc-5" x="1100" y="35.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">SoC wrapper    /    70f711c</text>
-<rect id="h" x="20" y="66" width="180" height="220" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.7" stroke-dasharray="none" />
-<text id="cdc-7" x="110" y="101.203" fill="#245DA6" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Host clock</text>
-<text id="cdc-8" x="110" y="152.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AXI4-Lite</text>
-<text id="cdc-9" x="110" y="190.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">MMIO master</text>
-<text id="cdc-10" x="110" y="249.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32-bit data</text>
-<polyline id="cdc-11" points="34,117 186,117" fill="none" stroke="#245DA6" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<rect id="c" x="446" y="66" width="228" height="220" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="cdc-13" x="560" y="101.203" fill="#096D6C" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Core clock</text>
-<text id="cdc-14" x="560" y="152.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Command + chip</text>
-<text id="cdc-15" x="560" y="190.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Program control</text>
-<text id="cdc-16" x="560" y="249.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">GDRAM access</text>
-<polyline id="cdc-17" points="460,117 660,117" fill="none" stroke="#096D6C" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<rect id="m" x="920" y="66" width="180" height="220" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.7" stroke-dasharray="none" />
-<text id="cdc-19" x="1010" y="101.203" fill="#644795" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">HBM clock</text>
-<text id="cdc-20" x="1010" y="152.86" fill="#162F49" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AXI4</text>
-<text id="cdc-21" x="1010" y="190.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Memory bridge</text>
-<text id="cdc-22" x="1010" y="249.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">64-bit data</text>
-<polyline id="cdc-23" points="934,117 1086,117" fill="none" stroke="#644795" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<polyline id="cdc-24" points="200,125 437.52,125" fill="none" stroke="#245DA6" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="446,125 436.52,120.26 436.52,129.74" fill="#245DA6" />
-<text id="cdc-25" x="323" y="108.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">MMIO request</text>
-<text id="cdc-26" x="323" y="152.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">49 b × 8   FIFO</text>
-<polyline id="cdc-27" points="446,224 208.48,224" fill="none" stroke="#644795" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="200,224 209.48,228.74 209.48,219.26" fill="#644795" />
-<text id="cdc-28" x="323" y="207.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Completion</text>
-<text id="cdc-29" x="323" y="251.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 b × 8   FIFO</text>
-<polyline id="cdc-30" points="674,125 911.52,125" fill="none" stroke="#245DA6" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="920,125 910.52,120.26 910.52,129.74" fill="#245DA6" />
-<text id="cdc-31" x="797" y="108.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">GDRAM request</text>
-<text id="cdc-32" x="797" y="152.174" fill="#245DA6" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">97 b × 16   FIFO</text>
-<polyline id="cdc-33" points="920,224 682.48,224" fill="none" stroke="#644795" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="674,224 683.48,228.74 683.48,219.26" fill="#644795" />
-<text id="cdc-34" x="797" y="207.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Read response</text>
-<text id="cdc-35" x="797" y="251.174" fill="#644795" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">64 b × 16   FIFO</text>
-<polyline id="cdc-36" points="515,286 515,324 110,324 110,294.48" fill="none" stroke="#096D6C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
-<polygon points="110,286 105.26,295.48 114.74,295.48" fill="#096D6C" />
-<text id="cdc-37" x="555" y="330.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Six status bits through two host flip-flops each</text>
-<text id="cdc-38" x="20" y="367.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Status carries IRQ, busy, halt, exception, SEC and DED. The six bits can arrive on different host cycles.</text>
-<polyline id="cdc-39" points="20,390 1100,390" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<rect id="cdc-40" x="20" y="409" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="cdc-4" x="66" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Four asynchronous queues separate three clock domains</text>
+<text id="cdc-5" x="1100" y="35.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">SoC wrapper    /    70f711c</text>
+<rect id="h" x="20" y="66" width="180" height="220" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="cdc-7" x="110" y="101.203" fill="#304F71" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Host clock</text>
+<text id="cdc-8" x="110" y="152.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AXI4-Lite</text>
+<text id="cdc-9" x="110" y="190.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">MMIO master</text>
+<text id="cdc-10" x="110" y="249.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32-bit data</text>
+<polyline id="cdc-11" points="34,117 186,117" fill="none" stroke="#304F71" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="c" x="446" y="66" width="228" height="220" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="cdc-13" x="560" y="101.203" fill="#355F5D" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Core clock</text>
+<text id="cdc-14" x="560" y="152.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Command + chip</text>
+<text id="cdc-15" x="560" y="190.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Program control</text>
+<text id="cdc-16" x="560" y="249.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">GDRAM access</text>
+<polyline id="cdc-17" points="460,117 660,117" fill="none" stroke="#355F5D" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="m" x="920" y="66" width="180" height="220" rx="4" fill="#EEECEF" stroke="#60596A" stroke-width="1.7" stroke-dasharray="none" />
+<text id="cdc-19" x="1010" y="101.203" fill="#60596A" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">HBM clock</text>
+<text id="cdc-20" x="1010" y="152.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AXI4</text>
+<text id="cdc-21" x="1010" y="190.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Memory bridge</text>
+<text id="cdc-22" x="1010" y="249.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">64-bit data</text>
+<polyline id="cdc-23" points="934,117 1086,117" fill="none" stroke="#60596A" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="cdc-24" points="200,125 437.52,125" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="446,125 436.52,120.26 436.52,129.74" fill="#304F71" />
+<text id="cdc-25" x="323" y="108.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">MMIO request</text>
+<text id="cdc-26" x="323" y="152.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">49 b × 8   FIFO</text>
+<polyline id="cdc-27" points="446,224 208.48,224" fill="none" stroke="#60596A" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="200,224 209.48,228.74 209.48,219.26" fill="#60596A" />
+<text id="cdc-28" x="323" y="207.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Completion</text>
+<text id="cdc-29" x="323" y="251.174" fill="#60596A" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 b × 8   FIFO</text>
+<polyline id="cdc-30" points="674,125 911.52,125" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="920,125 910.52,120.26 910.52,129.74" fill="#304F71" />
+<text id="cdc-31" x="797" y="108.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">GDRAM request</text>
+<text id="cdc-32" x="797" y="152.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">97 b × 16   FIFO</text>
+<polyline id="cdc-33" points="920,224 682.48,224" fill="none" stroke="#60596A" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="674,224 683.48,228.74 683.48,219.26" fill="#60596A" />
+<text id="cdc-34" x="797" y="207.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Read response</text>
+<text id="cdc-35" x="797" y="251.174" fill="#60596A" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">64 b × 16   FIFO</text>
+<polyline id="cdc-36" points="515,286 515,324 110,324 110,294.48" fill="none" stroke="#355F5D" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="110,286 105.26,295.48 114.74,295.48" fill="#355F5D" />
+<text id="cdc-37" x="555" y="330.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Six status bits through two host flip-flops each</text>
+<text id="cdc-38" x="20" y="367.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Status carries IRQ, busy, halt, exception, SEC and DED. The six bits can arrive on different host cycles.</text>
+<polyline id="cdc-39" points="20,390 1100,390" fill="none" stroke="#CACFD0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="cdc-40" x="20" y="409" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="cdc-41" x="37" y="430.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
-<text id="cdc-42" x="66" y="431.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Reset release and the gated core clock</text>
-<text id="cdc-43" x="1100" y="429.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Test controls have different functions</text>
-<rect id="rst0" x="20" y="468" width="193" height="76" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="cdc-45" x="116.5" y="499.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">External reset</text>
-<text id="cdc-46" x="116.5" y="525.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Active low</text>
-<rect id="rst1" x="254" y="468" width="254" height="76" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="cdc-48" x="381" y="499.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Three reset syncs</text>
-<text id="cdc-49" x="381" y="525.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2 local rising edges</text>
-<polyline id="cdc-50" points="213,506 245.52,506" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="254,506 244.52,501.26 244.52,510.74" fill="#162F49" />
-<rect id="rst2" x="549" y="468" width="238" height="76" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
-<text id="cdc-52" x="668" y="499.517" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Reset select</text>
-<text id="cdc-53" x="668" y="525.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Scan mode bypass</text>
-<polyline id="cdc-54" points="508,506 540.52,506" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="549,506 539.52,501.26 539.52,510.74" fill="#162F49" />
-<rect id="rst3" x="828" y="468" width="272" height="76" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="cdc-56" x="964" y="499.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Local resets</text>
-<text id="cdc-57" x="964" y="525.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Host, core and HBM</text>
-<polyline id="cdc-58" points="787,506 819.52,506" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="828,506 818.52,501.26 818.52,510.74" fill="#162F49" />
-<polyline id="cdc-59" points="117,468 117,452 668,452 668,459.52" fill="none" stroke="#644795" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
-<polygon points="668,468 672.74,458.52 663.26,458.52" fill="#644795" />
-<rect id="clk0" x="20" y="585" width="193" height="78" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="cdc-61" x="116.5" y="617.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Core wake</text>
-<text id="cdc-62" x="116.5" y="643.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">OR test enable</text>
-<rect id="clk1" x="254" y="585" width="254" height="78" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="cdc-64" x="381" y="617.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Low-level latch</text>
-<text id="cdc-65" x="381" y="643.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Holds while clock high</text>
-<polyline id="cdc-66" points="213,624 245.52,624" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="254,624 244.52,619.26 244.52,628.74" fill="#162F49" />
-<rect id="clk2" x="549" y="585" width="238" height="78" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="cdc-68" x="668" y="617.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Clock AND</text>
-<text id="cdc-69" x="668" y="643.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Raw core clock</text>
-<polyline id="cdc-70" points="508,624 540.52,624" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="549,624 539.52,619.26 539.52,628.74" fill="#162F49" />
-<rect id="clk3" x="828" y="585" width="272" height="78" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
-<text id="cdc-72" x="964" y="617.517" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Gated clock</text>
-<text id="cdc-73" x="964" y="643.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Command + chip</text>
-<polyline id="cdc-74" points="787,624 819.52,624" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="828,624 818.52,619.26 818.52,628.74" fill="#162F49" />
-<text id="cdc-75" x="20" y="697.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The reset synchronizer uses the raw local clock. The test enable opens the clock gate independently of scan mode.</text>
-<polyline id="cdc-76" points="20,718 1100,718" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="cdc-77" x="20" y="746.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Widths include control and address fields on requests. MMIO returns a token on writes and data on reads.</text>
+<text id="cdc-42" x="66" y="431.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Reset release and the gated core clock</text>
+<text id="cdc-43" x="1100" y="429.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Test controls have different functions</text>
+<rect id="rst0" x="20" y="468" width="193" height="76" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="cdc-45" x="116.5" y="499.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">External reset</text>
+<text id="cdc-46" x="116.5" y="525.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Active low</text>
+<rect id="rst1" x="254" y="468" width="254" height="76" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="cdc-48" x="381" y="499.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Three reset syncs</text>
+<text id="cdc-49" x="381" y="525.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2 local rising edges</text>
+<polyline id="cdc-50" points="213,506 245.52,506" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="254,506 244.52,501.26 244.52,510.74" fill="#222629" />
+<rect id="rst2" x="549" y="468" width="238" height="76" rx="4" fill="#EEECEF" stroke="#60596A" stroke-width="1.6" stroke-dasharray="none" />
+<text id="cdc-52" x="668" y="499.517" fill="#60596A" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Reset select</text>
+<text id="cdc-53" x="668" y="525.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Scan mode bypass</text>
+<polyline id="cdc-54" points="508,506 540.52,506" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="549,506 539.52,501.26 539.52,510.74" fill="#222629" />
+<rect id="rst3" x="828" y="468" width="272" height="76" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="cdc-56" x="964" y="499.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Local resets</text>
+<text id="cdc-57" x="964" y="525.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Host, core and HBM</text>
+<polyline id="cdc-58" points="787,506 819.52,506" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="828,506 818.52,501.26 818.52,510.74" fill="#222629" />
+<polyline id="cdc-59" points="117,468 117,452 668,452 668,459.52" fill="none" stroke="#60596A" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="668,468 672.74,458.52 663.26,458.52" fill="#60596A" />
+<rect id="clk0" x="20" y="585" width="193" height="78" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="cdc-61" x="116.5" y="617.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Core wake</text>
+<text id="cdc-62" x="116.5" y="643.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">OR test enable</text>
+<rect id="clk1" x="254" y="585" width="254" height="78" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="cdc-64" x="381" y="617.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Low-level latch</text>
+<text id="cdc-65" x="381" y="643.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Holds while clock high</text>
+<polyline id="cdc-66" points="213,624 245.52,624" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="254,624 244.52,619.26 244.52,628.74" fill="#222629" />
+<rect id="clk2" x="549" y="585" width="238" height="78" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="cdc-68" x="668" y="617.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Clock AND</text>
+<text id="cdc-69" x="668" y="643.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Raw core clock</text>
+<polyline id="cdc-70" points="508,624 540.52,624" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="549,624 539.52,619.26 539.52,628.74" fill="#222629" />
+<rect id="clk3" x="828" y="585" width="272" height="78" rx="4" fill="#EEECEF" stroke="#60596A" stroke-width="1.6" stroke-dasharray="none" />
+<text id="cdc-72" x="964" y="617.517" fill="#60596A" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Gated clock</text>
+<text id="cdc-73" x="964" y="643.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Command + chip</text>
+<polyline id="cdc-74" points="787,624 819.52,624" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="828,624 818.52,619.26 818.52,628.74" fill="#222629" />
+<text id="cdc-75" x="20" y="697.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The reset synchronizer uses the raw local clock. The test enable opens the clock gate independently of scan mode.</text>
+<polyline id="cdc-76" points="20,718 1100,718" fill="none" stroke="#CACFD0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cdc-77" x="20" y="746.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Widths include control and address fields on requests. MMIO returns a token on writes and data on reads.</text>
 </svg>

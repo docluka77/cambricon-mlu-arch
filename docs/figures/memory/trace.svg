@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 797" width="1120" height="797" role="img" aria-labelledby="title desc">
+<title id="title">A VCS program • 19 transferred words</title>
+<desc id="desc">The 16-instruction program sends four weight words from external memory through shared SRAM into the shadow WRAM. The dot product and vector sum return in three writes.</desc>
+<rect id="page" x="0" y="0" width="1120" height="797" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="trace-2" x="20" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="trace-3" x="63" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Where nine DMA instructions move their data</text>
+<text id="trace-4" x="1100" y="35.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">R14    /    CDC test 92001</text>
+<text id="trace-5" x="20" y="94.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">PC</text>
+<text id="trace-6" x="112" y="94.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Source bytes</text>
+<text id="trace-7" x="423" y="94.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Destination bytes</text>
+<text id="trace-8" x="773" y="94.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Words</text>
+<text id="trace-9" x="887" y="94.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Purpose</text>
+<polyline id="trace-10" points="20,110 1100,110" fill="none" stroke="#222629" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-11" x="23" y="143.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0</text>
+<text id="trace-12" x="112" y="143.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">HBM   0x000</text>
+<text id="trace-13" x="423" y="143.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">NRAM   0x040</text>
+<text id="trace-14" x="887" y="143.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Activations</text>
+<text id="trace-15" x="800" y="143.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<polyline id="trace-16" points="334,137 390.535,137" fill="none" stroke="#535B60" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="398,137 389.535,132.768 389.535,141.232" fill="#535B60" />
+<text id="trace-17" x="23" y="186.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1</text>
+<text id="trace-18" x="112" y="186.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">HBM   0x100</text>
+<text id="trace-19" x="423" y="186.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">SRAM   0x000</text>
+<text id="trace-20" x="887" y="186.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Stage weights</text>
+<text id="trace-21" x="800" y="186.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<polyline id="trace-22" points="334,180 390.535,180" fill="none" stroke="#535B60" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="398,180 389.535,175.768 389.535,184.232" fill="#535B60" />
+<text id="trace-23" x="23" y="229.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">3</text>
+<text id="trace-24" x="112" y="229.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">HBM   0x200</text>
+<text id="trace-25" x="423" y="229.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">NRAM   0x100</text>
+<text id="trace-26" x="887" y="229.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Vector inputs</text>
+<text id="trace-27" x="800" y="229.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<polyline id="trace-28" points="334,223 390.535,223" fill="none" stroke="#535B60" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="398,223 389.535,218.768 389.535,227.232" fill="#535B60" />
+<rect id="trace-29" x="20" y="246" width="1080" height="40" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="trace-30" x="23" y="272.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">4–7</text>
+<text id="trace-31" x="112" y="272.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SRAM   0x000 + 8k</text>
+<text id="trace-32" x="423" y="272.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">WRAM   0x000 + 0x400 × k</text>
+<text id="trace-33" x="887" y="272.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One per bank</text>
+<text id="trace-34" x="800" y="272.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4 × 1</text>
+<polyline id="trace-35" points="334,266 390.535,266" fill="none" stroke="#535B60" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="398,266 389.535,261.767 389.535,270.233" fill="#535B60" />
+<text id="trace-36" x="23" y="315.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">13</text>
+<text id="trace-37" x="112" y="315.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">NRAM   0x0C0</text>
+<text id="trace-38" x="423" y="315.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">HBM   0x400</text>
+<text id="trace-39" x="887" y="315.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Dot product</text>
+<text id="trace-40" x="800" y="315.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<polyline id="trace-41" points="334,309 390.535,309" fill="none" stroke="#535B60" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="398,309 389.535,304.767 389.535,313.233" fill="#535B60" />
+<text id="trace-42" x="23" y="358.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">14</text>
+<text id="trace-43" x="112" y="358.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">NRAM   0x140</text>
+<text id="trace-44" x="423" y="358.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">HBM   0x408</text>
+<text id="trace-45" x="887" y="358.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Vector sum</text>
+<text id="trace-46" x="800" y="358.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<polyline id="trace-47" points="334,352 390.535,352" fill="none" stroke="#535B60" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="398,352 389.535,347.767 389.535,356.233" fill="#535B60" />
+<polyline id="trace-48" points="20,380 1100,380" fill="none" stroke="#222629" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-49" x="20" y="416.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">PC 4–7 use k = 0, 1, 2, 3. Each 1,024-byte destination step changes the WRAM bank and keeps row 0.</text>
+<text id="trace-50" x="20" y="473.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="trace-51" x="63" y="473.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Why the dot product is 960</text>
+<text id="trace-52" x="1100" y="471.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">PC 9 switches buffers before the tile at PC 10</text>
+<rect id="mac0" x="20" y="506" width="224" height="72" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="trace-54" x="132" y="535.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">NRAM row 1</text>
+<text id="trace-55" x="132" y="561.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 bytes of value 5</text>
+<rect id="mac1" x="292" y="506" width="233" height="72" rx="0" fill="#F4F4F1" stroke="#222629" stroke-width="1.4" stroke-dasharray="none" />
+<text id="trace-57" x="408.5" y="535.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TFU input pair</text>
+<text id="trace-58" x="408.5" y="561.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 × (5 × 6)</text>
+<polyline id="trace-59" points="244,542 283.52,542" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="292,542 282.52,537.26 282.52,546.74" fill="#222629" />
+<rect id="mac2" x="591" y="506" width="194" height="72" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="trace-61" x="688" y="535.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">NRAM row 3</text>
+<text id="trace-62" x="688" y="561.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Result 960</text>
+<polyline id="trace-63" points="525,542 582.52,542" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="591,542 581.52,537.26 581.52,546.74" fill="#222629" />
+<rect id="mac3" x="858" y="506" width="242" height="72" rx="0" fill="#F4F4F1" stroke="#222629" stroke-width="1.4" stroke-dasharray="none" />
+<text id="trace-65" x="979" y="535.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">HBM word 128</text>
+<text id="trace-66" x="979" y="561.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Address 0x400</text>
+<polyline id="trace-67" points="785,542 849.52,542" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="858,542 848.52,537.26 848.52,546.74" fill="#222629" />
+<rect id="weights" x="20" y="615" width="224" height="72" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="trace-69" x="132" y="644.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">WRAM row 0</text>
+<text id="trace-70" x="132" y="670.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 bytes of value 6</text>
+<polyline id="trace-71" points="244,651 407,651 407,586.48" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="407,578 402.26,587.48 411.74,587.48" fill="#8E462C" />
+<text id="trace-72" x="506" y="631.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">PC 11 adds two vectors in parallel lanes.</text>
+<text id="trace-73" x="506" y="666.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">HBM word 129     11, 22, 33, 44</text>
+<text id="trace-74" x="506" y="698.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">HBM word 130     55, 66, 77, 88</text>
+<text id="trace-75" x="20" y="731.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">12 AXI reads   +   3 AXI writes   +   4 on-chip transfers   =   19 words moved by DMA</text>
+<polyline id="trace-76" points="20,750 1100,750" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="trace-77" x="20" y="778.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Addresses come from decoded instructions. Transaction counts and results come from simulation. A word holds 8 bytes.</text>
+</svg>

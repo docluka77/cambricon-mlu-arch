@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 architecture study
 
-[中文主页](README.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
+[中文主页](README.md) · [Memory and layout](docs/MEMORY_PHYSICAL.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
 
 Follow a 128-bit instruction from a Python reference model to a SystemVerilog scoreboard, banked memories and tensor writeback. A separate four-rank design lets you trace two AllReduce schedules and inspect how link replay stalls progress.
 
@@ -9,6 +9,74 @@ Follow a 128-bit instruction from a Python reference model to a SystemVerilog sc
 **Figure 1.** The [chip top](rtl/mlu_chip_top.sv) instantiates one [cluster](rtl/mlu_mtp_cluster.sv). Its four IPUs access a shared SRAM through the MPU and global memory through a separate arbiter. The inset shows two [IPU](rtl/mlu_ipu_core.sv) datapaths. Orange marks the MPU broadcast and the tensor interface.
 
 > This independent project studies `MLUarch05` and `MLUarch06`. The instruction encoding, storage dimensions and cycle behavior describe this repository. Compatibility with vendor binaries and timing on commercial silicon remain unverified.
+
+## From 32 weights in HBM to 144 SRAM macros
+
+**Why read four consecutive words but write them 1,024 bytes apart?** Each WRAM bank spans 128 eight-byte words. The four addresses select four banks at row zero, so the TFU can read all 32 INT8 weights together.
+
+[Memory and physical design](docs/MEMORY_PHYSICAL.md) · [11-page PDF](docs/figures/memory/memory.pdf) · [Four editable diagrams](docs/figures/memory/memory.drawio) · [Verification](#from-an-asynchronous-request-to-gate-equivalence) · [First run](#first-run)
+
+> The [public development snapshot](https://github.com/docluka77/cambricon-mlu-arch/tree/70f711c300210c177a104e925f57156d987294d9) documents the interfaces. R14 identifies a later regression. B-series experiments measure individual implementation stages. The later engineering changes remain outside `main`.
+
+![Two DMA engines feed local memories. Four IPUs share the MPU SRAM and reach HBM through the global port and SoC bridge.](docs/figures/memory/hierarchy.svg)
+
+Default data capacity is **80 KiB per cluster**. Each IPU owns 8 KiB of NRAM and two 4 KiB WRAM buffers. Four IPUs share another 16 KiB through the MPU. I/O DMA handles transfers involving global memory. Move DMA handles on-chip copies.
+
+<details>
+<summary>Inspect bank selection, broadcast and the six DMA modes</summary>
+
+![NRAM uses an XOR bank selector. The other memories use high address bits. A broadcast feeds both local memories.](docs/figures/memory/banks.svg)
+
+![The MFU can consume an immediate response or wait for it. A two-dimensional transfer uses independent source and destination row pitches.](docs/figures/memory/dma.svg)
+
+[Address equations](docs/MEMORY_PHYSICAL.md#dma) distinguish a 2D pitch from indexed movement, transposition and byte expansion.
+
+</details>
+
+![Nine copy instructions in a 16-instruction test account for 12 external reads, four local transfers and three external writes.](docs/figures/memory/trace.svg)
+
+The [VCS test](docs/MEMORY_PHYSICAL.md#trace) moves **19 words**. The TFU computes `32 × 5 × 6 = 960`. Two more writes return eight vector sums ranging from 11 to 88.
+
+<details>
+<summary>See the standalone MFU after detailed routing</summary>
+
+![MFU DEF signal centerlines and three-corner estimates from extracted parasitics.](docs/figures/memory/mfu.svg)
+
+The [MFU block](docs/MEMORY_PHYSICAL.md#mfu) finished detailed routing with zero reported violations. Setup slack of −866.09 ps at a 667 ps target gives a TT estimate of 652 MHz.
+
+</details>
+
+### From an IPU to the chip floorplan
+
+![Two rows of macros in the standalone IPU and six occupied rows in the chip. Filled and open shapes form high and low halves of a bank.](docs/figures/memory/floorplan.svg)
+
+**Four IPUs contribute 128 macros and the shared memory adds 16.** Each logical bank stores a 72-bit codeword across two macros. SRAM accounts for 71.1% of mapped chip area. B139 restricts the addressable depth to 16 rows per bank.
+
+<details>
+<summary>Inspect supply routing, placement, clock tree and power estimates</summary>
+
+![VDD and VSS geometry at the first NRAM macro, with centerline connectivity checks on both floorplans.](docs/figures/memory/grid.svg)
+
+![Mapped area by hierarchy and IPU measurements at 1,500 ps across placement, clock tree synthesis and global routing.](docs/figures/memory/stages.svg)
+
+The [TT global route](docs/MEMORY_PHYSICAL.md#ppa) reports 162,943 µm², −3,331.713 ps setup slack and a vectorless power estimate of 2.014478 W.
+
+</details>
+
+![The Z3 IPU route projected into 10-micrometre bins alongside layer resource use.](docs/figures/memory/route.svg)
+
+A separate IPU experiment, Z3, routes 374,655 nets with zero reported overflow. TT setup slack is −3,118.7603 ps. The full-chip B139 evidence stops at floorplanning and supply connectivity.
+
+<details>
+<summary>Compare clock and reset routes and trace the critical WRAM path</summary>
+
+![Clock and reset routes in the same IPU coordinate system.](docs/figures/memory/trees.svg)
+
+![The SS path from the WRAM buffer selector reaches a TFU register at 6.257 ns.](docs/figures/memory/timing.svg)
+
+[Timing reports](docs/MEMORY_PHYSICAL.md#timing) show positive recovery and removal slack across three corners. Setup and hold violations remain.
+
+</details>
 
 ## From an asynchronous request to gate equivalence
 

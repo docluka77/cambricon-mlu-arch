@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 778" width="1120" height="778" role="img" aria-labelledby="title desc">
+<title id="title">MFU • Address generation and response timing</title>
+<desc id="desc">The same DMA module serves I/O and local movement. A read can complete immediately or wait for data. A strided descriptor advances the row bases by different amounts.</desc>
+<rect id="page" x="0" y="0" width="1120" height="778" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dma-2" x="20" y="38.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="dma-3" x="63" y="38.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One MFU command, one outstanding word</text>
+<text id="dma-4" x="1100" y="36.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Same state machine in both DMA engines</text>
+<rect id="idle" x="20" y="117" width="181" height="80" rx="0" fill="#F4F4F1" stroke="#222629" stroke-width="1.4" stroke-dasharray="none" />
+<text id="dma-6" x="110.5" y="150.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Idle</text>
+<text id="dma-7" x="110.5" y="176.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Latch descriptor</text>
+<rect id="rd" x="273" y="117" width="202" height="80" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="dma-9" x="374" y="150.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Read request</text>
+<text id="dma-10" x="374" y="176.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Issue address</text>
+<rect id="wait" x="590" y="117" width="194" height="80" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="dma-12" x="687" y="150.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Wait</text>
+<text id="dma-13" x="687" y="176.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">No response yet</text>
+<rect id="wr" x="898" y="117" width="202" height="80" rx="0" fill="#F4F4F1" stroke="#222629" stroke-width="1.4" stroke-dasharray="none" />
+<text id="dma-15" x="999" y="150.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Write request</text>
+<text id="dma-16" x="999" y="176.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Send 64 bits</text>
+<polyline id="dma-17" points="201,157 264.52,157" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="273,157 263.52,152.26 263.52,161.74" fill="#222629" />
+<polyline id="dma-18" points="475,157 581.52,157" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="590,157 580.52,152.26 580.52,161.74" fill="#222629" />
+<polyline id="dma-19" points="784,157 889.52,157" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="898,157 888.52,152.26 888.52,161.74" fill="#222629" />
+<text id="dma-20" x="532" y="135.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Delayed</text>
+<text id="dma-21" x="841" y="135.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Valid</text>
+<polyline id="dma-22" points="375,117 375,82 998,82 998,108.52" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="998,117 1002.74,107.52 993.26,107.52" fill="#304F71" />
+<text id="dma-23" x="688" y="69.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Read response already valid</text>
+<polyline id="dma-24" points="952,197 952,231 373,231 373,205.48" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="373,197 368.26,206.48 377.74,206.48" fill="#222629" />
+<text id="dma-25" x="661" y="218.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">More beats</text>
+<polyline id="dma-26" points="1047,197 1047,275 108,275 108,205.48" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="108,197 103.26,206.48 112.74,206.48" fill="#8E462C" />
+<text id="dma-27" x="577" y="261.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Last beat returns the command tag</text>
+<polyline id="dma-28" points="20,305 1100,305" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="dma-29" x="20" y="348.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="dma-30" x="63" y="348.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">2D copy with a different pitch at each end</text>
+<text id="dma-31" x="1100" y="346.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Worked example    /    2 rows × 3 words</text>
+<text id="dma-32" x="20" y="399.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Read pitch     5 words</text>
+<rect id="dma-33" x="20" y="420" width="96" height="45" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-34" x="68" y="448.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x100</text>
+<rect id="dma-35" x="121" y="420" width="96" height="45" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-36" x="169" y="448.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x108</text>
+<rect id="dma-37" x="222" y="420" width="96" height="45" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-38" x="270" y="448.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x110</text>
+<rect id="dma-39" x="323" y="420" width="96" height="45" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-40" x="371" y="448.331" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">skip</text>
+<rect id="dma-41" x="424" y="420" width="96" height="45" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-42" x="472" y="448.331" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">skip</text>
+<rect id="dma-43" x="20" y="473" width="96" height="45" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-44" x="68" y="501.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x128</text>
+<rect id="dma-45" x="121" y="473" width="96" height="45" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-46" x="169" y="501.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x130</text>
+<rect id="dma-47" x="222" y="473" width="96" height="45" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-48" x="270" y="501.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x138</text>
+<rect id="dma-49" x="323" y="473" width="96" height="45" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-50" x="371" y="501.331" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">skip</text>
+<rect id="dma-51" x="424" y="473" width="96" height="45" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-52" x="472" y="501.331" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">skip</text>
+<text id="dma-53" x="20" y="554.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Row increment     40 bytes</text>
+<text id="dma-54" x="600" y="399.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Write pitch     4 words</text>
+<rect id="dma-55" x="600" y="420" width="96" height="45" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-56" x="648" y="448.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x400</text>
+<rect id="dma-57" x="701" y="420" width="96" height="45" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-58" x="749" y="448.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x408</text>
+<rect id="dma-59" x="802" y="420" width="96" height="45" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-60" x="850" y="448.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x410</text>
+<rect id="dma-61" x="903" y="420" width="96" height="45" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-62" x="951" y="448.331" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">skip</text>
+<rect id="dma-63" x="600" y="473" width="96" height="45" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-64" x="648" y="501.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x420</text>
+<rect id="dma-65" x="701" y="473" width="96" height="45" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-66" x="749" y="501.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x428</text>
+<rect id="dma-67" x="802" y="473" width="96" height="45" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-68" x="850" y="501.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x430</text>
+<rect id="dma-69" x="903" y="473" width="96" height="45" rx="0" fill="#F4F4F1" stroke="#535B60" stroke-width="1.7" stroke-dasharray="none" />
+<text id="dma-70" x="951" y="501.331" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">skip</text>
+<text id="dma-71" x="600" y="554.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Row increment     32 bytes</text>
+<text id="dma-72" x="20" y="591.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Each column advances by 8 bytes. At a row boundary, the engine adds the pitch to the saved row base.</text>
+<polyline id="dma-73" points="20,616 1100,616" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="dma-74" x="20" y="657.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(c)</text>
+<text id="dma-75" x="63" y="657.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">The other five address modes</text>
+<text id="dma-76" x="20" y="701.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1D copy</text>
+<text id="dma-77" x="20" y="724.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Linear at both ends</text>
+<text id="dma-78" x="245" y="701.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Gather / scatter</text>
+<text id="dma-79" x="245" y="724.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">One indexed endpoint</text>
+<text id="dma-80" x="530" y="701.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Transpose</text>
+<text id="dma-81" x="530" y="724.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Permute write index</text>
+<text id="dma-82" x="811" y="701.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Decompress</text>
+<text id="dma-83" x="811" y="724.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Expand a byte bitmap</text>
+<polyline id="dma-84" points="20,731 1100,731" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="dma-85" x="20" y="759.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The engine marks completion at its final write request. The surrounding IPU handles local port conflicts and retries.</text>
+</svg>

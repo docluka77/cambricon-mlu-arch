@@ -2,163 +2,163 @@
 <title id="title">VCS • Positive tests and negative controls</title>
 <desc id="desc">Each square represents a test case. The four DMA suites have 14 positive tests and four negative controls. The CDC negative control expects 777 when the correct value is 960.</desc>
 <rect id="page" x="0" y="0" width="1120" height="775" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-2" x="20" y="16" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-2" x="20" y="16" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="regression-3" x="37" y="37.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
-<text id="regression-4" x="66" y="38.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Which tests would notice a wrong answer?</text>
-<text id="regression-5" x="1100" y="36.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">R14    /    VCS X-2025.06-SP1</text>
-<rect id="regression-6" x="24" y="76" width="19" height="19" rx="0" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-7" x="52" y="92.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">54 normal passes</text>
-<rect id="regression-8" x="261" y="76" width="19" height="19" rx="0" fill="#A33E15" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-4" x="66" y="38.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Which tests would notice a wrong answer?</text>
+<text id="regression-5" x="1100" y="36.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">R14    /    VCS X-2025.06-SP1</text>
+<rect id="regression-6" x="24" y="76" width="19" height="19" rx="0" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-7" x="52" y="92.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">54 normal passes</text>
+<rect id="regression-8" x="261" y="76" width="19" height="19" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="regression-9" x="270.5" y="90.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">×</text>
-<text id="regression-10" x="289" y="92.174" fill="#A33E15" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">12 expected failures</text>
-<text id="regression-11" x="673" y="91.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Cases</text>
-<rect id="regression-12" x="20" y="113" width="660" height="31" rx="0" fill="#F4F8FB" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-13" x="26" y="134.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">axi4_commercial_soc</text>
-<rect id="regression-14" x="260" y="117" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-15" x="292" y="117" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-16" x="324" y="117" width="24" height="22" rx="2" fill="#A33E15" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-10" x="289" y="92.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">12 expected failures</text>
+<text id="regression-11" x="673" y="91.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Cases</text>
+<rect id="regression-12" x="20" y="113" width="660" height="31" rx="0" fill="#F5F5F2" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-13" x="26" y="134.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">axi4_commercial_soc</text>
+<rect id="regression-14" x="260" y="117" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-15" x="292" y="117" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-16" x="324" y="117" width="24" height="22" rx="2" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="regression-17" x="336" y="134.517" fill="#FFFFFF" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">×</text>
-<text id="regression-18" x="662" y="134.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">3</text>
-<text id="regression-19" x="26" y="167.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">prog_soc_ctrl</text>
-<rect id="regression-20" x="260" y="150" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-21" x="662" y="167.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1</text>
-<rect id="regression-22" x="20" y="179" width="660" height="31" rx="0" fill="#F4F8FB" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-23" x="26" y="200.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">cdc_multiclock_soc</text>
-<rect id="regression-24" x="260" y="183" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-25" x="292" y="183" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-26" x="324" y="183" width="24" height="22" rx="2" fill="#A33E15" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-18" x="662" y="134.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">3</text>
+<text id="regression-19" x="26" y="167.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">prog_soc_ctrl</text>
+<rect id="regression-20" x="260" y="150" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-21" x="662" y="167.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1</text>
+<rect id="regression-22" x="20" y="179" width="660" height="31" rx="0" fill="#F5F5F2" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-23" x="26" y="200.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">cdc_multiclock_soc</text>
+<rect id="regression-24" x="260" y="183" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-25" x="292" y="183" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-26" x="324" y="183" width="24" height="22" rx="2" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="regression-27" x="336" y="200.517" fill="#FFFFFF" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">×</text>
-<text id="regression-28" x="662" y="200.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">3</text>
-<text id="regression-29" x="26" y="233.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">digits_int8</text>
-<rect id="regression-30" x="260" y="216" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-31" x="292" y="216" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-32" x="324" y="216" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-33" x="356" y="216" width="24" height="22" rx="2" fill="#A33E15" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-28" x="662" y="200.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">3</text>
+<text id="regression-29" x="26" y="233.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">digits_int8</text>
+<rect id="regression-30" x="260" y="216" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-31" x="292" y="216" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-32" x="324" y="216" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-33" x="356" y="216" width="24" height="22" rx="2" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="regression-34" x="368" y="233.517" fill="#FFFFFF" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">×</text>
-<text id="regression-35" x="662" y="233.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">4</text>
-<rect id="regression-36" x="20" y="245" width="660" height="31" rx="0" fill="#F4F8FB" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-37" x="26" y="266.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">vfu_operators</text>
-<rect id="regression-38" x="260" y="249" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-39" x="292" y="249" width="24" height="22" rx="2" fill="#A33E15" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-35" x="662" y="233.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">4</text>
+<rect id="regression-36" x="20" y="245" width="660" height="31" rx="0" fill="#F5F5F2" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-37" x="26" y="266.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">vfu_operators</text>
+<rect id="regression-38" x="260" y="249" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-39" x="292" y="249" width="24" height="22" rx="2" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="regression-40" x="304" y="266.517" fill="#FFFFFF" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">×</text>
-<text id="regression-41" x="662" y="266.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2</text>
-<text id="regression-42" x="26" y="299.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">vfu_deep_pipe</text>
-<rect id="regression-43" x="260" y="282" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-44" x="292" y="282" width="24" height="22" rx="2" fill="#A33E15" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-41" x="662" y="266.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2</text>
+<text id="regression-42" x="26" y="299.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">vfu_deep_pipe</text>
+<rect id="regression-43" x="260" y="282" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-44" x="292" y="282" width="24" height="22" rx="2" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="regression-45" x="304" y="299.517" fill="#FFFFFF" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">×</text>
-<text id="regression-46" x="662" y="299.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2</text>
-<rect id="regression-47" x="20" y="311" width="660" height="31" rx="0" fill="#F4F8FB" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-48" x="26" y="332.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">torch_vfu</text>
-<rect id="regression-49" x="260" y="315" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-50" x="292" y="315" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-51" x="324" y="315" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-52" x="356" y="315" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-53" x="662" y="332.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">4</text>
-<text id="regression-54" x="26" y="365.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">dma_pair</text>
-<rect id="regression-55" x="260" y="348" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-56" x="292" y="348" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-57" x="324" y="348" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-58" x="356" y="348" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-59" x="388" y="348" width="24" height="22" rx="2" fill="#A33E15" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-46" x="662" y="299.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2</text>
+<rect id="regression-47" x="20" y="311" width="660" height="31" rx="0" fill="#F5F5F2" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-48" x="26" y="332.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">torch_vfu</text>
+<rect id="regression-49" x="260" y="315" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-50" x="292" y="315" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-51" x="324" y="315" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-52" x="356" y="315" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-53" x="662" y="332.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">4</text>
+<text id="regression-54" x="26" y="365.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">dma_pair</text>
+<rect id="regression-55" x="260" y="348" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-56" x="292" y="348" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-57" x="324" y="348" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-58" x="356" y="348" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-59" x="388" y="348" width="24" height="22" rx="2" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="regression-60" x="400" y="365.517" fill="#FFFFFF" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">×</text>
-<text id="regression-61" x="662" y="365.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">5</text>
-<rect id="regression-62" x="20" y="377" width="660" height="31" rx="0" fill="#F4F8FB" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-63" x="26" y="398.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">dma_multi_stream</text>
-<rect id="regression-64" x="260" y="381" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-65" x="292" y="381" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-66" x="324" y="381" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-67" x="356" y="381" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-68" x="388" y="381" width="24" height="22" rx="2" fill="#A33E15" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-61" x="662" y="365.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">5</text>
+<rect id="regression-62" x="20" y="377" width="660" height="31" rx="0" fill="#F5F5F2" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-63" x="26" y="398.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">dma_multi_stream</text>
+<rect id="regression-64" x="260" y="381" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-65" x="292" y="381" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-66" x="324" y="381" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-67" x="356" y="381" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-68" x="388" y="381" width="24" height="22" rx="2" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="regression-69" x="400" y="398.517" fill="#FFFFFF" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">×</text>
-<text id="regression-70" x="662" y="398.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">5</text>
-<text id="regression-71" x="26" y="431.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">dma_multi8</text>
-<rect id="regression-72" x="260" y="414" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-73" x="292" y="414" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-74" x="324" y="414" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-75" x="356" y="414" width="24" height="22" rx="2" fill="#A33E15" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-70" x="662" y="398.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">5</text>
+<text id="regression-71" x="26" y="431.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">dma_multi8</text>
+<rect id="regression-72" x="260" y="414" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-73" x="292" y="414" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-74" x="324" y="414" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-75" x="356" y="414" width="24" height="22" rx="2" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="regression-76" x="368" y="431.517" fill="#FFFFFF" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">×</text>
-<text id="regression-77" x="662" y="431.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">4</text>
-<rect id="regression-78" x="20" y="443" width="660" height="31" rx="0" fill="#F4F8FB" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-79" x="26" y="464.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">dma_multi16</text>
-<rect id="regression-80" x="260" y="447" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-81" x="292" y="447" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-82" x="324" y="447" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-83" x="356" y="447" width="24" height="22" rx="2" fill="#A33E15" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-77" x="662" y="431.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">4</text>
+<rect id="regression-78" x="20" y="443" width="660" height="31" rx="0" fill="#F5F5F2" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-79" x="26" y="464.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">dma_multi16</text>
+<rect id="regression-80" x="260" y="447" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-81" x="292" y="447" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-82" x="324" y="447" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-83" x="356" y="447" width="24" height="22" rx="2" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="regression-84" x="368" y="464.517" fill="#FFFFFF" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">×</text>
-<text id="regression-85" x="662" y="464.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">4</text>
-<text id="regression-86" x="26" y="497.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">coll_fabric4</text>
-<rect id="regression-87" x="260" y="480" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-88" x="292" y="480" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-89" x="324" y="480" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-90" x="356" y="480" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-91" x="388" y="480" width="24" height="22" rx="2" fill="#A33E15" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-85" x="662" y="464.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">4</text>
+<text id="regression-86" x="26" y="497.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">coll_fabric4</text>
+<rect id="regression-87" x="260" y="480" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-88" x="292" y="480" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-89" x="324" y="480" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-90" x="356" y="480" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-91" x="388" y="480" width="24" height="22" rx="2" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="regression-92" x="400" y="497.517" fill="#FFFFFF" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">×</text>
-<text id="regression-93" x="662" y="497.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">5</text>
-<rect id="regression-94" x="20" y="509" width="660" height="31" rx="0" fill="#F4F8FB" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-95" x="26" y="530.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">coll_fabric8</text>
-<rect id="regression-96" x="260" y="513" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-97" x="292" y="513" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-98" x="324" y="513" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-99" x="356" y="513" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-100" x="388" y="513" width="24" height="22" rx="2" fill="#A33E15" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-93" x="662" y="497.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">5</text>
+<rect id="regression-94" x="20" y="509" width="660" height="31" rx="0" fill="#F5F5F2" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-95" x="26" y="530.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">coll_fabric8</text>
+<rect id="regression-96" x="260" y="513" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-97" x="292" y="513" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-98" x="324" y="513" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-99" x="356" y="513" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-100" x="388" y="513" width="24" height="22" rx="2" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="regression-101" x="400" y="530.517" fill="#FFFFFF" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">×</text>
-<text id="regression-102" x="662" y="530.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">5</text>
-<text id="regression-103" x="26" y="563.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">mlu_chip_memory_arch</text>
-<rect id="regression-104" x="260" y="546" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-105" x="292" y="546" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-106" x="324" y="546" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-107" x="356" y="546" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-108" x="388" y="546" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-109" x="420" y="546" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-110" x="452" y="546" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-111" x="484" y="546" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-112" x="516" y="546" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-113" x="548" y="546" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-114" x="580" y="546" width="24" height="22" rx="2" fill="#A33E15" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-102" x="662" y="530.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">5</text>
+<text id="regression-103" x="26" y="563.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">mlu_chip_memory_arch</text>
+<rect id="regression-104" x="260" y="546" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-105" x="292" y="546" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-106" x="324" y="546" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-107" x="356" y="546" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-108" x="388" y="546" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-109" x="420" y="546" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-110" x="452" y="546" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-111" x="484" y="546" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-112" x="516" y="546" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-113" x="548" y="546" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-114" x="580" y="546" width="24" height="22" rx="2" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="regression-115" x="592" y="563.517" fill="#FFFFFF" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">×</text>
-<text id="regression-116" x="662" y="563.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">11</text>
-<rect id="regression-117" x="20" y="575" width="660" height="31" rx="0" fill="#F4F8FB" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-118" x="26" y="596.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">mlu_bcast_receive</text>
-<rect id="regression-119" x="260" y="579" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-120" x="662" y="596.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1</text>
-<text id="regression-121" x="26" y="629.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">mpu_tx_hold</text>
-<rect id="regression-122" x="260" y="612" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-123" x="292" y="612" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-124" x="324" y="612" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-125" x="356" y="612" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-126" x="388" y="612" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-127" x="662" y="629.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">5</text>
-<rect id="regression-128" x="20" y="641" width="660" height="31" rx="0" fill="#F4F8FB" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-129" x="26" y="662.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">mlu_oam_packets</text>
-<rect id="regression-130" x="260" y="645" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="regression-131" x="292" y="645" width="24" height="22" rx="2" fill="#096D6C" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-132" x="662" y="662.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2</text>
-<polyline id="regression-133" points="704,68 704,697" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<rect id="regression-134" x="732" y="71" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-116" x="662" y="563.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">11</text>
+<rect id="regression-117" x="20" y="575" width="660" height="31" rx="0" fill="#F5F5F2" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-118" x="26" y="596.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">mlu_bcast_receive</text>
+<rect id="regression-119" x="260" y="579" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-120" x="662" y="596.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1</text>
+<text id="regression-121" x="26" y="629.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">mpu_tx_hold</text>
+<rect id="regression-122" x="260" y="612" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-123" x="292" y="612" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-124" x="324" y="612" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-125" x="356" y="612" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-126" x="388" y="612" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-127" x="662" y="629.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">5</text>
+<rect id="regression-128" x="20" y="641" width="660" height="31" rx="0" fill="#F5F5F2" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-129" x="26" y="662.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">mlu_oam_packets</text>
+<rect id="regression-130" x="260" y="645" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="regression-131" x="292" y="645" width="24" height="22" rx="2" fill="#355F5D" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-132" x="662" y="662.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2</text>
+<polyline id="regression-133" points="704,68 704,697" fill="none" stroke="#CACFD0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="regression-134" x="732" y="71" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="regression-135" x="749" y="92.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
-<text id="regression-136" x="778" y="93.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">CDC scoreboard</text>
-<text id="regression-137" x="735" y="167.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Seed 92001</text>
-<text id="regression-138" x="1094" y="167.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">364 cycles</text>
-<text id="regression-139" x="735" y="199.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">3.7  /  1.0  /  2.3 ns</text>
-<text id="regression-140" x="735" y="258.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Seed 92002</text>
-<text id="regression-141" x="1094" y="258.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">146 cycles</text>
-<text id="regression-142" x="735" y="290.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1.1  /  4.3  /  1.7 ns</text>
-<text id="regression-143" x="735" y="132.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Host  /  core  /  HBM periods</text>
-<polyline id="regression-144" points="734,317 1095,317" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="regression-145" x="735" y="357.517" fill="#162F49" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Both runs used backpressure</text>
-<text id="regression-146" x="735" y="398.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Read / write transactions</text>
-<text id="regression-147" x="1094" y="398.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">12 / 3</text>
-<text id="regression-148" x="735" y="432.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Request drops</text>
-<text id="regression-149" x="1094" y="432.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">0</text>
-<text id="regression-150" x="735" y="466.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">MACs</text>
-<text id="regression-151" x="1094" y="466.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">32</text>
-<text id="regression-152" x="735" y="500.174" fill="#455D72" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Dot product</text>
-<text id="regression-153" x="1094" y="500.86" fill="#096D6C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">960</text>
-<rect id="regression-154" x="728" y="539" width="372" height="139" rx="3" fill="#FFF0E2" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<text id="regression-155" x="742" y="570.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Seed 92003    /    negative test</text>
-<text id="regression-156" x="742" y="604.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The checker expects 777.</text>
-<text id="regression-157" x="742" y="632.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The DUT still returns 960.</text>
-<text id="regression-158" x="742" y="660.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">UVM reports one CDC_GEMM error.</text>
-<polyline id="regression-159" points="20,728 1100,728" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="regression-160" x="20" y="756.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Each square represents one case. Counts exclude the separate SRAM macro runs and additional model regressions.</text>
+<text id="regression-136" x="778" y="93.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">CDC scoreboard</text>
+<text id="regression-137" x="735" y="167.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Seed 92001</text>
+<text id="regression-138" x="1094" y="167.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">364 cycles</text>
+<text id="regression-139" x="735" y="199.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">3.7  /  1.0  /  2.3 ns</text>
+<text id="regression-140" x="735" y="258.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Seed 92002</text>
+<text id="regression-141" x="1094" y="258.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">146 cycles</text>
+<text id="regression-142" x="735" y="290.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1.1  /  4.3  /  1.7 ns</text>
+<text id="regression-143" x="735" y="132.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Host  /  core  /  HBM periods</text>
+<polyline id="regression-144" points="734,317 1095,317" fill="none" stroke="#CACFD0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="regression-145" x="735" y="357.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Both runs used backpressure</text>
+<text id="regression-146" x="735" y="398.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Read / write transactions</text>
+<text id="regression-147" x="1094" y="398.86" fill="#355F5D" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">12 / 3</text>
+<text id="regression-148" x="735" y="432.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Request drops</text>
+<text id="regression-149" x="1094" y="432.86" fill="#355F5D" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">0</text>
+<text id="regression-150" x="735" y="466.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">MACs</text>
+<text id="regression-151" x="1094" y="466.86" fill="#355F5D" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">32</text>
+<text id="regression-152" x="735" y="500.174" fill="#50595F" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Dot product</text>
+<text id="regression-153" x="1094" y="500.86" fill="#355F5D" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">960</text>
+<rect id="regression-154" x="728" y="539" width="372" height="139" rx="3" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="regression-155" x="742" y="570.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Seed 92003    /    negative test</text>
+<text id="regression-156" x="742" y="604.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The checker expects 777.</text>
+<text id="regression-157" x="742" y="632.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The DUT still returns 960.</text>
+<text id="regression-158" x="742" y="660.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">UVM reports one CDC_GEMM error.</text>
+<polyline id="regression-159" points="20,728 1100,728" fill="none" stroke="#CACFD0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="regression-160" x="20" y="756.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Each square represents one case. Counts exclude the separate SRAM macro runs and additional model regressions.</text>
 </svg>

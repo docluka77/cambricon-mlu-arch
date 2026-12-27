@@ -2,91 +2,91 @@
 <title id="title">torch.fx • From a module to one BANG instruction</title>
 <desc id="desc">At mul, the FX compiler fuses a pending SiLU with the second projection. The first 8-lane SwiGLU uses NRAM rows 9, 11 and 13. Row zero is reserved.</desc>
 <rect id="page" x="0" y="0" width="1120" height="672" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
-<rect id="fx-2" x="20" y="17" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="fx-2" x="20" y="17" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="fx-3" x="37" y="38.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">a</text>
-<text id="fx-4" x="66" y="39.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">From PyTorch to RTL</text>
-<text id="fx-5" x="1100" y="37.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Single-chip FX path    /    70f711c</text>
-<rect id="pass0" x="20" y="72" width="175" height="77" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="fx-7" x="107.5" y="104.017" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">nn.Module</text>
-<text id="fx-8" x="107.5" y="130.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Example input</text>
-<rect id="pass1" x="225" y="72" width="184" height="77" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="fx-10" x="317" y="104.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">FX graph</text>
-<text id="fx-11" x="317" y="130.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Trace + calibrate</text>
-<polyline id="fx-12" points="195,110.5 216.52,110.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="225,110.5 215.52,105.76 215.52,115.24" fill="#162F49" />
-<rect id="pass2" x="439" y="72" width="190" height="77" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="fx-14" x="534" y="104.017" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">BANG IR</text>
-<text id="fx-15" x="534" y="130.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Match and fuse</text>
-<polyline id="fx-16" points="409,110.5 430.52,110.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="439,110.5 429.52,105.76 429.52,115.24" fill="#162F49" />
-<rect id="pass3" x="659" y="72" width="192" height="77" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
-<text id="fx-18" x="755" y="104.017" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Quantize</text>
-<text id="fx-19" x="755" y="130.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Scale + allocate</text>
-<polyline id="fx-20" points="629,110.5 650.52,110.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="659,110.5 649.52,105.76 649.52,115.24" fill="#162F49" />
-<rect id="pass4" x="881" y="72" width="219" height="77" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="fx-22" x="990.5" y="104.017" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Program images</text>
-<text id="fx-23" x="990.5" y="130.331" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">IMEM + GDRAM</text>
-<polyline id="fx-24" points="851,110.5 872.52,110.5" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="881,110.5 871.52,105.76 871.52,115.24" fill="#162F49" />
-<text id="fx-25" x="20" y="188.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">FP32 node values guide INT8 and Q8.8 scaling. The compiler emits fixed-point checkpoints alongside the images.</text>
-<rect id="fx-26" x="20" y="222" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="fx-4" x="66" y="39.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">From PyTorch to RTL</text>
+<text id="fx-5" x="1100" y="37.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Single-chip FX path    /    70f711c</text>
+<rect id="pass0" x="20" y="72" width="175" height="77" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fx-7" x="107.5" y="104.017" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">nn.Module</text>
+<text id="fx-8" x="107.5" y="130.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Example input</text>
+<rect id="pass1" x="225" y="72" width="184" height="77" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fx-10" x="317" y="104.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">FX graph</text>
+<text id="fx-11" x="317" y="130.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Trace + calibrate</text>
+<polyline id="fx-12" points="195,110.5 216.52,110.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="225,110.5 215.52,105.76 215.52,115.24" fill="#222629" />
+<rect id="pass2" x="439" y="72" width="190" height="77" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fx-14" x="534" y="104.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">BANG IR</text>
+<text id="fx-15" x="534" y="130.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Match and fuse</text>
+<polyline id="fx-16" points="409,110.5 430.52,110.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="439,110.5 429.52,105.76 429.52,115.24" fill="#222629" />
+<rect id="pass3" x="659" y="72" width="192" height="77" rx="4" fill="#EEECEF" stroke="#60596A" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fx-18" x="755" y="104.017" fill="#60596A" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Quantize</text>
+<text id="fx-19" x="755" y="130.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Scale + allocate</text>
+<polyline id="fx-20" points="629,110.5 650.52,110.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="659,110.5 649.52,105.76 649.52,115.24" fill="#222629" />
+<rect id="pass4" x="881" y="72" width="219" height="77" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fx-22" x="990.5" y="104.017" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Program images</text>
+<text id="fx-23" x="990.5" y="130.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">IMEM + GDRAM</text>
+<polyline id="fx-24" points="851,110.5 872.52,110.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="881,110.5 871.52,105.76 871.52,115.24" fill="#222629" />
+<text id="fx-25" x="20" y="188.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">FP32 node values guide INT8 and Q8.8 scaling. The compiler emits fixed-point checkpoints alongside the images.</text>
+<rect id="fx-26" x="20" y="222" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="fx-27" x="37" y="243.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">b</text>
-<text id="fx-28" x="66" y="244.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SwiGLU fusion at the multiply</text>
-<text id="fx-29" x="1100" y="242.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">7 FX nodes   →   5 IR nodes   →   68 instructions</text>
-<rect id="x" x="20" y="336" width="100" height="54" rx="3" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.7" stroke-dasharray="none" />
-<text id="fx-31" x="70" y="369.174" fill="#096D6C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">x  × 32</text>
-<rect id="gate" x="167" y="278" width="202" height="70" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="fx-33" x="268" y="306.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Gate   32 → 16</text>
-<text id="fx-34" x="268" y="332.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">PC 6, 15</text>
-<rect id="up" x="167" y="377" width="202" height="70" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="fx-36" x="268" y="405.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Up   32 → 16</text>
-<text id="fx-37" x="268" y="431.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">PC 29, 38</text>
-<polyline id="fx-38" points="120,363 142,363 142,313 158.52,313" fill="none" stroke="#096D6C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="167,313 157.52,308.26 157.52,317.74" fill="#096D6C" />
-<polyline id="fx-39" points="120,363 142,363 142,412 158.52,412" fill="none" stroke="#096D6C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="167,412 157.52,407.26 157.52,416.74" fill="#096D6C" />
-<rect id="silu" x="412" y="278" width="176" height="70" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
-<text id="fx-41" x="500" y="306.517" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">SiLU</text>
-<text id="fx-42" x="500" y="332.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Defer emission</text>
-<polyline id="fx-43" points="369,313 403.52,313" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="412,313 402.52,308.26 402.52,317.74" fill="#162F49" />
-<rect id="mul" x="639" y="278" width="208" height="169" rx="5" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.8" stroke-dasharray="none" />
-<text id="fx-45" x="743" y="313.86" fill="#A33E15" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">mul   →   SwiGLU</text>
-<text id="fx-46" x="743" y="347.174" fill="#162F49" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2 tiles × 8 lanes</text>
-<rect id="tile0" x="659" y="369" width="80" height="49" rx="3" fill="#FFFFFF" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="fx-48" x="699" y="399.331" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">PC 48</text>
-<rect id="tile1" x="747" y="369" width="80" height="49" rx="3" fill="#FFFFFF" stroke="#A33E15" stroke-width="1.7" stroke-dasharray="none" />
-<text id="fx-50" x="787" y="399.331" fill="#A33E15" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">PC 54</text>
-<polyline id="fx-51" points="588,313 630.52,313" fill="none" stroke="#644795" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="639,313 629.52,308.26 629.52,317.74" fill="#644795" />
-<polyline id="fx-52" points="369,412 630.52,412" fill="none" stroke="#162F49" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="639,412 629.52,407.26 629.52,416.74" fill="#162F49" />
-<rect id="down" x="894" y="325" width="206" height="76" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="fx-54" x="997" y="356.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Down   16 → 8</text>
-<text id="fx-55" x="997" y="382.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">PC 65</text>
-<polyline id="fx-56" points="847,363 885.52,363" fill="none" stroke="#A33E15" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
-<polygon points="894,363 884.52,358.26 884.52,367.74" fill="#A33E15" />
-<text id="fx-57" x="506" y="396.488" fill="#455D72" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Second operand</text>
-<rect id="fx-58" x="20" y="479" width="34" height="30" rx="4" fill="#162F49" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="fx-28" x="66" y="244.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SwiGLU fusion at the multiply</text>
+<text id="fx-29" x="1100" y="242.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">7 FX nodes   →   5 IR nodes   →   68 instructions</text>
+<rect id="x" x="20" y="336" width="100" height="54" rx="3" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.7" stroke-dasharray="none" />
+<text id="fx-31" x="70" y="369.174" fill="#355F5D" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">x  × 32</text>
+<rect id="gate" x="167" y="278" width="202" height="70" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fx-33" x="268" y="306.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Gate   32 → 16</text>
+<text id="fx-34" x="268" y="332.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">PC 6, 15</text>
+<rect id="up" x="167" y="377" width="202" height="70" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fx-36" x="268" y="405.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Up   32 → 16</text>
+<text id="fx-37" x="268" y="431.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">PC 29, 38</text>
+<polyline id="fx-38" points="120,363 142,363 142,313 158.52,313" fill="none" stroke="#355F5D" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="167,313 157.52,308.26 157.52,317.74" fill="#355F5D" />
+<polyline id="fx-39" points="120,363 142,363 142,412 158.52,412" fill="none" stroke="#355F5D" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="167,412 157.52,407.26 157.52,416.74" fill="#355F5D" />
+<rect id="silu" x="412" y="278" width="176" height="70" rx="4" fill="#EEECEF" stroke="#60596A" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fx-41" x="500" y="306.517" fill="#60596A" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">SiLU</text>
+<text id="fx-42" x="500" y="332.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Defer emission</text>
+<polyline id="fx-43" points="369,313 403.52,313" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="412,313 402.52,308.26 402.52,317.74" fill="#222629" />
+<rect id="mul" x="639" y="278" width="208" height="169" rx="5" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.8" stroke-dasharray="none" />
+<text id="fx-45" x="743" y="313.86" fill="#8E462C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">mul   →   SwiGLU</text>
+<text id="fx-46" x="743" y="347.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2 tiles × 8 lanes</text>
+<rect id="tile0" x="659" y="369" width="80" height="49" rx="3" fill="#FFFFFF" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="fx-48" x="699" y="399.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">PC 48</text>
+<rect id="tile1" x="747" y="369" width="80" height="49" rx="3" fill="#FFFFFF" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="fx-50" x="787" y="399.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">PC 54</text>
+<polyline id="fx-51" points="588,313 630.52,313" fill="none" stroke="#60596A" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="639,313 629.52,308.26 629.52,317.74" fill="#60596A" />
+<polyline id="fx-52" points="369,412 630.52,412" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="639,412 629.52,407.26 629.52,416.74" fill="#222629" />
+<rect id="down" x="894" y="325" width="206" height="76" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fx-54" x="997" y="356.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Down   16 → 8</text>
+<text id="fx-55" x="997" y="382.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">PC 65</text>
+<polyline id="fx-56" points="847,363 885.52,363" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="894,363 884.52,358.26 884.52,367.74" fill="#8E462C" />
+<text id="fx-57" x="506" y="396.488" fill="#50595F" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Second operand</text>
+<rect id="fx-58" x="20" y="479" width="34" height="30" rx="4" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
 <text id="fx-59" x="37" y="500.86" fill="#FFFFFF" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">c</text>
-<text id="fx-60" x="66" y="501.889" fill="#162F49" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">PC 48    /    OP_BANG_SWIGLU</text>
-<text id="fx-61" x="1100" y="499.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">128-bit instruction   ·   addresses in bytes</text>
-<rect id="fx-62" x="20" y="534" width="254" height="70" rx="4" fill="#F0EBFA" stroke="#644795" stroke-width="1.6" stroke-dasharray="none" />
-<text id="fx-63" x="147" y="562.517" fill="#644795" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Control and tag</text>
-<text id="fx-64" x="147" y="588.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0x9510002b</text>
-<rect id="fx-65" x="282" y="534" width="227" height="70" rx="4" fill="#DDF3EF" stroke="#096D6C" stroke-width="1.6" stroke-dasharray="none" />
-<text id="fx-66" x="395.5" y="562.517" fill="#096D6C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Destination</text>
-<text id="fx-67" x="395.5" y="588.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0x0340   ·   row 13</text>
-<rect id="fx-68" x="517" y="534" width="214" height="70" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="fx-69" x="624" y="562.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Gate input</text>
-<text id="fx-70" x="624" y="588.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0x0240   ·   row 9</text>
-<rect id="fx-71" x="739" y="534" width="205" height="70" rx="4" fill="#E4EEFB" stroke="#245DA6" stroke-width="1.6" stroke-dasharray="none" />
-<text id="fx-72" x="841.5" y="562.517" fill="#245DA6" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Up input</text>
-<text id="fx-73" x="841.5" y="588.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0x02c0   ·   row 11</text>
-<rect id="fx-74" x="952" y="534" width="148" height="70" rx="4" fill="#FFF0E2" stroke="#A33E15" stroke-width="1.6" stroke-dasharray="none" />
-<text id="fx-75" x="1026" y="562.517" fill="#A33E15" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Length</text>
-<text id="fx-76" x="1026" y="588.831" fill="#162F49" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8 lanes</text>
-<polyline id="fx-77" points="20,625 1100,625" fill="none" stroke="#CEDBE4" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
-<text id="fx-78" x="20" y="653.831" fill="#455D72" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">NRAM rows are 64 B. Row 0 is reserved because a zero second-source address selects the adjacent-operand path.</text>
+<text id="fx-60" x="66" y="501.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">PC 48    /    OP_BANG_SWIGLU</text>
+<text id="fx-61" x="1100" y="499.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">128-bit instruction   ·   addresses in bytes</text>
+<rect id="fx-62" x="20" y="534" width="254" height="70" rx="4" fill="#EEECEF" stroke="#60596A" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fx-63" x="147" y="562.517" fill="#60596A" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Control and tag</text>
+<text id="fx-64" x="147" y="588.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0x9510002b</text>
+<rect id="fx-65" x="282" y="534" width="227" height="70" rx="4" fill="#E6EFEB" stroke="#355F5D" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fx-66" x="395.5" y="562.517" fill="#355F5D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Destination</text>
+<text id="fx-67" x="395.5" y="588.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0x0340   ·   row 13</text>
+<rect id="fx-68" x="517" y="534" width="214" height="70" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fx-69" x="624" y="562.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Gate input</text>
+<text id="fx-70" x="624" y="588.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0x0240   ·   row 9</text>
+<rect id="fx-71" x="739" y="534" width="205" height="70" rx="4" fill="#E6EDF3" stroke="#304F71" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fx-72" x="841.5" y="562.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Up input</text>
+<text id="fx-73" x="841.5" y="588.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0x02c0   ·   row 11</text>
+<rect id="fx-74" x="952" y="534" width="148" height="70" rx="4" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.6" stroke-dasharray="none" />
+<text id="fx-75" x="1026" y="562.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Length</text>
+<text id="fx-76" x="1026" y="588.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8 lanes</text>
+<polyline id="fx-77" points="20,625 1100,625" fill="none" stroke="#CACFD0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="fx-78" x="20" y="653.831" fill="#50595F" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">NRAM rows are 64 B. Row 0 is reserved because a zero second-source address selects the adjacent-operand path.</text>
 </svg>

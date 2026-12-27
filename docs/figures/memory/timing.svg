@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 766" width="1120" height="766" role="img" aria-labelledby="title desc">
+<title id="title">Timing • Trace the WRAM select path</title>
+<desc id="desc">On the same IPU global route, reset checks are positive while setup and hold are negative. At SS, the WRAM select to TFU setup path reaches the data pin at 6257.4863 ps.</desc>
+<rect id="page" x="0" y="0" width="1120" height="766" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-2" x="20" y="38.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="timing-3" x="63" y="38.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One IPU global route at three corners</text>
+<text id="timing-4" x="1100" y="36.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Z3   /   1,000 ps propagated clock</text>
+<text id="timing-5" x="143" y="93.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Setup (ns)</text>
+<polyline id="timing-6" points="289,116 289,267" fill="none" stroke="#878D90" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timing-7" x="23" y="145.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SS</text>
+<rect id="timing-8" x="157.352" y="130.5" width="131.648" height="17" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-9" x="361" y="145.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">−4.073</text>
+<text id="timing-10" x="23" y="199.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TT</text>
+<rect id="timing-11" x="188.184" y="184.5" width="100.816" height="17" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-12" x="361" y="199.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">−3.119</text>
+<text id="timing-13" x="23" y="253.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">FF</text>
+<rect id="timing-14" x="205.896" y="238.5" width="83.1043" height="17" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-15" x="361" y="253.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">−2.571</text>
+<text id="timing-16" x="388" y="93.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Hold (ns)</text>
+<polyline id="timing-17" points="534,116 534,267" fill="none" stroke="#878D90" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="timing-18" x="405.738" y="130.5" width="128.262" height="17" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-19" x="606" y="145.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">−0.969</text>
+<rect id="timing-20" x="449.849" y="184.5" width="84.1515" height="17" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-21" x="606" y="199.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">−0.636</text>
+<rect id="timing-22" x="471.818" y="238.5" width="62.1824" height="17" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-23" x="606" y="253.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">−0.470</text>
+<text id="timing-24" x="633" y="93.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Recovery (ns)</text>
+<polyline id="timing-25" points="633,116 633,267" fill="none" stroke="#878D90" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="timing-26" x="633" y="130.5" width="88.7032" height="17" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-27" x="851" y="145.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">+0.319</text>
+<rect id="timing-28" x="633" y="184.5" width="116.252" height="17" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-29" x="851" y="199.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">+0.418</text>
+<rect id="timing-30" x="633" y="238.5" width="130.484" height="17" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-31" x="851" y="253.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">+0.469</text>
+<text id="timing-32" x="878" y="93.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Removal (ns)</text>
+<polyline id="timing-33" points="878,116 878,267" fill="none" stroke="#878D90" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="timing-34" x="878" y="130.5" width="116.115" height="17" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-35" x="1096" y="145.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">+0.109</text>
+<rect id="timing-36" x="878" y="184.5" width="117.815" height="17" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-37" x="1096" y="199.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">+0.110</text>
+<rect id="timing-38" x="878" y="238.5" width="122.704" height="17" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-39" x="1096" y="253.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">+0.115</text>
+<text id="timing-40" x="143" y="300.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−4.3 to 0</text>
+<text id="timing-41" x="388" y="300.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−1.05 to 0</text>
+<text id="timing-42" x="633" y="300.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0 to +0.50</text>
+<text id="timing-43" x="878" y="300.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0 to +0.13</text>
+<text id="timing-44" x="20" y="344.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Each column has its own scale. The standard-cell corner varies. The SRAM timing model and wire RC remain fixed.</text>
+<polyline id="timing-45" points="20,370 1100,370" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timing-46" x="20" y="414.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="timing-47" x="63" y="414.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Where the SS setup path spends 6.257 ns</text>
+<text id="timing-48" x="1100" y="412.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">WRAM buffer select to TFU register</text>
+<text id="timing-49" x="23" y="460.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Launch</text>
+<text id="timing-50" x="397.358" y="461.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Required    2.185 ns</text>
+<text id="timing-51" x="1095" y="461.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Arrival    6.257 ns</text>
+<rect id="timing-52" x="22" y="485" width="49.5383" height="40" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-53" x="46.7691" y="511.174" fill="#FFFFFF" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="timing-54" x="73.5383" y="485" width="216.377" height="40" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-55" x="181.727" y="511.174" fill="#FFFFFF" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="timing-56" x="291.915" y="485" width="91.2308" height="40" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-57" x="337.53" y="511.174" fill="#FFFFFF" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="timing-58" x="385.146" y="485" width="224.559" height="40" rx="0" fill="#AE6039" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-59" x="497.425" y="511.174" fill="#FFFFFF" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<rect id="timing-60" x="611.705" y="485" width="27.6588" height="40" rx="0" fill="#565257" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-61" x="625.534" y="511.174" fill="#FFFFFF" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<rect id="timing-62" x="641.364" y="485" width="453.636" height="40" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-63" x="868.182" y="511.174" fill="#FFFFFF" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<polyline id="timing-64" points="397.358,474 397.358,535" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="timing-65" x="22" y="560" width="25" height="26" rx="0" fill="#535B60" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-66" x="34.5" y="578.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<text id="timing-67" x="60" y="579.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Input delay</text>
+<text id="timing-68" x="347" y="579.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">0.300 ns</text>
+<rect id="timing-69" x="385" y="560" width="25" height="26" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-70" x="397.5" y="578.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<text id="timing-71" x="423" y="579.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Select buffers</text>
+<text id="timing-72" x="710" y="579.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1.271 ns</text>
+<rect id="timing-73" x="748" y="560" width="25" height="26" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-74" x="760.5" y="578.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<text id="timing-75" x="786" y="579.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Before ECC</text>
+<text id="timing-76" x="1073" y="579.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">0.543 ns</text>
+<rect id="timing-77" x="22" y="603" width="25" height="26" rx="0" fill="#AE6039" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-78" x="34.5" y="621.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="timing-79" x="60" y="622.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Through ECC</text>
+<text id="timing-80" x="347" y="622.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1.319 ns</text>
+<rect id="timing-81" x="385" y="603" width="25" height="26" rx="0" fill="#565257" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-82" x="397.5" y="621.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="timing-83" x="423" y="622.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">After ECC</text>
+<text id="timing-84" x="710" y="622.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">0.173 ns</text>
+<rect id="timing-85" x="748" y="603" width="25" height="26" rx="0" fill="#222629" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-86" x="760.5" y="621.831" fill="#FFFFFF" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<text id="timing-87" x="786" y="622.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Logic to TFU D</text>
+<text id="timing-88" x="1073" y="622.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2.652 ns</text>
+<polyline id="timing-89" points="20,650 1100,650" fill="none" stroke="#C9CDCE" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timing-90" x="20" y="688.86" fill="#8E462C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Setup slack    2.1849 − 6.2575 = −4.0726 ns</text>
+<text id="timing-91" x="1098" y="688.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">The last segment accounts for 42.4% of arrival time.</text>
+<polyline id="timing-92" points="20,719 1100,719" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timing-93" x="20" y="747.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Values are rounded independently. Timing uses parasitics estimated from global routing. Detailed-route timing remains open.</text>
+</svg>
