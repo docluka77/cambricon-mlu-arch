@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 525" width="1120" height="525" role="img" aria-labelledby="title desc">
+<title id="title">Four writes assemble a BANG instruction</title>
+<desc id="desc">The 256-entry test instance reads the same program through both IMEM windows.</desc>
+<rect id="page" x="0" y="0" width="1120" height="525" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="imem-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="imem-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">PC 0 in two address windows</text>
+<text id="imem-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Word index = byte address [3:2]</text>
+<text id="imem-5" x="22" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Word</text>
+<text id="imem-6" x="143" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Low window</text>
+<text id="imem-7" x="311" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">High window</text>
+<text id="imem-8" x="482" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">W accepted</text>
+<text id="imem-9" x="646" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AW accepted</text>
+<text id="imem-10" x="811" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">B accepted</text>
+<text id="imem-11" x="964" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Readback</text>
+<polyline id="imem-12" points="20,93 1100,93" fill="none" stroke="#222629" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="imem-13" x="22" y="121.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0</text>
+<text id="imem-14" x="143" y="121.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">4000</text>
+<text id="imem-15" x="311" y="121.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">8000</text>
+<text id="imem-16" x="482" y="121.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C9</text>
+<text id="imem-17" x="646" y="121.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C9</text>
+<text id="imem-18" x="811" y="121.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C10</text>
+<text id="imem-19" x="964" y="121.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">00000004</text>
+<rect id="imem-20" x="20" y="136" width="1080" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="imem-21" x="22" y="159.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1</text>
+<text id="imem-22" x="143" y="159.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">4004</text>
+<text id="imem-23" x="311" y="159.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">8004</text>
+<text id="imem-24" x="482" y="159.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C12</text>
+<text id="imem-25" x="646" y="159.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C13</text>
+<text id="imem-26" x="811" y="159.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C14</text>
+<text id="imem-27" x="964" y="159.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">00000000</text>
+<text id="imem-28" x="22" y="197.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">2</text>
+<text id="imem-29" x="143" y="197.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">4008</text>
+<text id="imem-30" x="311" y="197.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">8008</text>
+<text id="imem-31" x="482" y="197.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C16</text>
+<text id="imem-32" x="646" y="197.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C16</text>
+<text id="imem-33" x="811" y="197.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C17</text>
+<text id="imem-34" x="964" y="197.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">00000040</text>
+<text id="imem-35" x="22" y="235.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">3</text>
+<text id="imem-36" x="143" y="235.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">400C</text>
+<text id="imem-37" x="311" y="235.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">800C</text>
+<text id="imem-38" x="482" y="235.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C19</text>
+<text id="imem-39" x="646" y="235.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C19</text>
+<text id="imem-40" x="811" y="235.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C20</text>
+<text id="imem-41" x="964" y="235.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C1920001</text>
+<polyline id="imem-42" points="20,251 1100,251" fill="none" stroke="#222629" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="imem-43" x="20" y="292.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="imem-44" x="63" y="292.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">The assembled 128-bit instruction</text>
+<text id="imem-45" x="1100" y="290.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Least significant word at the lowest address</text>
+<rect id="imem-46" x="20" y="312" width="268" height="75" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="imem-47" x="154" y="343.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1920001</text>
+<text id="imem-48" x="154" y="369.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 3    ·    [127:96]</text>
+<rect id="imem-49" x="290" y="312" width="268" height="75" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="imem-50" x="424" y="343.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">00000040</text>
+<text id="imem-51" x="424" y="369.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 2    ·    [95:64]</text>
+<rect id="imem-52" x="560" y="312" width="268" height="75" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="imem-53" x="694" y="343.017" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">00000000</text>
+<text id="imem-54" x="694" y="369.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 1    ·    [63:32]</text>
+<rect id="imem-55" x="830" y="312" width="268" height="75" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="imem-56" x="964" y="343.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">00000004</text>
+<text id="imem-57" x="964" y="369.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0    ·    [31:0]</text>
+<text id="imem-58" x="20" y="419.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">OP_BANG_MEMCPY_1D</text>
+<text id="imem-59" x="310" y="419.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">GDRAM 0x0000    →    NRAM 0x0040      ·      4 words of 64 bits</text>
+<text id="imem-60" x="20" y="456.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Readback check</text>
+<text id="imem-61" x="310" y="456.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">60 / 60 matches per window     ·     15 instructions     ·     seed 7720</text>
+<polyline id="imem-62" points="20,478 1100,478" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="imem-63" x="20" y="506.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Write cycles are from the original program. A separate pass reads both windows before submitting the doorbell.</text>
+</svg>

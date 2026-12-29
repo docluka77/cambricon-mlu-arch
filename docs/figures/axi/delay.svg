@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 532" width="1120" height="532" role="img" aria-labelledby="title desc">
+<title id="title">Where 46 extra cycles go</title>
+<desc id="desc">A matched read-by-read decomposition of the two full SoC runs.</desc>
+<rect id="page" x="0" y="0" width="1120" height="532" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="delay-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="delay-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Time from chip request to R transfer</text>
+<text id="delay-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">16 reads in program order     •     cycles</text>
+<rect id="delay-5" x="210" y="60" width="217.6" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-6" x="318.8" y="82.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">PC 0   ·   0000</text>
+<rect id="delay-7" x="431.6" y="60" width="217.6" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-8" x="540.4" y="82.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">PC 1   ·   0100</text>
+<rect id="delay-9" x="653.2" y="60" width="439.2" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-10" x="872.8" y="82.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">PC 4   ·   0200</text>
+<text id="delay-11" x="20" y="126.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">7701    total</text>
+<rect id="delay-12" x="210" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-13" x="235.5" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="delay-14" x="265.4" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-15" x="290.9" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="delay-16" x="320.8" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-17" x="346.3" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="delay-18" x="376.2" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-19" x="401.7" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="delay-20" x="431.6" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-21" x="457.1" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="delay-22" x="487" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-23" x="512.5" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="delay-24" x="542.4" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-25" x="567.9" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="delay-26" x="597.8" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-27" x="623.3" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="delay-28" x="653.2" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-29" x="678.7" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="delay-30" x="708.6" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-31" x="734.1" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="delay-32" x="764" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-33" x="789.5" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="delay-34" x="819.4" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-35" x="844.9" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="delay-36" x="874.8" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-37" x="900.3" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="delay-38" x="930.2" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-39" x="955.7" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="delay-40" x="985.6" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-41" x="1011.1" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="delay-42" x="1041" y="103" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-43" x="1066.5" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<text id="delay-44" x="20" y="167.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">7702    total</text>
+<rect id="delay-45" x="210" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-46" x="235.5" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<rect id="delay-47" x="265.4" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-48" x="290.9" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="delay-49" x="320.8" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-50" x="346.3" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="delay-51" x="376.2" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-52" x="401.7" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="delay-53" x="431.6" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-54" x="457.1" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<rect id="delay-55" x="487" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-56" x="512.5" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="delay-57" x="542.4" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-58" x="567.9" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="delay-59" x="597.8" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-60" x="623.3" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="delay-61" x="653.2" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-62" x="678.7" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="delay-63" x="708.6" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-64" x="734.1" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="delay-65" x="764" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-66" x="789.5" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="delay-67" x="819.4" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-68" x="844.9" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="delay-69" x="874.8" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-70" x="900.3" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="delay-71" x="930.2" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-72" x="955.7" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="delay-73" x="985.6" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-74" x="1011.1" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="delay-75" x="1041" y="144" width="51" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-76" x="1066.5" y="166.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<text id="delay-77" x="20" y="208.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Extra AR wait</text>
+<rect id="delay-78" x="210" y="185" width="51" height="34" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-79" x="235.5" y="207.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="delay-80" x="265.4" y="185" width="51" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-81" x="290.9" y="207.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="delay-82" x="320.8" y="185" width="51" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-83" x="346.3" y="207.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="delay-84" x="376.2" y="185" width="51" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-85" x="401.7" y="207.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="delay-86" x="431.6" y="185" width="51" height="34" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-87" x="457.1" y="207.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="delay-88" x="487" y="185" width="51" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-89" x="512.5" y="207.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="delay-90" x="542.4" y="185" width="51" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-91" x="567.9" y="207.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="delay-92" x="597.8" y="185" width="51" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-93" x="623.3" y="207.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="delay-94" x="653.2" y="185" width="51" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-95" x="678.7" y="207.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="delay-96" x="708.6" y="185" width="51" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-97" x="734.1" y="207.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="delay-98" x="764" y="185" width="51" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-99" x="789.5" y="207.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="delay-100" x="819.4" y="185" width="51" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-101" x="844.9" y="207.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="delay-102" x="874.8" y="185" width="51" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-103" x="900.3" y="207.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="delay-104" x="930.2" y="185" width="51" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-105" x="955.7" y="207.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="delay-106" x="985.6" y="185" width="51" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-107" x="1011.1" y="207.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="delay-108" x="1041" y="185" width="51" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-109" x="1066.5" y="207.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<text id="delay-110" x="20" y="249.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Extra R delay</text>
+<rect id="delay-111" x="210" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-112" x="235.5" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="delay-113" x="265.4" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-114" x="290.9" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="delay-115" x="320.8" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-116" x="346.3" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="delay-117" x="376.2" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-118" x="401.7" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="delay-119" x="431.6" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-120" x="457.1" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="delay-121" x="487" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-122" x="512.5" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="delay-123" x="542.4" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-124" x="567.9" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="delay-125" x="597.8" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-126" x="623.3" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="delay-127" x="653.2" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-128" x="678.7" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="delay-129" x="708.6" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-130" x="734.1" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="delay-131" x="764" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-132" x="789.5" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="delay-133" x="819.4" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-134" x="844.9" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="delay-135" x="874.8" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-136" x="900.3" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="delay-137" x="930.2" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-138" x="955.7" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="delay-139" x="985.6" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-140" x="1011.1" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="delay-141" x="1041" y="226" width="51" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-142" x="1066.5" y="248.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<text id="delay-143" x="20" y="312.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="delay-144" x="63" y="312.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Command processor performance counter</text>
+<text id="delay-145" x="1100" y="310.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">121 + 14 + 32 = 167 cycles</text>
+<text id="delay-146" x="20" y="371.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">7701</text>
+<rect id="delay-147" x="163" y="345" width="617.1" height="42" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-148" x="471.55" y="372.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">121</text>
+<text id="delay-149" x="793.1" y="372.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">121</text>
+<text id="delay-150" x="20" y="432.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">7702</text>
+<rect id="delay-151" x="163" y="406" width="617.1" height="42" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-152" x="471.55" y="433.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">121</text>
+<rect id="delay-153" x="780.1" y="406" width="71.4" height="42" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-154" x="815.8" y="433.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">14</text>
+<rect id="delay-155" x="851.5" y="406" width="163.2" height="42" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="delay-156" x="933.1" y="433.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">32</text>
+<text id="delay-157" x="1027.7" y="433.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">167</text>
+<text id="delay-158" x="163" y="479.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Baseline</text>
+<text id="delay-159" x="470" y="479.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">14 AR wait cycles</text>
+<text id="delay-160" x="784" y="479.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">16 × 2 response cycles</text>
+<polyline id="delay-161" points="20,485 1100,485" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="delay-162" x="20" y="513.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">R delays use edge differences. Counts exclude host loading. The two STATUS polls that first report halt are 48 cycles apart.</text>
+</svg>

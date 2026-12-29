@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 544" width="1120" height="544" role="img" aria-labelledby="title desc">
+<title id="title">Two writebacks under backpressure</title>
+<desc id="desc">W precedes AW for the GEMM output. AW precedes W for the copied data word.</desc>
+<rect id="page" x="0" y="0" width="1120" height="544" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-2" x="20" y="33.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="write-3" x="63" y="33.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">The same FIFO supports both arrival orders</text>
+<text id="write-4" x="1100" y="31.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Seed 7702     •     cycle at the rising edge</text>
+<text id="write-5" x="20" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Rising edge</text>
+<text id="write-6" x="242.444" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C366</text>
+<text id="write-7" x="343.333" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C367</text>
+<text id="write-8" x="444.222" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C368</text>
+<text id="write-9" x="545.111" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C369</text>
+<text id="write-10" x="646" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C370</text>
+<text id="write-11" x="746.889" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C371</text>
+<text id="write-12" x="847.778" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C372</text>
+<text id="write-13" x="948.667" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C373</text>
+<text id="write-14" x="1049.56" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C374</text>
+<text id="write-15" x="20" y="118.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Chip address</text>
+<rect id="write-16" x="193" y="95" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-17" x="242.444" y="118.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0400</text>
+<rect id="write-18" x="293.889" y="95" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-19" x="394.778" y="95" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-20" x="495.667" y="95" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-21" x="596.556" y="95" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-22" x="646" y="118.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0408</text>
+<rect id="write-23" x="697.444" y="95" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-24" x="798.333" y="95" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-25" x="899.222" y="95" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-26" x="1000.11" y="95" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-27" x="20" y="155.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AW</text>
+<rect id="write-28" x="193" y="132" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-29" x="293.889" y="132" width="98.8889" height="35" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-30" x="343.333" y="155.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">wait</text>
+<rect id="write-31" x="394.778" y="132" width="98.8889" height="35" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-32" x="444.222" y="155.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0400</text>
+<rect id="write-33" x="495.667" y="132" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-34" x="596.556" y="132" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-35" x="697.444" y="132" width="98.8889" height="35" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-36" x="746.889" y="155.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0408</text>
+<rect id="write-37" x="798.333" y="132" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-38" x="899.222" y="132" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-39" x="1000.11" y="132" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-40" x="20" y="192.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">W  low 16 bits</text>
+<rect id="write-41" x="193" y="169" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-42" x="293.889" y="169" width="98.8889" height="35" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-43" x="343.333" y="192.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0180</text>
+<rect id="write-44" x="394.778" y="169" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-45" x="495.667" y="169" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-46" x="596.556" y="169" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-47" x="697.444" y="169" width="98.8889" height="35" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-48" x="746.889" y="192.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">wait</text>
+<rect id="write-49" x="798.333" y="169" width="98.8889" height="35" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-50" x="847.778" y="192.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0001</text>
+<rect id="write-51" x="899.222" y="169" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-52" x="1000.11" y="169" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-53" x="20" y="229.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">B</text>
+<rect id="write-54" x="193" y="206" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-55" x="293.889" y="206" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-56" x="394.778" y="206" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-57" x="495.667" y="206" width="98.8889" height="35" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-58" x="545.111" y="229.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">OK</text>
+<rect id="write-59" x="596.556" y="206" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-60" x="697.444" y="206" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-61" x="798.333" y="206" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-62" x="899.222" y="206" width="98.8889" height="35" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-63" x="948.667" y="229.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">OK</text>
+<rect id="write-64" x="1000.11" y="206" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-65" x="20" y="266.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">FIFO depth</text>
+<rect id="write-66" x="193" y="243" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-67" x="293.889" y="243" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-68" x="343.333" y="266.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="write-69" x="394.778" y="243" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-70" x="444.222" y="266.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="write-71" x="495.667" y="243" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-72" x="596.556" y="243" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-73" x="697.444" y="243" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-74" x="746.889" y="266.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="write-75" x="798.333" y="243" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-76" x="847.778" y="266.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="write-77" x="899.222" y="243" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-78" x="1000.11" y="243" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-79" x="20" y="303.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">B pending</text>
+<rect id="write-80" x="193" y="280" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-81" x="293.889" y="280" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-82" x="394.778" y="280" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-83" x="495.667" y="280" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-84" x="545.111" y="303.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="write-85" x="596.556" y="280" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-86" x="697.444" y="280" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-87" x="798.333" y="280" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-88" x="899.222" y="280" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-89" x="948.667" y="303.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="write-90" x="1000.11" y="280" width="98.8889" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-91" x="20" y="340.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Writes counted</text>
+<rect id="write-92" x="193" y="317" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-93" x="293.889" y="317" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-94" x="394.778" y="317" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="write-95" x="495.667" y="317" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-96" x="545.111" y="340.331" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="write-97" x="596.556" y="317" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-98" x="646" y="340.331" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="write-99" x="697.444" y="317" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-100" x="746.889" y="340.331" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="write-101" x="798.333" y="317" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-102" x="847.778" y="340.331" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="write-103" x="899.222" y="317" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-104" x="948.667" y="340.331" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="write-105" x="1000.11" y="317" width="98.8889" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="write-106" x="1049.56" y="340.331" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<text id="write-107" x="20" y="399.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="write-108" x="63" y="399.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Full write payloads</text>
+<text id="write-109" x="1100" y="397.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">AWLEN 0     •     AWID 0     •     WSTRB FF     •     WLAST 1</text>
+<text id="write-110" x="20" y="435.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">GEMM</text>
+<text id="write-111" x="233" y="435.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0x0400</text>
+<text id="write-112" x="390" y="435.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0000000000000180</text>
+<text id="write-113" x="686" y="435.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Pop at C368    ·    B at C369</text>
+<text id="write-114" x="20" y="469.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">DMA copy</text>
+<text id="write-115" x="233" y="469.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0x0408</text>
+<text id="write-116" x="390" y="469.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">CAFE000000000001</text>
+<text id="write-117" x="686" y="469.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Pop at C372    ·    B at C373</text>
+<polyline id="write-118" points="20,497 1100,497" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="write-119" x="20" y="525.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Counts show pre-edge state. Orange means VALID without READY. Only green channel cells transfer a payload.</text>
+</svg>

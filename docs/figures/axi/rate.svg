@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 584" width="1120" height="584" role="img" aria-labelledby="title desc">
+<title id="title">Useful throughput at 100 MHz</title>
+<desc id="desc">Independent 512-byte tests include issue and drain. Reference line is the 64-bit port rate.</desc>
+<rect id="page" x="0" y="0" width="1120" height="584" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="rate-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="rate-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Write streams</text>
+<text id="rate-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">64 × 8 bytes     •     first offer through last B</text>
+<polyline id="rate-5" points="263,86 263,271" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rate-6" x="263" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<polyline id="rate-7" points="423,86 423,271" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rate-8" x="423" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">200</text>
+<polyline id="rate-9" points="583,86 583,271" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rate-10" x="583" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">400</text>
+<polyline id="rate-11" points="743,86 743,271" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rate-12" x="743" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">600</text>
+<polyline id="rate-13" points="903,86 903,271" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rate-14" x="903" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">800</text>
+<text id="rate-15" x="1100" y="76.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">MB/s     cycles</text>
+<text id="rate-16" x="20" y="119.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Always ready</text>
+<rect id="rate-17" x="263" y="104" width="620.606" height="18" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="rate-18" x="1010" y="119.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">775.76</text>
+<text id="rate-19" x="1099" y="119.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">66</text>
+<text id="rate-20" x="20" y="164.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">B after 5 cycles</text>
+<rect id="rate-21" x="263" y="149" width="585.143" height="18" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="rate-22" x="1010" y="164.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">731.43</text>
+<text id="rate-23" x="1099" y="164.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">70</text>
+<text id="rate-24" x="20" y="209.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Split channels</text>
+<rect id="rate-25" x="263" y="194" width="413.737" height="18" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="rate-26" x="1010" y="209.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">517.17</text>
+<text id="rate-27" x="1099" y="209.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">99</text>
+<text id="rate-28" x="20" y="254.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Odd edges only</text>
+<rect id="rate-29" x="263" y="239" width="317.519" height="18" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="rate-30" x="1010" y="254.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">396.90</text>
+<text id="rate-31" x="1099" y="254.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">129</text>
+<text id="rate-32" x="20" y="303.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="rate-33" x="63" y="303.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Serialized reads</text>
+<text id="rate-34" x="1100" y="301.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">One chip request at a time     •     first request through last R</text>
+<polyline id="rate-35" points="263,353 263,538" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rate-36" x="263" y="343.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<polyline id="rate-37" points="423,353 423,538" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rate-38" x="423" y="343.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">200</text>
+<polyline id="rate-39" points="583,353 583,538" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rate-40" x="583" y="343.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">400</text>
+<polyline id="rate-41" points="743,353 743,538" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rate-42" x="743" y="343.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">600</text>
+<polyline id="rate-43" points="903,353 903,538" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rate-44" x="903" y="343.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">800</text>
+<text id="rate-45" x="1100" y="343.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">MB/s     cycles</text>
+<text id="rate-46" x="20" y="386.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AR to R = 1</text>
+<rect id="rate-47" x="263" y="371" width="213.333" height="18" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="rate-48" x="1010" y="386.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">266.67</text>
+<text id="rate-49" x="1099" y="386.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">192</text>
+<text id="rate-50" x="20" y="431.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AR to R = 2</text>
+<rect id="rate-51" x="263" y="416" width="160" height="18" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="rate-52" x="1010" y="431.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">200.00</text>
+<text id="rate-53" x="1099" y="431.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">256</text>
+<text id="rate-54" x="20" y="476.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AR to R = 4</text>
+<rect id="rate-55" x="263" y="461" width="106.667" height="18" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="rate-56" x="1010" y="476.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">133.33</text>
+<text id="rate-57" x="1099" y="476.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">384</text>
+<text id="rate-58" x="20" y="521.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AR to R = 8</text>
+<rect id="rate-59" x="263" y="506" width="64" height="18" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="rate-60" x="1010" y="521.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">80.00</text>
+<text id="rate-61" x="1099" y="521.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">640</text>
+<polyline id="rate-62" points="20,537 1100,537" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rate-63" x="20" y="565.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">At one 8-byte beat per 10 ns the data port carries 800 MB/s. The measured rates include all bubbles and responses.</text>
+</svg>

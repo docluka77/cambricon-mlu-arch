@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 架构复现
 
-[English](README.en.md) · [互连与重传](docs/LINK_RECOVERY.md) · [向量与特殊函数](docs/VECTOR_FUNCTIONS.md) · [多精度计算](docs/TENSOR_ARITHMETIC.md) · [Decoder 推理](docs/DECODER_INFERENCE.md) · [指令与写回](docs/ISSUE_WRITEBACK.md) · [存储与物理实现](docs/MEMORY_PHYSICAL.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
+[English](README.en.md) · [主机与 AXI](docs/HOST_AXI.md) · [互连与重传](docs/LINK_RECOVERY.md) · [向量与特殊函数](docs/VECTOR_FUNCTIONS.md) · [多精度计算](docs/TENSOR_ARITHMETIC.md) · [Decoder 推理](docs/DECODER_INFERENCE.md) · [指令与写回](docs/ISSUE_WRITEBACK.md) · [存储与物理实现](docs/MEMORY_PHYSICAL.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
 
 这个项目用 **SystemVerilog 和 Python** 研究寒武纪思元系列可编程 AI 加速器。你可以从一条 128 位指令出发，沿着记分牌、片上存储和计算单元追到写回，也可以用四个输入值逐步复算两种 AllReduce。
 
@@ -9,6 +9,81 @@
 **图 1　从芯片到计算核。** 左图是 [芯片顶层](rtl/mlu_chip_top.sv) 的默认实例，右图选取 [IPU](rtl/mlu_ipu_core.sv) 的两条计算通路。橙色向上箭头表示 MPU 广播，右侧橙色双向箭头表示张量读写。方格示意并行结构，实际容量见[存储表](docs/ARCHITECTURE.md#memory)。
 
 > **复现范围**　本项目由社区独立实现。`MLUarch05` 和 `MLUarch06` 是研究目标。下文的指令编码、存储规模与时序行为均以仓库代码为准，尚未验证原厂二进制兼容性、逐周期一致性或商用芯片性能。
+
+## Arm 主机与 AXI 总线
+
+**一条 64 字节的 DMA 指令会在总线上发几次地址？** 开发分支 R14 的单时钟 SoC 在 PC 4 从 `0x0200` 搬运 8 个连续字。VCS 记录了 **8 次 AR 握手和 8 次 RLAST**。桥把每个 64 位字单独发成一笔 INCR 事务，`AxLEN = 0`。首字 `0xCAFE000000000001` 在 C280 到达，C372 经另一条 DMA 指令写回，64 位全部吻合。
+
+![同一程序写回点积 384 和原样搬运的 64 位数据。两笔写的地址与数据握手顺序相反。](docs/figures/axi/journey.svg)
+
+同一次执行还把 32 对 INT8 数的点积 **384** 写到 `0x0400`。这笔写在 C367 先交数据，C368 再交地址。紧接着的搬运写在 C371 先交地址，C372 再交数据。两笔写分别在 C369 和 C373 收到 B 响应。
+
+<details>
+<summary>从 Arm 侧的 AXI4-Lite 写入开始，查看 CSR、IMEM、门铃与读写背压</summary>
+
+![Arm 侧 AXI4-Lite 与 HBM 侧 AXI4 主接口的信号方向，虚线框圈出独立映射的总线逻辑。](docs/figures/axi/bridge.svg)
+
+接口由 UVM 主机驱动。程序经 60 笔 32 位写装入 15 条 BANG 指令，再向 `0x000C` 写入 `0x000F0000`。单独的读回实验在两个窗口各检查 60 个字，全部一致。
+
+![PC 0 的四个 32 位字、两个窗口地址、AW 与 W 接受时刻及拼接顺序。](docs/figures/axi/imem.svg)
+
+![独立地址槽和数据槽汇合为一次 MMIO 写。读请求与完整写同拍竞争时写优先。](docs/figures/axi/join.svg)
+
+![12 拍 AXI4-Lite 定向测试，显示等待中的 B、R 以及被延后的 W 和 AR。](docs/figures/axi/lite.svg)
+
+</details>
+
+<details>
+<summary>逐拍查看 8 次单拍读、四项写 FIFO 和两笔相反顺序的写回</summary>
+
+![PC 4 的 8 个连续 64 位字对应 8 次 AR 和 8 次带 RLAST 的 R 握手。](docs/figures/axi/beats.svg)
+
+![四项写队列、独立 AW 和 W 完成标志、待确认计数与读放行条件。](docs/figures/axi/fifo.svg)
+
+![种子 7702 的最后九拍写回观测，C367 数据先到，C371 地址先到。](docs/figures/axi/write.svg)
+
+</details>
+
+**读什么时候能越过写队列？** 定向重放中，最后一项写在 t8 出队，最后一笔 B 在 t12 返回。桥在 t13 判定可以读，t14 拉高 ARVALID，等到 t16 完成地址握手，t19 收到数据。把读地址改到另一行，等待时间相同。
+
+![四笔写后的读请求在 t4 发出，最后一次写响应在 t12，t16 读地址被接受，t19 收数。](docs/figures/axi/raw.svg)
+
+<details>
+<summary>查看保序成立的条件与两个触及容量上限的案例</summary>
+
+![两组边界输入分别触发满队列漏收第五笔请求与八笔未确认写入后的三位计数回绕。](docs/figures/axi/limits.svg)
+
+芯片写请求端没有 ready 回传。队列已满时，即使同拍弹出队首，第五笔请求仍未进入队列。连续 8 笔写均未收到响应时，三位待确认计数回绕，读地址在第一笔 B 之前被接受。这两种情况来自独立压力测试。原始 SoC 程序的两项计数峰值均为 1。
+
+</details>
+
+**背压增加的 46 拍去了哪里？** 两轮都完成了 16 读、2 写和 32 次 MAC。启用背压后，14 个地址各多等 1 拍，16 笔读响应各多等 2 拍。命令处理器从 **121 拍增加到 167 拍**。
+
+![逐笔比较 16 次读，背压多出 14 拍地址等待和 32 拍响应等待。](docs/figures/axi/delay.svg)
+
+<details>
+<summary>比较 512 笔独立请求的带宽、延迟和 P95</summary>
+
+![八组 512 字节独立负载的有效带宽和完成周期，最快连续写达到 775.76 MB/s。](docs/figures/axi/rate.svg)
+
+![八行各 64 个事务的完成延迟及均值、P95 和范围。](docs/figures/axi/latency.svg)
+
+100 MHz 下，每组传输 512 字节。从首笔请求计到末次响应，连续写为 775.76 MB/s，地址与数据错开限流时为 517.17 MB/s。读测试每次只发一笔，AR 至 R 为 2 拍时得到 200.00 MB/s。
+
+</details>
+
+<details>
+<summary>查看真实布局、三角时序及 13 个活动窗口的功耗和能耗</summary>
+
+![ASAP7 时钟树综合后 4550 个实例的实际 DEF 坐标，以及 SS、TT、FF 最大延迟与寄存器时序裕量。](docs/figures/axi/placement.svg)
+
+![13 个 VCD 窗口的总线逻辑平均功耗和积分能耗，区分程序加载、计算阶段与独立负载。](docs/figures/axi/energy.svg)
+
+只提取桥内 AXI、MMIO 和请求队列逻辑进行 ASAP7 布局与时钟树综合。以门铃写到主机首次读回停机状态为界，TT 估算能耗由 68.0359 增至 92.1269 pJ。该范围不含 Arm CPU、计算核、HBM 控制器或 PHY。
+
+</details>
+
+[完整总线轨迹与实验条件](docs/HOST_AXI.md) · [15 页矢量图册](docs/figures/axi/axi.pdf) · [6 页可编辑图源](docs/figures/axi/axi.drawio)
 
 ## NoC、C2C 与链路恢复
 

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 579" width="1120" height="579" role="img" aria-labelledby="title desc">
+<title id="title">Read and write backpressure</title>
+<desc id="desc">A stalled B response blocks both write inputs. The independent R data remains stable.</desc>
+<rect id="page" x="0" y="0" width="1120" height="579" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="lite-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Write first, defer the competing read</text>
+<text id="lite-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Directed AXI4-Lite replay     •     green = handshake</text>
+<text id="lite-5" x="20" y="74.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Rising edge</text>
+<text id="lite-6" x="229.833" y="74.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t0</text>
+<text id="lite-7" x="305.5" y="74.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t1</text>
+<text id="lite-8" x="381.167" y="74.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t2</text>
+<text id="lite-9" x="456.833" y="74.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t3</text>
+<text id="lite-10" x="532.5" y="74.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t4</text>
+<text id="lite-11" x="608.167" y="74.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t5</text>
+<text id="lite-12" x="683.833" y="74.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t6</text>
+<text id="lite-13" x="759.5" y="74.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t7</text>
+<text id="lite-14" x="835.167" y="74.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t8</text>
+<text id="lite-15" x="910.833" y="74.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t9</text>
+<text id="lite-16" x="986.5" y="74.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t10</text>
+<text id="lite-17" x="1062.17" y="74.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t11</text>
+<text id="lite-18" x="20" y="116.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AW</text>
+<rect id="lite-19" x="193" y="93" width="73.6667" height="35" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-20" x="229.833" y="116.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">OK</text>
+<rect id="lite-21" x="268.667" y="93" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-22" x="344.333" y="93" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-23" x="420" y="93" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-24" x="495.667" y="93" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-25" x="571.333" y="93" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-26" x="647" y="93" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-27" x="722.667" y="93" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-28" x="798.333" y="93" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-29" x="874" y="93" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-30" x="949.667" y="93" width="73.6667" height="35" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-31" x="986.5" y="116.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">OK</text>
+<rect id="lite-32" x="1025.33" y="93" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-33" x="20" y="153.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">W</text>
+<rect id="lite-34" x="193" y="130" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-35" x="268.667" y="130" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-36" x="344.333" y="130" width="73.6667" height="35" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-37" x="381.167" y="153.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">OK</text>
+<rect id="lite-38" x="420" y="130" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-39" x="495.667" y="130" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-40" x="571.333" y="130" width="73.6667" height="35" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-41" x="608.167" y="153.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">wait</text>
+<rect id="lite-42" x="647" y="130" width="73.6667" height="35" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-43" x="683.833" y="153.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">wait</text>
+<rect id="lite-44" x="722.667" y="130" width="73.6667" height="35" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-45" x="759.5" y="153.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">wait</text>
+<rect id="lite-46" x="798.333" y="130" width="73.6667" height="35" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-47" x="835.167" y="153.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">OK</text>
+<rect id="lite-48" x="874" y="130" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-49" x="949.667" y="130" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-50" x="1025.33" y="130" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-51" x="20" y="190.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">B</text>
+<rect id="lite-52" x="193" y="167" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-53" x="268.667" y="167" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-54" x="344.333" y="167" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-55" x="420" y="167" width="73.6667" height="35" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-56" x="456.833" y="190.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">wait</text>
+<rect id="lite-57" x="495.667" y="167" width="73.6667" height="35" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-58" x="532.5" y="190.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">wait</text>
+<rect id="lite-59" x="571.333" y="167" width="73.6667" height="35" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-60" x="608.167" y="190.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">wait</text>
+<rect id="lite-61" x="647" y="167" width="73.6667" height="35" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-62" x="683.833" y="190.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">wait</text>
+<rect id="lite-63" x="722.667" y="167" width="73.6667" height="35" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-64" x="759.5" y="190.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">OK</text>
+<rect id="lite-65" x="798.333" y="167" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-66" x="874" y="167" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-67" x="949.667" y="167" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-68" x="1025.33" y="167" width="73.6667" height="35" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-69" x="1062.17" y="190.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">OK</text>
+<text id="lite-70" x="20" y="227.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AR</text>
+<rect id="lite-71" x="193" y="204" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-72" x="268.667" y="204" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-73" x="344.333" y="204" width="73.6667" height="35" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-74" x="381.167" y="227.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">wait</text>
+<rect id="lite-75" x="420" y="204" width="73.6667" height="35" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-76" x="456.833" y="227.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">OK</text>
+<rect id="lite-77" x="495.667" y="204" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-78" x="571.333" y="204" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-79" x="647" y="204" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-80" x="722.667" y="204" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-81" x="798.333" y="204" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-82" x="874" y="204" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-83" x="949.667" y="204" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-84" x="1025.33" y="204" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-85" x="20" y="264.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R</text>
+<rect id="lite-86" x="193" y="241" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-87" x="268.667" y="241" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-88" x="344.333" y="241" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-89" x="420" y="241" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-90" x="495.667" y="241" width="73.6667" height="35" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-91" x="532.5" y="264.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">wait</text>
+<rect id="lite-92" x="571.333" y="241" width="73.6667" height="35" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-93" x="608.167" y="264.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">wait</text>
+<rect id="lite-94" x="647" y="241" width="73.6667" height="35" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-95" x="683.833" y="264.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">wait</text>
+<rect id="lite-96" x="722.667" y="241" width="73.6667" height="35" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-97" x="759.5" y="264.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">wait</text>
+<rect id="lite-98" x="798.333" y="241" width="73.6667" height="35" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-99" x="835.167" y="264.331" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">wait</text>
+<rect id="lite-100" x="874" y="241" width="73.6667" height="35" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-101" x="910.833" y="264.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">OK</text>
+<rect id="lite-102" x="949.667" y="241" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-103" x="1025.33" y="241" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-104" x="20" y="301.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">MMIO access</text>
+<rect id="lite-105" x="193" y="278" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-106" x="268.667" y="278" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-107" x="344.333" y="278" width="73.6667" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-108" x="381.167" y="301.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">WR</text>
+<rect id="lite-109" x="420" y="278" width="73.6667" height="35" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-110" x="456.833" y="301.331" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">RD</text>
+<rect id="lite-111" x="495.667" y="278" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-112" x="571.333" y="278" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-113" x="647" y="278" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-114" x="722.667" y="278" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-115" x="798.333" y="278" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-116" x="874" y="278" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="lite-117" x="949.667" y="278" width="73.6667" height="35" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-118" x="986.5" y="301.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">WR</text>
+<rect id="lite-119" x="1025.33" y="278" width="73.6667" height="35" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="lite-120" x="20" y="357.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="lite-121" x="63" y="357.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">The second W waits behind B</text>
+<text id="lite-122" x="1100" y="355.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">RDATA = 0x00000007 from t4 through t9</text>
+<polyline id="lite-123" points="190,382 190,526" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="lite-124" points="265.833,382 265.833,526" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="lite-125" points="341.667,382 341.667,526" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="lite-126" points="417.5,382 417.5,526" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="lite-127" points="493.333,382 493.333,526" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="lite-128" points="569.167,382 569.167,526" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="lite-129" points="645,382 645,526" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="lite-130" points="720.833,382 720.833,526" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="lite-131" points="796.667,382 796.667,526" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="lite-132" points="872.5,382 872.5,526" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="lite-133" points="948.333,382 948.333,526" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="lite-134" points="1024.17,382 1024.17,526" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="lite-135" points="1100,382 1100,526" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="lite-136" x="20" y="407.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">BVALID</text>
+<polyline id="lite-137" points="190,411 265.833,411 265.833,411 341.667,411 341.667,411 417.5,411 417.5,387 493.333,387 493.333,387 569.167,387 569.167,387 645,387 645,387 720.833,387 720.833,387 796.667,387 796.667,411 872.5,411 872.5,411 948.333,411 948.333,411 1024.17,411 1024.17,387 1100,387" fill="none" stroke="#304F71" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="lite-138" x="20" y="443.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">BREADY</text>
+<polyline id="lite-139" points="190,423 265.833,423 265.833,423 341.667,423 341.667,423 417.5,423 417.5,447 493.333,447 493.333,447 569.167,447 569.167,447 645,447 645,447 720.833,447 720.833,423 796.667,423 796.667,423 872.5,423 872.5,423 948.333,423 948.333,423 1024.17,423 1024.17,423 1100,423" fill="none" stroke="#8E462C" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="lite-140" x="20" y="479.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">WVALID</text>
+<polyline id="lite-141" points="190,483 265.833,483 265.833,483 341.667,483 341.667,459 417.5,459 417.5,483 493.333,483 493.333,483 569.167,483 569.167,459 645,459 645,459 720.833,459 720.833,459 796.667,459 796.667,459 872.5,459 872.5,483 948.333,483 948.333,483 1024.17,483 1024.17,483 1100,483" fill="none" stroke="#304F71" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="lite-142" x="20" y="515.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">WREADY</text>
+<polyline id="lite-143" points="190,495 265.833,495 265.833,495 341.667,495 341.667,495 417.5,495 417.5,519 493.333,519 493.333,519 569.167,519 569.167,519 645,519 645,519 720.833,519 720.833,519 796.667,519 796.667,495 872.5,495 872.5,519 948.333,519 948.333,519 1024.17,519 1024.17,519 1100,519" fill="none" stroke="#8E462C" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="lite-144" points="20,532 1100,532" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="lite-145" x="20" y="560.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">At t2 the joined write wins. AR fires at t3. The next W transfers at t8 and meets its AW at t10.</text>
+</svg>

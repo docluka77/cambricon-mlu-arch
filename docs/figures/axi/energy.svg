@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 695" width="1120" height="695" role="img" aria-labelledby="title desc">
+<title id="title">Power and energy of the bus slice</title>
+<desc id="desc">Mean power and integrated energy are reported separately for thirteen nonoverlapping windows.</desc>
+<rect id="page" x="0" y="0" width="1120" height="695" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="energy-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Power and energy over each replay window</text>
+<text id="energy-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">TT    ·    0.70 V    ·    25 °C    ·    100 MHz</text>
+<text id="energy-5" x="20" y="81.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Workload</text>
+<text id="energy-6" x="307" y="81.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cycles</text>
+<text id="energy-7" x="427" y="81.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Power (µW)</text>
+<text id="energy-8" x="795" y="81.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Window energy (pJ)</text>
+<polyline id="energy-9" points="20,98 1100,98" fill="none" stroke="#222629" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="energy-10" x="20" y="126.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">IMEM writes</text>
+<text id="energy-11" x="367" y="126.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">194</text>
+<rect id="energy-12" x="419" y="113.5" width="72.071" height="13" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-13" x="735" y="126.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">53.7843</text>
+<rect id="energy-14" x="787" y="113.5" width="64.6918" height="13" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-15" x="1099" y="126.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">104.3415</text>
+<text id="energy-16" x="20" y="165.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SoC run 7701</text>
+<text id="energy-17" x="367" y="165.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">125</text>
+<rect id="energy-18" x="419" y="152.5" width="72.9345" height="13" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-19" x="735" y="165.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">54.4287</text>
+<rect id="energy-20" x="787" y="152.5" width="42.1823" height="13" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-21" x="1099" y="165.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">68.0359</text>
+<text id="energy-22" x="20" y="204.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SoC run 7702</text>
+<text id="energy-23" x="367" y="204.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">173</text>
+<rect id="energy-24" x="419" y="191.5" width="71.3584" height="13" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-25" x="735" y="204.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">53.2526</text>
+<rect id="energy-26" x="787" y="191.5" width="57.1187" height="13" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-27" x="1099" y="204.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">92.1269</text>
+<polyline id="energy-28" points="20,217 1100,217" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="energy-29" x="20" y="243.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Lite contention</text>
+<text id="energy-30" x="367" y="243.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">12</text>
+<rect id="energy-31" x="419" y="230.5" width="70.565" height="13" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-32" x="735" y="243.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">52.6605</text>
+<rect id="energy-33" x="787" y="230.5" width="3.91794" height="13" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-34" x="1099" y="243.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">6.3193</text>
+<text id="energy-35" x="20" y="282.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">RAW sequence</text>
+<text id="energy-36" x="367" y="282.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">20</text>
+<rect id="energy-37" x="419" y="269.5" width="113.416" height="13" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-38" x="735" y="282.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">84.6390</text>
+<rect id="energy-39" x="787" y="269.5" width="10.4952" height="13" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-40" x="1099" y="282.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">16.9278</text>
+<polyline id="energy-41" points="20,295 1100,295" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="energy-42" x="20" y="321.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Always ready</text>
+<text id="energy-43" x="367" y="321.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">66</text>
+<rect id="energy-44" x="419" y="308.5" width="208.962" height="13" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-45" x="735" y="321.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">155.9421</text>
+<rect id="energy-46" x="787" y="308.5" width="63.8115" height="13" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-47" x="1099" y="321.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">102.9218</text>
+<text id="energy-48" x="20" y="360.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">B after 5 cycles</text>
+<text id="energy-49" x="367" y="360.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">70</text>
+<rect id="energy-50" x="419" y="347.5" width="202.69" height="13" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-51" x="735" y="360.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">151.2612</text>
+<rect id="energy-52" x="787" y="347.5" width="65.6474" height="13" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-53" x="1099" y="360.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">105.8828</text>
+<text id="energy-54" x="20" y="399.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Split channels</text>
+<text id="energy-55" x="367" y="399.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">99</text>
+<rect id="energy-56" x="419" y="386.5" width="219.484" height="13" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-57" x="735" y="399.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">163.7941</text>
+<rect id="energy-58" x="787" y="386.5" width="100.537" height="13" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-59" x="1099" y="399.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">162.1562</text>
+<text id="energy-60" x="20" y="438.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Odd edges only</text>
+<text id="energy-61" x="367" y="438.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">129</text>
+<rect id="energy-62" x="419" y="425.5" width="220.109" height="13" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-63" x="735" y="438.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">164.2603</text>
+<rect id="energy-64" x="787" y="425.5" width="131.375" height="13" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-65" x="1099" y="438.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">211.8958</text>
+<polyline id="energy-66" points="20,451 1100,451" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="energy-67" x="20" y="477.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AR to R = 1</text>
+<text id="energy-68" x="367" y="477.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">192</text>
+<rect id="energy-69" x="419" y="464.5" width="71.6442" height="13" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-70" x="735" y="477.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">53.4658</text>
+<rect id="energy-71" x="787" y="464.5" width="63.6457" height="13" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-72" x="1099" y="477.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">102.6544</text>
+<text id="energy-73" x="20" y="516.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AR to R = 2</text>
+<text id="energy-74" x="367" y="516.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">256</text>
+<rect id="energy-75" x="419" y="503.5" width="69.7197" height="13" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-76" x="735" y="516.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">52.0296</text>
+<rect id="energy-77" x="787" y="503.5" width="82.5815" height="13" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-78" x="1099" y="516.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">133.1959</text>
+<text id="energy-79" x="20" y="555.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AR to R = 4</text>
+<text id="energy-80" x="367" y="555.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">384</text>
+<rect id="energy-81" x="419" y="542.5" width="67.7969" height="13" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-82" x="735" y="555.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">50.5947</text>
+<rect id="energy-83" x="787" y="542.5" width="120.456" height="13" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-84" x="1099" y="555.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">194.2836</text>
+<text id="energy-85" x="20" y="594.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AR to R = 8</text>
+<text id="energy-86" x="367" y="594.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">640</text>
+<rect id="energy-87" x="419" y="581.5" width="66.2598" height="13" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-88" x="735" y="594.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">49.4476</text>
+<rect id="energy-89" x="787" y="581.5" width="196.208" height="13" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="energy-90" x="1099" y="594.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">316.4648</text>
+<polyline id="energy-91" points="20,613 1100,613" fill="none" stroke="#222629" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="energy-92" x="20" y="637.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Program window = doorbell through the first returned halted status. Energy includes all host polling in that window.</text>
+<polyline id="energy-93" points="20,648 1100,648" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="energy-94" x="20" y="676.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Power uses zero-delay VCS activity on the placed netlist. Different windows span different operations and durations.</text>
+</svg>

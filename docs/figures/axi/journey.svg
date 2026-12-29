@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 488" width="1120" height="488" role="img" aria-labelledby="title desc">
+<title id="title">A 64-bit word through the SoC</title>
+<desc id="desc">Compare a loaded and returned word with the dot product from the same program. All edge numbers use the same 10 ns clock.</desc>
+<rect id="page" x="0" y="0" width="1120" height="488" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="journey-2" x="20" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="journey-3" x="63" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One program, two output words</text>
+<text id="journey-4" x="1100" y="32.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">VCS / UVM     •     seed 7702     •     100 MHz</text>
+<rect id="j0" x="20" y="57" width="227" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-6" x="133.5" y="84.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Host loads IMEM</text>
+<text id="journey-7" x="133.5" y="110.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">60 writes   ·   C9–202</text>
+<rect id="j1" x="289" y="57" width="218" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-9" x="398" y="84.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Command queue</text>
+<text id="journey-10" x="398" y="110.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0x000C   ·   C204</text>
+<polyline id="journey-11" points="247,91 280.52,91" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="289,91 279.52,86.26 279.52,95.74" fill="#222629" />
+<rect id="j2" x="549" y="57" width="257" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-13" x="677.5" y="84.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">DMA and compute</text>
+<text id="journey-14" x="677.5" y="110.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">16 reads   ·   32 MACs</text>
+<polyline id="journey-15" points="507,91 540.52,91" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="549,91 539.52,86.26 539.52,95.74" fill="#222629" />
+<rect id="j3" x="848" y="57" width="252" height="68" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-17" x="974" y="84.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Host reads STATUS</text>
+<text id="journey-18" x="974" y="110.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0x00000006   ·   C376</text>
+<polyline id="journey-19" points="806,91 839.52,91" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="848,91 838.52,86.26 838.52,95.74" fill="#222629" />
+<text id="journey-20" x="20" y="174.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="journey-21" x="63" y="174.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Read operands and matching write payloads</text>
+<text id="journey-22" x="1100" y="172.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">C = rising edge     •     A address    D data    B response</text>
+<rect id="journey-23" x="20" y="201" width="243" height="79" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-24" x="141.5" y="234.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x0000  /  0x0100</text>
+<text id="journey-25" x="141.5" y="260.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 × 03   and   32 × 04</text>
+<rect id="journey-26" x="331" y="201" width="222" height="79" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-27" x="442" y="234.017" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">INT8 dot product</text>
+<text id="journey-28" x="442" y="260.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 × 3 × 4 = 384</text>
+<rect id="journey-29" x="621" y="201" width="242" height="79" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-30" x="742" y="234.017" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x0400    ·    384</text>
+<text id="journey-31" x="742" y="260.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">D 367    A 368    B 369</text>
+<rect id="journey-32" x="931" y="201" width="169" height="79" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-33" x="1015.5" y="234.017" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Readout</text>
+<text id="journey-34" x="1015.5" y="260.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0000 0180</text>
+<polyline id="journey-35" points="263,240.5 322.52,240.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="331,240.5 321.52,235.76 321.52,245.24" fill="#222629" />
+<polyline id="journey-36" points="553,240.5 612.52,240.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="621,240.5 611.52,235.76 611.52,245.24" fill="#222629" />
+<polyline id="journey-37" points="863,240.5 922.52,240.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="931,240.5 921.52,235.76 921.52,245.24" fill="#222629" />
+<rect id="journey-38" x="20" y="309" width="243" height="79" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-39" x="141.5" y="342.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x0200    ·    first word</text>
+<text id="journey-40" x="141.5" y="368.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">A 276    D 280</text>
+<rect id="journey-41" x="331" y="309" width="222" height="79" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-42" x="442" y="342.017" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">NRAM row 4</text>
+<text id="journey-43" x="442" y="368.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">PC 4    →    PC 13</text>
+<rect id="journey-44" x="621" y="309" width="242" height="79" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-45" x="742" y="342.017" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0x0408    ·    copy</text>
+<text id="journey-46" x="742" y="368.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">A 371    D 372    B 373</text>
+<rect id="journey-47" x="931" y="309" width="169" height="79" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-48" x="1015.5" y="342.017" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Match</text>
+<text id="journey-49" x="1015.5" y="368.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">64 / 64 bits</text>
+<polyline id="journey-50" points="263,348.5 322.52,348.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="331,348.5 321.52,343.76 321.52,353.24" fill="#222629" />
+<polyline id="journey-51" points="553,348.5 612.52,348.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="621,348.5 611.52,343.76 611.52,353.24" fill="#222629" />
+<polyline id="journey-52" points="863,348.5 922.52,348.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="931,348.5 921.52,343.76 921.52,353.24" fill="#222629" />
+<text id="journey-53" x="20" y="424.86" fill="#556443" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0xCAFE000000000001</text>
+<text id="journey-54" x="330" y="424.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">HBM read data at C280 and write data at C372 match bit for bit.</text>
+<polyline id="journey-55" points="20,441 1100,441" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="journey-56" x="20" y="469.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The two writes complete their address and data in opposite orders. Each has its own B response.</text>
+</svg>

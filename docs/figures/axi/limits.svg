@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 508" width="1120" height="508" role="img" aria-labelledby="title desc">
+<title id="title">The limits of the admission contract</title>
+<desc id="desc">Two intentionally stressed inputs illustrate the finite bounds of the write path.</desc>
+<rect id="page" x="0" y="0" width="1120" height="508" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="limits-2" x="20" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="limits-3" x="63" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Five offers to a four-entry FIFO</text>
+<text id="limits-4" x="1100" y="32.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Directed boundary check     •     t4 begins full</text>
+<rect id="a0" x="20" y="63" width="215" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="limits-6" x="127.5" y="90.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t0–3    Fill FIFO</text>
+<text id="limits-7" x="127.5" y="116.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Four writes queued</text>
+<rect id="a1" x="285" y="63" width="228" height="68" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="limits-9" x="399" y="90.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t4    Offer 0x0820</text>
+<text id="limits-10" x="399" y="116.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Head can now pop</text>
+<polyline id="limits-11" points="235,97 276.52,97" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="285,97 275.52,92.26 275.52,101.74" fill="#222629" />
+<rect id="a2" x="564" y="63" width="237" height="68" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="limits-13" x="682.5" y="90.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Pre-edge Q = 4</text>
+<text id="limits-14" x="682.5" y="116.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">No fifth enqueue</text>
+<polyline id="limits-15" points="513,97 555.52,97" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="564,97 554.52,92.26 554.52,101.74" fill="#222629" />
+<rect id="a3" x="853" y="63" width="247" height="68" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="limits-17" x="976.5" y="90.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t4–7    Four AWs</text>
+<text id="limits-18" x="976.5" y="116.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Last address 0x0818</text>
+<polyline id="limits-19" points="801,97 844.52,97" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="853,97 843.52,92.26 843.52,101.74" fill="#222629" />
+<text id="limits-20" x="20" y="170.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Observed addresses</text>
+<text id="limits-21" x="275" y="170.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0800     0808     0810     0818</text>
+<text id="limits-22" x="669" y="170.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">No AW or W for the fifth offer</text>
+<polyline id="limits-23" points="20,198 1100,198" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="limits-24" x="20" y="239.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="limits-25" x="63" y="239.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Eight issued writes before the first response</text>
+<text id="limits-26" x="1100" y="237.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Directed boundary check     •     3-bit B count</text>
+<rect id="b0" x="20" y="268" width="215" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="limits-28" x="127.5" y="295.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t1–8    Eight pops</text>
+<text id="limits-29" x="127.5" y="321.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">No B response yet</text>
+<rect id="b1" x="285" y="268" width="228" height="68" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="limits-31" x="399" y="295.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t9    P wraps to 0</text>
+<text id="limits-32" x="399" y="321.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Read requested</text>
+<polyline id="limits-33" points="235,302 276.52,302" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="285,302 275.52,297.26 275.52,306.74" fill="#222629" />
+<rect id="b2" x="564" y="268" width="237" height="68" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="limits-35" x="682.5" y="295.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t10    AR accepted</text>
+<text id="limits-36" x="682.5" y="321.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Eight B still due</text>
+<polyline id="limits-37" points="513,302 555.52,302" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="564,302 554.52,297.26 554.52,306.74" fill="#222629" />
+<rect id="b3" x="853" y="268" width="247" height="68" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="limits-39" x="976.5" y="295.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t13    First B</text>
+<text id="limits-40" x="976.5" y="321.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">t20    Last B</text>
+<polyline id="limits-41" points="801,302 844.52,302" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="853,302 843.52,297.26 843.52,306.74" fill="#222629" />
+<text id="limits-42" x="20" y="382.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Outstanding writes</text>
+<text id="limits-43" x="309" y="381.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="limits-44" x="270" y="397" width="78" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="limits-45" x="309" y="421.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="limits-46" x="401" y="381.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="limits-47" x="362" y="397" width="78" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="limits-48" x="401" y="421.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<text id="limits-49" x="493" y="381.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="limits-50" x="454" y="397" width="78" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="limits-51" x="493" y="421.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<text id="limits-52" x="585" y="381.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="limits-53" x="546" y="397" width="78" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="limits-54" x="585" y="421.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<text id="limits-55" x="677" y="381.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<rect id="limits-56" x="638" y="397" width="78" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="limits-57" x="677" y="421.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="limits-58" x="769" y="381.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<rect id="limits-59" x="730" y="397" width="78" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="limits-60" x="769" y="421.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="limits-61" x="861" y="381.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="limits-62" x="822" y="397" width="78" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="limits-63" x="861" y="421.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<text id="limits-64" x="953" y="381.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<rect id="limits-65" x="914" y="397" width="78" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="limits-66" x="953" y="421.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<text id="limits-67" x="1045" y="381.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8</text>
+<rect id="limits-68" x="1006" y="397" width="78" height="36" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="limits-69" x="1045" y="421.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="limits-70" x="20" y="421.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Counter mod 8</text>
+<polyline id="limits-71" points="20,461 1100,461" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="limits-72" x="20" y="489.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">These directed cases test the bus slice beyond the normal traffic envelope. Neither condition occurred in the SoC program.</text>
+</svg>

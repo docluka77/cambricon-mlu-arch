@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 555" width="1120" height="555" role="img" aria-labelledby="title desc">
+<title id="title">Eight words, eight AXI reads</title>
+<desc id="desc">Each DMA word is a separate 64-bit INCR transaction with ARLEN zero.</desc>
+<rect id="page" x="0" y="0" width="1120" height="555" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="beats-2" x="20" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="beats-3" x="63" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">DMA instruction at PC 4</text>
+<text id="beats-4" x="1100" y="32.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Seed 7702     •     64 bytes from 0x0200</text>
+<polyline id="beats-5" points="20,66 1100,66" fill="none" stroke="#222629" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="beats-6" x="20" y="91.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Word</text>
+<text id="beats-7" x="125" y="91.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Address</text>
+<text id="beats-8" x="275" y="91.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Request</text>
+<text id="beats-9" x="421" y="91.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AR</text>
+<text id="beats-10" x="525" y="91.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">R</text>
+<text id="beats-11" x="632" y="91.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">RLAST</text>
+<text id="beats-12" x="763" y="91.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Returned 64-bit word</text>
+<polyline id="beats-13" points="20,105 1100,105" fill="none" stroke="#878D90" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="beats-14" x="20" y="125.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0</text>
+<text id="beats-15" x="125" y="125.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0x0200</text>
+<text id="beats-16" x="275" y="125.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C274</text>
+<text id="beats-17" x="421" y="125.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C276</text>
+<text id="beats-18" x="525" y="125.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C280</text>
+<text id="beats-19" x="632" y="125.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1</text>
+<text id="beats-20" x="763" y="125.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">CAFE000000000001</text>
+<polyline id="beats-21" points="20,135.5 1100,135.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="beats-22" x="20" y="158.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1</text>
+<text id="beats-23" x="125" y="158.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0x0208</text>
+<text id="beats-24" x="275" y="158.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C282</text>
+<text id="beats-25" x="421" y="158.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C284</text>
+<text id="beats-26" x="525" y="158.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C288</text>
+<text id="beats-27" x="632" y="158.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1</text>
+<text id="beats-28" x="763" y="158.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">CAFE000000000002</text>
+<polyline id="beats-29" points="20,168.5 1100,168.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="beats-30" x="20" y="191.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">2</text>
+<text id="beats-31" x="125" y="191.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0x0210</text>
+<text id="beats-32" x="275" y="191.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C290</text>
+<text id="beats-33" x="421" y="191.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C292</text>
+<text id="beats-34" x="525" y="191.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C296</text>
+<text id="beats-35" x="632" y="191.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1</text>
+<text id="beats-36" x="763" y="191.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">CAFE000000000003</text>
+<polyline id="beats-37" points="20,201.5 1100,201.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="beats-38" x="20" y="224.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">3</text>
+<text id="beats-39" x="125" y="224.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0x0218</text>
+<text id="beats-40" x="275" y="224.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C298</text>
+<text id="beats-41" x="421" y="224.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C300</text>
+<text id="beats-42" x="525" y="224.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C304</text>
+<text id="beats-43" x="632" y="224.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1</text>
+<text id="beats-44" x="763" y="224.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">CAFE000000000004</text>
+<polyline id="beats-45" points="20,234.5 1100,234.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="beats-46" x="20" y="257.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">4</text>
+<text id="beats-47" x="125" y="257.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0x0220</text>
+<text id="beats-48" x="275" y="257.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C306</text>
+<text id="beats-49" x="421" y="257.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C308</text>
+<text id="beats-50" x="525" y="257.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C312</text>
+<text id="beats-51" x="632" y="257.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1</text>
+<text id="beats-52" x="763" y="257.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">CAFE000000000005</text>
+<polyline id="beats-53" points="20,267.5 1100,267.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="beats-54" x="20" y="290.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">5</text>
+<text id="beats-55" x="125" y="290.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0x0228</text>
+<text id="beats-56" x="275" y="290.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C314</text>
+<text id="beats-57" x="421" y="290.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C316</text>
+<text id="beats-58" x="525" y="290.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C320</text>
+<text id="beats-59" x="632" y="290.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1</text>
+<text id="beats-60" x="763" y="290.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">CAFE000000000006</text>
+<polyline id="beats-61" points="20,300.5 1100,300.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="beats-62" x="20" y="323.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">6</text>
+<text id="beats-63" x="125" y="323.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0x0230</text>
+<text id="beats-64" x="275" y="323.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C322</text>
+<text id="beats-65" x="421" y="323.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C324</text>
+<text id="beats-66" x="525" y="323.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C328</text>
+<text id="beats-67" x="632" y="323.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1</text>
+<text id="beats-68" x="763" y="323.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">CAFE000000000007</text>
+<polyline id="beats-69" points="20,333.5 1100,333.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="beats-70" x="20" y="356.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">7</text>
+<text id="beats-71" x="125" y="356.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0x0238</text>
+<text id="beats-72" x="275" y="356.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C330</text>
+<text id="beats-73" x="421" y="356.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C332</text>
+<text id="beats-74" x="525" y="356.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C336</text>
+<text id="beats-75" x="632" y="356.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1</text>
+<text id="beats-76" x="763" y="356.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">CAFE000000000008</text>
+<polyline id="beats-77" points="20,366.5 1100,366.5" fill="none" stroke="#222629" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="beats-78" x="20" y="411.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="beats-79" x="63" y="411.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One address per returned beat</text>
+<text id="beats-80" x="1100" y="409.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">ARID 0     •     ARLEN 0     •     ARSIZE 3     •     ARBURST 01</text>
+<rect id="beats-81" x="20" y="440" width="130" height="42" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="beats-82" x="85" y="467.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AR 276</text>
+<rect id="beats-83" x="155" y="440" width="130" height="42" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="beats-84" x="220" y="467.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AR 284</text>
+<rect id="beats-85" x="290" y="440" width="130" height="42" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="beats-86" x="355" y="467.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AR 292</text>
+<rect id="beats-87" x="425" y="440" width="130" height="42" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="beats-88" x="490" y="467.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AR 300</text>
+<rect id="beats-89" x="560" y="440" width="130" height="42" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="beats-90" x="625" y="467.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AR 308</text>
+<rect id="beats-91" x="695" y="440" width="130" height="42" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="beats-92" x="760" y="467.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AR 316</text>
+<rect id="beats-93" x="830" y="440" width="130" height="42" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="beats-94" x="895" y="467.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AR 324</text>
+<rect id="beats-95" x="965" y="440" width="130" height="42" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="beats-96" x="1030" y="467.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AR 332</text>
+<polyline id="beats-97" points="20,508 1100,508" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="beats-98" x="20" y="536.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The request address advances by eight bytes at the source. No multi-beat AXI burst is emitted.</text>
+</svg>

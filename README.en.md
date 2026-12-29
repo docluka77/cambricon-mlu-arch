@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 architecture study
 
-[中文主页](README.md) · [Links and replay](docs/LINK_RECOVERY.md) · [Vector functions](docs/VECTOR_FUNCTIONS.md) · [Tensor arithmetic](docs/TENSOR_ARITHMETIC.md) · [Decoder inference](docs/DECODER_INFERENCE.md) · [Issue and writeback](docs/ISSUE_WRITEBACK.md) · [Memory and layout](docs/MEMORY_PHYSICAL.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
+[中文主页](README.md) · [Host and AXI](docs/HOST_AXI.md) · [Links and replay](docs/LINK_RECOVERY.md) · [Vector functions](docs/VECTOR_FUNCTIONS.md) · [Tensor arithmetic](docs/TENSOR_ARITHMETIC.md) · [Decoder inference](docs/DECODER_INFERENCE.md) · [Issue and writeback](docs/ISSUE_WRITEBACK.md) · [Memory and layout](docs/MEMORY_PHYSICAL.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
 
 Follow a 128-bit instruction from a Python reference model to a SystemVerilog scoreboard, banked memories and tensor writeback. A separate four-rank design lets you trace two AllReduce schedules and inspect how link replay stalls progress.
 
@@ -9,6 +9,81 @@ Follow a 128-bit instruction from a Python reference model to a SystemVerilog sc
 **Figure 1.** The [chip top](rtl/mlu_chip_top.sv) instantiates one [cluster](rtl/mlu_mtp_cluster.sv). Its four IPUs access a shared SRAM through the MPU and global memory through a separate arbiter. The inset shows two [IPU](rtl/mlu_ipu_core.sv) datapaths. Orange marks the MPU broadcast and the tensor interface.
 
 > This independent project studies `MLUarch05` and `MLUarch06`. The instruction encoding, storage dimensions and cycle behavior describe this repository. Compatibility with vendor binaries and timing on commercial silicon remain unverified.
+
+## Arm host and AXI buses
+
+**How many addresses does a 64-byte DMA instruction issue?** At PC 4, the single-clock SoC in the R14 development snapshot transfers eight consecutive words starting at `0x0200`. VCS records **eight AR handshakes and eight RLAST transfers**. The bridge issues a separate 64-bit INCR transaction for each word with `AxLEN = 0`. The first word, `0xCAFE000000000001`, arrives at C280 and returns to memory at C372 with all 64 bits intact.
+
+![The dot product and the copied 64-bit word reach memory with opposite AW and W arrival orders.](docs/figures/axi/journey.svg)
+
+The same run writes the 32-element INT8 dot product **384** to `0x0400`. Data transfers at C367 and the address at C368. The next write reverses the order with its address at C371 and data at C372. The B responses follow at C369 and C373.
+
+<details>
+<summary>Follow the Arm-facing AXI4-Lite port through CSRs, IMEM, the doorbell and response stalls</summary>
+
+![The Arm-facing AXI4-Lite interface and HBM-facing AXI4 master with the mapped logic outlined.](docs/figures/axi/bridge.svg)
+
+The UVM driver loads 15 BANG instructions with 60 writes and submits `0x000F0000` at `0x000C`. An independent readback verifies all 60 words through each of two address windows.
+
+![Four 32-bit words at PC 0, their addresses in both windows and the assembled 128-bit instruction.](docs/figures/axi/imem.svg)
+
+![Separate address and data slots feed a write-priority MMIO port.](docs/figures/axi/join.svg)
+
+![Twelve cycles of simultaneous requests, response backpressure and independent channel transfers.](docs/figures/axi/lite.svg)
+
+</details>
+
+<details>
+<summary>Inspect eight single-beat reads, the four-entry FIFO and both write orders</summary>
+
+![Eight addressed reads with eight RLAST handshakes for one 64-byte DMA transfer.](docs/figures/axi/beats.svg)
+
+![Four queued writes, independent AW and W completion flags and a shared read fence.](docs/figures/axi/fifo.svg)
+
+![Nine edges from seed 7702 show W first at C367 and AW first at C371.](docs/figures/axi/write.svg)
+
+</details>
+
+**When can the pending read proceed?** In a directed replay, the final queue entry leaves at t8 and the last B arrives at t12. The bridge observes the clear condition at t13, asserts ARVALID at t14, transfers AR at t16 and receives R at t19. Changing the read address to a different line leaves these times unchanged.
+
+![A read requested at t4 waits for the final B at t12, AR at t16 and R at t19.](docs/figures/axi/raw.svg)
+
+<details>
+<summary>Inspect two cases at the limits of the ordering mechanism</summary>
+
+![A full FIFO misses a fifth offer and the three-bit pending count wraps after eight unacknowledged writes.](docs/figures/axi/limits.svg)
+
+The chip write input has no ready signal. A full queue misses a fifth offer even with a simultaneous pop. Eight writes without a response wrap the three-bit count, allowing AR before the first B. These directed tests exceed the traffic seen in the original SoC runs, where both counts peaked at one.
+
+</details>
+
+**Where did the 46 extra cycles go?** Both runs complete 16 reads, two writes and 32 MACs. Fourteen addresses wait an extra cycle and 16 read responses take two extra cycles each. The command processor counter rises from **121 to 167 cycles**.
+
+![The 46 extra processor cycles break down into 14 AR waits and 32 cycles of added read latency.](docs/figures/axi/delay.svg)
+
+<details>
+<summary>Compare bandwidth and latency across 512 individual requests</summary>
+
+![Throughput and duration of eight 512-byte replays, including the 775.76 MB/s write stream.](docs/figures/axi/rate.svg)
+
+![Individual completion latencies for 512 requests and the mean, P95 and range per stream.](docs/figures/axi/latency.svg)
+
+At 100 MHz each test transfers 512 bytes. Sustained writes reach 775.76 MB/s, falling to 517.17 MB/s under staggered throttling. Serialized reads with two cycles from AR to R deliver 200.00 MB/s.
+
+</details>
+
+<details>
+<summary>Inspect placement, three timing corners and 13 activity windows</summary>
+
+![DEF origins for 4,550 placed instances with max-delay and register timing slack at three corners.](docs/figures/axi/placement.svg)
+
+![Average power and integrated energy in 13 activity windows covering loading, program execution and directed streams.](docs/figures/axi/energy.svg)
+
+Only the AXI, MMIO and request handling logic is placed on ASAP7. From the doorbell to the first returned halted status, estimated TT energy rises from 68.0359 to 92.1269 pJ. The estimates exclude the host CPU, compute logic, HBM controller and PHY.
+
+</details>
+
+[Transaction traces and measurement details](docs/HOST_AXI.md) · [15-page vector atlas](docs/figures/axi/axi.pdf) · [Six editable diagrams](docs/figures/axi/axi.drawio)
 
 ## NoC, C2C and link recovery
 

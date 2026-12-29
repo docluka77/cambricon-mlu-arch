@@ -47,6 +47,8 @@ R14 和 B 系列编号标识后续冻结实验。相关工程代码、网表与�
 
 ## DMA
 
+[主机与 HBM 接口实测](HOST_AXI.md#transfers)追踪另外一组程序中 PC 4 的八个字，列出每次 AR 与 R 的时刻。[队列上限](HOST_AXI.md#limits)记录写端持续背压时的两个边界条件。
+
 ![MFU 四态传输过程及相同二维数据使用不同源、目的行距的地址推演。](figures/memory/dma.svg)
 
 **图 3　一次读何时变成写。** [MFU](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/rtl/mlu_mfu_dma_engine.sv)在空闲态锁存描述符与标签。读请求当拍已有响应时直接准备写，否则进入等待态。每一拍写请求之后才能发起下一次读。最后一次写请求触发完成标签。标签表示引擎已发完请求，不能据此确定 AXI 写应答已经返回。
