@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 665" width="1120" height="665" role="img" aria-labelledby="title desc">
+<title id="title">Packet locking and output contention</title>
+<desc id="desc">A deterministic seven-cycle test stalls output four. Three 320-input experiments then isolate output contention and five-way reduction.</desc>
+<rect id="page" x="0" y="0" width="1120" height="665" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="grants-2" x="20" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="grants-3" x="63" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">A VC0 packet holds off VC1</text>
+<text id="grants-4" x="1100" y="32.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Output 4   /   state before each rising edge</text>
+<polyline id="grants-5" points="215,99 215,307" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-6" x="278.214" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<polyline id="grants-7" points="341.429,99 341.429,307" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-8" x="404.643" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<polyline id="grants-9" points="467.857,99 467.857,307" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-10" x="531.071" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<polyline id="grants-11" points="594.286,99 594.286,307" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-12" x="657.5" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<polyline id="grants-13" points="720.714,99 720.714,307" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-14" x="783.929" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<polyline id="grants-15" points="847.143,99 847.143,307" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-16" x="910.357" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<polyline id="grants-17" points="973.571,99 973.571,307" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-18" x="1036.79" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<text id="grants-19" x="20" y="87.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cycle</text>
+<text id="grants-20" x="20" y="129.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Output ready</text>
+<polyline id="grants-21" points="215,113 341.429,113 341.429,113 467.857,113 467.857,135 594.286,135 594.286,135 720.714,135 720.714,113 847.143,113 847.143,113 973.571,113 973.571,113 1100,113" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-22" x="20" y="171.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Lock held</text>
+<polyline id="grants-23" points="215,177 341.429,177 341.429,177 467.857,177 467.857,155 594.286,155 594.286,155 720.714,155 720.714,155 847.143,155 847.143,155 973.571,155 973.571,177 1100,177" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-24" x="20" y="213.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VC1 waiting</text>
+<polyline id="grants-25" points="215,219 341.429,219 341.429,219 467.857,219 467.857,197 594.286,197 594.286,197 720.714,197 720.714,197 847.143,197 847.143,197 973.571,197 973.571,197 1100,197" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-26" x="20" y="255.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Selected</text>
+<text id="grants-27" x="404.643" y="255.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Head</text>
+<text id="grants-28" x="531.071" y="255.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Body</text>
+<text id="grants-29" x="657.5" y="255.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Body</text>
+<text id="grants-30" x="783.929" y="255.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Body</text>
+<text id="grants-31" x="910.357" y="255.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Tail</text>
+<text id="grants-32" x="1036.79" y="255.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Single</text>
+<text id="grants-33" x="20" y="297.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Transferred</text>
+<text id="grants-34" x="404.643" y="297.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Head</text>
+<text id="grants-35" x="531.071" y="297.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<text id="grants-36" x="657.5" y="297.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<text id="grants-37" x="783.929" y="297.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Body</text>
+<text id="grants-38" x="910.357" y="297.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Tail</text>
+<text id="grants-39" x="1036.79" y="297.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Single</text>
+<polyline id="grants-40" points="20,333 1100,333" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-41" x="20" y="372.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="grants-42" x="63" y="372.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">320 accepted flits per run</text>
+<text id="grants-43" x="1100" y="370.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Five inputs   /   64 flits each   /   no sink stalls</text>
+<polyline id="grants-44" points="20,404 1100,404" fill="none" stroke="#222629" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-45" x="20" y="429.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Pattern</text>
+<text id="grants-46" x="322" y="429.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cycles</text>
+<text id="grants-47" x="504" y="429.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Outputs</text>
+<text id="grants-48" x="696" y="429.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Out / cycle</text>
+<text id="grants-49" x="884" y="429.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Mean latency</text>
+<polyline id="grants-50" points="20,443 1100,443" fill="none" stroke="#878D90" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-51" x="20" y="469.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Five distinct outputs</text>
+<text id="grants-52" x="322" y="469.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">65</text>
+<text id="grants-53" x="504" y="469.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">320</text>
+<text id="grants-54" x="696" y="469.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">4.923</text>
+<text id="grants-55" x="884" y="469.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1.000 cycles</text>
+<polyline id="grants-56" points="20,482.5 1100,482.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-57" x="20" y="508.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One shared output</text>
+<text id="grants-58" x="322" y="508.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">321</text>
+<text id="grants-59" x="504" y="508.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">320</text>
+<text id="grants-60" x="696" y="508.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0.997</text>
+<text id="grants-61" x="884" y="508.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">4.969 cycles</text>
+<polyline id="grants-62" points="20,521.5 1100,521.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-63" x="20" y="547.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Five-way sum</text>
+<text id="grants-64" x="322" y="547.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">65</text>
+<text id="grants-65" x="504" y="547.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">64</text>
+<text id="grants-66" x="696" y="547.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0.985</text>
+<text id="grants-67" x="884" y="547.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1.000 cycles</text>
+<polyline id="grants-68" points="20,560.5 1100,560.5" fill="none" stroke="#222629" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-69" x="20" y="591.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">First ten grants to one output</text>
+<rect id="grants-70" x="387" y="565" width="68" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="grants-71" x="421" y="589.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="grants-72" x="458" y="565" width="68" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="grants-73" x="492" y="589.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="grants-74" x="529" y="565" width="68" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="grants-75" x="563" y="589.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="grants-76" x="600" y="565" width="68" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="grants-77" x="634" y="589.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="grants-78" x="671" y="565" width="68" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="grants-79" x="705" y="589.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<rect id="grants-80" x="742" y="565" width="68" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="grants-81" x="776" y="589.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="grants-82" x="813" y="565" width="68" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="grants-83" x="847" y="589.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="grants-84" x="884" y="565" width="68" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="grants-85" x="918" y="589.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="grants-86" x="955" y="565" width="68" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="grants-87" x="989" y="589.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="grants-88" x="1026" y="565" width="68" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="grants-89" x="1060" y="589.331" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<polyline id="grants-90" points="20,618 1100,618" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="grants-91" x="20" y="646.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The mean starts at input acceptance. The five-way sum emits one word per group of five. Cycle totals include fill and drain.</text>
+</svg>

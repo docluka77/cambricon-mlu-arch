@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 692" width="1120" height="692" role="img" aria-labelledby="title desc">
+<title id="title">A single flit across a broken link</title>
+<desc id="desc">Four-chip UVM trace for the second body word in packet zero. The source retains the payload through a PCS reset. The logical identity survives two encodings and one further hop.</desc>
+<rect id="page" x="0" y="0" width="1120" height="692" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="journey-2" x="20" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="journey-3" x="63" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One body flit from chip 1 to chip 3</text>
+<text id="journey-4" x="1100" y="34.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">OAM cut   /   seed 856   /   10 ns clock</text>
+<rect id="a0" x="20" y="73" width="242" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-6" x="141" y="101.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Chip 1   ·   inject</text>
+<text id="journey-7" x="141" y="127.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">C7    /    body 2</text>
+<rect id="a1" x="299" y="73" width="242" height="70" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-9" x="420" y="101.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Link 1   ·   fault</text>
+<text id="journey-10" x="420" y="127.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">C8    /    CRC reject</text>
+<polyline id="journey-11" points="262,108 290.52,108" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="299,108 289.52,103.26 289.52,112.74" fill="#222629" />
+<rect id="a2" x="578" y="73" width="242" height="70" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-13" x="699" y="101.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Link 1   ·   resume</text>
+<text id="journey-14" x="699" y="127.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">C35    /    accepted</text>
+<polyline id="journey-15" points="541,108 569.52,108" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="578,108 568.52,103.26 568.52,112.74" fill="#222629" />
+<rect id="a3" x="857" y="73" width="242" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="journey-17" x="978" y="101.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Link 2   ·   forward</text>
+<text id="journey-18" x="978" y="127.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">C37    /    accepted</text>
+<polyline id="journey-19" points="820,108 848.52,108" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="857,108 847.52,103.26 847.52,112.74" fill="#222629" />
+<polyline id="journey-20" points="420,143 420,197 700,197 700,151.48" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="700,143 695.26,152.48 704.74,152.48" fill="#8E462C" />
+<text id="journey-21" x="560" y="227.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">27 clocks to local ACK</text>
+<text id="journey-22" x="20" y="179.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Destination field   15 → 3</text>
+<text id="journey-23" x="1095" y="179.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Chip 3 reads at C42</text>
+<polyline id="journey-24" points="20,251 1100,251" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="journey-25" x="20" y="289.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="journey-26" x="63" y="289.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Same payload, different wire headers</text>
+<text id="journey-27" x="1100" y="287.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Each row is a sampled 128-bit word</text>
+<polyline id="journey-28" points="20,326 1100,326" fill="none" stroke="#222629" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="journey-29" x="20" y="351.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cycle</text>
+<text id="journey-30" x="151" y="351.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Observation</text>
+<text id="journey-31" x="377" y="351.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Header</text>
+<text id="journey-32" x="520" y="351.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">CRC field</text>
+<text id="journey-33" x="690" y="351.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Address</text>
+<text id="journey-34" x="869" y="351.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Payload</text>
+<polyline id="journey-35" points="20,365 1100,365" fill="none" stroke="#878D90" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="journey-36" x="20" y="390.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C7</text>
+<text id="journey-37" x="151" y="390.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Source input</text>
+<text id="journey-38" x="377" y="390.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">83E0</text>
+<text id="journey-39" x="520" y="390.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0000</text>
+<text id="journey-40" x="690" y="390.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">00000123</text>
+<text id="journey-41" x="869" y="390.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">01A5010300000002</text>
+<polyline id="journey-42" points="20,403 1100,403" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="journey-43" x="20" y="428.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C8</text>
+<text id="journey-44" x="151" y="428.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Before bit flip</text>
+<text id="journey-45" x="377" y="428.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">8262</text>
+<text id="journey-46" x="520" y="428.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">601E</text>
+<text id="journey-47" x="690" y="428.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">00000123</text>
+<text id="journey-48" x="869" y="428.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">01A5010300000002</text>
+<polyline id="journey-49" points="20,441 1100,441" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="journey-50" x="20" y="466.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C9</text>
+<text id="journey-51" x="151" y="466.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Link down</text>
+<text id="journey-52" x="377" y="466.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">8262</text>
+<text id="journey-53" x="520" y="466.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">601E</text>
+<text id="journey-54" x="690" y="466.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">00000123</text>
+<text id="journey-55" x="869" y="466.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">01A5010300000002</text>
+<polyline id="journey-56" points="20,479 1100,479" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="journey-57" x="20" y="504.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C35</text>
+<text id="journey-58" x="151" y="504.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">After local reset</text>
+<text id="journey-59" x="377" y="504.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">8260</text>
+<text id="journey-60" x="520" y="504.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">EAD8</text>
+<text id="journey-61" x="690" y="504.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">00000123</text>
+<text id="journey-62" x="869" y="504.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">01A5010300000002</text>
+<polyline id="journey-63" points="20,517 1100,517" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="journey-64" x="20" y="542.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C37</text>
+<text id="journey-65" x="151" y="542.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Next hop</text>
+<text id="journey-66" x="377" y="542.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">8266</text>
+<text id="journey-67" x="520" y="542.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">65B3</text>
+<text id="journey-68" x="690" y="542.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">00000123</text>
+<text id="journey-69" x="869" y="542.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">01A5010300000002</text>
+<polyline id="journey-70" points="20,555 1100,555" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="journey-71" x="20" y="580.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C42</text>
+<text id="journey-72" x="151" y="580.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Destination</text>
+<text id="journey-73" x="377" y="580.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">8266</text>
+<text id="journey-74" x="520" y="580.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">65B3</text>
+<text id="journey-75" x="690" y="580.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">00000123</text>
+<text id="journey-76" x="869" y="580.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">01A5010300000002</text>
+<polyline id="journey-77" points="20,593 1100,593" fill="none" stroke="#222629" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="journey-78" x="20" y="622.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Injection to consumption   35 clocks</text>
+<text id="journey-79" x="1100" y="622.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">One destination transfer   /   source 1, beat 2</text>
+<polyline id="journey-80" points="20,645 1100,645" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="journey-81" x="20" y="673.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The wire bus is valid at C9, but the receive path is disabled. Link CRC and sequence fields are regenerated at each hop.</text>
+</svg>

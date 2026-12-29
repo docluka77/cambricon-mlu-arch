@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 709" width="1120" height="709" role="img" aria-labelledby="title desc">
+<title id="title">Why an ACK blackout creates duplicates</title>
+<desc id="desc">Cycle-resolved trace for four streams and a four-slot window. The receiver has already accepted four words. The sender re-encodes two and receives a cumulative return.</desc>
+<rect id="page" x="0" y="0" width="1120" height="709" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timeout-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="timeout-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Lost feedback, timeout and local PCS reset</text>
+<text id="timeout-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Reliable link    /    W = 4</text>
+<polyline id="timeout-5" points="196,99 196,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-6" x="221.111" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<polyline id="timeout-7" points="246.222,99 246.222,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-8" x="271.333" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<polyline id="timeout-9" points="296.444,99 296.444,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-10" x="321.556" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<polyline id="timeout-11" points="346.667,99 346.667,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-12" x="371.778" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<polyline id="timeout-13" points="396.889,99 396.889,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-14" x="422" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8</text>
+<polyline id="timeout-15" points="447.111,99 447.111,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-16" x="472.222" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<polyline id="timeout-17" points="497.333,99 497.333,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-18" x="522.444" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">10</text>
+<polyline id="timeout-19" points="547.556,99 547.556,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-20" x="572.667" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">11</text>
+<polyline id="timeout-21" points="597.778,99 597.778,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-22" x="622.889" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">12</text>
+<polyline id="timeout-23" points="648,99 648,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-24" x="673.111" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">13</text>
+<polyline id="timeout-25" points="698.222,99 698.222,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-26" x="723.333" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">14</text>
+<polyline id="timeout-27" points="748.444,99 748.444,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-28" x="773.556" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<polyline id="timeout-29" points="798.667,99 798.667,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-30" x="823.778" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">16</text>
+<polyline id="timeout-31" points="848.889,99 848.889,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-32" x="874" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">17</text>
+<polyline id="timeout-33" points="899.111,99 899.111,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-34" x="924.222" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">18</text>
+<polyline id="timeout-35" points="949.333,99 949.333,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-36" x="974.444" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">19</text>
+<polyline id="timeout-37" points="999.556,99 999.556,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-38" x="1024.67" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">20</text>
+<polyline id="timeout-39" points="1049.78,99 1049.78,466" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-40" x="1074.89" y="87.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">21</text>
+<text id="timeout-41" x="20" y="87.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cycle</text>
+<text id="timeout-42" x="20" y="128.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Drop feedback</text>
+<polyline id="timeout-43" points="196,134 246.222,134 246.222,112 296.444,112 296.444,112 346.667,112 346.667,112 396.889,112 396.889,112 447.111,112 447.111,112 497.333,112 497.333,112 547.556,112 547.556,112 597.778,112 597.778,134 648,134 648,134 698.222,134 698.222,134 748.444,134 748.444,134 798.667,134 798.667,134 848.889,134 848.889,134 899.111,134 899.111,134 949.333,134 949.333,134 999.556,134 999.556,134 1049.78,134 1049.78,134 1100,134" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-44" x="20" y="169.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">New admission</text>
+<polyline id="timeout-45" points="196,153 246.222,153 246.222,153 296.444,153 296.444,153 346.667,153 346.667,153 396.889,153 396.889,153 447.111,153 447.111,175 497.333,175 497.333,175 547.556,175 547.556,175 597.778,175 597.778,175 648,175 648,175 698.222,175 698.222,175 748.444,175 748.444,175 798.667,175 798.667,175 848.889,175 848.889,175 899.111,175 899.111,175 949.333,175 949.333,153 999.556,153 999.556,153 1049.78,153 1049.78,153 1100,153" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-46" x="20" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Used slots</text>
+<text id="timeout-47" x="221.111" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<text id="timeout-48" x="271.333" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<text id="timeout-49" x="321.556" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<text id="timeout-50" x="371.778" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<text id="timeout-51" x="422" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<text id="timeout-52" x="472.222" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="timeout-53" x="522.444" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="timeout-54" x="572.667" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="timeout-55" x="622.889" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="timeout-56" x="673.111" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="timeout-57" x="723.333" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="timeout-58" x="773.556" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="timeout-59" x="823.778" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="timeout-60" x="874" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="timeout-61" x="924.222" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="timeout-62" x="974.444" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<text id="timeout-63" x="1024.67" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<text id="timeout-64" x="1074.89" y="210.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<text id="timeout-65" x="20" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">RX expected</text>
+<text id="timeout-66" x="221.111" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="timeout-67" x="271.333" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="timeout-68" x="321.556" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<text id="timeout-69" x="371.778" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<text id="timeout-70" x="422" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8</text>
+<text id="timeout-71" x="472.222" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<text id="timeout-72" x="522.444" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<text id="timeout-73" x="572.667" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<text id="timeout-74" x="622.889" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<text id="timeout-75" x="673.111" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<text id="timeout-76" x="723.333" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<text id="timeout-77" x="773.556" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<text id="timeout-78" x="823.778" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<text id="timeout-79" x="874" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<text id="timeout-80" x="924.222" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<text id="timeout-81" x="974.444" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<text id="timeout-82" x="1024.67" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">10</text>
+<text id="timeout-83" x="1074.89" y="251.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">11</text>
+<text id="timeout-84" x="20" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Base dseq</text>
+<text id="timeout-85" x="221.111" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<text id="timeout-86" x="271.333" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<text id="timeout-87" x="321.556" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="timeout-88" x="371.778" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="timeout-89" x="422" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="timeout-90" x="472.222" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="timeout-91" x="522.444" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="timeout-92" x="572.667" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="timeout-93" x="622.889" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="timeout-94" x="673.111" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="timeout-95" x="723.333" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="timeout-96" x="773.556" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="timeout-97" x="823.778" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="timeout-98" x="874" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="timeout-99" x="924.222" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="timeout-100" x="974.444" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<text id="timeout-101" x="1024.67" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<text id="timeout-102" x="1074.89" y="292.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8</text>
+<text id="timeout-103" x="20" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Timer</text>
+<text id="timeout-104" x="221.111" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="timeout-105" x="271.333" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="timeout-106" x="321.556" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="timeout-107" x="371.778" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="timeout-108" x="422" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<text id="timeout-109" x="472.222" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<text id="timeout-110" x="522.444" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<text id="timeout-111" x="572.667" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="timeout-112" x="622.889" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="timeout-113" x="673.111" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<text id="timeout-114" x="723.333" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<text id="timeout-115" x="773.556" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="timeout-116" x="823.778" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="timeout-117" x="874" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<text id="timeout-118" x="924.222" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="timeout-119" x="974.444" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="timeout-120" x="1024.67" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="timeout-121" x="1074.89" y="333.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="timeout-122" x="20" y="374.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">PCS reset</text>
+<polyline id="timeout-123" points="196,380 246.222,380 246.222,380 296.444,380 296.444,380 346.667,380 346.667,380 396.889,380 396.889,380 447.111,380 447.111,380 497.333,380 497.333,380 547.556,380 547.556,380 597.778,380 597.778,380 648,380 648,380 698.222,380 698.222,380 748.444,380 748.444,358 798.667,358 798.667,380 848.889,380 848.889,380 899.111,380 899.111,380 949.333,380 949.333,380 999.556,380 999.556,380 1049.78,380 1049.78,380 1100,380" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-124" x="20" y="415.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Duplicate</text>
+<polyline id="timeout-125" points="196,421 246.222,421 246.222,421 296.444,421 296.444,421 346.667,421 346.667,421 396.889,421 396.889,421 447.111,421 447.111,421 497.333,421 497.333,421 547.556,421 547.556,421 597.778,421 597.778,421 648,421 648,421 698.222,421 698.222,421 748.444,421 748.444,421 798.667,421 798.667,399 848.889,399 848.889,399 899.111,399 899.111,421 949.333,421 949.333,421 999.556,421 999.556,421 1049.78,421 1049.78,421 1100,421" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-126" x="20" y="456.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Owner retired</text>
+<polyline id="timeout-127" points="196,440 246.222,440 246.222,440 296.444,440 296.444,440 346.667,440 346.667,462 396.889,462 396.889,462 447.111,462 447.111,462 497.333,462 497.333,462 547.556,462 547.556,462 597.778,462 597.778,462 648,462 648,462 698.222,462 698.222,462 748.444,462 748.444,462 798.667,462 798.667,462 848.889,462 848.889,462 899.111,462 899.111,440 949.333,440 949.333,440 999.556,440 999.556,440 1049.78,440 1049.78,440 1100,440" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timeout-128" points="20,485 1100,485" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-129" x="20" y="519.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="timeout-130" x="63" y="519.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One cumulative return covers four entries</text>
+<text id="timeout-131" x="1100" y="517.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">No second application delivery</text>
+<rect id="timeout-132" x="20" y="549" width="259" height="69" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="timeout-133" x="149.5" y="577.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C5–C8</text>
+<text id="timeout-134" x="149.5" y="603.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">RX accepts 5 to 8</text>
+<rect id="timeout-135" x="293" y="549" width="259" height="69" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="timeout-136" x="422.5" y="577.017" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C14–C15</text>
+<text id="timeout-137" x="422.5" y="603.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Timeout, then reset</text>
+<rect id="timeout-138" x="566" y="549" width="259" height="69" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="timeout-139" x="695.5" y="577.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C16–C17</text>
+<text id="timeout-140" x="695.5" y="603.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Replay 5 and 6</text>
+<rect id="timeout-141" x="839" y="549" width="259" height="69" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="timeout-142" x="968.5" y="577.017" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C18–C21</text>
+<text id="timeout-143" x="968.5" y="603.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Retire 5 to 8</text>
+<polyline id="timeout-144" points="20,662 1100,662" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeout-145" x="20" y="690.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">At C16, re-encoded dseq 5 returns the prefix 9. The sender sees this advance at C17. Retirement is limited to one entry per clock.</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 672" width="1120" height="672" role="img" aria-labelledby="title desc">
+<title id="title">Header rewrite and digital PCS feedback</title>
+<desc id="desc">The transmitter sets a five-bit sequence before coding the 112 protected bits. The receiver validates both CRC and order. NACK feeds the requested sequence to replay.</desc>
+<rect id="page" x="0" y="0" width="1120" height="672" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="frame-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="frame-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Frame at C8, before receive-side fault injection</text>
+<text id="frame-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Chip 1    /    second body word</text>
+<text id="frame-5" x="69" y="88.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">127–126</text>
+<rect id="frame-6" x="20" y="110" width="96" height="75" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="frame-7" x="68" y="141.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Type</text>
+<text id="frame-8" x="68" y="167.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">10</text>
+<text id="frame-9" x="149" y="88.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">125</text>
+<rect id="frame-10" x="118" y="110" width="60" height="75" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="frame-11" x="148" y="141.017" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VC</text>
+<text id="frame-12" x="148" y="167.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<text id="frame-13" x="233" y="88.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">124–121</text>
+<rect id="frame-14" x="180" y="110" width="104" height="75" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="frame-15" x="232" y="141.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Source</text>
+<text id="frame-16" x="232" y="167.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1</text>
+<text id="frame-17" x="338" y="88.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">120–117</text>
+<rect id="frame-18" x="286" y="110" width="102" height="75" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="frame-19" x="337" y="141.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Dest.</text>
+<text id="frame-20" x="337" y="167.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">3</text>
+<text id="frame-21" x="445" y="88.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">116–112</text>
+<rect id="frame-22" x="390" y="110" width="108" height="75" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="frame-23" x="444" y="141.017" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Seq.</text>
+<text id="frame-24" x="444" y="167.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2</text>
+<text id="frame-25" x="561.5" y="88.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">111–96</text>
+<rect id="frame-26" x="500" y="110" width="121" height="75" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="frame-27" x="560.5" y="141.017" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">CRC</text>
+<text id="frame-28" x="560.5" y="167.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">601E</text>
+<text id="frame-29" x="713.5" y="88.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">95–64</text>
+<rect id="frame-30" x="623" y="110" width="179" height="75" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="frame-31" x="712.5" y="141.017" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Address</text>
+<text id="frame-32" x="712.5" y="167.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">00000123</text>
+<text id="frame-33" x="950.5" y="88.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">63–0</text>
+<rect id="frame-34" x="804" y="110" width="291" height="75" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="frame-35" x="949.5" y="141.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Payload</text>
+<text id="frame-36" x="949.5" y="167.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">01A5010300000002</text>
+<text id="frame-37" x="20" y="227.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">CRC input    [127:112] followed by [95:0]     ·     112 bits, MSB first     ·     polynomial 0x1021, initial value 0xFFFF</text>
+<polyline id="frame-38" points="20,256 1100,256" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="frame-39" x="20" y="295.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="frame-40" x="63" y="295.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One synchronous PCS transfer</text>
+<text id="frame-41" x="1100" y="293.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Digital 128-bit bus   /   no analog lane model</text>
+<rect id="b0" x="20" y="338" width="242" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="frame-43" x="141" y="366.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Form header</text>
+<text id="frame-44" x="141" y="392.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Insert TX sequence</text>
+<rect id="b1" x="299" y="338" width="242" height="70" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="frame-46" x="420" y="366.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Encode and store</text>
+<text id="frame-47" x="420" y="392.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">CRC and replay ring</text>
+<polyline id="frame-48" points="262,373 290.52,373" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="299,373 289.52,368.26 289.52,377.74" fill="#222629" />
+<rect id="b2" x="578" y="338" width="242" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="frame-50" x="699" y="366.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Receive checks</text>
+<text id="frame-51" x="699" y="392.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">CRC, sequence, room</text>
+<polyline id="frame-52" points="541,373 569.52,373" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="578,373 568.52,368.26 568.52,377.74" fill="#222629" />
+<rect id="b3" x="857" y="338" width="242" height="70" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="frame-54" x="978" y="366.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Return status</text>
+<text id="frame-55" x="978" y="392.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">ACK or NACK</text>
+<polyline id="frame-56" points="820,373 848.52,373" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="857,373 847.52,368.26 847.52,377.74" fill="#222629" />
+<polyline id="frame-57" points="978,408 978,468 420,468 420,416.48" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="420,408 415.26,417.48 424.74,417.48" fill="#8E462C" />
+<text id="frame-58" x="700" y="501.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">NACK requests the next expected sequence</text>
+<text id="frame-59" x="20" y="553.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Bit 0 flips</text>
+<text id="frame-60" x="212" y="553.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Payload ends in 03. The received CRC stays 601E. The recomputed CRC is 703F.</text>
+<text id="frame-61" x="20" y="592.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Retransmission</text>
+<text id="frame-62" x="212" y="592.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">A local reset restarts the PCS sequence at 0. Re-encoding produces CRC EAD8.</text>
+<polyline id="frame-63" points="20,625 1100,625" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="frame-64" x="20" y="653.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The OAM RX always has a reserved slot. With stall support enabled, a valid frame without room also returns NACK.</text>
+</svg>

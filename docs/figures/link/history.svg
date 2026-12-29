@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 657" width="1120" height="657" role="img" aria-labelledby="title desc">
+<title id="title">Full-buffer alias and replay order</title>
+<desc id="desc">The oldest and next write share the same slot. A saved register preserves the overwritten word. Nine encoded words are checked against their replay.</desc>
+<rect id="page" x="0" y="0" width="1120" height="657" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="history-2" x="20" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="history-3" x="63" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Sequence 8 and a request for sequence 0 coincide</text>
+<text id="history-4" x="1100" y="34.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Standalone PCS    /    depth 8</text>
+<text id="history-5" x="20" y="104.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Slot address</text>
+<rect id="history-6" x="222" y="79" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-7" x="275.5" y="104.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="history-8" x="332" y="79" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-9" x="385.5" y="104.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="history-10" x="442" y="79" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-11" x="495.5" y="104.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="history-12" x="552" y="79" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-13" x="605.5" y="104.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="history-14" x="662" y="79" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-15" x="715.5" y="104.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<rect id="history-16" x="772" y="79" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-17" x="825.5" y="104.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<rect id="history-18" x="882" y="79" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-19" x="935.5" y="104.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="history-20" x="992" y="79" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-21" x="1045.5" y="104.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<text id="history-22" x="20" y="151.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Before C8</text>
+<rect id="history-23" x="222" y="126" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="history-24" x="275.5" y="151.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 0</text>
+<rect id="history-25" x="332" y="126" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-26" x="385.5" y="151.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 1</text>
+<rect id="history-27" x="442" y="126" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-28" x="495.5" y="151.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 2</text>
+<rect id="history-29" x="552" y="126" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-30" x="605.5" y="151.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 3</text>
+<rect id="history-31" x="662" y="126" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-32" x="715.5" y="151.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 4</text>
+<rect id="history-33" x="772" y="126" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-34" x="825.5" y="151.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 5</text>
+<rect id="history-35" x="882" y="126" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-36" x="935.5" y="151.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 6</text>
+<rect id="history-37" x="992" y="126" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-38" x="1045.5" y="151.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 7</text>
+<text id="history-39" x="20" y="198.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">After C8</text>
+<rect id="history-40" x="222" y="173" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="history-41" x="275.5" y="198.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 8</text>
+<rect id="history-42" x="332" y="173" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-43" x="385.5" y="198.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 1</text>
+<rect id="history-44" x="442" y="173" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-45" x="495.5" y="198.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 2</text>
+<rect id="history-46" x="552" y="173" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-47" x="605.5" y="198.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 3</text>
+<rect id="history-48" x="662" y="173" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-49" x="715.5" y="198.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 4</text>
+<rect id="history-50" x="772" y="173" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-51" x="825.5" y="198.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 5</text>
+<rect id="history-52" x="882" y="173" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-53" x="935.5" y="198.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 6</text>
+<rect id="history-54" x="992" y="173" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-55" x="1045.5" y="198.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">seq 7</text>
+<rect id="e0" x="20" y="256" width="242" height="70" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="history-57" x="141" y="284.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Copy old slot 0</text>
+<text id="history-58" x="141" y="310.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">seq 0   ·   CRC 4B0A</text>
+<rect id="e1" x="299" y="256" width="242" height="70" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="history-60" x="420" y="284.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Commit new word</text>
+<text id="history-61" x="420" y="310.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">seq 8   ·   CRC 2038</text>
+<polyline id="history-62" points="262,291 290.52,291" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="299,291 289.52,286.26 289.52,295.74" fill="#222629" />
+<rect id="e2" x="578" y="256" width="242" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="history-64" x="699" y="284.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">First replay</text>
+<text id="history-65" x="699" y="310.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">C9    /    saved seq 0</text>
+<polyline id="history-66" points="541,291 569.52,291" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="578,291 568.52,286.26 568.52,295.74" fill="#222629" />
+<rect id="e3" x="857" y="256" width="242" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="history-68" x="978" y="284.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Read ring slots</text>
+<text id="history-69" x="978" y="310.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1 through 7, then 0</text>
+<polyline id="history-70" points="820,291 848.52,291" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="857,291 847.52,286.26 847.52,295.74" fill="#222629" />
+<polyline id="history-71" points="20,355 1100,355" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="history-72" x="20" y="392.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="history-73" x="63" y="392.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Replay reads in wire order</text>
+<text id="history-74" x="1100" y="390.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Nine of nine encoded words match</text>
+<text id="history-75" x="20" y="445.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Clock</text>
+<rect id="history-76" x="185" y="421" width="99" height="36" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-77" x="234.5" y="444.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C9</text>
+<rect id="history-78" x="287" y="421" width="99" height="36" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-79" x="336.5" y="444.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C10</text>
+<rect id="history-80" x="389" y="421" width="99" height="36" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-81" x="438.5" y="444.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C11</text>
+<rect id="history-82" x="491" y="421" width="99" height="36" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-83" x="540.5" y="444.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C12</text>
+<rect id="history-84" x="593" y="421" width="99" height="36" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-85" x="642.5" y="444.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C13</text>
+<rect id="history-86" x="695" y="421" width="99" height="36" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-87" x="744.5" y="444.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C14</text>
+<rect id="history-88" x="797" y="421" width="99" height="36" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-89" x="846.5" y="444.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C15</text>
+<rect id="history-90" x="899" y="421" width="99" height="36" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-91" x="948.5" y="444.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C16</text>
+<rect id="history-92" x="1001" y="421" width="99" height="36" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="history-93" x="1050.5" y="444.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C17</text>
+<text id="history-94" x="20" y="487.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Read source</text>
+<rect id="history-95" x="185" y="463" width="99" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-96" x="234.5" y="486.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Saved</text>
+<rect id="history-97" x="287" y="463" width="99" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-98" x="336.5" y="486.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Slot 1</text>
+<rect id="history-99" x="389" y="463" width="99" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-100" x="438.5" y="486.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Slot 2</text>
+<rect id="history-101" x="491" y="463" width="99" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-102" x="540.5" y="486.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Slot 3</text>
+<rect id="history-103" x="593" y="463" width="99" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-104" x="642.5" y="486.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Slot 4</text>
+<rect id="history-105" x="695" y="463" width="99" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-106" x="744.5" y="486.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Slot 5</text>
+<rect id="history-107" x="797" y="463" width="99" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-108" x="846.5" y="486.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Slot 6</text>
+<rect id="history-109" x="899" y="463" width="99" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-110" x="948.5" y="486.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Slot 7</text>
+<rect id="history-111" x="1001" y="463" width="99" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="history-112" x="1050.5" y="486.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Slot 0</text>
+<text id="history-113" x="20" y="529.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Sequence</text>
+<rect id="history-114" x="185" y="505" width="99" height="36" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="history-115" x="234.5" y="528.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="history-116" x="287" y="505" width="99" height="36" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="history-117" x="336.5" y="528.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="history-118" x="389" y="505" width="99" height="36" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="history-119" x="438.5" y="528.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="history-120" x="491" y="505" width="99" height="36" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="history-121" x="540.5" y="528.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="history-122" x="593" y="505" width="99" height="36" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="history-123" x="642.5" y="528.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<rect id="history-124" x="695" y="505" width="99" height="36" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="history-125" x="744.5" y="528.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<rect id="history-126" x="797" y="505" width="99" height="36" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="history-127" x="846.5" y="528.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="history-128" x="899" y="505" width="99" height="36" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="history-129" x="948.5" y="528.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<rect id="history-130" x="1001" y="505" width="99" height="36" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="history-131" x="1050.5" y="528.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8</text>
+<text id="history-132" x="20" y="571.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">CRC field</text>
+<rect id="history-133" x="185" y="547" width="99" height="36" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="history-134" x="234.5" y="570.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4B0A</text>
+<rect id="history-135" x="287" y="547" width="99" height="36" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="history-136" x="336.5" y="570.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">56E2</text>
+<rect id="history-137" x="389" y="547" width="99" height="36" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="history-138" x="438.5" y="570.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">52B3</text>
+<rect id="history-139" x="491" y="547" width="99" height="36" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="history-140" x="540.5" y="570.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8611</text>
+<rect id="history-141" x="593" y="547" width="99" height="36" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="history-142" x="642.5" y="570.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1692</text>
+<rect id="history-143" x="695" y="547" width="99" height="36" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="history-144" x="744.5" y="570.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">B28D</text>
+<rect id="history-145" x="797" y="547" width="99" height="36" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="history-146" x="846.5" y="570.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">42FC</text>
+<rect id="history-147" x="899" y="547" width="99" height="36" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="history-148" x="948.5" y="570.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">FB56</text>
+<rect id="history-149" x="1001" y="547" width="99" height="36" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="history-150" x="1050.5" y="570.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2038</text>
+<polyline id="history-151" points="20,610 1100,610" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="history-152" x="20" y="638.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The separate UVM window test restarts replay in flight and covers 5-bit sequence wrap. Each seed issues 30 requests and replays 130 words.</text>
+</svg>

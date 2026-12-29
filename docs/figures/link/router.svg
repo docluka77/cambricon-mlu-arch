@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 696" width="1120" height="696" role="img" aria-labelledby="title desc">
+<title id="title">Arbitration inside the five-port NoC router</title>
+<desc id="desc">Ingress slots are one flit deep per VC. Each output has independent rotating arbitration and a packet lock. A special reduction uses all eligible VC1 singleton inputs for the same output.</desc>
+<rect id="page" x="0" y="0" width="1120" height="696" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="router-2" x="20" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="router-3" x="63" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One of five output arbiters</text>
+<text id="router-4" x="1100" y="35.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Local   /   north   /   south   /   east   /   west</text>
+<text id="router-5" x="20" y="107.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Local</text>
+<rect id="router-6" x="107" y="84" width="79" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="router-7" x="146.5" y="107.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VC0</text>
+<rect id="router-8" x="189" y="84" width="79" height="36" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="router-9" x="228.5" y="107.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VC1</text>
+<text id="router-10" x="20" y="157.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">North</text>
+<rect id="router-11" x="107" y="134" width="79" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="router-12" x="146.5" y="157.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VC0</text>
+<rect id="router-13" x="189" y="134" width="79" height="36" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="router-14" x="228.5" y="157.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VC1</text>
+<text id="router-15" x="20" y="207.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">South</text>
+<rect id="router-16" x="107" y="184" width="79" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="router-17" x="146.5" y="207.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VC0</text>
+<rect id="router-18" x="189" y="184" width="79" height="36" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="router-19" x="228.5" y="207.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VC1</text>
+<text id="router-20" x="20" y="257.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">East</text>
+<rect id="router-21" x="107" y="234" width="79" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="router-22" x="146.5" y="257.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VC0</text>
+<rect id="router-23" x="189" y="234" width="79" height="36" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="router-24" x="228.5" y="257.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VC1</text>
+<text id="router-25" x="20" y="307.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">West</text>
+<rect id="router-26" x="107" y="284" width="79" height="36" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="router-27" x="146.5" y="307.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VC0</text>
+<rect id="router-28" x="189" y="284" width="79" height="36" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="router-29" x="228.5" y="307.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VC1</text>
+<rect id="m" x="318" y="84" width="170" height="236" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="router-31" x="403" y="195.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Route masks</text>
+<text id="router-32" x="403" y="221.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">5 requests per VC</text>
+<polyline id="router-33" points="269,102 309.52,102" fill="none" stroke="#535B60" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="318,102 308.52,97.26 308.52,106.74" fill="#535B60" />
+<polyline id="router-34" points="269,152 309.52,152" fill="none" stroke="#535B60" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="318,152 308.52,147.26 308.52,156.74" fill="#535B60" />
+<polyline id="router-35" points="269,202 309.52,202" fill="none" stroke="#535B60" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="318,202 308.52,197.26 308.52,206.74" fill="#535B60" />
+<polyline id="router-36" points="269,252 309.52,252" fill="none" stroke="#535B60" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="318,252 308.52,247.26 308.52,256.74" fill="#535B60" />
+<polyline id="router-37" points="269,302 309.52,302" fill="none" stroke="#535B60" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="318,302 308.52,297.26 308.52,306.74" fill="#535B60" />
+<rect id="q" x="764" y="84" width="151" height="236" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="router-39" x="839.5" y="195.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Select</text>
+<text id="router-40" x="839.5" y="221.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Lock first</text>
+<rect id="v0" x="541" y="84" width="170" height="82" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="router-42" x="626" y="118.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VC1   ·   RR</text>
+<text id="router-43" x="626" y="144.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Start at pointer</text>
+<polyline id="router-44" points="488,125 532.52,125" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="541,125 531.52,120.26 531.52,129.74" fill="#222629" />
+<polyline id="router-45" points="711,125 755.52,125" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="764,125 754.52,120.26 754.52,129.74" fill="#222629" />
+<rect id="v1" x="541" y="238" width="170" height="82" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="router-47" x="626" y="272.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">VC0   ·   RR</text>
+<text id="router-48" x="626" y="298.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Start at pointer</text>
+<polyline id="router-49" points="488,279 532.52,279" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="541,279 531.52,274.26 531.52,283.74" fill="#222629" />
+<polyline id="router-50" points="711,279 755.52,279" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="764,279 754.52,274.26 754.52,283.74" fill="#222629" />
+<rect id="e" x="970" y="156" width="130" height="92" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="router-52" x="1035" y="195.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Flit mux</text>
+<text id="router-53" x="1035" y="221.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">128 bits</text>
+<polyline id="router-54" points="915,202 961.52,202" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="970,202 960.52,197.26 960.52,206.74" fill="#222629" />
+<polyline id="router-55" points="1035,248 1035,355 840,355 840,328.48" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="840,320 835.26,329.48 844.74,329.48" fill="#8E462C" />
+<text id="router-56" x="718" y="361.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Head acquires, tail releases</text>
+<text id="router-57" x="20" y="391.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">An unlocked output considers VC1 before VC0. Only a successful transfer pops the selected slot.</text>
+<polyline id="router-58" points="20,416 1100,416" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="router-59" x="20" y="450.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="router-60" x="63" y="450.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">In-router 64-bit sum</text>
+<text id="router-61" x="1100" y="448.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Five VC1 singletons   /   one common output</text>
+<text id="router-62" x="124" y="497.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Input 0</text>
+<rect id="router-63" x="20" y="512" width="207" height="44" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="router-64" x="123.5" y="539.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A046BFE0821AB466</text>
+<text id="router-65" x="342" y="497.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Input 1</text>
+<rect id="router-66" x="238" y="512" width="207" height="44" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="router-67" x="341.5" y="539.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">E2D4F50A85EBECF3</text>
+<text id="router-68" x="560" y="497.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Input 2</text>
+<rect id="router-69" x="456" y="512" width="207" height="44" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="router-70" x="559.5" y="539.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">25622AB488B8254C</text>
+<text id="router-71" x="778" y="497.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Input 3</text>
+<rect id="router-72" x="674" y="512" width="207" height="44" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="router-73" x="777.5" y="539.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">67F060DE8A095DD9</text>
+<text id="router-74" x="996" y="497.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Input 4</text>
+<rect id="router-75" x="892" y="512" width="207" height="44" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="router-76" x="995.5" y="539.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A60FA6788DD9962A</text>
+<text id="router-77" x="20" y="606.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">((p0 + p1) + (p2 + p3)) + p4    mod 2⁶⁴</text>
+<text id="router-78" x="1100" y="606.86" fill="#556443" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">First output   B67DE6F6A8A1BAA8</text>
+<polyline id="router-79" points="20,649 1100,649" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="router-80" x="20" y="677.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Only the low 64 bits are summed. The selected header survives. The request mask does not compare addresses or operation IDs.</text>
+</svg>

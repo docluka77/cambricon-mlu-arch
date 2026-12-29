@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 589" width="1120" height="589" role="img" aria-labelledby="title desc">
+<title id="title">Four-chip Transformer under a reset storm</title>
+<desc id="desc">Two archived R14 model runs use identical instruction counts, MAC counts and delivered flit counts. The four memory dumps match byte for byte.</desc>
+<rect id="page" x="0" y="0" width="1120" height="589" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="model-2" x="20" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="model-3" x="63" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Four-chip Transformer replay</text>
+<text id="model-4" x="1100" y="32.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Frozen R14 runs    /    active CP clocks</text>
+<polyline id="model-5" points="198,83 198,211" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="model-6" x="198" y="238.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="model-7" points="334,83 334,211" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="model-8" x="334" y="238.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2,000</text>
+<polyline id="model-9" points="470,83 470,211" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="model-10" x="470" y="238.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4,000</text>
+<polyline id="model-11" points="606,83 606,211" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="model-12" x="606" y="238.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">6,000</text>
+<polyline id="model-13" points="742,83 742,211" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="model-14" x="742" y="238.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8,000</text>
+<polyline id="model-15" points="878,83 878,211" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="model-16" x="878" y="238.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">10,000</text>
+<polyline id="model-17" points="1014,83 1014,211" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="model-18" x="1014" y="238.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">12,000</text>
+<text id="model-19" x="20" y="119.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Clean</text>
+<rect id="model-20" x="198" y="98" width="789.276" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="model-21" x="1002.28" y="119.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">11,607</text>
+<text id="model-22" x="20" y="182.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Fault storm</text>
+<rect id="model-23" x="198" y="161" width="810.492" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="model-24" x="987.276" y="161" width="21.216" height="30" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="model-25" x="1023.49" y="182.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">11,919</text>
+<text id="model-26" x="20" y="285.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Difference    +312 clocks  (+2.69%)</text>
+<text id="model-27" x="1099" y="285.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">One program    /    1,049 instructions    /    71,680 MACs</text>
+<polyline id="model-28" points="20,311 1100,311" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="model-29" x="20" y="347.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="model-30" x="63" y="347.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Link counters and result comparison</text>
+<text id="model-31" x="1100" y="345.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Two collectives in each run</text>
+<polyline id="model-32" points="20,376 1100,376" fill="none" stroke="#222629" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="model-33" x="20" y="401.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Run</text>
+<text id="model-34" x="216" y="401.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">PCS flits</text>
+<text id="model-35" x="415" y="401.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">CRC</text>
+<text id="model-36" x="545" y="401.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Retries</text>
+<text id="model-37" x="700" y="401.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Reset ticks</text>
+<text id="model-38" x="857" y="401.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Dump comparison</text>
+<polyline id="model-39" points="20,415 1100,415" fill="none" stroke="#878D90" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="model-40" x="20" y="441.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Clean</text>
+<text id="model-41" x="216" y="441.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1,536</text>
+<text id="model-42" x="415" y="441.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0</text>
+<text id="model-43" x="545" y="441.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0</text>
+<text id="model-44" x="700" y="441.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0</text>
+<text id="model-45" x="857" y="441.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Reference</text>
+<polyline id="model-46" points="20,454.5 1100,454.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="model-47" x="20" y="480.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Fault storm</text>
+<text id="model-48" x="216" y="480.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1,536</text>
+<text id="model-49" x="415" y="480.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">6</text>
+<text id="model-50" x="545" y="480.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">70</text>
+<text id="model-51" x="700" y="480.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">769</text>
+<text id="model-52" x="857" y="480.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">4 of 4 identical</text>
+<polyline id="model-53" points="20,493.5 1100,493.5" fill="none" stroke="#222629" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="model-54" x="20" y="524.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Each rank contributes 2,048 lines. The red extension shows the difference between complete runs.</text>
+<polyline id="model-55" points="20,542 1100,542" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="model-56" x="20" y="570.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Reset ticks count active reset signals across four links and cycles. The extra 312 clocks include overlapping effects.</text>
+</svg>

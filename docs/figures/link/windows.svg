@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 710" width="1120" height="710" role="img" aria-labelledby="title desc">
+<title id="title">Payload throughput by window depth</title>
+<desc id="desc">Each operating point drains the same 256 logical words. Seven bytes of each payload remain after packing stream and sequence metadata.</desc>
+<rect id="page" x="0" y="0" width="1120" height="710" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="windows-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Seven-byte payload throughput</text>
+<text id="windows-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">256 words per run   /   4 streams   /   1,792 useful bytes</text>
+<rect id="windows-5" x="223" y="68" width="14" height="14" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-6" x="246" y="80.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">W = 2</text>
+<rect id="windows-7" x="370" y="68" width="14" height="14" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-8" x="393" y="80.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">W = 4</text>
+<rect id="windows-9" x="517" y="68" width="14" height="14" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-10" x="540" y="80.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">W = 8</text>
+<text id="windows-11" x="1097" y="80.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Bytes / clock</text>
+<polyline id="windows-12" points="226,103 226,548" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="windows-13" x="226" y="571.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="windows-14" points="330,103 330,548" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="windows-15" x="330" y="571.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1</text>
+<polyline id="windows-16" points="434,103 434,548" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="windows-17" x="434" y="571.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2</text>
+<polyline id="windows-18" points="538,103 538,548" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="windows-19" x="538" y="571.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">3</text>
+<polyline id="windows-20" points="642,103 642,548" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="windows-21" x="642" y="571.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4</text>
+<polyline id="windows-22" points="746,103 746,548" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="windows-23" x="746" y="571.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">5</text>
+<polyline id="windows-24" points="850,103 850,548" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="windows-25" x="850" y="571.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">6</text>
+<polyline id="windows-26" points="954,103 954,548" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="windows-27" x="954" y="571.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">7</text>
+<text id="windows-28" x="20" y="144.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">No fault</text>
+<rect id="windows-29" x="226" y="109.5" width="484.073" height="15" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-30" x="722.073" y="122.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">4.655</text>
+<rect id="windows-31" x="226" y="130.5" width="722.357" height="15" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-32" x="960.357" y="143.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">6.946</text>
+<rect id="windows-33" x="226" y="151.5" width="722.357" height="15" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-34" x="960.357" y="164.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">6.946</text>
+<text id="windows-35" x="20" y="219.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">CRC flip</text>
+<rect id="windows-36" x="226" y="184.5" width="454.556" height="15" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-37" x="692.556" y="197.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">4.371</text>
+<rect id="windows-38" x="226" y="205.5" width="677.702" height="15" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-39" x="915.702" y="218.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">6.516</text>
+<rect id="windows-40" x="226" y="226.5" width="677.702" height="15" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-41" x="915.702" y="239.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">6.516</text>
+<text id="windows-42" x="20" y="294.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">ACK blackout</text>
+<rect id="windows-43" x="226" y="259.5" width="409.6" height="15" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-44" x="647.6" y="272.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">3.938</text>
+<rect id="windows-45" x="226" y="280.5" width="595.425" height="15" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-46" x="833.425" y="293.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">5.725</text>
+<rect id="windows-47" x="226" y="301.5" width="660.879" height="15" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-48" x="898.879" y="314.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">6.355</text>
+<text id="windows-49" x="20" y="369.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Local reset</text>
+<rect id="windows-50" x="226" y="334.5" width="453.45" height="15" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-51" x="691.45" y="347.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">4.360</text>
+<rect id="windows-52" x="226" y="355.5" width="677.702" height="15" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-53" x="915.702" y="368.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">6.516</text>
+<rect id="windows-54" x="226" y="376.5" width="677.702" height="15" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-55" x="915.702" y="389.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">6.516</text>
+<text id="windows-56" x="20" y="444.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Link outage</text>
+<rect id="windows-57" x="226" y="409.5" width="335.194" height="15" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-58" x="573.194" y="422.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">3.223</text>
+<rect id="windows-59" x="226" y="430.5" width="576.991" height="15" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-60" x="814.991" y="443.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">5.548</text>
+<rect id="windows-61" x="226" y="451.5" width="576.991" height="15" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-62" x="814.991" y="464.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">5.548</text>
+<text id="windows-63" x="20" y="519.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Room withheld</text>
+<rect id="windows-64" x="226" y="484.5" width="427.45" height="15" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-65" x="665.45" y="497.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">4.110</text>
+<rect id="windows-66" x="226" y="505.5" width="642.648" height="15" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-67" x="880.648" y="518.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">6.179</text>
+<rect id="windows-68" x="226" y="526.5" width="642.648" height="15" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="windows-69" x="880.648" y="539.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">6.179</text>
+<polyline id="windows-70" points="20,600 1100,600" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="windows-71" x="20" y="635.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Clean run    /    clocks to retire all 256 words</text>
+<text id="windows-72" x="532" y="635.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">W2    385</text>
+<text id="windows-73" x="728" y="635.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">W4    258</text>
+<text id="windows-74" x="924" y="635.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">W8    258</text>
+<polyline id="windows-75" points="20,663 1100,663" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="windows-76" x="20" y="691.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">All runs include fill and drain. A free slot must exist before the edge. Each fault schedule is indexed by clock cycle.</text>
+</svg>

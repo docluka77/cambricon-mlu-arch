@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 架构复现
 
-[English](README.en.md) · [向量与特殊函数](docs/VECTOR_FUNCTIONS.md) · [多精度计算](docs/TENSOR_ARITHMETIC.md) · [Decoder 推理](docs/DECODER_INFERENCE.md) · [指令与写回](docs/ISSUE_WRITEBACK.md) · [存储与物理实现](docs/MEMORY_PHYSICAL.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
+[English](README.en.md) · [互连与重传](docs/LINK_RECOVERY.md) · [向量与特殊函数](docs/VECTOR_FUNCTIONS.md) · [多精度计算](docs/TENSOR_ARITHMETIC.md) · [Decoder 推理](docs/DECODER_INFERENCE.md) · [指令与写回](docs/ISSUE_WRITEBACK.md) · [存储与物理实现](docs/MEMORY_PHYSICAL.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
 
 这个项目用 **SystemVerilog 和 Python** 研究寒武纪思元系列可编程 AI 加速器。你可以从一条 128 位指令出发，沿着记分牌、片上存储和计算单元追到写回，也可以用四个输入值逐步复算两种 AllReduce。
 
@@ -9,6 +9,91 @@
 **图 1　从芯片到计算核。** 左图是 [芯片顶层](rtl/mlu_chip_top.sv) 的默认实例，右图选取 [IPU](rtl/mlu_ipu_core.sv) 的两条计算通路。橙色向上箭头表示 MPU 广播，右侧橙色双向箭头表示张量读写。方格示意并行结构，实际容量见[存储表](docs/ARCHITECTURE.md#memory)。
 
 > **复现范围**　本项目由社区独立实现。`MLUarch05` 和 `MLUarch06` 是研究目标。下文的指令编码、存储规模与时序行为均以仓库代码为准，尚未验证原厂二进制兼容性、逐周期一致性或商用芯片性能。
+
+## NoC、C2C 与链路恢复
+
+**同一个数据字，为什么在链路上有三种 CRC？** 在开发分支 R14 的四芯片 VCS/UVM 测试里，芯片 1 在 C7 送入包体的第二个字。C8，接收端检测到位翻转。C9，第一次重发碰上断链。链路重训后，保留的数据在 C35 换用序号 0 发出，C37 进入下一跳，C42 由芯片 3 接收。沿途载荷始终是 `01A5010300000002`，目的端只交付一次。
+
+![种子 856 的第二个包体字从芯片 1 到芯片 3。C8 拒收、C35 重发成功，C42 交付，低 96 位不变。](docs/figures/link/journey.svg)
+
+**先看包走哪条路。** 前向环通过数字 PCS 和接收 FIFO 串起四个路由器。反向和对角路径另有直连 FIFO。下面的多信用窗口实验使用独立的可靠链路实例，OAM 切链实验使用逐跳保留槽。
+
+![四个路由器的前向环、接收 FIFO 和两条实际经过的 PCS 链路。](docs/figures/link/topology.svg)
+
+<details>
+<summary>五端口 NoC 的双虚通道、包锁、轮询仲裁与 64 位归约</summary>
+
+![五个双虚通道输入、旋转优先选择、包锁及同时参与归约的五个 64 位数据。](docs/figures/link/router.svg)
+
+![两拍背压下 VC0 保持包锁，VC1 等到 C6。三种流量各送入 320 字，比较排空周期。](docs/figures/link/grants.svg)
+
+五个入口各发 64 个字。分散到五个出口用 65 拍，争用同一出口用 321 拍。打开归约后，320 个输入合成 64 个输出，耗时 65 拍。
+
+</details>
+
+<details>
+<summary>128 位 C2C 帧、CRC-16 校验和满缓冲区的 Go-Back-N 重放</summary>
+
+![拆开 128 位帧头、物理序号、CRC、地址与载荷，说明第零位翻转如何触发 NACK。](docs/figures/link/frame.svg)
+
+![深度八的 PCS 缓冲已满，序号 8 写入时保留序号 0，随后九个编码字逐一重放。](docs/figures/link/history.svg)
+
+序号 8 与序号 0 共用槽 0。同拍收到对序号 0 的重传请求时，独立寄存器先保留被覆盖的字。下一拍开始重放，九个编码字逐位匹配。
+
+</details>
+
+**信用何时归还？** 四流链路分开维护 5 位 PCS 物理序号和 4 位逻辑交付序号。接收端已经接收的数据，仍可能占用发送端窗口。下图中，C15 局部复位之后的两个副本只用于恢复确认，C18 才释放第一个槽。
+
+![确认被抹去后窗口占满，C14 超时，C15 重置，C16 与 C17 检出重复，C18 开始退役。](docs/figures/link/timeout.svg)
+
+<details>
+<summary>信用窗口、逐流背压，以及 2、4、8 个槽的有效带宽与尾延迟</summary>
+
+![四流可靠链路的逐流空间、年龄仲裁、所有者窗口、累计确认及逻辑序号去重。](docs/figures/link/credit.svg)
+
+![单流无空间和整条链路中断时的准入差异，逐时钟展示首次发送、重试与有效接收。](docs/figures/link/availability.svg)
+
+![四流、三种窗口深度、六种工况共 18 次实验的有效数据字节每拍。](docs/figures/link/windows.svg)
+
+![窗口深度为四时，按六种工况分别绘制首次交付和所有者退役的均值与 P95。](docs/figures/link/latency.svg)
+
+每轮送入 256 个新字，每字保留 7 个数据字节。无故障时，窗口从 2 增至 4，排空时间从 385 拍缩至 258 拍。吞吐包含启动和排空，延迟从实际准入开始计。
+
+</details>
+
+**确认丢失时，源端和目的端看到的完成时间不同。** 种子 861 中，目的端在 C31 消费了这个字，源端到 C38 才收到确认。接收端过滤了 4 次重复副本。8 组切链实验共交付 **768 个包、3,072 个字**，全部通过顺序、去重及包边界检查。
+
+![对照两次单拍切链的逐周期记录，区分 CRC 拒收和确认丢失后的重复过滤。](docs/figures/link/cut.svg)
+
+<details>
+<summary>OAM 隔离与重训、八组故障统计、分片超时和四芯片 Transformer</summary>
+
+![链路保护器的正常、复位和训练三态，以及独立保留槽与收发相位。](docs/figures/link/guard.svg)
+
+![八组四芯片故障注入的切链时长、恢复周期及每组 384 个字的延迟分布。](docs/figures/link/cuts.svg)
+
+![四个源分片在丢回执、丢首份数据及永久缺失时的重试与显式缺失输出。](docs/figures/link/receipt.svg)
+
+![四芯片 Transformer 在洁净与故障运行中的周期、交付计数、复位计数和转储对照。](docs/figures/link/model.svg)
+
+四芯片 Transformer 冻结运行从 11,607 增至 11,919 个活动周期，增加 2.69%。四份内存转储逐字节一致。复位计数 769 是四条链路的复位信号按周期累加值。
+
+</details>
+
+**物理实现与功耗。** 三个模块分别完成 ASAP7 RVT 布局和时钟树综合。5 ns 约束下，TT 建立、保持裕量均为正，可靠链路 SS 建立裕量为 **−6.975 ps**。图中使用实际 DEF 坐标和布局估算寄生。
+
+![三个真实 DEF 的单元放置坐标，同尺度标出触发器和时钟缓冲，并列三角时序裕量。](docs/figures/link/layout.svg)
+
+<details>
+<summary>展开 11 组门级活动、功耗及每个有效输出的能耗对比</summary>
+
+![十一组时钟树综合后 VCD 活动的平均功耗、测量时长与每个输出字的能量估计。](docs/figures/link/energy.svg)
+
+四槽可靠链路在无故障和周期性断链下分别用 258 拍与 323 拍。即使平均功耗从 2.1294 降至 1.9503 mW，每个有效输出的估计能耗仍从 10.7300 升至 12.3035 pJ。测量覆盖数字逻辑，未包含模拟收发器及板级通道。
+
+</details>
+
+[逐包轨迹与实验条件](docs/LINK_RECOVERY.md) · [18 页矢量图册](docs/figures/link/link.pdf) · [8 页可编辑图源](docs/figures/link/link.drawio) · [证据与限制](docs/LINK_RECOVERY.md#evidence)
 
 ## VFU 与 SFU 七级流水
 

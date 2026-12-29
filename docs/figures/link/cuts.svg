@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 704" width="1120" height="704" role="img" aria-labelledby="title desc">
+<title id="title">Eight UVM cut tests and end-to-end latency</title>
+<desc id="desc">The first panel shows outage duration and time to link acknowledgement. The second shows the median, 95th percentile and maximum transfer latency across all words.</desc>
+<rect id="page" x="0" y="0" width="1120" height="704" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="cuts-2" x="20" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="cuts-3" x="63" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Outage and recovery in clock cycles</text>
+<text id="cuts-4" x="1100" y="35.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">96 packets × 4 flits in each test</text>
+<rect id="cuts-5" x="20" y="71" width="14" height="14" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="cuts-6" x="45" y="83.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Outage</text>
+<rect id="cuts-7" x="190" y="71" width="14" height="14" rx="0" fill="#ABB798" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="cuts-8" x="215" y="83.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Remaining time to ACK</text>
+<text id="cuts-9" x="1098" y="83.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">First four   CRC rejection     /     Last four   lost ACK</text>
+<polyline id="cuts-10" points="234,104 234,345" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cuts-11" x="234" y="370.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="cuts-12" points="391,104 391,345" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cuts-13" x="391" y="370.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">10</text>
+<polyline id="cuts-14" points="548,104 548,345" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cuts-15" x="548" y="370.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">20</text>
+<polyline id="cuts-16" points="705,104 705,345" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cuts-17" x="705" y="370.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">30</text>
+<polyline id="cuts-18" points="862,104 862,345" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cuts-19" x="862" y="370.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">40</text>
+<polyline id="cuts-20" points="1019,104 1019,345" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cuts-21" x="1019" y="370.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">50</text>
+<text id="cuts-22" x="20" y="125.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">855</text>
+<text id="cuts-23" x="88" y="125.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Body 1</text>
+<rect id="cuts-24" x="234" y="112" width="423.9" height="16" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="cuts-25" x="657.9" y="112" width="219.8" height="16" rx="0" fill="#ABB798" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="cuts-26" x="889.7" y="125.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">41</text>
+<text id="cuts-27" x="20" y="155.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">856</text>
+<text id="cuts-28" x="88" y="155.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Body 2</text>
+<rect id="cuts-29" x="234" y="142" width="15.7" height="16" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="cuts-30" x="249.7" y="142" width="408.2" height="16" rx="0" fill="#ABB798" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="cuts-31" x="669.9" y="155.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">27</text>
+<text id="cuts-32" x="20" y="185.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">857</text>
+<text id="cuts-33" x="88" y="185.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Tail</text>
+<rect id="cuts-34" x="234" y="172" width="533.8" height="16" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="cuts-35" x="767.8" y="172" width="219.8" height="16" rx="0" fill="#ABB798" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="cuts-36" x="999.6" y="185.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">48</text>
+<text id="cuts-37" x="20" y="215.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">858</text>
+<text id="cuts-38" x="88" y="215.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Head</text>
+<rect id="cuts-39" x="234" y="202" width="329.7" height="16" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="cuts-40" x="563.7" y="202" width="219.8" height="16" rx="0" fill="#ABB798" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="cuts-41" x="795.5" y="215.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">35</text>
+<text id="cuts-42" x="20" y="245.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">859</text>
+<text id="cuts-43" x="88" y="245.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Head</text>
+<rect id="cuts-44" x="234" y="232" width="345.4" height="16" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="cuts-45" x="579.4" y="232" width="266.9" height="16" rx="0" fill="#ABB798" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="cuts-46" x="858.3" y="245.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">39</text>
+<text id="cuts-47" x="20" y="275.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">860</text>
+<text id="cuts-48" x="88" y="275.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Body 1</text>
+<rect id="cuts-49" x="234" y="262" width="345.4" height="16" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="cuts-50" x="579.4" y="262" width="266.9" height="16" rx="0" fill="#ABB798" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="cuts-51" x="858.3" y="275.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">39</text>
+<text id="cuts-52" x="20" y="305.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">861</text>
+<text id="cuts-53" x="88" y="305.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Body 2</text>
+<rect id="cuts-54" x="234" y="292" width="15.7" height="16" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="cuts-55" x="249.7" y="292" width="455.3" height="16" rx="0" fill="#ABB798" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="cuts-56" x="717" y="305.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">30</text>
+<text id="cuts-57" x="20" y="335.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">862</text>
+<text id="cuts-58" x="88" y="335.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Tail</text>
+<rect id="cuts-59" x="234" y="322" width="345.4" height="16" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="cuts-60" x="579.4" y="322" width="266.9" height="16" rx="0" fill="#ABB798" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="cuts-61" x="858.3" y="335.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">39</text>
+<polyline id="cuts-62" points="20,399 1100,399" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cuts-63" x="20" y="433.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="cuts-64" x="63" y="433.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Injection to consumption</text>
+<text id="cuts-65" x="1100" y="431.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Each column summarizes 384 measured flit latencies</text>
+<text id="cuts-66" x="20" y="493.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Seed</text>
+<rect id="cuts-67" x="220" y="468" width="107" height="38" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-68" x="273.5" y="493.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">855</text>
+<rect id="cuts-69" x="330" y="468" width="107" height="38" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-70" x="383.5" y="493.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">856</text>
+<rect id="cuts-71" x="440" y="468" width="107" height="38" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-72" x="493.5" y="493.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">857</text>
+<rect id="cuts-73" x="550" y="468" width="107" height="38" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-74" x="603.5" y="493.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">858</text>
+<rect id="cuts-75" x="660" y="468" width="107" height="38" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-76" x="713.5" y="493.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">859</text>
+<rect id="cuts-77" x="770" y="468" width="107" height="38" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-78" x="823.5" y="493.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">860</text>
+<rect id="cuts-79" x="880" y="468" width="107" height="38" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-80" x="933.5" y="493.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">861</text>
+<rect id="cuts-81" x="990" y="468" width="107" height="38" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-82" x="1043.5" y="493.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">862</text>
+<text id="cuts-83" x="20" y="536.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Median</text>
+<rect id="cuts-84" x="220" y="511" width="107" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-85" x="273.5" y="536.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">16</text>
+<rect id="cuts-86" x="330" y="511" width="107" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-87" x="383.5" y="536.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">18</text>
+<rect id="cuts-88" x="440" y="511" width="107" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-89" x="493.5" y="536.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">16</text>
+<rect id="cuts-90" x="550" y="511" width="107" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-91" x="603.5" y="536.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">16</text>
+<rect id="cuts-92" x="660" y="511" width="107" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-93" x="713.5" y="536.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">17</text>
+<rect id="cuts-94" x="770" y="511" width="107" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-95" x="823.5" y="536.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">17</text>
+<rect id="cuts-96" x="880" y="511" width="107" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-97" x="933.5" y="536.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">17</text>
+<rect id="cuts-98" x="990" y="511" width="107" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-99" x="1043.5" y="536.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">18</text>
+<text id="cuts-100" x="20" y="579.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">95th percentile</text>
+<rect id="cuts-101" x="220" y="554" width="107" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-102" x="273.5" y="579.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">28</text>
+<rect id="cuts-103" x="330" y="554" width="107" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-104" x="383.5" y="579.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">32</text>
+<rect id="cuts-105" x="440" y="554" width="107" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-106" x="493.5" y="579.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">29</text>
+<rect id="cuts-107" x="550" y="554" width="107" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-108" x="603.5" y="579.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">27</text>
+<rect id="cuts-109" x="660" y="554" width="107" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-110" x="713.5" y="579.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">28</text>
+<rect id="cuts-111" x="770" y="554" width="107" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-112" x="823.5" y="579.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">27</text>
+<rect id="cuts-113" x="880" y="554" width="107" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-114" x="933.5" y="579.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">26</text>
+<rect id="cuts-115" x="990" y="554" width="107" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-116" x="1043.5" y="579.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">29</text>
+<text id="cuts-117" x="20" y="622.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Maximum</text>
+<rect id="cuts-118" x="220" y="597" width="107" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-119" x="273.5" y="622.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">56</text>
+<rect id="cuts-120" x="330" y="597" width="107" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-121" x="383.5" y="622.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">48</text>
+<rect id="cuts-122" x="440" y="597" width="107" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-123" x="493.5" y="622.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">69</text>
+<rect id="cuts-124" x="550" y="597" width="107" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-125" x="603.5" y="622.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">58</text>
+<rect id="cuts-126" x="660" y="597" width="107" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-127" x="713.5" y="622.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">49</text>
+<rect id="cuts-128" x="770" y="597" width="107" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-129" x="823.5" y="622.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">46</text>
+<rect id="cuts-130" x="880" y="597" width="107" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-131" x="933.5" y="622.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">38</text>
+<rect id="cuts-132" x="990" y="597" width="107" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="cuts-133" x="1043.5" y="622.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">54</text>
+<polyline id="cuts-134" points="20,657 1100,657" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="cuts-135" x="20" y="685.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Sink readiness and injection link vary by seed. The lower panel includes backpressure, contention and travel across one or two hops.</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 665" width="1120" height="665" role="img" aria-labelledby="title desc">
+<title id="title">Recovery above the OAM link</title>
+<desc id="desc">A score reservation tracks four independent sources. Receipt loss is different from a missing shard. A deadline converts missing data into an explicit MISS.</desc>
+<rect id="page" x="0" y="0" width="1120" height="665" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="receipt-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="receipt-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One score tag and four source slots</text>
+<text id="receipt-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Eight tags   /   retry 80   /   limit 2   /   deadline 1,200</text>
+<rect id="a0" x="20" y="79" width="242" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="receipt-6" x="141" y="107.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Reservation</text>
+<text id="receipt-7" x="141" y="133.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Four scores per tag</text>
+<rect id="a1" x="299" y="79" width="242" height="70" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="receipt-9" x="420" y="107.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Cached copies</text>
+<text id="receipt-10" x="420" y="133.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">One per source</text>
+<polyline id="receipt-11" points="262,114 290.52,114" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="299,114 289.52,109.26 289.52,118.74" fill="#222629" />
+<rect id="a2" x="578" y="79" width="242" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="receipt-13" x="699" y="107.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Receipt filter</text>
+<text id="receipt-14" x="699" y="133.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Done vs confirmed</text>
+<polyline id="receipt-15" points="541,114 569.52,114" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="578,114 568.52,109.26 568.52,118.74" fill="#222629" />
+<rect id="a3" x="857" y="79" width="242" height="70" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="receipt-17" x="978" y="107.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Ordered join</text>
+<text id="receipt-18" x="978" y="133.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">34-bit signed sum</text>
+<polyline id="receipt-19" points="820,114 848.52,114" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="857,114 847.52,109.26 847.52,118.74" fill="#222629" />
+<polyline id="receipt-20" points="699,149 699,192 420,192 420,157.48" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="420,149 415.26,158.48 424.74,158.48" fill="#8E462C" />
+<text id="receipt-21" x="560" y="222.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Reissue an unconfirmed shard</text>
+<text id="receipt-22" x="20" y="267.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Input scores</text>
+<rect id="receipt-23" x="221" y="242" width="99" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="receipt-24" x="270.5" y="266.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">11</text>
+<rect id="receipt-25" x="323" y="242" width="99" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="receipt-26" x="372.5" y="266.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">13</text>
+<rect id="receipt-27" x="425" y="242" width="99" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="receipt-28" x="474.5" y="266.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<rect id="receipt-29" x="527" y="242" width="99" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="receipt-30" x="576.5" y="266.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">17</text>
+<text id="receipt-31" x="1100" y="267.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Source 2 carries 15. A complete sum is 56.</text>
+<polyline id="receipt-32" points="20,307 1100,307" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="receipt-33" x="20" y="342.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="receipt-34" x="63" y="342.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Four isolated recovery and join tests</text>
+<text id="receipt-35" x="1100" y="340.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Host holds the output until C1203</text>
+<polyline id="receipt-36" points="20,373 1100,373" fill="none" stroke="#222629" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="receipt-37" x="20" y="398.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Fault at source 2</text>
+<text id="receipt-38" x="316" y="398.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">First valid</text>
+<text id="receipt-39" x="480" y="398.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Replays</text>
+<text id="receipt-40" x="666" y="398.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Stale</text>
+<text id="receipt-41" x="824" y="398.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Result</text>
+<text id="receipt-42" x="972" y="398.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Missing</text>
+<polyline id="receipt-43" points="20,412 1100,412" fill="none" stroke="#878D90" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="receipt-44" x="20" y="438.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">None</text>
+<text id="receipt-45" x="316" y="438.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C8</text>
+<text id="receipt-46" x="480" y="438.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0</text>
+<text id="receipt-47" x="666" y="438.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0</text>
+<text id="receipt-48" x="824" y="438.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">56</text>
+<text id="receipt-49" x="972" y="438.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0000</text>
+<polyline id="receipt-50" points="20,451.5 1100,451.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="receipt-51" x="20" y="477.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Receipt lost</text>
+<text id="receipt-52" x="316" y="477.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C8</text>
+<text id="receipt-53" x="480" y="477.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1</text>
+<text id="receipt-54" x="666" y="477.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1</text>
+<text id="receipt-55" x="824" y="477.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">56</text>
+<text id="receipt-56" x="972" y="477.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0000</text>
+<polyline id="receipt-57" points="20,490.5 1100,490.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="receipt-58" x="20" y="516.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">First data lost</text>
+<text id="receipt-59" x="316" y="516.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C85</text>
+<text id="receipt-60" x="480" y="516.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1</text>
+<text id="receipt-61" x="666" y="516.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0</text>
+<text id="receipt-62" x="824" y="516.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">56</text>
+<text id="receipt-63" x="972" y="516.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0000</text>
+<polyline id="receipt-64" points="20,529.5 1100,529.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="receipt-65" x="20" y="555.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">All copies lost</text>
+<text id="receipt-66" x="316" y="555.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C1202</text>
+<text id="receipt-67" x="480" y="555.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">2</text>
+<text id="receipt-68" x="666" y="555.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0</text>
+<text id="receipt-69" x="824" y="555.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0</text>
+<text id="receipt-70" x="972" y="555.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0100</text>
+<polyline id="receipt-71" points="20,568.5 1100,568.5" fill="none" stroke="#222629" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="receipt-72" x="20" y="596.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The last case emits MISS at C1201. The join masks the partial sum of 41 and reports missing source 2.</text>
+<polyline id="receipt-73" points="20,618 1100,618" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="receipt-74" x="20" y="646.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The link is replaced by a controlled delay in these tests. Source 2 retries at C83 and, if required, C164. All four joins commit four shards.</text>
+</svg>

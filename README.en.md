@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 architecture study
 
-[中文主页](README.md) · [Vector functions](docs/VECTOR_FUNCTIONS.md) · [Tensor arithmetic](docs/TENSOR_ARITHMETIC.md) · [Decoder inference](docs/DECODER_INFERENCE.md) · [Issue and writeback](docs/ISSUE_WRITEBACK.md) · [Memory and layout](docs/MEMORY_PHYSICAL.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
+[中文主页](README.md) · [Links and replay](docs/LINK_RECOVERY.md) · [Vector functions](docs/VECTOR_FUNCTIONS.md) · [Tensor arithmetic](docs/TENSOR_ARITHMETIC.md) · [Decoder inference](docs/DECODER_INFERENCE.md) · [Issue and writeback](docs/ISSUE_WRITEBACK.md) · [Memory and layout](docs/MEMORY_PHYSICAL.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
 
 Follow a 128-bit instruction from a Python reference model to a SystemVerilog scoreboard, banked memories and tensor writeback. A separate four-rank design lets you trace two AllReduce schedules and inspect how link replay stalls progress.
 
@@ -9,6 +9,91 @@ Follow a 128-bit instruction from a Python reference model to a SystemVerilog sc
 **Figure 1.** The [chip top](rtl/mlu_chip_top.sv) instantiates one [cluster](rtl/mlu_mtp_cluster.sv). Its four IPUs access a shared SRAM through the MPU and global memory through a separate arbiter. The inset shows two [IPU](rtl/mlu_ipu_core.sv) datapaths. Orange marks the MPU broadcast and the tensor interface.
 
 > This independent project studies `MLUarch05` and `MLUarch06`. The instruction encoding, storage dimensions and cycle behavior describe this repository. Compatibility with vendor binaries and timing on commercial silicon remain unverified.
+
+## NoC, C2C and link recovery
+
+**Why does one payload carry three CRC values?** In the R14 four-chip VCS/UVM trace, chip 1 injects the second body flit at C7. A bit flip triggers rejection at C8. The first replay at C9 coincides with an outage. After retraining, the retained word leaves with sequence zero at C35, crosses the next link at C37 and reaches chip 3 at C42. The payload stays `01A5010300000002`. The destination accepts it once.
+
+![A body flit travels from chip 1 to chip 3. Its low 96 bits survive rejection at C8, retransmission at C35 and consumption at C42.](docs/figures/link/journey.svg)
+
+**Follow the physical route.** The forward ring uses a digital PCS and a receive FIFO per hop. Reverse and diagonal routes use direct FIFOs. The multi-credit experiments exercise a separate reliable link. The OAM tests retain one outstanding unicast per hop.
+
+![The four-router ring and one forward hop through packet selection, PCS and a two-entry receive FIFO.](docs/figures/link/topology.svg)
+
+<details>
+<summary>Five-port routing, dual VCs, wormhole locking, round-robin arbitration and reduction</summary>
+
+![Five dual-VC inputs, rotating priority, packet ownership and a five-input 64-bit reduction.](docs/figures/link/router.svg)
+
+![A VC0 packet retains ownership through a two-cycle stall. VC1 transfers at C6. Three equal input loads expose contention.](docs/figures/link/grants.svg)
+
+Five inputs each send 64 flits. Distinct outputs drain in 65 clocks and a shared output takes 321. With reduction enabled, 320 input words produce 64 sums in 65 clocks.
+
+</details>
+
+<details>
+<summary>128-bit C2C frames, CRC-16 and Go-Back-N replay at a full buffer</summary>
+
+![The 128-bit frame, physical sequence, CRC, address and data fields show why flipping bit zero generates a NACK.](docs/figures/link/frame.svg)
+
+![A write to slot zero preserves the overwritten entry. Nine encoded words replay from the saved register and eight slots.](docs/figures/link/history.svg)
+
+Sequences 8 and 0 map to slot 0. A request for sequence 0 as sequence 8 arrives saves the overwritten word in a separate register. All nine encoded words replay in order.
+
+</details>
+
+**When does a credit return?** The four-stream link tracks a 5-bit physical sequence and a 4-bit logical delivery sequence. An accepted word can still occupy a sender slot. After the local reset at C15, two duplicates restore feedback. The first slot retires at C18.
+
+![A full window times out at C14. After reset, two duplicates regenerate feedback. Retirement starts at C18.](docs/figures/link/timeout.svg)
+
+<details>
+<summary>Credit accounting, per-stream backpressure, useful bandwidth and tail latency at three window depths</summary>
+
+![Per-stream room, age-aware arbitration, owner window, cumulative feedback and logical duplicate filtering.](docs/figures/link/credit.svg)
+
+![Admission during a per-stream stall compared with an outage of the entire link.](docs/figures/link/availability.svg)
+
+![Useful bytes per clock across six schedules and three credit depths for four streams.](docs/figures/link/windows.svg)
+
+![Mean and P95 clocks from admission to delivery and retirement under six schedules.](docs/figures/link/latency.svg)
+
+Each run drains 256 new words with seven retained data bytes per word. Increasing the window from two to four slots reduces the clean run from 385 to 258 clocks. Throughput includes fill and drain. Latency starts at admission.
+
+</details>
+
+**The destination can finish before the sender knows.** In seed 861, the destination consumes the word at C31 and the sender sees the ACK at C38. Four duplicates are suppressed. Across eight outage tests, **768 packets and 3,072 flits** pass checks for ordering, framing and duplicate delivery.
+
+![Two one-cycle cuts show CRC rejection before delivery and four suppressed duplicates after acknowledgement loss.](docs/figures/link/cut.svg)
+
+<details>
+<summary>Isolation and retraining, eight fault schedules, shard deadlines and the four-chip Transformer</summary>
+
+![Guard states, retained retry slot and delivery phases that survive local PCS reset.](docs/figures/link/guard.svg)
+
+![Outage duration, time to acknowledgement and flit latency statistics in eight four-chip fault tests.](docs/figures/link/cuts.svg)
+
+![Four score shards under receipt loss, first-copy loss and permanent loss, including the explicit missing-source mask.](docs/figures/link/receipt.svg)
+
+![Four-chip Transformer cycle counts, received flits, reset ticks and dump comparisons with and without injected faults.](docs/figures/link/model.svg)
+
+The archived Transformer runs take 11,607 and 11,919 active clocks, a 2.69% increase. All four memory dumps match byte for byte. The reset counter sums asserted signals across four links and clock cycles.
+
+</details>
+
+**Placement and power.** All three ASAP7 RVT blocks have positive TT setup and hold slack at 5 ns. The reliable link has **−6.975 ps SS setup slack**. The plots use DEF coordinates and estimated placement parasitics after clock tree synthesis.
+
+![Placed DEF origins at a common scale with flip-flops and clock buffers highlighted. Three-corner slack includes the SS violation.](docs/figures/link/layout.svg)
+
+<details>
+<summary>Eleven gate activity traces, average power and energy per accepted output</summary>
+
+![Power, duration and estimated energy per accepted output for eleven post-CTS gate activity traces.](docs/figures/link/energy.svg)
+
+A periodic outage extends the four-slot run from 258 to 323 clocks. Average power falls from 2.1294 to 1.9503 mW while energy rises from 10.7300 to 12.3035 pJ per output. These estimates cover digital logic only and exclude analog transceivers and board channels.
+
+</details>
+
+[Trace and methods in Chinese](docs/LINK_RECOVERY.md) · [18-page vector PDF](docs/figures/link/link.pdf) · [Eight editable diagrams](docs/figures/link/link.drawio) · [Evidence and scope](docs/LINK_RECOVERY.md#evidence)
 
 ## VFU and SFU execution in seven stages
 

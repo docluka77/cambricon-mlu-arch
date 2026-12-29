@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" width="1120" height="690" role="img" aria-labelledby="title desc">
+<title id="title">Two sequence spaces in the reliable link</title>
+<desc id="desc">Room gates new requests. Credits limit the count of unretired entries. The receiver tracks a four-bit delivery sequence across reset of the independent physical PCS sequence.</desc>
+<rect id="page" x="0" y="0" width="1120" height="690" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="credit-2" x="20" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="credit-3" x="63" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Admission and delivery</text>
+<text id="credit-4" x="1100" y="34.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Four streams    /    four logical slots    /    sixteen PCS slots</text>
+<rect id="a0" x="20" y="86" width="242" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="credit-6" x="141" y="114.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Eligibility</text>
+<text id="credit-7" x="141" y="140.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Offer AND room</text>
+<rect id="a1" x="299" y="86" width="242" height="70" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="credit-9" x="420" y="114.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Age-aware RR</text>
+<text id="credit-10" x="420" y="140.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Boost at age 6</text>
+<polyline id="credit-11" points="262,121 290.52,121" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="299,121 289.52,116.26 289.52,125.74" fill="#222629" />
+<rect id="a2" x="578" y="86" width="242" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="credit-13" x="699" y="114.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Logical window</text>
+<text id="credit-14" x="699" y="140.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Owner, flit and dseq</text>
+<polyline id="credit-15" points="541,121 569.52,121" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="578,121 568.52,116.26 568.52,125.74" fill="#222629" />
+<rect id="a3" x="857" y="86" width="242" height="70" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="credit-17" x="978" y="114.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Digital PCS</text>
+<text id="credit-18" x="978" y="140.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">5-bit sequence</text>
+<polyline id="credit-19" points="820,121 848.52,121" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="857,121 847.52,116.26 847.52,125.74" fill="#222629" />
+<rect id="r0" x="20" y="245" width="242" height="70" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="credit-21" x="141" y="273.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Retire one owner</text>
+<text id="credit-22" x="141" y="299.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Release one credit</text>
+<rect id="r1" x="299" y="245" width="242" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="credit-24" x="420" y="273.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Confirmed prefix</text>
+<text id="credit-25" x="420" y="299.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Bounded advance</text>
+<polyline id="credit-26" points="299,280 270.48,280" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="262,280 271.48,284.74 271.48,275.26" fill="#222629" />
+<rect id="r2" x="578" y="245" width="242" height="70" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="credit-28" x="699" y="273.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Return register</text>
+<text id="credit-29" x="699" y="299.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Next expected dseq</text>
+<polyline id="credit-30" points="578,280 549.48,280" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="541,280 550.48,284.74 550.48,275.26" fill="#222629" />
+<rect id="r3" x="857" y="245" width="242" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="credit-32" x="978" y="273.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">RX filter</text>
+<text id="credit-33" x="978" y="299.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4-bit distance</text>
+<polyline id="credit-34" points="857,280 828.48,280" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="820,280 829.48,284.74 829.48,275.26" fill="#222629" />
+<polyline id="credit-35" points="978,156 978,236.52" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="978,245 982.74,235.52 973.26,235.52" fill="#222629" />
+<polyline id="credit-36" points="141,245 141,164.48" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="141,156 136.26,165.48 145.74,165.48" fill="#556443" />
+<text id="credit-37" x="561" y="205.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Cumulative return crosses a register before retirement</text>
+<polyline id="credit-38" points="20,348 1100,348" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="credit-39" x="20" y="384.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="credit-40" x="63" y="384.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Two fields occupy the top payload byte</text>
+<text id="credit-41" x="1100" y="382.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Delivery sequence survives local PCS reset</text>
+<rect id="credit-42" x="20" y="415" width="246" height="70" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="credit-43" x="143" y="443.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Upper 64 bits</text>
+<text id="credit-44" x="143" y="469.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Header and address</text>
+<rect id="credit-45" x="279" y="415" width="164" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="credit-46" x="361" y="443.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">63–60</text>
+<text id="credit-47" x="361" y="469.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Stream ID</text>
+<rect id="credit-48" x="456" y="415" width="164" height="70" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="credit-49" x="538" y="443.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">59–56</text>
+<text id="credit-50" x="538" y="469.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Logical dseq</text>
+<rect id="credit-51" x="633" y="415" width="467" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="credit-52" x="866.5" y="443.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">55–0</text>
+<text id="credit-53" x="866.5" y="469.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Seven retained data bytes</text>
+<text id="credit-54" x="20" y="538.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Distance = 0</text>
+<text id="credit-55" x="255" y="538.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Deliver if the selected stream has room. Advance expected dseq once.</text>
+<text id="credit-56" x="20" y="576.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Distance = 1 … W</text>
+<text id="credit-57" x="255" y="576.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Suppress the duplicate. Return the current prefix so the sender can retire.</text>
+<text id="credit-58" x="20" y="614.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Distance &gt; W</text>
+<text id="credit-59" x="255" y="614.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Classify as stale. An invalid stream ID also takes the stale path.</text>
+<polyline id="credit-60" points="20,643 1100,643" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="credit-61" x="20" y="671.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Distance is (expected − received) modulo 16. Occupancy is (next − base) modulo 16. Only the physical sequence restarts at reset.</text>
+</svg>

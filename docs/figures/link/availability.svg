@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 664" width="1120" height="664" role="img" aria-labelledby="title desc">
+<title id="title">Admission under receiver backpressure</title>
+<desc id="desc">When stream zero has no room the other three sources continue. A separate test cuts the whole link while logical slots remain available.</desc>
+<rect id="page" x="0" y="0" width="1120" height="664" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="availability-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="availability-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Stream 0 has no room for sixteen clocks</text>
+<text id="availability-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">One mark per new admission   /   first 36 cycles</text>
+<text id="availability-5" x="20" y="134.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Stream 0</text>
+<rect id="availability-6" x="184" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-7" points="188,138 203,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-8" x="209" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-9" points="213,138 228,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-10" x="234" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-11" points="238,138 253,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-12" x="259" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-13" points="263,138 278,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-14" x="284" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-15" points="288,138 303,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-16" x="309" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-17" points="313,138 328,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-18" x="334" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-19" points="338,138 353,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-20" x="359" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-21" points="363,138 378,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-22" x="384" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-23" points="388,138 403,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-24" x="409" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-25" points="413,138 428,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-26" x="434" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-27" points="438,138 453,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-28" x="459" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-29" points="463,138 478,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-30" x="484" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-31" points="488,138 503,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-32" x="509" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-33" points="513,138 528,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-34" x="534" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-35" points="538,138 553,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-36" x="559" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-37" points="563,138 578,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-38" x="584" y="113" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-39" x="609" y="113" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-40" x="634" y="113" width="23" height="30" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-41" x="659" y="113" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-42" x="684" y="113" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-43" x="709" y="113" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-44" x="734" y="113" width="23" height="30" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-45" x="759" y="113" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-46" x="784" y="113" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-47" x="809" y="113" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-48" x="834" y="113" width="23" height="30" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-49" x="859" y="113" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-50" x="884" y="113" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-51" x="909" y="113" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-52" x="934" y="113" width="23" height="30" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-53" x="959" y="113" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-54" x="984" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-55" points="988,138 1003,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-56" x="1009" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-57" points="1013,138 1028,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-58" x="1034" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-59" points="1038,138 1053,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="availability-60" x="1059" y="113" width="23" height="30" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="availability-61" points="1063,138 1078,118" fill="none" stroke="#8E462C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-62" x="20" y="182.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Stream 1</text>
+<rect id="availability-63" x="184" y="161" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-64" x="209" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-65" x="234" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-66" x="259" y="161" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-67" x="284" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-68" x="309" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-69" x="334" y="161" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-70" x="359" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-71" x="384" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-72" x="409" y="161" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-73" x="434" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-74" x="459" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-75" x="484" y="161" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-76" x="509" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-77" x="534" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-78" x="559" y="161" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-79" x="584" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-80" x="609" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-81" x="634" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-82" x="659" y="161" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-83" x="684" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-84" x="709" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-85" x="734" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-86" x="759" y="161" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-87" x="784" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-88" x="809" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-89" x="834" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-90" x="859" y="161" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-91" x="884" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-92" x="909" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-93" x="934" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-94" x="959" y="161" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-95" x="984" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-96" x="1009" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-97" x="1034" y="161" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-98" x="1059" y="161" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="availability-99" x="20" y="230.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Stream 2</text>
+<rect id="availability-100" x="184" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-101" x="209" y="209" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-102" x="234" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-103" x="259" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-104" x="284" y="209" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-105" x="309" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-106" x="334" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-107" x="359" y="209" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-108" x="384" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-109" x="409" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-110" x="434" y="209" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-111" x="459" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-112" x="484" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-113" x="509" y="209" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-114" x="534" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-115" x="559" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-116" x="584" y="209" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-117" x="609" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-118" x="634" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-119" x="659" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-120" x="684" y="209" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-121" x="709" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-122" x="734" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-123" x="759" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-124" x="784" y="209" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-125" x="809" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-126" x="834" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-127" x="859" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-128" x="884" y="209" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-129" x="909" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-130" x="934" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-131" x="959" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-132" x="984" y="209" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-133" x="1009" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-134" x="1034" y="209" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-135" x="1059" y="209" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="availability-136" x="20" y="278.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Stream 3</text>
+<rect id="availability-137" x="184" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-138" x="209" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-139" x="234" y="257" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-140" x="259" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-141" x="284" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-142" x="309" y="257" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-143" x="334" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-144" x="359" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-145" x="384" y="257" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-146" x="409" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-147" x="434" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-148" x="459" y="257" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-149" x="484" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-150" x="509" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-151" x="534" y="257" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-152" x="559" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-153" x="584" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-154" x="609" y="257" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-155" x="634" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-156" x="659" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-157" x="684" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-158" x="709" y="257" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-159" x="734" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-160" x="759" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-161" x="784" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-162" x="809" y="257" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-163" x="834" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-164" x="859" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-165" x="884" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-166" x="909" y="257" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-167" x="934" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-168" x="959" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-169" x="984" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-170" x="1009" y="257" width="23" height="30" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-171" x="1034" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="availability-172" x="1059" y="257" width="23" height="30" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="availability-173" x="194" y="86.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<text id="availability-174" x="294" y="86.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4</text>
+<text id="availability-175" x="394" y="86.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8</text>
+<text id="availability-176" x="494" y="86.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">12</text>
+<text id="availability-177" x="594" y="86.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">16</text>
+<text id="availability-178" x="694" y="86.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">20</text>
+<text id="availability-179" x="794" y="86.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">24</text>
+<text id="availability-180" x="894" y="86.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">28</text>
+<text id="availability-181" x="994" y="86.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32</text>
+<text id="availability-182" x="20" y="86.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cycle</text>
+<text id="availability-183" x="20" y="328.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Hatching marks no room. Room returns at C16. Stream 0 wins its first grant at C18.</text>
+<polyline id="availability-184" points="20,357 1100,357" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-185" x="20" y="390.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="availability-186" x="63" y="390.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Link down is distinct from no room</text>
+<text id="availability-187" x="1100" y="388.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">C9 to C20    /    full link unavailable</text>
+<polyline id="availability-188" points="200,445 200,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-189" x="225" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8</text>
+<polyline id="availability-190" points="250,445 250,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-191" x="275" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<polyline id="availability-192" points="300,445 300,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-193" x="325" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">10</text>
+<polyline id="availability-194" points="350,445 350,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-195" x="375" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">11</text>
+<polyline id="availability-196" points="400,445 400,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-197" x="425" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">12</text>
+<polyline id="availability-198" points="450,445 450,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-199" x="475" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">13</text>
+<polyline id="availability-200" points="500,445 500,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-201" x="525" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">14</text>
+<polyline id="availability-202" points="550,445 550,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-203" x="575" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<polyline id="availability-204" points="600,445 600,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-205" x="625" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">16</text>
+<polyline id="availability-206" points="650,445 650,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-207" x="675" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">17</text>
+<polyline id="availability-208" points="700,445 700,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-209" x="725" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">18</text>
+<polyline id="availability-210" points="750,445 750,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-211" x="775" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">19</text>
+<polyline id="availability-212" points="800,445 800,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-213" x="825" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">20</text>
+<polyline id="availability-214" points="850,445 850,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-215" x="875" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">21</text>
+<polyline id="availability-216" points="900,445 900,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-217" x="925" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">22</text>
+<polyline id="availability-218" points="950,445 950,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-219" x="975" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">23</text>
+<polyline id="availability-220" points="1000,445 1000,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-221" x="1025" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">24</text>
+<polyline id="availability-222" points="1050,445 1050,595" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-223" x="1075" y="433.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">25</text>
+<text id="availability-224" x="20" y="433.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cycle</text>
+<text id="availability-225" x="20" y="471.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Link usable</text>
+<polyline id="availability-226" points="200,455 250,455 250,477 300,477 300,477 350,477 350,477 400,477 400,477 450,477 450,477 500,477 500,477 550,477 550,477 600,477 600,477 650,477 650,477 700,477 700,477 750,477 750,477 800,477 800,477 850,477 850,455 900,455 900,455 950,455 950,455 1000,455 1000,455 1050,455 1050,455 1100,455" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-227" x="20" y="509.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">New admission</text>
+<polyline id="availability-228" points="200,493 250,493 250,493 300,493 300,493 350,493 350,493 400,493 400,493 450,493 450,515 500,515 500,515 550,515 550,515 600,515 600,515 650,515 650,515 700,515 700,515 750,515 750,515 800,515 800,515 850,515 850,515 900,515 900,515 950,515 950,515 1000,515 1000,515 1050,515 1050,515 1100,515" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-229" x="20" y="547.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Retry on TX bus</text>
+<polyline id="availability-230" points="200,553 250,553 250,553 300,553 300,553 350,553 350,553 400,553 400,553 450,553 450,553 500,553 500,553 550,553 550,553 600,553 600,553 650,553 650,553 700,553 700,553 750,553 750,553 800,553 800,531 850,531 850,531 900,531 900,531 950,531 950,531 1000,531 1000,531 1050,531 1050,531 1100,531" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-231" x="20" y="585.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Fresh RX</text>
+<polyline id="availability-232" points="200,569 250,569 250,591 300,591 300,591 350,591 350,591 400,591 400,591 450,591 450,591 500,591 500,591 550,591 550,591 600,591 600,591 650,591 650,591 700,591 700,591 750,591 750,591 800,591 800,591 850,591 850,591 900,591 900,569 950,569 950,569 1000,569 1000,569 1050,569 1050,569 1100,569" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="availability-233" points="20,617 1100,617" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="availability-234" x="20" y="645.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">New entries can still enter the window during an outage. Only a usable link can deliver them. The first fresh RX after the cut is C22.</text>
+</svg>

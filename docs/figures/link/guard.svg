@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 657" width="1120" height="657" role="img" aria-labelledby="title desc">
+<title id="title">Local isolation and retained replay</title>
+<desc id="desc">The guard isolates one link after sustained blocking. The saved packet, delivery phases and FIFO remain intact while the physical sequence resets.</desc>
+<rect id="page" x="0" y="0" width="1120" height="657" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="guard-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="guard-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Link guard and local reset</text>
+<text id="guard-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">LINK_GUARD = 1    /    ACK_ERASURE = 1</text>
+<rect id="m0" x="20" y="105" width="237" height="76" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="guard-6" x="138.5" y="136.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">UP</text>
+<text id="guard-7" x="138.5" y="162.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Usable unless down</text>
+<rect id="m1" x="440" y="105" width="237" height="76" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="guard-9" x="558.5" y="136.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">RESET</text>
+<text id="guard-10" x="558.5" y="162.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Clear PCS state</text>
+<rect id="m2" x="860" y="105" width="237" height="76" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="guard-12" x="978.5" y="136.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">TRAIN</text>
+<text id="guard-13" x="978.5" y="162.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Count locked cycles</text>
+<polyline id="guard-14" points="257,143 431.52,143" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="440,143 430.52,138.26 430.52,147.74" fill="#222629" />
+<text id="guard-15" x="348" y="123.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">16 bad clocks</text>
+<polyline id="guard-16" points="677,143 851.52,143" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="860,143 850.52,138.26 850.52,147.74" fill="#222629" />
+<text id="guard-17" x="768" y="123.488" fill="#222629" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Down cleared</text>
+<polyline id="guard-18" points="979,105 979,68 559,68 559,96.52" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="559,105 563.74,95.52 554.26,95.52" fill="#8E462C" />
+<text id="guard-19" x="770" y="93.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Down again</text>
+<polyline id="guard-20" points="979,181 979,219 138,219 138,189.48" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="138,181 133.26,190.48 142.74,190.48" fill="#556443" />
+<text id="guard-21" x="560" y="248.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Eight consecutive locked clocks   ·   loss of lock clears the count</text>
+<polyline id="guard-22" points="20,277 1100,277" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="guard-23" x="20" y="313.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="guard-24" x="63" y="313.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">State retained outside the local PCS reset</text>
+<text id="guard-25" x="1100" y="311.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">One outstanding unicast on this path</text>
+<rect id="w0" x="20" y="356" width="242" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="guard-27" x="141" y="384.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Accepted word</text>
+<text id="guard-28" x="141" y="410.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Save if ACK absent</text>
+<rect id="w1" x="299" y="356" width="242" height="70" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="guard-30" x="420" y="384.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Retained slot</text>
+<text id="guard-31" x="420" y="410.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Pending blocks new TX</text>
+<polyline id="guard-32" points="262,391 290.52,391" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="299,391 289.52,386.26 289.52,395.74" fill="#222629" />
+<rect id="w2" x="578" y="356" width="242" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="guard-34" x="699" y="384.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Re-encode</text>
+<text id="guard-35" x="699" y="410.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Restart sequence</text>
+<polyline id="guard-36" points="541,391 569.52,391" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="578,391 568.52,386.26 568.52,395.74" fill="#222629" />
+<rect id="w3" x="857" y="356" width="242" height="70" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="guard-38" x="978" y="384.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Phase filter</text>
+<text id="guard-39" x="978" y="410.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Commit only once</text>
+<polyline id="guard-40" points="820,391 848.52,391" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="857,391 847.52,386.26 847.52,395.74" fill="#222629" />
+<polyline id="guard-41" points="978,426 978,471 420,471 420,434.48" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="420,426 415.26,435.48 424.74,435.48" fill="#556443" />
+<text id="guard-42" x="696" y="502.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A returned receipt releases the saved word</text>
+<text id="guard-43" x="20" y="552.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Local reset clears</text>
+<text id="guard-44" x="252" y="552.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">PCS sequence and replay RAM state</text>
+<text id="guard-45" x="20" y="588.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Local reset preserves</text>
+<text id="guard-46" x="252" y="588.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Saved flit, send and receive phases, packet ownership and RX FIFO</text>
+<polyline id="guard-47" points="20,610 1100,610" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="guard-48" x="20" y="638.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">A one-cycle cut with a pending word latches a reset request. Link recovery is local. Other chips continue to arbitrate.</text>
+</svg>

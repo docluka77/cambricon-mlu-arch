@@ -110,6 +110,8 @@ WRAM 的活动组供 TFU 读，另一组接收 DMA 写，`ping_pong_sel_i` 决�
 
 ## Collective
 
+从[片上路由器与双虚通道](LINK_RECOVERY.md#router)出发，沿着[一个包体字的逐跳轨迹](LINK_RECOVERY.md#packet)可以核对两次编码、一次切链和最终消费。
+
 ![环形与蝶形 AllReduce 的逐步寄存器值，以及单播链路上的重放路径](figures/collective.svg)
 
 **图 5　[四路节点](../rtl/mlu_4chip_oam_node.sv) 的两条路径。** 上排数值是 `ar_acc_q` 的手算快照。四路 `local_grad_i` 在起始沿同时初始化累加器与 `ar_pipe_q`。每个输入和累加器宽度都是 64 位。

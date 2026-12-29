@@ -112,6 +112,8 @@
 
 ## Recovery
 
+[信用窗口实测](LINK_RECOVERY.md#performance)把交付和退役拆开计时。[四芯片切链实验](LINK_RECOVERY.md#guard)另用多字包验证局部隔离、单字重发与重复过滤。
+
 ![可靠链路中的逻辑发送窗口、物理 PCS 和逻辑接收过滤器。下方用确认丢失解释局部复位后的重复包处理。](figures/models/recovery.svg)
 
 **图 6　两个序号各自负责什么？** [物理 PCS](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/rtl/mlu_c2c_serdes_pcs.sv) 使用 5 位序号、16 项重放缓冲和覆盖 112 位的 CRC-16。若反馈可达，符合条件的 NACK 触发 Go-Back-N。链路断开或确认丢失时，[可靠链路](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/rtl/mlu_reliable_pcs_link.sv)还维护一个 4 槽逻辑窗口，使用 4 位 `dseq`，记录未确认帧和所属数据流。
