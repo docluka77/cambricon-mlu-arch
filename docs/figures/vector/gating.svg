@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 656" width="1120" height="656" role="img" aria-labelledby="title desc">
+<title id="title">SiLU within the SwiGLU instruction</title>
+<desc id="desc">A control replay with unit up vector exposes the intermediate SiLU code. The product with the original up vector follows another arithmetic shift.</desc>
+<rect id="page" x="0" y="0" width="1120" height="656" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="gating-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="gating-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">A fused activation uses both product banks</text>
+<text id="gating-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">SWIGLU    /    signed Q8.8    /    eight lanes</text>
+<text id="gating-5" x="20" y="94.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Gate</text>
+<rect id="gating-6" x="222" y="69" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-7" x="275.5" y="94.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−1025</text>
+<rect id="gating-8" x="332" y="69" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-9" x="385.5" y="94.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−1024</text>
+<rect id="gating-10" x="442" y="69" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-11" x="495.5" y="94.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−384</text>
+<rect id="gating-12" x="552" y="69" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-13" x="605.5" y="94.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−1</text>
+<rect id="gating-14" x="662" y="69" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-15" x="715.5" y="94.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="gating-16" x="772" y="69" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-17" x="825.5" y="94.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">384</text>
+<rect id="gating-18" x="882" y="69" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-19" x="935.5" y="94.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1024</text>
+<rect id="gating-20" x="992" y="69" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-21" x="1045.5" y="94.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1025</text>
+<text id="gating-22" x="20" y="143.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Sigmoid code</text>
+<rect id="gating-23" x="222" y="118" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-24" x="275.5" y="143.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="gating-25" x="332" y="118" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-26" x="385.5" y="143.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<rect id="gating-27" x="442" y="118" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-28" x="495.5" y="143.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">49</text>
+<rect id="gating-29" x="552" y="118" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-30" x="605.5" y="143.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">128</text>
+<rect id="gating-31" x="662" y="118" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-32" x="715.5" y="143.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">128</text>
+<rect id="gating-33" x="772" y="118" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-34" x="825.5" y="143.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">207</text>
+<rect id="gating-35" x="882" y="118" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-36" x="935.5" y="143.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">251</text>
+<rect id="gating-37" x="992" y="118" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-38" x="1045.5" y="143.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">256</text>
+<text id="gating-39" x="20" y="192.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SiLU code</text>
+<rect id="gating-40" x="222" y="167" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-41" x="275.5" y="192.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="gating-42" x="332" y="167" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-43" x="385.5" y="192.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−20</text>
+<rect id="gating-44" x="442" y="167" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-45" x="495.5" y="192.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−74</text>
+<rect id="gating-46" x="552" y="167" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-47" x="605.5" y="192.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−1</text>
+<rect id="gating-48" x="662" y="167" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-49" x="715.5" y="192.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="gating-50" x="772" y="167" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-51" x="825.5" y="192.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">310</text>
+<rect id="gating-52" x="882" y="167" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-53" x="935.5" y="192.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1004</text>
+<rect id="gating-54" x="992" y="167" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-55" x="1045.5" y="192.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1025</text>
+<text id="gating-56" x="20" y="241.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Up</text>
+<rect id="gating-57" x="222" y="216" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-58" x="275.5" y="241.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">128</text>
+<rect id="gating-59" x="332" y="216" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-60" x="385.5" y="241.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">128</text>
+<rect id="gating-61" x="442" y="216" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-62" x="495.5" y="241.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">384</text>
+<rect id="gating-63" x="552" y="216" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-64" x="605.5" y="241.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−192</text>
+<rect id="gating-65" x="662" y="216" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-66" x="715.5" y="241.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">256</text>
+<rect id="gating-67" x="772" y="216" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-68" x="825.5" y="241.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−192</text>
+<rect id="gating-69" x="882" y="216" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-70" x="935.5" y="241.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">384</text>
+<rect id="gating-71" x="992" y="216" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-72" x="1045.5" y="241.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">128</text>
+<text id="gating-73" x="20" y="290.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Output</text>
+<rect id="gating-74" x="222" y="265" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-75" x="275.5" y="290.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="gating-76" x="332" y="265" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-77" x="385.5" y="290.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−10</text>
+<rect id="gating-78" x="442" y="265" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-79" x="495.5" y="290.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−111</text>
+<rect id="gating-80" x="552" y="265" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-81" x="605.5" y="290.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="gating-82" x="662" y="265" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-83" x="715.5" y="290.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="gating-84" x="772" y="265" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-85" x="825.5" y="290.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−233</text>
+<rect id="gating-86" x="882" y="265" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-87" x="935.5" y="290.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1506</text>
+<rect id="gating-88" x="992" y="265" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="gating-89" x="1045.5" y="290.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">512</text>
+<text id="gating-90" x="20" y="348.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Unit up = 256 exposes SiLU. The two outermost gates are one code beyond ±4.0.</text>
+<polyline id="gating-91" points="20,372 1100,372" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="gating-92" x="20" y="405.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="gating-93" x="63" y="405.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Lane 5    /    positive gate and negative up value</text>
+<text id="gating-94" x="1100" y="403.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Observed products before each shift</text>
+<rect id="x0" x="20" y="435" width="209" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="gating-96" x="124.5" y="462.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Gate = 384</text>
+<text id="gating-97" x="124.5" y="488.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Sigmoid = 207</text>
+<rect id="x1" x="282" y="435" width="203" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="gating-99" x="383.5" y="462.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Bank A</text>
+<text id="gating-100" x="383.5" y="488.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">384 × 207</text>
+<polyline id="gating-101" points="229,469 273.52,469" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="282,469 272.52,464.26 272.52,473.74" fill="#222629" />
+<rect id="x2" x="538" y="435" width="241" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="gating-103" x="658.5" y="462.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Shift by 8</text>
+<text id="gating-104" x="658.5" y="488.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">79,488  →  310</text>
+<polyline id="gating-105" points="485,469 529.52,469" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="538,469 528.52,464.26 528.52,473.74" fill="#222629" />
+<rect id="x3" x="833" y="435" width="267" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="gating-107" x="966.5" y="462.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Bank B</text>
+<text id="gating-108" x="966.5" y="488.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">310 × (−192)</text>
+<polyline id="gating-109" points="779,469 824.52,469" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="833,469 823.52,464.26 823.52,473.74" fill="#222629" />
+<text id="gating-110" x="20" y="562.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Second shift</text>
+<text id="gating-111" x="243" y="562.86" fill="#8E462C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">floor(−59,520 / 256) = −233</text>
+<rect id="gating-112" x="763" y="532" width="337" height="48" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="gating-113" x="931.5" y="562.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Output code   0xFF17</text>
+<polyline id="gating-114" points="20,609 1100,609" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="gating-115" x="20" y="637.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">SiLU is an intermediate value. The standalone measurement reuses SWIGLU with the up operand fixed to 1.0.</text>
+</svg>

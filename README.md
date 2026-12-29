@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 架构复现
 
-[English](README.en.md) · [多精度计算](docs/TENSOR_ARITHMETIC.md) · [Decoder 推理](docs/DECODER_INFERENCE.md) · [指令与写回](docs/ISSUE_WRITEBACK.md) · [存储与物理实现](docs/MEMORY_PHYSICAL.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
+[English](README.en.md) · [向量与特殊函数](docs/VECTOR_FUNCTIONS.md) · [多精度计算](docs/TENSOR_ARITHMETIC.md) · [Decoder 推理](docs/DECODER_INFERENCE.md) · [指令与写回](docs/ISSUE_WRITEBACK.md) · [存储与物理实现](docs/MEMORY_PHYSICAL.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
 
 这个项目用 **SystemVerilog 和 Python** 研究寒武纪思元系列可编程 AI 加速器。你可以从一条 128 位指令出发，沿着记分牌、片上存储和计算单元追到写回，也可以用四个输入值逐步复算两种 AllReduce。
 
@@ -9,6 +9,75 @@
 **图 1　从芯片到计算核。** 左图是 [芯片顶层](rtl/mlu_chip_top.sv) 的默认实例，右图选取 [IPU](rtl/mlu_ipu_core.sv) 的两条计算通路。橙色向上箭头表示 MPU 广播，右侧橙色双向箭头表示张量读写。方格示意并行结构，实际容量见[存储表](docs/ARCHITECTURE.md#memory)。
 
 > **复现范围**　本项目由社区独立实现。`MLUarch05` 和 `MLUarch06` 是研究目标。下文的指令编码、存储规模与时序行为均以仓库代码为准，尚未验证原厂二进制兼容性、逐周期一致性或商用芯片性能。
+
+## VFU 与 SFU 七级流水
+
+**第一行注意力只有一个有效位置，为什么 Softmax 写回 `0x00F9`？** 在开发分支 R14 的四芯片 Decoder 轨迹里，rank 0 的 IPU0 在 C1256 读到一个分数 −109 和七个掩码 −32000。减去最大值后，有效项的指数码为 256，七个掩码仍各贡献 1。分母为 263，C1264 读到的结果是 **⌊65536 / 263⌋ = 249**，即 0.97265625。其余七路都截为零。
+
+![首行一个有效分数和七个掩码，指数和为 263，输出首通道为 249。下栏列出八次注意力调用的概率码。](docs/figures/vector/mask.svg)
+
+**七级流水如何用两组乘法器算完一行？** 前四级做归约、分段线性近似和标量查表，后三段产生乘积、校正或移位并写回。Softmax 用第二组乘法器验算试商，RoPE 用它做交叉乘积，SwiGLU 用它把 SiLU 中间值乘以另一支投影。
+
+![VFU 三个 128 位输入端口、标量归约与查表通路，以及四种指令在两组八路乘法器上的分工。](docs/figures/vector/datapath.svg)
+
+<details>
+<summary>沿时钟边沿看七级状态、四芯片发射轨迹和 Softmax 余数修正</summary>
+
+![两条 Softmax 的逐沿握手，C0 接收，C7 后结果有效，C8 再次接收。下方列出第一条指令的中间码。](docs/figures/vector/timing.svg)
+
+**单元端口**在 C0 接收，C7 上升沿之后输出有效，C8 可接收下一条。按 1 GHz 连续发射，理论上限是每秒 1.25 亿个八路向量。**IPU 监视器**在上升沿取样，208 条回放指令的输入、输出记录都相隔 8 拍。
+
+![四芯片回放中 rank 0 的八次过层，每行按所在层的局部周期标出 12 条特殊函数指令。](docs/figures/vector/decoder.svg)
+
+两层、四个位置共 96 条特殊函数指令。上图每条横轴从各层起点算起。下面切换到单元定向测试，专门观察跨向量保留状态时的分母。
+
+![三条连续 Softmax 更新分母。第二条的最大值升至 768，旧和从 570 折算成 77。](docs/figures/vector/online.svg)
+
+![分母 570 的高低表地址、倒数估计和两次余数修正实录。](docs/figures/vector/reciprocal.svg)
+
+4,096 个随机通道中有 6 个试商发生修正，其中 4 个减一，2 个加一。若连续送入相同分数，第 33 块开始每路都不足一个输出码。
+
+![35 个等值向量的累计分母单调增长。第 32 块每路为 1，第 33 块每路为 0。](docs/figures/vector/boundary.svg)
+
+</details>
+
+<details>
+<summary>逐通道复算 RMSNorm、RoPE、SiLU 与 SwiGLU，追踪 torch.fx 的两条融合指令</summary>
+
+![首条 RMSNorm 从四对平方和得到共享增益 88402，列出全部八个输出码和返回字。](docs/figures/vector/norm.svg)
+
+![C8856 读入的四对 RoPE 操作数、系数和结果，第一对的四次乘法分别落在两组乘法器。](docs/figures/vector/rotation.svg)
+
+**系数来源。** RMSNorm 在单元内插值，一份增益供八路共用。RoPE 从端口读入四对余弦、正弦码，各对分别旋转。
+
+![八个门控值在断点两侧的 Sigmoid、SiLU 和 SwiGLU 结果，通道 5 写回负数 FF17。](docs/figures/vector/gating.svg)
+
+![从 torch.fx 的乘法节点追踪到两条 SwiGLU，展示第一条的逐通道操作数和输出。](docs/figures/vector/fx.svg)
+
+`fx_swiglu_ffn` 在单芯片 VCS/UVM 回放中运行 957 个活动周期。两条融合指令各写回八路，2,048 行 GDRAM 转储与冻结结果完全一致。
+
+</details>
+
+**逐位一致和函数精度分开检验。** VCS 的 21,394 个 128 位结果与整数参考逐位相同。下图把指数和 Sigmoid 各 65,536 个输入码与实函数比较，展示断点附近的误差。
+
+![指数和 Sigmoid 的分段直线、实函数与带符号误差，分别标出全输入域内的最大绝对误差点。](docs/figures/vector/pwl.svg)
+
+<details>
+<summary>查看倒数与平方根倒数的逐段误差，以及七条路径相对 PyTorch FP64 的误差</summary>
+
+![倒数 64 段、平方根倒数 48 段，逐段显示归一化表值的最大相对误差。](docs/figures/vector/tables.svg)
+
+![七种计算相对 PyTorch 双精度的均方根误差。下栏对同一组旋转分别使用理想角度和量化端口系数。](docs/figures/vector/accuracy.svg)
+
+每行 4,096 个输出。以 1/256 为一个码，RoPE 相对理想角度的均方根误差为 1.070793 码，使用实际端口系数作参考时为 0.572051 码。同一组输入上，SwiGLU 的均方根误差为 11.413885 码。
+
+</details>
+
+**从模型轨迹到门级功耗。** 在 A399 布线后 VFU 上按原序连续回放 96 条特殊函数指令，全部输出与四芯片轨迹一致。去掉空闲和其余指令后，768 ns 窗口内的平均功耗估计为 **23.507 mW**，每条向量指令 **188.057 pJ**。估计使用 ASAP7 TT、1 GHz 下的零延迟门级活动和提取寄生，仅覆盖该单元。
+
+![七种单指令流的内部功耗、开关功耗和漏电估计，以及 Decoder 96 条指令在 768 纳秒连续回放中的发射顺序与能耗。](docs/figures/vector/power.svg)
+
+[逐位复算与测量条件](docs/VECTOR_FUNCTIONS.md) · [15 页矢量图册](docs/figures/vector/vector.pdf) · [8 页可编辑图源](docs/figures/vector/vector.drawio) · [开发快照与证据范围](docs/VECTOR_FUNCTIONS.md#evidence)
 
 ## 多精度 TFU 与量化推理
 

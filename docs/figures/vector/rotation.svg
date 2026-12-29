@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 668" width="1120" height="668" role="img" aria-labelledby="title desc">
+<title id="title">Two pairs of products for RoPE</title>
+<desc id="desc">One captured decoder operand and its four cosine and sine pairs expose the even and odd output calculations.</desc>
+<rect id="page" x="0" y="0" width="1120" height="668" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="rotation-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="rotation-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Four rotations in one vector</text>
+<text id="rotation-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Decoder    /    C8856 → C8864    /    adjacent lane pairs</text>
+<text id="rotation-5" x="20" y="91.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Pair component</text>
+<rect id="rotation-6" x="222" y="66" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-7" x="275.5" y="91.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">x</text>
+<rect id="rotation-8" x="332" y="66" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-9" x="385.5" y="91.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">y</text>
+<rect id="rotation-10" x="442" y="66" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-11" x="495.5" y="91.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">x</text>
+<rect id="rotation-12" x="552" y="66" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-13" x="605.5" y="91.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">y</text>
+<rect id="rotation-14" x="662" y="66" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-15" x="715.5" y="91.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">x</text>
+<rect id="rotation-16" x="772" y="66" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-17" x="825.5" y="91.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">y</text>
+<rect id="rotation-18" x="882" y="66" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-19" x="935.5" y="91.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">x</text>
+<rect id="rotation-20" x="992" y="66" width="107" height="39" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-21" x="1045.5" y="91.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">y</text>
+<text id="rotation-22" x="20" y="136.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Input</text>
+<rect id="rotation-23" x="222" y="111" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-24" x="275.5" y="136.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−96</text>
+<rect id="rotation-25" x="332" y="111" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-26" x="385.5" y="136.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−59</text>
+<rect id="rotation-27" x="442" y="111" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-28" x="495.5" y="136.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−8</text>
+<rect id="rotation-29" x="552" y="111" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-30" x="605.5" y="136.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">213</text>
+<rect id="rotation-31" x="662" y="111" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-32" x="715.5" y="136.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−218</text>
+<rect id="rotation-33" x="772" y="111" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-34" x="825.5" y="136.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">115</text>
+<rect id="rotation-35" x="882" y="111" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-36" x="935.5" y="136.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−37</text>
+<rect id="rotation-37" x="992" y="111" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-38" x="1045.5" y="136.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−150</text>
+<text id="rotation-39" x="20" y="181.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Coefficient</text>
+<rect id="rotation-40" x="222" y="156" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-41" x="275.5" y="181.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">138</text>
+<rect id="rotation-42" x="332" y="156" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-43" x="385.5" y="181.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">215</text>
+<rect id="rotation-44" x="442" y="156" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-45" x="495.5" y="181.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">217</text>
+<rect id="rotation-46" x="552" y="156" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-47" x="605.5" y="181.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">136</text>
+<rect id="rotation-48" x="662" y="156" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-49" x="715.5" y="181.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">243</text>
+<rect id="rotation-50" x="772" y="156" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-51" x="825.5" y="181.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">80</text>
+<rect id="rotation-52" x="882" y="156" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-53" x="935.5" y="181.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">252</text>
+<rect id="rotation-54" x="992" y="156" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-55" x="1045.5" y="181.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">45</text>
+<text id="rotation-56" x="20" y="226.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Output</text>
+<rect id="rotation-57" x="222" y="201" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-58" x="275.5" y="226.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−3</text>
+<rect id="rotation-59" x="332" y="201" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-60" x="385.5" y="226.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−113</text>
+<rect id="rotation-61" x="442" y="201" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-62" x="495.5" y="226.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−120</text>
+<rect id="rotation-63" x="552" y="201" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-64" x="605.5" y="226.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">176</text>
+<rect id="rotation-65" x="662" y="201" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-66" x="715.5" y="226.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−243</text>
+<rect id="rotation-67" x="772" y="201" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-68" x="825.5" y="226.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">41</text>
+<rect id="rotation-69" x="882" y="201" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-70" x="935.5" y="226.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−11</text>
+<rect id="rotation-71" x="992" y="201" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="rotation-72" x="1045.5" y="226.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−155</text>
+<text id="rotation-73" x="222" y="275.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cosine codes in green</text>
+<text id="rotation-74" x="565" y="275.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Sine codes in brown</text>
+<polyline id="rotation-75" points="20,298 1100,298" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rotation-76" x="20" y="331.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="rotation-77" x="63" y="331.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Pair 0    /    x = −96,  y = −59</text>
+<text id="rotation-78" x="1100" y="329.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">cos = 138 / 256    /    sin = 215 / 256</text>
+<rect id="in00" x="20" y="363" width="279" height="40" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="rotation-80" x="159.5" y="389.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">x × cos   =   −13,248</text>
+<rect id="in01" x="20" y="410" width="279" height="40" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="rotation-82" x="159.5" y="436.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">y × sin   =   −12,685</text>
+<rect id="mix0" x="410" y="371" width="307" height="70" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="rotation-84" x="563.5" y="399.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Difference   −563</text>
+<text id="rotation-85" x="563.5" y="425.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Even   ·   bank A</text>
+<polyline id="rotation-86" points="299,383 401.52,383" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="410,383 400.52,378.26 400.52,387.74" fill="#222629" />
+<polyline id="rotation-87" points="299,430 401.52,430" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="410,430 400.52,425.26 400.52,434.74" fill="#222629" />
+<rect id="rot0" x="808" y="371" width="292" height="70" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="rotation-89" x="954" y="399.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Arithmetic shift by 8</text>
+<text id="rotation-90" x="954" y="425.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">−3    /    0xFFFD</text>
+<polyline id="rotation-91" points="717,406 799.52,406" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="808,406 798.52,401.26 798.52,410.74" fill="#222629" />
+<rect id="in10" x="20" y="477" width="279" height="40" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="rotation-93" x="159.5" y="503.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">x × sin   =   −20,640</text>
+<rect id="in11" x="20" y="524" width="279" height="40" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="rotation-95" x="159.5" y="550.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">y × cos   =   −8,142</text>
+<rect id="mix1" x="410" y="485" width="307" height="70" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="rotation-97" x="563.5" y="513.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Sum   −28,782</text>
+<text id="rotation-98" x="563.5" y="539.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Odd   ·   bank B</text>
+<polyline id="rotation-99" points="299,497 401.52,497" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="410,497 400.52,492.26 400.52,501.74" fill="#222629" />
+<polyline id="rotation-100" points="299,544 401.52,544" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="410,544 400.52,539.26 400.52,548.74" fill="#222629" />
+<rect id="rot1" x="808" y="485" width="292" height="70" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="rotation-102" x="954" y="513.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Arithmetic shift by 8</text>
+<text id="rotation-103" x="954" y="539.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">−113    /    0xFF8F</text>
+<polyline id="rotation-104" points="717,520 799.52,520" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="808,520 798.52,515.26 798.52,524.74" fill="#222629" />
+<polyline id="rotation-105" points="20,621 1100,621" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rotation-106" x="20" y="649.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The IPU provides the coefficients. The VFU swaps adjacent coefficients for the cross products and shifts only after adding or subtracting.</text>
+</svg>

@@ -65,6 +65,8 @@ PY
 
 ## Tensor
 
+[VFU 七级数据通路](VECTOR_FUNCTIONS.md#pipeline)展示两组乘法器如何在 Softmax、RMSNorm、RoPE 与 SwiGLU 之间复用。结合[倒数查表与试商修正](VECTOR_FUNCTIONS.md#softmax)，可从输入字复算一次八路写回。
+
 开发快照的[多精度 TFU 图解](TENSOR_ARITHMETIC.md#array)逐位拆解两种整数乘法和三种浮点对齐，再用[三组相同输出的门级活动](TENSOR_ARITHMETIC.md#power)比较位图跳过与权重清零。
 
 ![两个索引选出激活字节，INT8 点积更新累加器，256 位端口同时装载原始结果和量化值](figures/tensor.svg)

@@ -31,6 +31,8 @@
 
 ## Models
 
+沿着 [SwiGLU 融合与单芯片回放](VECTOR_FUNCTIONS.md#activation)可以核对 `fx_swiglu_ffn` 的两条指令。[四芯片 VFU 轨迹](VECTOR_FUNCTIONS.md#decoder)另列出每层的特殊函数发射时刻。
+
 [沿着 `quant_int4` 的一个字节追踪两层推理](TENSOR_ARITHMETIC.md#model)，可以从 1,024 个有符号乘积复算中间结果，并核对全部 40 个检查值。
 
 ![六次单芯片运行的周期、指令数、检查点和通道数，下半图为三组八维分类分数。](figures/models/single.svg)

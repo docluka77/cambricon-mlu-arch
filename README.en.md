@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 architecture study
 
-[中文主页](README.md) · [Tensor arithmetic](docs/TENSOR_ARITHMETIC.md) · [Decoder inference](docs/DECODER_INFERENCE.md) · [Issue and writeback](docs/ISSUE_WRITEBACK.md) · [Memory and layout](docs/MEMORY_PHYSICAL.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
+[中文主页](README.md) · [Vector functions](docs/VECTOR_FUNCTIONS.md) · [Tensor arithmetic](docs/TENSOR_ARITHMETIC.md) · [Decoder inference](docs/DECODER_INFERENCE.md) · [Issue and writeback](docs/ISSUE_WRITEBACK.md) · [Memory and layout](docs/MEMORY_PHYSICAL.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
 
 Follow a 128-bit instruction from a Python reference model to a SystemVerilog scoreboard, banked memories and tensor writeback. A separate four-rank design lets you trace two AllReduce schedules and inspect how link replay stalls progress.
 
@@ -9,6 +9,75 @@ Follow a 128-bit instruction from a Python reference model to a SystemVerilog sc
 **Figure 1.** The [chip top](rtl/mlu_chip_top.sv) instantiates one [cluster](rtl/mlu_mtp_cluster.sv). Its four IPUs access a shared SRAM through the MPU and global memory through a separate arbiter. The inset shows two [IPU](rtl/mlu_ipu_core.sv) datapaths. Orange marks the MPU broadcast and the tensor interface.
 
 > This independent project studies `MLUarch05` and `MLUarch06`. The instruction encoding, storage dimensions and cycle behavior describe this repository. Compatibility with vendor binaries and timing on commercial silicon remain unverified.
+
+## VFU and SFU execution in seven stages
+
+**Why does a single live attention score return `0x00F9`?** At C1256, IPU0 on rank zero reads one score of −109 and seven masked scores of −32000 in the four-chip R14 decoder trace. After subtracting the maximum, the live entry contributes 256 to the denominator. The exponential approximation assigns each masked entry a minimum code of one. At C1264 the monitor reads **⌊65536 / 263⌋ = 249**, or 0.97265625. All seven masked outputs truncate to zero.
+
+![One live logit and seven masked lanes produce a denominator of 263 and an output code of 249. The lower panel lists all eight attention rows.](docs/figures/vector/mask.svg)
+
+**Two multiplier banks serve four operations.** Four stages prepare reductions, piecewise linear functions and scalar lookups. Three stages form products, shift or correct the result and write it back. The second bank checks the trial quotient for Softmax, forms cross products for RoPE and multiplies the SiLU intermediate by the up projection for SwiGLU.
+
+![Three 128-bit inputs feed scalar reductions, lookup tables and two banks of eight multipliers. The table maps four operations to the banks.](docs/figures/vector/datapath.svg)
+
+<details>
+<summary>Inspect the handshake, four-chip issue times and Softmax corrections</summary>
+
+![Two Softmax commands with acceptance at C0 and C8. The first result becomes valid after C7. Intermediate codes follow lane zero.](docs/figures/vector/timing.svg)
+
+The unit accepts a command at C0, asserts output valid after C7 and can accept another command at C8. At 1 GHz the upper bound is 125 million eight-lane vectors per second. The IPU monitor samples at rising edges and records an eight-cycle gap between input and output for all 208 replayed commands.
+
+![Ninety-six commands across two layers and four positions on rank zero. Each row uses cycles from the start of that layer.](docs/figures/vector/decoder.svg)
+
+Each row starts at a layer boundary. The two layers execute 96 special-function commands across four positions. The next three figures use separate unit tests to exercise the running denominator and integer quotient.
+
+![Three Softmax updates. The second maximum rises to 768, rescaling the previous denominator from 570 to 77.](docs/figures/vector/online.svg)
+
+![High and low table addresses for a denominator of 570 and two observed quotient corrections in opposite directions.](docs/figures/vector/reciprocal.svg)
+
+Of 4,096 random lanes, four trial quotients fell by one and two rose by one. With equal scores across blocks, the probability in each lane falls below one code at block 33.
+
+![The running sum grows over 35 equal vectors. Each lane falls from one code at block 32 to zero at block 33.](docs/figures/vector/boundary.svg)
+
+</details>
+
+<details>
+<summary>Recompute RMSNorm, RoPE, SiLU and SwiGLU and follow two fused torch.fx commands</summary>
+
+![Four square sums produce a shared gain of 88,402 in the first RMSNorm. All eight outputs and the full result word are shown.](docs/figures/vector/norm.svg)
+
+![Four RoPE pairs sampled at C8856 with the first pair expanded into four products across both banks.](docs/figures/vector/rotation.svg)
+
+RMSNorm interpolates one gain for eight lanes. RoPE reads four cosine and sine pairs from the IPU and rotates each adjacent pair separately.
+
+![Eight gates around the sigmoid breakpoints. Two arithmetic shifts produce FF17 on lane five.](docs/figures/vector/gating.svg)
+
+![The multiply node in torch.fx emits two SwiGLU commands. Lane inputs and outputs are shown for the first command.](docs/figures/vector/fx.svg)
+
+The single-chip VCS/UVM replay of `fx_swiglu_ffn` took 957 active cycles. Each fused command returned eight lanes. All 2,048 lines of the GDRAM dump matched the frozen run.
+
+</details>
+
+**Integer agreement and approximation error.** All 21,394 full 128-bit VCS results matched the integer reference. The figure below compares 65,536 input codes per function against real exponential and sigmoid values, zooming in on the breakpoints.
+
+![Piecewise exponential and sigmoid against their real functions. Signed error plots mark a worst case from each full input sweep.](docs/figures/vector/pwl.svg)
+
+<details>
+<summary>Inspect both interpolation tables and seven comparisons with PyTorch FP64</summary>
+
+![Maximum relative error in each of 64 reciprocal intervals and 48 inverse square root intervals, before restoring the exponent.](docs/figures/vector/tables.svg)
+
+![Root mean square error against PyTorch FP64 for seven paths. Two references for the same rotations isolate the effect of coefficient precision.](docs/figures/vector/accuracy.svg)
+
+Each row covers 4,096 outputs. One code equals 1/256. RoPE has an RMSE of 1.070793 codes with ideal angles and 0.572051 with the coefficients sampled at the port. SwiGLU reaches 11.413885 codes on the same inputs.
+
+</details>
+
+**Gate activity from decoder operands.** A back-to-back replay of the 96 special-function commands on the A399 routed VFU matched every result in the four-chip trace. With idle cycles and other instructions removed, the 768 ns window averages an estimated **23.507 mW**, or **188.057 pJ** per vector. The estimate covers this unit alone, using zero-delay gate activity and extracted parasitics at ASAP7 TT and 1 GHz.
+
+![Internal, switching and leakage estimates for seven streams, followed by 96 decoder commands replayed without gaps in 768 ns.](docs/figures/vector/power.svg)
+
+[Arithmetic and measurement notes in Chinese](docs/VECTOR_FUNCTIONS.md) · [15-page vector PDF](docs/figures/vector/vector.pdf) · [Eight editable drawings](docs/figures/vector/vector.drawio) · [Development snapshot and scope](docs/VECTOR_FUNCTIONS.md#evidence)
 
 ## Mixed precision in the TFU
 

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 641" width="1120" height="641" role="img" aria-labelledby="title desc">
+<title id="title">From a fused FX node to two hardware results</title>
+<desc id="desc">The traced feed-forward network lowers the product of SiLU and up to two SWIGLU instructions. Four operand vectors from the two command handshakes reproduce both returned words.</desc>
+<rect id="page" x="0" y="0" width="1120" height="641" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="fx-2" x="20" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="fx-3" x="63" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">The FX graph emits at the multiply node</text>
+<text id="fx-4" x="1100" y="35.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">fx_swiglu_ffn    /    single chip</text>
+<rect id="gt" x="20" y="68" width="177" height="52" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="fx-6" x="108.5" y="100.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Gate projection</text>
+<rect id="up" x="20" y="148" width="177" height="52" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="fx-8" x="108.5" y="180.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Up projection</text>
+<rect id="si" x="261" y="68" width="146" height="52" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="fx-10" x="334" y="100.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">F.silu</text>
+<rect id="mu" x="482" y="94" width="196" height="77" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="fx-12" x="580" y="126.017" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Multiply</text>
+<text id="fx-13" x="580" y="152.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Emit SWIGLU</text>
+<polyline id="fx-14" points="197,94 252.52,94" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="261,94 251.52,89.26 251.52,98.74" fill="#222629" />
+<polyline id="fx-15" points="407,94 442,94 442,116 473.52,116" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="482,116 472.52,111.26 472.52,120.74" fill="#222629" />
+<polyline id="fx-16" points="197,174 442,174 442,150 473.52,150" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="482,150 472.52,145.26 472.52,154.74" fill="#222629" />
+<rect id="port0" x="790" y="55" width="310" height="68" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="fx-18" x="945" y="82.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">PC 48    ·    tag 43</text>
+<text id="fx-19" x="945" y="108.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">C749  →  C757     /     8 lanes</text>
+<polyline id="fx-20" points="678,114 737,114 737,89 781.52,89" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="790,89 780.52,84.26 780.52,93.74" fill="#222629" />
+<rect id="port1" x="790" y="147" width="310" height="68" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="fx-22" x="945" y="174.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">PC 54    ·    tag 48</text>
+<text id="fx-23" x="945" y="200.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">C789  →  C797     /     8 lanes</text>
+<polyline id="fx-24" points="678,152 737,152 737,181 781.52,181" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="790,181 780.52,176.26 780.52,185.74" fill="#222629" />
+<polyline id="fx-25" points="20,241 1100,241" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="fx-26" x="20" y="276.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="fx-27" x="63" y="276.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">First instruction    /    low lane at left</text>
+<text id="fx-28" x="1100" y="274.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">C749 → C757    /    tag 43</text>
+<text id="fx-29" x="20" y="328.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Gate</text>
+<rect id="fx-30" x="222" y="303" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-31" x="275.5" y="328.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−60</text>
+<rect id="fx-32" x="332" y="303" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-33" x="385.5" y="328.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">244</text>
+<rect id="fx-34" x="442" y="303" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-35" x="495.5" y="328.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−292</text>
+<rect id="fx-36" x="552" y="303" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-37" x="605.5" y="328.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−124</text>
+<rect id="fx-38" x="662" y="303" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-39" x="715.5" y="328.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">332</text>
+<rect id="fx-40" x="772" y="303" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-41" x="825.5" y="328.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">193</text>
+<rect id="fx-42" x="882" y="303" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-43" x="935.5" y="328.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">96</text>
+<rect id="fx-44" x="992" y="303" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-45" x="1045.5" y="328.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−43</text>
+<text id="fx-46" x="20" y="374.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Up</text>
+<rect id="fx-47" x="222" y="349" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-48" x="275.5" y="374.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−94</text>
+<rect id="fx-49" x="332" y="349" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-50" x="385.5" y="374.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−446</text>
+<rect id="fx-51" x="442" y="349" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-52" x="495.5" y="374.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">64</text>
+<rect id="fx-53" x="552" y="349" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-54" x="605.5" y="374.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−241</text>
+<rect id="fx-55" x="662" y="349" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-56" x="715.5" y="374.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">196</text>
+<rect id="fx-57" x="772" y="349" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-58" x="825.5" y="374.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">362</text>
+<rect id="fx-59" x="882" y="349" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-60" x="935.5" y="374.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−141</text>
+<rect id="fx-61" x="992" y="349" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-62" x="1045.5" y="374.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">171</text>
+<text id="fx-63" x="20" y="420.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Sigmoid code</text>
+<rect id="fx-64" x="222" y="395" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-65" x="275.5" y="420.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">114</text>
+<rect id="fx-66" x="332" y="395" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-67" x="385.5" y="420.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">185</text>
+<rect id="fx-68" x="442" y="395" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-69" x="495.5" y="420.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">63</text>
+<rect id="fx-70" x="552" y="395" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-71" x="605.5" y="420.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">99</text>
+<rect id="fx-72" x="662" y="395" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-73" x="715.5" y="420.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">199</text>
+<rect id="fx-74" x="772" y="395" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-75" x="825.5" y="420.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">173</text>
+<rect id="fx-76" x="882" y="395" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-77" x="935.5" y="420.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">150</text>
+<rect id="fx-78" x="992" y="395" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-79" x="1045.5" y="420.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">118</text>
+<text id="fx-80" x="20" y="466.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SiLU code</text>
+<rect id="fx-81" x="222" y="441" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-82" x="275.5" y="466.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−27</text>
+<rect id="fx-83" x="332" y="441" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-84" x="385.5" y="466.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">176</text>
+<rect id="fx-85" x="442" y="441" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-86" x="495.5" y="466.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−72</text>
+<rect id="fx-87" x="552" y="441" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-88" x="605.5" y="466.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−48</text>
+<rect id="fx-89" x="662" y="441" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-90" x="715.5" y="466.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">258</text>
+<rect id="fx-91" x="772" y="441" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-92" x="825.5" y="466.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">130</text>
+<rect id="fx-93" x="882" y="441" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-94" x="935.5" y="466.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">56</text>
+<rect id="fx-95" x="992" y="441" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-96" x="1045.5" y="466.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−20</text>
+<text id="fx-97" x="20" y="512.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Result</text>
+<rect id="fx-98" x="222" y="487" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-99" x="275.5" y="512.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<rect id="fx-100" x="332" y="487" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-101" x="385.5" y="512.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−307</text>
+<rect id="fx-102" x="442" y="487" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-103" x="495.5" y="512.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−18</text>
+<rect id="fx-104" x="552" y="487" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-105" x="605.5" y="512.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">45</text>
+<rect id="fx-106" x="662" y="487" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-107" x="715.5" y="512.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">197</text>
+<rect id="fx-108" x="772" y="487" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-109" x="825.5" y="512.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">183</text>
+<rect id="fx-110" x="882" y="487" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-111" x="935.5" y="512.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−31</text>
+<rect id="fx-112" x="992" y="487" width="107" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="fx-113" x="1045.5" y="512.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−14</text>
+<text id="fx-114" x="20" y="568.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Returned word      0xFFF2FFE100B700C5002DFFEEFECD0009</text>
+<polyline id="fx-115" points="20,594 1100,594" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="fx-116" x="20" y="622.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The two commands account for 16 output lanes. The full run takes 957 active CP cycles and retires 58 instructions.</text>
+</svg>

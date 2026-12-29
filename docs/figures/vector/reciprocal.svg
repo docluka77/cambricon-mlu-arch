@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 673" width="1120" height="673" role="img" aria-labelledby="title desc">
+<title id="title">Two ROM reads and a quotient check</title>
+<desc id="desc">A normalized 16-bit fraction addresses a 1,024-word high ROM and a 4,096-word low ROM. The trial quotient is checked against the original numerator.</desc>
+<rect id="page" x="0" y="0" width="1120" height="673" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="reciprocal-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="reciprocal-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Split lookup for denominator 570</text>
+<text id="reciprocal-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Scalar path    /    64 intervals × 1,024 positions</text>
+<rect id="den0" x="20" y="63" width="202" height="68" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="reciprocal-6" x="121" y="90.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">D = 570</text>
+<text id="reciprocal-7" x="121" y="116.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">k = 9</text>
+<rect id="den1" x="278" y="63" width="267" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="reciprocal-9" x="411.5" y="90.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Fraction = 7,424</text>
+<text id="reciprocal-10" x="411.5" y="116.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">(570 − 512) × 128</text>
+<polyline id="reciprocal-11" points="222,97 269.52,97" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="278,97 268.52,92.26 268.52,101.74" fill="#222629" />
+<rect id="den2" x="603" y="63" width="229" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="reciprocal-13" x="717.5" y="90.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Interval 7</text>
+<text id="reciprocal-14" x="717.5" y="116.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Base 59,075</text>
+<polyline id="reciprocal-15" points="545,97 594.52,97" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="603,97 593.52,92.26 593.52,101.74" fill="#222629" />
+<rect id="den3" x="885" y="63" width="215" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="reciprocal-17" x="992.5" y="90.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Position 256</text>
+<text id="reciprocal-18" x="992.5" y="116.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Slope 821</text>
+<polyline id="reciprocal-19" points="832,97 876.52,97" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="885,97 875.52,92.26 875.52,101.74" fill="#222629" />
+<text id="reciprocal-20" x="20" y="181.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Fraction bits</text>
+<rect id="frac0" x="215" y="153" width="300" height="44" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="reciprocal-22" x="365" y="181.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">000111   ·   interval</text>
+<rect id="frac1" x="518" y="153" width="213" height="44" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="reciprocal-24" x="624.5" y="181.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0100   ·   high</text>
+<rect id="frac2" x="734" y="153" width="318" height="44" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="reciprocal-26" x="893" y="181.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">000000   ·   low</text>
+<rect id="mem0" x="20" y="228" width="283" height="61" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="reciprocal-28" x="161.5" y="252.017" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">High address 116</text>
+<text id="reciprocal-29" x="161.5" y="278.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">H = 940,908</text>
+<rect id="mem1" x="20" y="310" width="283" height="61" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="reciprocal-31" x="161.5" y="334.017" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Low address 448</text>
+<text id="reciprocal-32" x="161.5" y="360.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">L = 1,023</text>
+<rect id="join" x="397" y="255" width="275" height="87" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="reciprocal-34" x="534.5" y="292.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">(H + L) &gt;&gt; 4</text>
+<text id="reciprocal-35" x="534.5" y="318.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">r = 58,870</text>
+<polyline id="reciprocal-36" points="303,258 350,258 350,278 388.52,278" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="397,278 387.52,273.26 387.52,282.74" fill="#222629" />
+<polyline id="reciprocal-37" points="303,340 350,340 350,320 388.52,320" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="397,320 387.52,315.26 387.52,324.74" fill="#222629" />
+<rect id="trial" x="751" y="255" width="349" height="87" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="reciprocal-39" x="925.5" y="292.017" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Lane 7   ·   numerator 65,536</text>
+<text id="reciprocal-40" x="925.5" y="318.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Trial = floor(N × r / 2²⁵) = 114</text>
+<polyline id="reciprocal-41" points="672,299 742.52,299" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="751,299 741.52,294.26 741.52,303.74" fill="#222629" />
+<polyline id="reciprocal-42" points="20,395 1100,395" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="reciprocal-43" x="20" y="428.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="reciprocal-44" x="63" y="428.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Two observed corrections</text>
+<text id="reciprocal-45" x="1100" y="426.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">512 vectors    /    4,096 trial quotients</text>
+<polyline id="reciprocal-46" points="20,456 1100,456" fill="none" stroke="#222629" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="reciprocal-47" x="20" y="481.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Change</text>
+<text id="reciprocal-48" x="194" y="481.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">D</text>
+<text id="reciprocal-49" x="313" y="481.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">N</text>
+<text id="reciprocal-50" x="460" y="481.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Trial</text>
+<text id="reciprocal-51" x="612" y="481.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Trial × D</text>
+<text id="reciprocal-52" x="787" y="481.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">N − trial × D</text>
+<text id="reciprocal-53" x="960" y="481.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Final</text>
+<polyline id="reciprocal-54" points="20,495 1100,495" fill="none" stroke="#878D90" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="reciprocal-55" x="20" y="521.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Increment</text>
+<text id="reciprocal-56" x="194" y="521.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">368</text>
+<text id="reciprocal-57" x="313" y="521.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">5,888</text>
+<text id="reciprocal-58" x="460" y="521.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">15</text>
+<text id="reciprocal-59" x="612" y="521.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">5,520</text>
+<text id="reciprocal-60" x="787" y="521.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">368</text>
+<text id="reciprocal-61" x="960" y="521.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">16</text>
+<polyline id="reciprocal-62" points="20,534.5 1100,534.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="reciprocal-63" x="20" y="560.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Decrement</text>
+<text id="reciprocal-64" x="194" y="560.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">789</text>
+<text id="reciprocal-65" x="313" y="560.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">48,128</text>
+<text id="reciprocal-66" x="460" y="560.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">61</text>
+<text id="reciprocal-67" x="612" y="560.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">48,129</text>
+<text id="reciprocal-68" x="787" y="560.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−1</text>
+<text id="reciprocal-69" x="960" y="560.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">60</text>
+<polyline id="reciprocal-70" points="20,573.5 1100,573.5" fill="none" stroke="#222629" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="reciprocal-71" x="20" y="604.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">4,090 quotients retained the trial value. Two rose by one and four fell by one.</text>
+<polyline id="reciprocal-72" points="20,626 1100,626" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="reciprocal-73" x="20" y="654.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The two correction examples come from different test vectors. The lookup above already gives the exact integer quotient.</text>
+</svg>

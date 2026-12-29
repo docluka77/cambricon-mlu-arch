@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 627" width="1120" height="627" role="img" aria-labelledby="title desc">
+<title id="title">Seven execution edges and eight clocks between accepts</title>
+<desc id="desc">A state transition is sampled after each rising edge. Ready rises with the output and the next handshake occurs on the following edge.</desc>
+<rect id="page" x="0" y="0" width="1120" height="627" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timing-2" x="20" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="timing-3" x="63" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Two consecutive Softmax commands</text>
+<text id="timing-4" x="1100" y="35.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Unit port    /    signals sampled after the rising edge</text>
+<text id="timing-5" x="20" y="85.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Rising edge</text>
+<text id="timing-6" x="251.5" y="85.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C0</text>
+<text id="timing-7" x="340.5" y="85.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1</text>
+<text id="timing-8" x="429.5" y="85.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2</text>
+<text id="timing-9" x="518.5" y="85.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C3</text>
+<text id="timing-10" x="607.5" y="85.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C4</text>
+<text id="timing-11" x="696.5" y="85.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C5</text>
+<text id="timing-12" x="785.5" y="85.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C6</text>
+<text id="timing-13" x="874.5" y="85.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C7</text>
+<text id="timing-14" x="963.5" y="85.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C8</text>
+<text id="timing-15" x="1052.5" y="85.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C9</text>
+<text id="timing-16" x="20" y="126.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">State</text>
+<rect id="timing-17" x="207" y="103" width="86" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="timing-18" x="250" y="125.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S1A</text>
+<rect id="timing-19" x="296" y="103" width="86" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="timing-20" x="339" y="125.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S1B</text>
+<rect id="timing-21" x="385" y="103" width="86" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="timing-22" x="428" y="125.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S1C</text>
+<rect id="timing-23" x="474" y="103" width="86" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="timing-24" x="517" y="125.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S1D</text>
+<rect id="timing-25" x="563" y="103" width="86" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="timing-26" x="606" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2A</text>
+<rect id="timing-27" x="652" y="103" width="86" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="timing-28" x="695" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2B</text>
+<rect id="timing-29" x="741" y="103" width="86" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="timing-30" x="784" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2C</text>
+<rect id="timing-31" x="830" y="103" width="86" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="timing-32" x="873" y="125.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Idle</text>
+<rect id="timing-33" x="919" y="103" width="86" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="timing-34" x="962" y="125.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S1A</text>
+<rect id="timing-35" x="1008" y="103" width="86" height="34" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="timing-36" x="1051" y="125.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S1B</text>
+<text id="timing-37" x="20" y="168.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Tag accepted</text>
+<rect id="timing-38" x="207" y="145" width="86" height="34" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="timing-39" x="250" y="167.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">00</text>
+<rect id="timing-40" x="919" y="145" width="86" height="34" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="timing-41" x="962" y="167.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">01</text>
+<text id="timing-42" x="20" y="218.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">cmd_ready</text>
+<polyline id="timing-43" points="207,195 207,232" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-44" points="296,195 296,232" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-45" points="385,195 385,232" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-46" points="474,195 474,232" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-47" points="563,195 563,232" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-48" points="652,195 652,232" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-49" points="741,195 741,232" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-50" points="830,195 830,232" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-51" points="919,195 919,232" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-52" points="1008,195 1008,232" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-53" points="207,225 296,225 296,225 385,225 385,225 474,225 474,225 563,225 563,225 652,225 652,225 741,225 741,225 830,225 830,199 919,199 919,225 1008,225 1008,225 1097,225" fill="none" stroke="#556443" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timing-54" x="20" y="263.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">busy</text>
+<polyline id="timing-55" points="207,240 207,277" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-56" points="296,240 296,277" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-57" points="385,240 385,277" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-58" points="474,240 474,277" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-59" points="563,240 563,277" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-60" points="652,240 652,277" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-61" points="741,240 741,277" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-62" points="830,240 830,277" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-63" points="919,240 919,277" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-64" points="1008,240 1008,277" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-65" points="207,244 296,244 296,244 385,244 385,244 474,244 474,244 563,244 563,244 652,244 652,244 741,244 741,244 830,244 830,270 919,270 919,244 1008,244 1008,244 1097,244" fill="none" stroke="#304F71" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timing-66" x="20" y="308.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">out_valid</text>
+<polyline id="timing-67" points="207,285 207,322" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-68" points="296,285 296,322" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-69" points="385,285 385,322" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-70" points="474,285 474,322" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-71" points="563,285 563,322" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-72" points="652,285 652,322" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-73" points="741,285 741,322" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-74" points="830,285 830,322" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-75" points="919,285 919,322" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-76" points="1008,285 1008,322" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-77" points="207,315 296,315 296,315 385,315 385,315 474,315 474,315 563,315 563,315 652,315 652,315 741,315 741,315 830,315 830,289 919,289 919,315 1008,315 1008,315 1097,315" fill="none" stroke="#8E462C" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timing-78" x="20" y="353.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">done_valid</text>
+<polyline id="timing-79" points="207,330 207,367" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-80" points="296,330 296,367" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-81" points="385,330 385,367" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-82" points="474,330 474,367" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-83" points="563,330 563,367" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-84" points="652,330 652,367" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-85" points="741,330 741,367" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-86" points="830,330 830,367" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-87" points="919,330 919,367" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-88" points="1008,330 1008,367" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-89" points="207,360 296,360 296,360 385,360 385,360 474,360 474,360 563,360 563,360 652,360 652,360 741,360 741,360 830,360 830,334 919,334 919,360 1008,360 1008,360 1097,360" fill="none" stroke="#8E462C" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timing-90" points="20,389 1100,389" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timing-91" x="20" y="425.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="timing-92" x="63" y="425.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One instruction holds the unit until writeback</text>
+<text id="timing-93" x="1100" y="423.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">First block    /    denominator 570</text>
+<text id="timing-94" x="94" y="469.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1</text>
+<rect id="timing-95" x="20" y="486" width="148" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="timing-96" x="94" y="513.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Reduce</text>
+<text id="timing-97" x="94" y="539.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">max = 256</text>
+<text id="timing-98" x="249" y="469.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2</text>
+<rect id="timing-99" x="175" y="486" width="148" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="timing-100" x="249" y="513.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Exp</text>
+<text id="timing-101" x="249" y="539.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">e0 = 5</text>
+<text id="timing-102" x="404" y="469.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C3</text>
+<rect id="timing-103" x="330" y="486" width="148" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="timing-104" x="404" y="513.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Merge</text>
+<text id="timing-105" x="404" y="539.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">sum = 570</text>
+<text id="timing-106" x="559" y="469.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C4</text>
+<rect id="timing-107" x="485" y="486" width="148" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="timing-108" x="559" y="513.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Look up</text>
+<text id="timing-109" x="559" y="539.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">r = 58,870</text>
+<text id="timing-110" x="714" y="469.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C5</text>
+<rect id="timing-111" x="640" y="486" width="148" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="timing-112" x="714" y="513.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Multiply</text>
+<text id="timing-113" x="714" y="539.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">N0 × r</text>
+<text id="timing-114" x="869" y="469.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C6</text>
+<rect id="timing-115" x="795" y="486" width="148" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="timing-116" x="869" y="513.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Check</text>
+<text id="timing-117" x="869" y="539.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2 × 570</text>
+<text id="timing-118" x="1024" y="469.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C7</text>
+<rect id="timing-119" x="950" y="486" width="148" height="68" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="timing-120" x="1024" y="513.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Return</text>
+<text id="timing-121" x="1024" y="539.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">y0 = 2</text>
+<polyline id="timing-122" points="20,580 1100,580" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timing-123" x="20" y="608.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C0 accepts the first vector. Its result becomes valid after C7. The receiver samples that word at C8 as tag 01 enters.</text>
+</svg>

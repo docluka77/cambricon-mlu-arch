@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 651" width="1120" height="651" role="img" aria-labelledby="title desc">
+<title id="title">Paired numerical comparison against PyTorch</title>
+<desc id="desc">Seven arithmetic paths share the same 512 data vectors. RoPE is compared both with ideal coefficients and with the quantized values on the LUT port.</desc>
+<rect id="page" x="0" y="0" width="1120" height="651" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="accuracy-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Root mean square error in Q8.8 codes</text>
+<text id="accuracy-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">PyTorch FP64    /    4,096 lane values per row</text>
+<polyline id="accuracy-5" points="211,76 211,363" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-6" x="211" y="388.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="accuracy-7" points="326,76 326,363" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-8" x="326" y="388.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2</text>
+<polyline id="accuracy-9" points="441,76 441,363" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-10" x="441" y="388.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4</text>
+<polyline id="accuracy-11" points="556,76 556,363" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-12" x="556" y="388.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">6</text>
+<polyline id="accuracy-13" points="671,76 671,363" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-14" x="671" y="388.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8</text>
+<polyline id="accuracy-15" points="786,76 786,363" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-16" x="786" y="388.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">10</text>
+<polyline id="accuracy-17" points="901,76 901,363" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-18" x="901" y="388.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">12</text>
+<text id="accuracy-19" x="20" y="101.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VADD</text>
+<polyline id="accuracy-20" points="211,86 211,104" fill="none" stroke="#304F71" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-21" x="226" y="101.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0.0000</text>
+<text id="accuracy-22" x="20" y="143.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">VMUL</text>
+<rect id="accuracy-23" x="211" y="127.5" width="33.1128" height="19" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-24" x="259.113" y="143.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0.5759</text>
+<text id="accuracy-25" x="20" y="185.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Softmax</text>
+<rect id="accuracy-26" x="211" y="169.5" width="126.609" height="19" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-27" x="352.609" y="185.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">2.2019</text>
+<text id="accuracy-28" x="20" y="227.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">RoPE</text>
+<rect id="accuracy-29" x="211" y="211.5" width="61.5706" height="19" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-30" x="287.571" y="227.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1.0708</text>
+<text id="accuracy-31" x="20" y="269.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">RMSNorm</text>
+<rect id="accuracy-32" x="211" y="253.5" width="50.9565" height="19" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-33" x="276.956" y="269.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0.8862</text>
+<text id="accuracy-34" x="20" y="311.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SwiGLU</text>
+<rect id="accuracy-35" x="211" y="295.5" width="656.298" height="19" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-36" x="882.298" y="311.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">11.4139</text>
+<text id="accuracy-37" x="20" y="353.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SiLU</text>
+<rect id="accuracy-38" x="211" y="337.5" width="558.562" height="19" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-39" x="784.562" y="353.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">9.7141</text>
+<text id="accuracy-40" x="20" y="425.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">One code equals 1/256. The SiLU row uses SWIGLU with unit up. RoPE above uses ideal sine and cosine.</text>
+<polyline id="accuracy-41" points="20,450 1100,450" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-42" x="20" y="484.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="accuracy-43" x="63" y="484.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Two references for the same RoPE output</text>
+<text id="accuracy-44" x="1100" y="482.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Same 2,048 rotations</text>
+<text id="accuracy-45" x="20" y="533.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Ideal angles</text>
+<rect id="accuracy-46" x="211" y="518" width="521.476" height="18" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-47" x="765" y="532.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">RMSE  1.070793</text>
+<text id="accuracy-48" x="1095" y="532.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">Peak  4.013559</text>
+<text id="accuracy-49" x="20" y="576.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Port coefficients</text>
+<rect id="accuracy-50" x="211" y="561" width="278.589" height="18" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-51" x="765" y="575.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">RMSE  0.572051</text>
+<text id="accuracy-52" x="1095" y="575.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">Peak  0.996094</text>
+<polyline id="accuracy-53" points="20,604 1100,604" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-54" x="20" y="632.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Both panels start at zero and use different horizontal scales. The port reference isolates arithmetic after quantizing the coefficients.</text>
+</svg>

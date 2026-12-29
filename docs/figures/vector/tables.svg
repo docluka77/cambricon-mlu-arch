@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-labelledby="title desc">
+<title id="title">Two scalar table implementations</title>
+<desc id="desc">The full normalized index space is evaluated with coefficients read from the RTL. Each bar gives the largest relative error inside one interpolation interval.</desc>
+<rect id="page" x="0" y="0" width="1120" height="620" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="tables-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="tables-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Reciprocal    /    split address</text>
+<text id="tables-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">64 intervals    ×    1,024 fractions</text>
+<text id="tables-5" x="94" y="73.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Maximum absolute relative error   (ppm)</text>
+<polyline id="tables-6" points="94,219 726,219" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="tables-7" x="80" y="224.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">0</text>
+<polyline id="tables-8" points="94,187.75 726,187.75" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="tables-9" x="80" y="193.238" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">20</text>
+<polyline id="tables-10" points="94,156.5 726,156.5" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="tables-11" x="80" y="161.988" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">40</text>
+<polyline id="tables-12" points="94,125.25 726,125.25" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="tables-13" x="80" y="130.738" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">60</text>
+<polyline id="tables-14" points="94,94 726,94" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="tables-15" x="80" y="99.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">80</text>
+<rect id="tables-16" x="94" y="98.4839" width="8.875" height="120.516" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-17" x="103.875" y="101.583" width="8.875" height="117.417" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-18" x="113.75" y="101.093" width="8.875" height="117.907" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-19" x="123.625" y="101.874" width="8.875" height="117.126" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-20" x="133.5" y="110.093" width="8.875" height="108.907" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-21" x="143.375" y="108" width="8.875" height="111" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-22" x="153.25" y="105.748" width="8.875" height="113.252" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-23" x="163.125" y="115.245" width="8.875" height="103.755" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-24" x="173" y="124.028" width="8.875" height="94.972" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-25" x="182.875" y="119.874" width="8.875" height="99.1258" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-26" x="192.75" y="119.004" width="8.875" height="99.9964" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-27" x="202.625" y="126.918" width="8.875" height="92.0823" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-28" x="212.5" y="133.596" width="8.875" height="85.4045" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-29" x="222.375" y="133.886" width="8.875" height="85.1142" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-30" x="232.25" y="136.526" width="8.875" height="82.4744" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-31" x="242.125" y="131.208" width="8.875" height="87.7924" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-32" x="252" y="119.205" width="8.875" height="99.7949" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-33" x="261.875" y="123.478" width="8.875" height="95.5217" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-34" x="271.75" y="128.577" width="8.875" height="90.4234" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-35" x="281.625" y="131.904" width="8.875" height="87.0961" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-36" x="291.5" y="132" width="8.875" height="87.0001" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-37" x="301.375" y="129.806" width="8.875" height="89.1941" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-38" x="311.25" y="140.467" width="8.875" height="78.5327" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-39" x="321.125" y="133.843" width="8.875" height="85.1574" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-40" x="331" y="129.479" width="8.875" height="89.5212" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-41" x="340.875" y="143.35" width="8.875" height="75.6496" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-42" x="350.75" y="165.052" width="8.875" height="53.9476" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-43" x="360.625" y="147.375" width="8.875" height="71.6249" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-44" x="370.5" y="144.591" width="8.875" height="74.4087" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-45" x="380.375" y="145.703" width="8.875" height="73.2965" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-46" x="390.25" y="136.715" width="8.875" height="82.2853" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-47" x="400.125" y="127.652" width="8.875" height="91.3482" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-48" x="410" y="139.253" width="8.875" height="79.7474" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-49" x="419.875" y="146.729" width="8.875" height="72.2706" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-50" x="429.75" y="137.404" width="8.875" height="81.5959" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-51" x="439.625" y="137.867" width="8.875" height="81.1327" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-52" x="449.5" y="139.64" width="8.875" height="79.3603" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-53" x="459.375" y="132.205" width="8.875" height="86.7953" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-54" x="469.25" y="143.305" width="8.875" height="75.6951" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-55" x="479.125" y="148.187" width="8.875" height="70.8125" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-56" x="489" y="141.323" width="8.875" height="77.6774" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-57" x="498.875" y="138.468" width="8.875" height="80.5325" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-58" x="508.75" y="145.271" width="8.875" height="73.7287" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-59" x="518.625" y="150.527" width="8.875" height="68.4726" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-60" x="528.5" y="145.374" width="8.875" height="73.6258" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-61" x="538.375" y="143.686" width="8.875" height="75.3138" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-62" x="548.25" y="136.034" width="8.875" height="82.9663" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-63" x="558.125" y="138.144" width="8.875" height="80.8563" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-64" x="568" y="143.419" width="8.875" height="75.5812" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-65" x="577.875" y="143.583" width="8.875" height="75.4168" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-66" x="587.75" y="156.645" width="8.875" height="62.3546" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-67" x="597.625" y="146.104" width="8.875" height="72.896" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-68" x="607.5" y="137.346" width="8.875" height="81.6544" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-69" x="617.375" y="140.943" width="8.875" height="78.0572" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-70" x="627.25" y="151.514" width="8.875" height="67.486" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-71" x="637.125" y="140.054" width="8.875" height="78.9463" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-72" x="647" y="129.888" width="8.875" height="89.1119" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-73" x="656.875" y="129.682" width="8.875" height="89.3182" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-74" x="666.75" y="136.897" width="8.875" height="82.103" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-75" x="676.625" y="149.266" width="8.875" height="69.7342" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-76" x="686.5" y="158.458" width="8.875" height="60.5418" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-77" x="696.375" y="160.588" width="8.875" height="58.4121" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-78" x="706.25" y="151.326" width="8.875" height="67.674" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-79" x="716.125" y="148.224" width="8.875" height="70.7762" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="tables-80" x="98.9375" y="243.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<text id="tables-81" x="177.938" y="243.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8</text>
+<text id="tables-82" x="256.938" y="243.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">16</text>
+<text id="tables-83" x="335.938" y="243.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">24</text>
+<text id="tables-84" x="414.938" y="243.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32</text>
+<text id="tables-85" x="493.938" y="243.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">40</text>
+<text id="tables-86" x="572.938" y="243.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">48</text>
+<text id="tables-87" x="651.938" y="243.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">56</text>
+<text id="tables-88" x="410" y="270.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Interval index</text>
+<text id="tables-89" x="772" y="105.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1,024 × 20-bit H</text>
+<text id="tables-90" x="772" y="137.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">4,096 × 10-bit L</text>
+<text id="tables-91" x="772" y="182.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Peak   77.130 ppm</text>
+<text id="tables-92" x="772" y="213.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Interval 0, fraction 513</text>
+<text id="tables-93" x="20" y="311.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="tables-94" x="63" y="311.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Inverse square root    /    coefficient pair</text>
+<text id="tables-95" x="1100" y="309.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">48 intervals    ×    4,096 fractions</text>
+<text id="tables-96" x="94" y="346.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Maximum absolute relative error   (ppm)</text>
+<polyline id="tables-97" points="94,492 726,492" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="tables-98" x="80" y="497.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">0</text>
+<polyline id="tables-99" points="94,460.75 726,460.75" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="tables-100" x="80" y="466.238" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">90</text>
+<polyline id="tables-101" points="94,429.5 726,429.5" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="tables-102" x="80" y="434.988" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">180</text>
+<polyline id="tables-103" points="94,398.25 726,398.25" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="tables-104" x="80" y="403.738" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">270</text>
+<polyline id="tables-105" points="94,367 726,367" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="tables-106" x="80" y="372.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">360</text>
+<rect id="tables-107" x="94" y="370.455" width="12.1667" height="121.545" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-108" x="107.167" y="383.435" width="12.1667" height="108.565" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-109" x="120.333" y="393.752" width="12.1667" height="98.2477" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-110" x="133.5" y="403.916" width="12.1667" height="88.0842" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-111" x="146.667" y="410.688" width="12.1667" height="81.3122" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-112" x="159.833" y="417.899" width="12.1667" height="74.1011" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-113" x="173" y="424.825" width="12.1667" height="67.1748" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-114" x="186.167" y="429.011" width="12.1667" height="62.9891" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-115" x="199.333" y="433.639" width="12.1667" height="58.3613" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-116" x="212.5" y="436.822" width="12.1667" height="55.1785" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-117" x="225.667" y="439.936" width="12.1667" height="52.0641" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-118" x="238.833" y="442.699" width="12.1667" height="49.3015" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-119" x="252" y="446.679" width="12.1667" height="45.3213" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-120" x="265.167" y="450.339" width="12.1667" height="41.6605" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-121" x="278.333" y="453.999" width="12.1667" height="38.0007" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-122" x="291.5" y="456.999" width="12.1667" height="35.001" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-123" x="304.667" y="458.794" width="12.1667" height="33.2055" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-124" x="317.833" y="462.023" width="12.1667" height="29.9773" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-125" x="331" y="463.676" width="12.1667" height="28.3243" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-126" x="344.167" y="462.527" width="12.1667" height="29.4731" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-127" x="357.333" y="463.066" width="12.1667" height="28.9342" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-128" x="370.5" y="467.219" width="12.1667" height="24.7814" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-129" x="383.667" y="465.887" width="12.1667" height="26.1129" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-130" x="396.833" y="463.894" width="12.1667" height="28.1064" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-131" x="410" y="466.337" width="12.1667" height="25.6631" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-132" x="423.167" y="467.622" width="12.1667" height="24.3785" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-133" x="436.333" y="466.591" width="12.1667" height="25.4088" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-134" x="449.5" y="467.318" width="12.1667" height="24.6823" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-135" x="462.667" y="470.316" width="12.1667" height="21.684" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-136" x="475.833" y="472.505" width="12.1667" height="19.4945" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-137" x="489" y="470.837" width="12.1667" height="21.1632" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-138" x="502.167" y="472.302" width="12.1667" height="19.6979" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-139" x="515.333" y="475.31" width="12.1667" height="16.69" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-140" x="528.5" y="473.585" width="12.1667" height="18.4147" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-141" x="541.667" y="471.125" width="12.1667" height="20.8753" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-142" x="554.833" y="471.765" width="12.1667" height="20.2352" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-143" x="568" y="475.721" width="12.1667" height="16.2791" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-144" x="581.167" y="478.414" width="12.1667" height="13.5864" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-145" x="594.333" y="479.915" width="12.1667" height="12.0845" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-146" x="607.5" y="481.272" width="12.1667" height="10.7282" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-147" x="620.667" y="478.018" width="12.1667" height="13.9823" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-148" x="633.833" y="477.161" width="12.1667" height="14.8395" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-149" x="647" y="479.641" width="12.1667" height="12.3588" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-150" x="660.167" y="476.9" width="12.1667" height="15.1004" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-151" x="673.333" y="476.505" width="12.1667" height="15.4953" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-152" x="686.5" y="480.389" width="12.1667" height="11.6106" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-153" x="699.667" y="480.271" width="12.1667" height="11.7289" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="tables-154" x="712.833" y="478.911" width="12.1667" height="13.0888" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="tables-155" x="100.583" y="516.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<text id="tables-156" x="205.917" y="516.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8</text>
+<text id="tables-157" x="311.25" y="516.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">16</text>
+<text id="tables-158" x="416.583" y="516.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">24</text>
+<text id="tables-159" x="521.917" y="516.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32</text>
+<text id="tables-160" x="627.25" y="516.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">40</text>
+<text id="tables-161" x="410" y="543.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Interval index</text>
+<text id="tables-162" x="772" y="378.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">48 × 29-bit entries</text>
+<text id="tables-163" x="772" y="410.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">17-bit base, 12-bit slope</text>
+<text id="tables-164" x="772" y="455.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Peak   350.051 ppm</text>
+<text id="tables-165" x="772" y="486.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Interval 0, fraction 2071</text>
+<polyline id="tables-166" points="20,573 1100,573" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="tables-167" x="20" y="601.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Exhaustive arithmetic over RTL table values. These errors exclude exponent restoration, operand encoding and final shifts.</text>
+</svg>

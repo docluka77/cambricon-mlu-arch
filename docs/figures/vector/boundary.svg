@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 595" width="1120" height="595" role="img" aria-labelledby="title desc">
+<title id="title">Softmax at the quotient limit</title>
+<desc id="desc">Repeated equal blocks add 2,048 per command. Dividing 65,536 by this mass stops producing a nonzero integer after block 32.</desc>
+<rect id="page" x="0" y="0" width="1120" height="595" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="boundary-2" x="20" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="boundary-3" x="63" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Eight equal logits per command</text>
+<text id="boundary-4" x="1100" y="34.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">One fresh block and 34 continuations</text>
+<text id="boundary-5" x="100" y="88.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Running mass  (codes)</text>
+<polyline id="boundary-6" points="100,115 100,328" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-7" x="100" y="353.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1</text>
+<polyline id="boundary-8" points="187.5,115 187.5,328" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-9" x="187.5" y="353.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8</text>
+<polyline id="boundary-10" points="287.5,115 287.5,328" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-11" x="287.5" y="353.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">16</text>
+<polyline id="boundary-12" points="387.5,115 387.5,328" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-13" x="387.5" y="353.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">24</text>
+<polyline id="boundary-14" points="487.5,115 487.5,328" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-15" x="487.5" y="353.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32</text>
+<polyline id="boundary-16" points="525,115 525,328" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-17" x="525" y="353.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">35</text>
+<polyline id="boundary-18" points="100,328 525,328" fill="none" stroke="#878D90" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-19" x="88" y="333.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">0</text>
+<polyline id="boundary-20" points="100,280.063 525,280.063" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-21" x="88" y="285.551" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">16384</text>
+<polyline id="boundary-22" points="100,232.127 525,232.127" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-23" x="88" y="237.615" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">32768</text>
+<polyline id="boundary-24" points="100,184.19 525,184.19" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-25" x="88" y="189.678" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">49152</text>
+<polyline id="boundary-26" points="100,136.253 525,136.253" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-27" x="88" y="141.741" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">65536</text>
+<polyline id="boundary-28" points="100,322.008 112.5,316.016 125,310.024 137.5,304.032 150,298.04 162.5,292.047 175,286.055 187.5,280.063 200,274.071 212.5,268.079 225,262.087 237.5,256.095 250,250.103 262.5,244.111 275,238.119 287.5,232.127 300,226.135 312.5,220.142 325,214.15 337.5,208.158 350,202.166 362.5,196.174 375,190.182 387.5,184.19 400,178.198 412.5,172.206 425,166.214 437.5,160.222 450,154.229 462.5,148.237 475,142.245 487.5,136.253 500,130.261 512.5,124.269 525,118.277" fill="none" stroke="#304F71" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="487.5" cy="136.253" r="3.9" stroke="#8E462C" fill="#FFFFFF" stroke-width="1.8" />
+<circle cx="500" cy="130.261" r="3.9" stroke="#8E462C" fill="#8E462C" stroke-width="1.8" />
+<text id="boundary-29" x="312.5" y="384.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Block number</text>
+<text id="boundary-30" x="642" y="88.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One returned lane  (codes)</text>
+<polyline id="boundary-31" points="642,115 642,328" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-32" x="642" y="353.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1</text>
+<polyline id="boundary-33" points="729.5,115 729.5,328" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-34" x="729.5" y="353.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8</text>
+<polyline id="boundary-35" points="829.5,115 829.5,328" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-36" x="829.5" y="353.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">16</text>
+<polyline id="boundary-37" points="929.5,115 929.5,328" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-38" x="929.5" y="353.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">24</text>
+<polyline id="boundary-39" points="1029.5,115 1029.5,328" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-40" x="1029.5" y="353.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32</text>
+<polyline id="boundary-41" points="1067,115 1067,328" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-42" x="1067" y="353.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">35</text>
+<polyline id="boundary-43" points="642,328 1067,328" fill="none" stroke="#878D90" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-44" x="630" y="333.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">0</text>
+<polyline id="boundary-45" points="642,277.882 1067,277.882" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-46" x="630" y="283.37" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">8</text>
+<polyline id="boundary-47" points="642,227.765 1067,227.765" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-48" x="630" y="233.253" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">16</text>
+<polyline id="boundary-49" points="642,177.647 1067,177.647" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-50" x="630" y="183.135" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">24</text>
+<polyline id="boundary-51" points="642,127.529 1067,127.529" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-52" x="630" y="133.017" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">32</text>
+<polyline id="boundary-53" points="642,127.529 654.5,127.529 654.5,227.765 667,227.765 667,265.353 679.5,265.353 679.5,277.882 692,277.882 692,290.412 704.5,290.412 704.5,296.676 717,296.676 717,302.941 729.5,302.941 729.5,302.941 742,302.941 742,309.206 754.5,309.206 754.5,309.206 767,309.206 767,315.471 779.5,315.471 779.5,315.471 792,315.471 792,315.471 804.5,315.471 804.5,315.471 817,315.471 817,315.471 829.5,315.471 829.5,315.471 842,315.471 842,321.735 854.5,321.735 854.5,321.735 867,321.735 867,321.735 879.5,321.735 879.5,321.735 892,321.735 892,321.735 904.5,321.735 904.5,321.735 917,321.735 917,321.735 929.5,321.735 929.5,321.735 942,321.735 942,321.735 954.5,321.735 954.5,321.735 967,321.735 967,321.735 979.5,321.735 979.5,321.735 992,321.735 992,321.735 1004.5,321.735 1004.5,321.735 1017,321.735 1017,321.735 1029.5,321.735 1029.5,321.735 1042,321.735 1042,328 1054.5,328 1054.5,328 1067,328 1067,328" fill="none" stroke="#304F71" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="1029.5" cy="321.735" r="3.9" stroke="#8E462C" fill="#FFFFFF" stroke-width="1.8" />
+<circle cx="1042" cy="328" r="3.9" stroke="#8E462C" fill="#8E462C" stroke-width="1.8" />
+<text id="boundary-54" x="854.5" y="384.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Block number</text>
+<polyline id="boundary-55" points="20,406 1100,406" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-56" x="20" y="440.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="boundary-57" x="63" y="440.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Two adjacent blocks</text>
+<text id="boundary-58" x="1100" y="438.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Fixed numerator 256 × 256 = 65,536</text>
+<rect id="boundary-59" x="20" y="467" width="123" height="48" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="boundary-60" x="81.5" y="497.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Block 32</text>
+<text id="boundary-61" x="163" y="497.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">D = 65,536</text>
+<rect id="boundary-62" x="287" y="467" width="29" height="48" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-63" x="301.5" y="496.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="boundary-64" x="319" y="467" width="29" height="48" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-65" x="333.5" y="496.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="boundary-66" x="351" y="467" width="29" height="48" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-67" x="365.5" y="496.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="boundary-68" x="383" y="467" width="29" height="48" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-69" x="397.5" y="496.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="boundary-70" x="415" y="467" width="29" height="48" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-71" x="429.5" y="496.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="boundary-72" x="447" y="467" width="29" height="48" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-73" x="461.5" y="496.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="boundary-74" x="479" y="467" width="29" height="48" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-75" x="493.5" y="496.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="boundary-76" x="511" y="467" width="29" height="48" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-77" x="525.5" y="496.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="boundary-78" x="575" y="467" width="123" height="48" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="boundary-79" x="636.5" y="497.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Block 33</text>
+<text id="boundary-80" x="718" y="497.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">D = 67,584</text>
+<rect id="boundary-81" x="842" y="467" width="29" height="48" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-82" x="856.5" y="496.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="boundary-83" x="874" y="467" width="29" height="48" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-84" x="888.5" y="496.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="boundary-85" x="906" y="467" width="29" height="48" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-86" x="920.5" y="496.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="boundary-87" x="938" y="467" width="29" height="48" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-88" x="952.5" y="496.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="boundary-89" x="970" y="467" width="29" height="48" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-90" x="984.5" y="496.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="boundary-91" x="1002" y="467" width="29" height="48" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-92" x="1016.5" y="496.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="boundary-93" x="1034" y="467" width="29" height="48" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-94" x="1048.5" y="496.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="boundary-95" x="1066" y="467" width="29" height="48" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="boundary-96" x="1080.5" y="496.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<polyline id="boundary-97" points="20,548 1100,548" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="boundary-98" x="20" y="576.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The denominator continues to grow. At block 33, the quotient in each lane falls below the smallest positive Q8.8 code.</text>
+</svg>

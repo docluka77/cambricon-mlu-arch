@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 661" width="1120" height="661" role="img" aria-labelledby="title desc">
+<title id="title">Eight vector lanes and scalar side paths</title>
+<desc id="desc">One instruction controls two shared product banks. Four preparation states and three execution states process one vector before the interface can accept another.</desc>
+<rect id="page" x="0" y="0" width="1120" height="661" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="datapath-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="datapath-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">From three input words to one result</text>
+<text id="datapath-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">R14    /    DEEP_PIPE = 1    /    8 × 16 bits</text>
+<rect id="a" x="20" y="64" width="184" height="65" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="datapath-6" x="112" y="90.017" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A   ·   128 b</text>
+<text id="datapath-7" x="112" y="116.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Data or gate</text>
+<rect id="b" x="20" y="158" width="184" height="65" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="datapath-9" x="112" y="184.017" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">B   ·   128 b</text>
+<text id="datapath-10" x="112" y="210.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Weight or up</text>
+<rect id="r" x="20" y="252" width="184" height="65" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="datapath-12" x="112" y="278.017" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">LUT   ·   128 b</text>
+<text id="datapath-13" x="112" y="304.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Four cos, sin pairs</text>
+<rect id="rf" x="259" y="64" width="196" height="253" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="datapath-15" x="357" y="184.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Operand registers</text>
+<text id="datapath-16" x="357" y="210.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Opcode, tag, A, B, LUT</text>
+<polyline id="datapath-17" points="204,96 250.52,96" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="259,96 249.52,91.26 249.52,100.74" fill="#222629" />
+<polyline id="datapath-18" points="204,190 250.52,190" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="259,190 249.52,185.26 249.52,194.74" fill="#222629" />
+<polyline id="datapath-19" points="204,284 250.52,284" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="259,284 249.52,279.26 249.52,288.74" fill="#222629" />
+<rect id="pre" x="518" y="64" width="259" height="65" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="datapath-21" x="647.5" y="90.017" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Reduction and PWL</text>
+<text id="datapath-22" x="647.5" y="116.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Max, squares, exp, sigmoid</text>
+<rect id="tab" x="518" y="158" width="259" height="65" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="datapath-24" x="647.5" y="184.017" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Scalar tables</text>
+<text id="datapath-25" x="647.5" y="210.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Reciprocal and inverse root</text>
+<rect id="dir" x="518" y="252" width="259" height="65" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="datapath-27" x="647.5" y="278.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Lane operands</text>
+<text id="datapath-28" x="647.5" y="304.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Route, swap or broadcast</text>
+<polyline id="datapath-29" points="455,96 509.52,96" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="518,96 508.52,91.26 508.52,100.74" fill="#222629" />
+<polyline id="datapath-30" points="455,284 509.52,284" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="518,284 508.52,279.26 508.52,288.74" fill="#222629" />
+<polyline id="datapath-31" points="647,129 647,149.52" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="647,158 651.74,148.52 642.26,148.52" fill="#556443" />
+<polyline id="datapath-32" points="647,223 647,243.52" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="647,252 651.74,242.52 642.26,242.52" fill="#556443" />
+<polyline id="datapath-33" points="777,96 800,96 800,279 785.48,279" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="777,279 786.48,283.74 786.48,274.26" fill="#556443" />
+<rect id="ma" x="862" y="252" width="238" height="65" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="datapath-35" x="981" y="278.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2A   ·   bank A</text>
+<text id="datapath-36" x="981" y="304.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8 signed 22 × 18</text>
+<rect id="mb" x="862" y="158" width="238" height="65" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="datapath-38" x="981" y="184.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2B   ·   bank B</text>
+<text id="datapath-39" x="981" y="210.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8 signed 21 × 18</text>
+<rect id="out" x="862" y="64" width="238" height="65" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="datapath-41" x="981" y="90.017" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">S2C   ·   result</text>
+<text id="datapath-42" x="981" y="116.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Shift, correct or clamp</text>
+<polyline id="datapath-43" points="777,301 853.52,301" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="862,301 852.52,296.26 852.52,305.74" fill="#222629" />
+<polyline id="datapath-44" points="981,252 981,231.48" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="981,223 976.26,232.48 985.74,232.48" fill="#222629" />
+<polyline id="datapath-45" points="981,158 981,137.48" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="981,129 976.26,138.48 985.74,138.48" fill="#222629" />
+<polyline id="datapath-46" points="20,342 1100,342" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="datapath-47" x="20" y="376.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="datapath-48" x="63" y="376.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">What the two banks multiply</text>
+<text id="datapath-49" x="1100" y="374.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Logical data flow    /    shared across opcodes</text>
+<polyline id="datapath-50" points="20,407 1100,407" fill="none" stroke="#222629" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="datapath-51" x="20" y="432.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Operation</text>
+<text id="datapath-52" x="193" y="432.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Bank A</text>
+<text id="datapath-53" x="507" y="432.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Bank B</text>
+<text id="datapath-54" x="783" y="432.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Output</text>
+<polyline id="datapath-55" points="20,446 1100,446" fill="none" stroke="#878D90" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="datapath-56" x="20" y="471.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Softmax</text>
+<text id="datapath-57" x="193" y="471.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">(exp code × 256) × reciprocal</text>
+<text id="datapath-58" x="507" y="471.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Trial quotient × sum</text>
+<text id="datapath-59" x="783" y="471.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Correct the quotient</text>
+<polyline id="datapath-60" points="20,484 1100,484" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="datapath-61" x="20" y="509.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">RMSNorm</text>
+<text id="datapath-62" x="193" y="509.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Input × inverse RMS</text>
+<text id="datapath-63" x="507" y="509.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Normalized input × gain</text>
+<text id="datapath-64" x="783" y="509.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Shift by 8 and saturate</text>
+<polyline id="datapath-65" points="20,522 1100,522" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="datapath-66" x="20" y="547.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">RoPE</text>
+<text id="datapath-67" x="193" y="547.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">x × cos,  y × sin</text>
+<text id="datapath-68" x="507" y="547.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">x × sin,  y × cos</text>
+<text id="datapath-69" x="783" y="547.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Difference and sum</text>
+<polyline id="datapath-70" points="20,560 1100,560" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="datapath-71" x="20" y="585.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SwiGLU</text>
+<text id="datapath-72" x="193" y="585.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Gate × sigmoid code</text>
+<text id="datapath-73" x="507" y="585.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">SiLU code × up</text>
+<text id="datapath-74" x="783" y="585.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Shift by 8 and saturate</text>
+<polyline id="datapath-75" points="20,598 1100,598" fill="none" stroke="#222629" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="datapath-76" points="20,614 1100,614" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="datapath-77" x="20" y="642.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The upper path prepares shared factors. Bank B splits its first operand into 5, 5 and 11 bits, with a signed high digit.</text>
+</svg>
