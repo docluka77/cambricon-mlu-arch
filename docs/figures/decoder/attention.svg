@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 656" width="1120" height="656" role="img" aria-labelledby="title desc">
+<title id="title">Causal attention across four positions</title>
+<desc id="desc">Observed rank zero softmax entries in both layers. Future keys are masked. The final query illustrates the fixed-point context calculation.</desc>
+<rect id="page" x="0" y="0" width="1120" height="656" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="attention-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Which keys can each query see?</text>
+<text id="attention-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Rank 0    /    valid Softmax outputs in raw Q8.8</text>
+<text id="attention-5" x="20" y="79.86" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Layer 0    /    INT4 K and V</text>
+<text id="attention-6" x="64" y="119.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Query</text>
+<text id="attention-7" x="152" y="119.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K0</text>
+<text id="attention-8" x="240" y="119.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K1</text>
+<text id="attention-9" x="328" y="119.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K2</text>
+<text id="attention-10" x="416" y="119.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K3</text>
+<text id="attention-11" x="504" y="119.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Sum</text>
+<text id="attention-12" x="64" y="164.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t0</text>
+<rect id="attention-13" x="108" y="137" width="86" height="44" rx="0" fill="#476381" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-14" x="151" y="165.517" fill="#FFFFFF" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">249</text>
+<rect id="attention-15" x="196" y="137" width="86" height="44" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-16" x="239" y="165.517" fill="#535B60" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="attention-17" x="284" y="137" width="86" height="44" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-18" x="327" y="165.517" fill="#535B60" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="attention-19" x="372" y="137" width="86" height="44" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-20" x="415" y="165.517" fill="#535B60" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<text id="attention-21" x="504" y="164.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">249</text>
+<text id="attention-22" x="64" y="210.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t1</text>
+<rect id="attention-23" x="108" y="183" width="86" height="44" rx="0" fill="#9AA9BA" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-24" x="151" y="211.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">122</text>
+<rect id="attention-25" x="196" y="183" width="86" height="44" rx="0" fill="#95A5B6" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-26" x="239" y="211.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">130</text>
+<rect id="attention-27" x="284" y="183" width="86" height="44" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-28" x="327" y="211.517" fill="#535B60" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="attention-29" x="372" y="183" width="86" height="44" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-30" x="415" y="211.517" fill="#535B60" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<text id="attention-31" x="504" y="210.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">252</text>
+<text id="attention-32" x="64" y="256.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t2</text>
+<rect id="attention-33" x="108" y="229" width="86" height="44" rx="0" fill="#B7C2CE" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-34" x="151" y="257.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">78</text>
+<rect id="attention-35" x="196" y="229" width="86" height="44" rx="0" fill="#B2BECA" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-36" x="239" y="257.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">86</text>
+<rect id="attention-37" x="284" y="229" width="86" height="44" rx="0" fill="#B0BCC9" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-38" x="327" y="257.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">89</text>
+<rect id="attention-39" x="372" y="229" width="86" height="44" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-40" x="415" y="257.517" fill="#535B60" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<text id="attention-41" x="504" y="256.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">253</text>
+<text id="attention-42" x="64" y="302.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t3</text>
+<rect id="attention-43" x="108" y="275" width="86" height="44" rx="0" fill="#C0C9D4" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-44" x="151" y="303.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">65</text>
+<rect id="attention-45" x="196" y="275" width="86" height="44" rx="0" fill="#BEC8D2" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-46" x="239" y="303.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">68</text>
+<rect id="attention-47" x="284" y="275" width="86" height="44" rx="0" fill="#C3CCD6" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-48" x="327" y="303.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">60</text>
+<rect id="attention-49" x="372" y="275" width="86" height="44" rx="0" fill="#C3CCD6" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-50" x="415" y="303.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">60</text>
+<text id="attention-51" x="504" y="302.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">253</text>
+<text id="attention-52" x="572" y="79.86" fill="#556443" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Layer 1    /    FP8 E4M3 K and V</text>
+<text id="attention-53" x="616" y="119.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Query</text>
+<text id="attention-54" x="704" y="119.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K0</text>
+<text id="attention-55" x="792" y="119.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K1</text>
+<text id="attention-56" x="880" y="119.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K2</text>
+<text id="attention-57" x="968" y="119.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K3</text>
+<text id="attention-58" x="1056" y="119.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Sum</text>
+<text id="attention-59" x="616" y="164.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t0</text>
+<rect id="attention-60" x="660" y="137" width="86" height="44" rx="0" fill="#687558" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-61" x="703" y="165.517" fill="#FFFFFF" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">249</text>
+<rect id="attention-62" x="748" y="137" width="86" height="44" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-63" x="791" y="165.517" fill="#535B60" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="attention-64" x="836" y="137" width="86" height="44" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-65" x="879" y="165.517" fill="#535B60" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="attention-66" x="924" y="137" width="86" height="44" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-67" x="967" y="165.517" fill="#535B60" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<text id="attention-68" x="1056" y="164.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">249</text>
+<text id="attention-69" x="616" y="210.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t1</text>
+<rect id="attention-70" x="660" y="183" width="86" height="44" rx="0" fill="#ABB3A2" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-71" x="703" y="211.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">124</text>
+<rect id="attention-72" x="748" y="183" width="86" height="44" rx="0" fill="#A9B1A0" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-73" x="791" y="211.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">128</text>
+<rect id="attention-74" x="836" y="183" width="86" height="44" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-75" x="879" y="211.517" fill="#535B60" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="attention-76" x="924" y="183" width="86" height="44" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-77" x="967" y="211.517" fill="#535B60" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<text id="attention-78" x="1056" y="210.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">252</text>
+<text id="attention-79" x="616" y="256.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t2</text>
+<rect id="attention-80" x="660" y="229" width="86" height="44" rx="0" fill="#BDC2B5" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-81" x="703" y="257.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">92</text>
+<rect id="attention-82" x="748" y="229" width="86" height="44" rx="0" fill="#C1C7BB" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-83" x="791" y="257.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">83</text>
+<rect id="attention-84" x="836" y="229" width="86" height="44" rx="0" fill="#C4C9BE" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-85" x="879" y="257.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">78</text>
+<rect id="attention-86" x="924" y="229" width="86" height="44" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-87" x="967" y="257.517" fill="#535B60" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<text id="attention-88" x="1056" y="256.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">253</text>
+<text id="attention-89" x="616" y="302.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t3</text>
+<rect id="attention-90" x="660" y="275" width="86" height="44" rx="0" fill="#CACFC5" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-91" x="703" y="303.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">66</text>
+<rect id="attention-92" x="748" y="275" width="86" height="44" rx="0" fill="#CDD2C8" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-93" x="791" y="303.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">61</text>
+<rect id="attention-94" x="836" y="275" width="86" height="44" rx="0" fill="#CBD0C6" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-95" x="879" y="303.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">65</text>
+<rect id="attention-96" x="924" y="275" width="86" height="44" rx="0" fill="#CED2C9" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="attention-97" x="967" y="303.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">60</text>
+<text id="attention-98" x="1056" y="302.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">252</text>
+<text id="attention-99" x="20" y="353.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Rows are queries. Dashes mark future positions. The remaining four lanes of the eight-lane Softmax also return zero.</text>
+<polyline id="attention-100" points="20,375 1100,375" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="attention-101" x="20" y="410.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="attention-102" x="63" y="410.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One score vector becomes a context vector</text>
+<text id="attention-103" x="1100" y="408.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">t3, layer 0    /    C25798 → C25806</text>
+<text id="attention-104" x="20" y="462.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Masked score</text>
+<rect id="attention-105" x="234" y="438" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-106" x="286.5" y="462.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">31</text>
+<rect id="attention-107" x="342" y="438" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-108" x="394.5" y="462.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">43</text>
+<rect id="attention-109" x="450" y="438" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-110" x="502.5" y="462.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-1</text>
+<rect id="attention-111" x="558" y="438" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-112" x="610.5" y="462.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-3</text>
+<rect id="attention-113" x="666" y="438" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-114" x="718.5" y="462.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-32000</text>
+<rect id="attention-115" x="774" y="438" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-116" x="826.5" y="462.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-32000</text>
+<rect id="attention-117" x="882" y="438" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-118" x="934.5" y="462.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-32000</text>
+<rect id="attention-119" x="990" y="438" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-120" x="1042.5" y="462.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-32000</text>
+<text id="attention-121" x="20" y="508.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Softmax output</text>
+<rect id="attention-122" x="234" y="484" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-123" x="286.5" y="508.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">65</text>
+<rect id="attention-124" x="342" y="484" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-125" x="394.5" y="508.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">68</text>
+<rect id="attention-126" x="450" y="484" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-127" x="502.5" y="508.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">60</text>
+<rect id="attention-128" x="558" y="484" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-129" x="610.5" y="508.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">60</text>
+<rect id="attention-130" x="666" y="484" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-131" x="718.5" y="508.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="attention-132" x="774" y="484" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-133" x="826.5" y="508.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="attention-134" x="882" y="484" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-135" x="934.5" y="508.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="attention-136" x="990" y="484" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-137" x="1042.5" y="508.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="attention-138" x="20" y="554.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Context channels</text>
+<rect id="attention-139" x="234" y="530" width="105" height="37" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-140" x="286.5" y="554.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="attention-141" x="342" y="530" width="105" height="37" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-142" x="394.5" y="554.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-111</text>
+<rect id="attention-143" x="450" y="530" width="105" height="37" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-144" x="502.5" y="554.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<rect id="attention-145" x="558" y="530" width="105" height="37" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-146" x="610.5" y="554.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">13</text>
+<rect id="attention-147" x="666" y="530" width="105" height="37" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-148" x="718.5" y="554.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">21</text>
+<rect id="attention-149" x="774" y="530" width="105" height="37" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-150" x="826.5" y="554.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">23</text>
+<rect id="attention-151" x="882" y="530" width="105" height="37" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-152" x="934.5" y="554.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-14</text>
+<rect id="attention-153" x="990" y="530" width="105" height="37" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.1" stroke-dasharray="none" />
+<text id="attention-154" x="1042.5" y="554.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="attention-155" x="20" y="595.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The first four weights sum to 253/256. The datapath requantizes them before multiplying each decoded V vector.</text>
+<polyline id="attention-156" points="20,609 1100,609" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="attention-157" x="20" y="637.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The score scale is 1/4. Softmax uses a piecewise exponential and integer division. The displayed rows need not sum to 256.</text>
+</svg>

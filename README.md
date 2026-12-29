@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 架构复现
 
-[English](README.en.md) · [指令与写回](docs/ISSUE_WRITEBACK.md) · [存储与物理实现](docs/MEMORY_PHYSICAL.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
+[English](README.en.md) · [Decoder 推理](docs/DECODER_INFERENCE.md) · [指令与写回](docs/ISSUE_WRITEBACK.md) · [存储与物理实现](docs/MEMORY_PHYSICAL.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
 
 这个项目用 **SystemVerilog 和 Python** 研究寒武纪思元系列可编程 AI 加速器。你可以从一条 128 位指令出发，沿着记分牌、片上存储和计算单元追到写回，也可以用四个输入值逐步复算两种 AllReduce。
 
@@ -9,6 +9,65 @@
 **图 1　从芯片到计算核。** 左图是 [芯片顶层](rtl/mlu_chip_top.sv) 的默认实例，右图选取 [IPU](rtl/mlu_ipu_core.sv) 的两条计算通路。橙色向上箭头表示 MPU 广播，右侧橙色双向箭头表示张量读写。方格示意并行结构，实际容量见[存储表](docs/ARCHITECTURE.md#memory)。
 
 > **复现范围**　本项目由社区独立实现。`MLUarch05` 和 `MLUarch06` 是研究目标。下文的指令编码、存储规模与时序行为均以仓库代码为准，尚未验证原厂二进制兼容性、逐周期一致性或商用芯片性能。
+
+## 四芯片自回归推理，从 Prefill 到 Decode
+
+**第一个位置写下的 Key，换过指令页之后还能读到吗？** 在开发分支 R14 的四芯片重放中，rank 0 于 C1107 把 `0005ff4a1ab90366` 写进第 0 层的 K0 槽。经过两次主机反馈和一次 IMEM 换页，C25553 又从同一槽读到完全相同的 64 位值。
+
+[推理专题](docs/DECODER_INFERENCE.md) · [逐层数据](docs/DECODER_INFERENCE.md#layers) · [指令和周期轨迹](docs/DECODER_INFERENCE.md#timeline) · [13 页矢量图册](docs/figures/decoder/decoder.pdf) · [6 张可编辑架构图](docs/figures/decoder/decoder.drawio)
+
+![四芯片各负责一个注意力头和八路 FFN。已知两个位置后，主机依次读出 30、8、27。](docs/figures/decoder/system.svg)
+
+这个两层 Decoder 的隐藏宽度为 32，每层有四个 8 维头。原始四步程序从一个向量开始，生成 `6 → 30 → 8 → 27`。本次另用同一组权重，把初始向量和 ID 6 的嵌入一起交给 Prefill，随后连续执行两次 Decode。四片最终 GDRAM 转储与原程序逐字节一致。
+
+![两位置预填充和后续两次解码的连续执行轨迹。八个层区间按周期绘制，标出十六次归约等待与指令换页。](docs/figures/decoder/timeline.svg)
+
+**Prefill 用了 16,015 拍，两次 Decode 分别用了 8,383 和 8,633 拍。** 这是 rank 0 命令处理器的活动周期。主机装载、选词与换页时间另计。图中每条赭色短线对应一次 AllReduce 等待。
+
+<details>
+<summary><strong>沿一个注意力头看 RMSNorm、RoPE、因果 Attention 和 SwiGLU</strong></summary>
+
+![两个残差分支以及每层注意力、FFN 两处跨片归约。](docs/figures/decoder/block.svg)
+
+![真实八通道归一化输入、平方和、倒平方根增益以及第 3 个位置的四组旋转系数。](docs/figures/decoder/norm.svg)
+
+![两层因果注意力矩阵和最后一次 Softmax 的输入、输出及加权上下文。](docs/figures/decoder/attention.svg)
+
+![SwiGLU 两组八路投影值、激活输出、下投影和第二次归约。](docs/figures/decoder/ffn.svg)
+
+</details>
+
+<details>
+<summary><strong>解开 INT4 和 FP8 Flash-KV 的实际数据字，检查跨步复用与四片归约</strong></summary>
+
+![同一位置的两条 Key。INT4 在 64 位槽中同时保存偏移码、最小值和移位量，FP8 保存八个 E4M3 字节。](docs/figures/decoder/cache.svg)
+
+![16 个本地槽的读写矩阵，展示每个位置追加的键值和由短变长的历史读取。](docs/figures/decoder/reuse.svg)
+
+![四片实际 SRAM 局部和、两个 INT32 通道的算式及四次分块读回时刻。](docs/figures/decoder/collective.svg)
+
+每片执行 16 次 KV 写入和 40 次读取。两种格式都把八个 Q8.8 数压进一个 64 位本地槽。这里测到的是片上缓存与 PCS 通信，未测外部闪存延迟。
+
+</details>
+
+### 最后一个 ID 由多大分差决定
+
+第 3 个位置上，ID 27 和 ID 8 的原始分数是 396 和 384，相差 **0.046875**。定点 RTL 和独立 PyTorch FP32 在这个种子上都选中 27。热图展示两层四个位置的 256 个通道误差，每行黑框标出偏差最大的通道。
+
+![八组层输出的 RTL 与 FP32 有符号误差。最大绝对误差出现在最后一行的通道 28。](docs/figures/decoder/accuracy.svg)
+
+<details>
+<summary><strong>查看分阶段误差、五种 KV 格式组合和故障注入的周期开销</strong></summary>
+
+![八个阶段在四个位置和两个层次上的均方根误差。](docs/figures/decoder/stages.svg)
+
+![R14 原始四步程序的五种缓存配置，正常和故障模式各跑一次。](docs/figures/decoder/formats.svg)
+
+![连续推理的故障额外开销分布及首次归约的四个分块时序。](docs/figures/decoder/latency.svg)
+
+</details>
+
+连续推理中，正常和故障两次各通过 **6,400 / 6,400** 个定点数值检查。故障使总周期从 33,031 增至 33,584，增加的 553 拍均出现在集合通信等待状态。[验证条件与版本说明](docs/DECODER_INFERENCE.md#evidence)列出了原四步程序与本次三次派发的差异。[其他种子](docs/MODEL_EXECUTION.md#decoder)也出现过定点和 FP32 选词分歧。
 
 ## 从 128 位 BANG 指令到写回
 

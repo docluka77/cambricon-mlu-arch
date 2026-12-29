@@ -123,6 +123,8 @@ WRAM 的活动组供 TFU 读，另一组接收 DMA 写，`ping_pong_sel_i` 决�
 
 ## Development
 
+[四芯片 Decoder 推理](DECODER_INFERENCE.md)展示两层 RMSNorm、RoPE、因果注意力和 SwiGLU 的逐层数据，以及换页前后保持的 KV 内容。
+
 [从 FX 编译到四芯片执行](MODEL_EXECUTION.md) 展开下图的编译路径，并用真实转储跟踪四芯片 Transformer。图 5 对应 `main` 中的独立四路节点。开发分支的模型实验使用 [可编程四芯片系统](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/rtl/mlu_programmable_soc.sv) 内的 [集合通信环](MODEL_EXECUTION.md#ring)。
 
 ![开发快照的 FX 编译步骤与 AXI4-Lite、核心、AXI4 主端三时钟域之间的四个异步 FIFO](figures/development.svg)

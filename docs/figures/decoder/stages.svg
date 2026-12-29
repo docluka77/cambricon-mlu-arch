@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 653" width="1120" height="653" role="img" aria-labelledby="title desc">
+<title id="title">Intermediate activations versus FP32</title>
+<desc id="desc">One fixed-point replay and a same-input PyTorch graph. Each cell shows RMSE at one stage of one layer, omitting redundant copies across ranks.</desc>
+<rect id="page" x="0" y="0" width="1120" height="653" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-2" x="20" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="stages-3" x="63" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Where do intermediate tensors diverge from FP32?</text>
+<text id="stages-4" x="1100" y="35.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">RMSE    /    same token history</text>
+<text id="stages-5" x="172" y="86.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">RMS 1</text>
+<text id="stages-6" x="295" y="86.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Q rotated</text>
+<text id="stages-7" x="418" y="86.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K decoded</text>
+<text id="stages-8" x="541" y="86.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Softmax</text>
+<text id="stages-9" x="664" y="86.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Context</text>
+<text id="stages-10" x="787" y="86.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Residual 1</text>
+<text id="stages-11" x="910" y="86.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">SwiGLU</text>
+<text id="stages-12" x="1033" y="86.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Output</text>
+<text id="stages-13" x="20" y="128.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">t0    L0</text>
+<rect id="stages-14" x="111" y="104" width="121" height="38" rx="0" fill="#FAFBFB" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-15" x="171.5" y="129.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0027</text>
+<rect id="stages-16" x="234" y="104" width="121" height="38" rx="0" fill="#E9ECF0" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-17" x="294.5" y="129.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0118</text>
+<rect id="stages-18" x="357" y="104" width="121" height="38" rx="0" fill="#637A94" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-19" x="417.5" y="129.174" fill="#FFFFFF" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0829</text>
+<rect id="stages-20" x="480" y="104" width="121" height="38" rx="0" fill="#E5E9ED" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-21" x="540.5" y="129.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0137</text>
+<rect id="stages-22" x="603" y="104" width="121" height="38" rx="0" fill="#8D9EB1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-23" x="663.5" y="129.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0604</text>
+<rect id="stages-24" x="726" y="104" width="121" height="38" rx="0" fill="#BDC7D1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-25" x="786.5" y="129.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0353</text>
+<rect id="stages-26" x="849" y="104" width="121" height="38" rx="0" fill="#DADFE5" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-27" x="909.5" y="129.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0199</text>
+<rect id="stages-28" x="972" y="104" width="121" height="38" rx="0" fill="#B0BCC9" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-29" x="1032.5" y="129.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0422</text>
+<text id="stages-30" x="20" y="170.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">t0    L1</text>
+<rect id="stages-31" x="111" y="146" width="121" height="38" rx="0" fill="#A3B1C0" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-32" x="171.5" y="171.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0490</text>
+<rect id="stages-33" x="234" y="146" width="121" height="38" rx="0" fill="#D4DAE1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-34" x="294.5" y="171.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0231</text>
+<rect id="stages-35" x="357" y="146" width="121" height="38" rx="0" fill="#B9C4CF" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-36" x="417.5" y="171.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0372</text>
+<rect id="stages-37" x="480" y="146" width="121" height="38" rx="0" fill="#E5E9ED" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-38" x="540.5" y="171.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0137</text>
+<rect id="stages-39" x="603" y="146" width="121" height="38" rx="0" fill="#C3CCD6" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-40" x="663.5" y="171.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0321</text>
+<rect id="stages-41" x="726" y="146" width="121" height="38" rx="0" fill="#B2BECA" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-42" x="786.5" y="171.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0409</text>
+<rect id="stages-43" x="849" y="146" width="121" height="38" rx="0" fill="#E6EAEE" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-44" x="909.5" y="171.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0131</text>
+<rect id="stages-45" x="972" y="146" width="121" height="38" rx="0" fill="#ABB8C6" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-46" x="1032.5" y="171.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0445</text>
+<text id="stages-47" x="20" y="212.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">t1    L0</text>
+<rect id="stages-48" x="111" y="188" width="121" height="38" rx="0" fill="#FAFAFB" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-49" x="171.5" y="213.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0028</text>
+<rect id="stages-50" x="234" y="188" width="121" height="38" rx="0" fill="#E9ECF0" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-51" x="294.5" y="213.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0117</text>
+<rect id="stages-52" x="357" y="188" width="121" height="38" rx="0" fill="#395777" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-53" x="417.5" y="213.174" fill="#FFFFFF" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.1051</text>
+<rect id="stages-54" x="480" y="188" width="121" height="38" rx="0" fill="#E5E9ED" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-55" x="540.5" y="213.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0137</text>
+<rect id="stages-56" x="603" y="188" width="121" height="38" rx="0" fill="#8597AB" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-57" x="663.5" y="213.174" fill="#FFFFFF" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0650</text>
+<rect id="stages-58" x="726" y="188" width="121" height="38" rx="0" fill="#BEC7D2" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-59" x="786.5" y="213.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0348</text>
+<rect id="stages-60" x="849" y="188" width="121" height="38" rx="0" fill="#E7EBEF" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-61" x="909.5" y="213.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0126</text>
+<rect id="stages-62" x="972" y="188" width="121" height="38" rx="0" fill="#BFC9D3" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-63" x="1032.5" y="213.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0340</text>
+<text id="stages-64" x="20" y="254.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">t1    L1</text>
+<rect id="stages-65" x="111" y="230" width="121" height="38" rx="0" fill="#B9C3CF" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-66" x="171.5" y="255.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0374</text>
+<rect id="stages-67" x="234" y="230" width="121" height="38" rx="0" fill="#D4DBE2" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-68" x="294.5" y="255.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0226</text>
+<rect id="stages-69" x="357" y="230" width="121" height="38" rx="0" fill="#C0C9D4" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-70" x="417.5" y="255.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0337</text>
+<rect id="stages-71" x="480" y="230" width="121" height="38" rx="0" fill="#EEF1F4" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-72" x="540.5" y="255.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0088</text>
+<rect id="stages-73" x="603" y="230" width="121" height="38" rx="0" fill="#D1D8DF" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-74" x="663.5" y="255.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0247</text>
+<rect id="stages-75" x="726" y="230" width="121" height="38" rx="0" fill="#B6C1CD" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-76" x="786.5" y="255.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0389</text>
+<rect id="stages-77" x="849" y="230" width="121" height="38" rx="0" fill="#E9EDF0" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-78" x="909.5" y="255.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0115</text>
+<rect id="stages-79" x="972" y="230" width="121" height="38" rx="0" fill="#B4C0CC" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-80" x="1032.5" y="255.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0397</text>
+<text id="stages-81" x="20" y="296.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">t2    L0</text>
+<rect id="stages-82" x="111" y="272" width="121" height="38" rx="0" fill="#F9FAFB" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-83" x="171.5" y="297.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0030</text>
+<rect id="stages-84" x="234" y="272" width="121" height="38" rx="0" fill="#EDF0F3" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-85" x="294.5" y="297.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0096</text>
+<rect id="stages-86" x="357" y="272" width="121" height="38" rx="0" fill="#71869D" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-87" x="417.5" y="297.174" fill="#FFFFFF" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0756</text>
+<rect id="stages-88" x="480" y="272" width="121" height="38" rx="0" fill="#E8EBEF" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-89" x="540.5" y="297.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0124</text>
+<rect id="stages-90" x="603" y="272" width="121" height="38" rx="0" fill="#7B8FA4" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-91" x="663.5" y="297.174" fill="#FFFFFF" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0701</text>
+<rect id="stages-92" x="726" y="272" width="121" height="38" rx="0" fill="#BBC6D1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-93" x="786.5" y="297.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0359</text>
+<rect id="stages-94" x="849" y="272" width="121" height="38" rx="0" fill="#EBEEF1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-95" x="909.5" y="297.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0108</text>
+<rect id="stages-96" x="972" y="272" width="121" height="38" rx="0" fill="#B5C0CC" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-97" x="1032.5" y="297.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0392</text>
+<text id="stages-98" x="20" y="338.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">t2    L1</text>
+<rect id="stages-99" x="111" y="314" width="121" height="38" rx="0" fill="#AEBAC7" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-100" x="171.5" y="339.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0433</text>
+<rect id="stages-101" x="234" y="314" width="121" height="38" rx="0" fill="#BBC5D1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-102" x="294.5" y="339.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0359</text>
+<rect id="stages-103" x="357" y="314" width="121" height="38" rx="0" fill="#C0CAD4" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-104" x="417.5" y="339.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0334</text>
+<rect id="stages-105" x="480" y="314" width="121" height="38" rx="0" fill="#E0E5EA" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-106" x="540.5" y="339.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0164</text>
+<rect id="stages-107" x="603" y="314" width="121" height="38" rx="0" fill="#CAD2DB" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-108" x="663.5" y="339.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0279</text>
+<rect id="stages-109" x="726" y="314" width="121" height="38" rx="0" fill="#B1BDCA" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-110" x="786.5" y="339.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0413</text>
+<rect id="stages-111" x="849" y="314" width="121" height="38" rx="0" fill="#EDEFF2" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-112" x="909.5" y="339.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0098</text>
+<rect id="stages-113" x="972" y="314" width="121" height="38" rx="0" fill="#B3BECB" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-114" x="1032.5" y="339.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0406</text>
+<text id="stages-115" x="20" y="380.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">t3    L0</text>
+<rect id="stages-116" x="111" y="356" width="121" height="38" rx="0" fill="#FAFAFB" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-117" x="171.5" y="381.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0029</text>
+<rect id="stages-118" x="234" y="356" width="121" height="38" rx="0" fill="#E9EDF0" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-119" x="294.5" y="381.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0115</text>
+<rect id="stages-120" x="357" y="356" width="121" height="38" rx="0" fill="#758AA1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-121" x="417.5" y="381.174" fill="#FFFFFF" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0731</text>
+<rect id="stages-122" x="480" y="356" width="121" height="38" rx="0" fill="#E7EAEE" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-123" x="540.5" y="381.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0130</text>
+<rect id="stages-124" x="603" y="356" width="121" height="38" rx="0" fill="#758AA0" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-125" x="663.5" y="381.174" fill="#FFFFFF" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0734</text>
+<rect id="stages-126" x="726" y="356" width="121" height="38" rx="0" fill="#B2BECA" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-127" x="786.5" y="381.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0408</text>
+<rect id="stages-128" x="849" y="356" width="121" height="38" rx="0" fill="#E4E8EC" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-129" x="909.5" y="381.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0146</text>
+<rect id="stages-130" x="972" y="356" width="121" height="38" rx="0" fill="#B7C2CD" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-131" x="1032.5" y="381.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0384</text>
+<text id="stages-132" x="20" y="422.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">t3    L1</text>
+<rect id="stages-133" x="111" y="398" width="121" height="38" rx="0" fill="#9DACBC" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-134" x="171.5" y="423.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0519</text>
+<rect id="stages-135" x="234" y="398" width="121" height="38" rx="0" fill="#C6CFD8" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-136" x="294.5" y="423.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0302</text>
+<rect id="stages-137" x="357" y="398" width="121" height="38" rx="0" fill="#B2BECB" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-138" x="417.5" y="423.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0407</text>
+<rect id="stages-139" x="480" y="398" width="121" height="38" rx="0" fill="#EEF1F4" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-140" x="540.5" y="423.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0088</text>
+<rect id="stages-141" x="603" y="398" width="121" height="38" rx="0" fill="#C9D1DA" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-142" x="663.5" y="423.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0289</text>
+<rect id="stages-143" x="726" y="398" width="121" height="38" rx="0" fill="#B0BCC9" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-144" x="786.5" y="423.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0421</text>
+<rect id="stages-145" x="849" y="398" width="121" height="38" rx="0" fill="#E6E9EE" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-146" x="909.5" y="423.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0135</text>
+<rect id="stages-147" x="972" y="398" width="121" height="38" rx="0" fill="#AFBBC8" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-148" x="1032.5" y="423.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0.0427</text>
+<rect id="stages-149" x="112" y="459" width="37" height="18" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="stages-150" x="149" y="459" width="37" height="18" rx="0" fill="#E1E6EB" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="stages-151" x="186" y="459" width="37" height="18" rx="0" fill="#C4CDD6" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="stages-152" x="223" y="459" width="37" height="18" rx="0" fill="#A6B4C2" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="stages-153" x="260" y="459" width="37" height="18" rx="0" fill="#899AAE" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="stages-154" x="297" y="459" width="37" height="18" rx="0" fill="#6B819A" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="stages-155" x="334" y="459" width="37" height="18" rx="0" fill="#4E6885" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="stages-156" x="371" y="459" width="37" height="18" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="stages-157" x="112" y="504.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0</text>
+<text id="stages-158" x="408" y="504.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">0.11</text>
+<text id="stages-159" x="470" y="474.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">K includes cache encoding and decoding.</text>
+<text id="stages-160" x="470" y="503.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The same color scale applies to all 64 cells.</text>
+<polyline id="stages-161" points="20,531 1100,531" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="stages-162" x="20" y="564.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Each entry compares 32 values. For Softmax, compare four heads × four positions and exclude the four padding lanes.</text>
+<text id="stages-163" x="20" y="594.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The input to layer 1 already carries layer 0 error. These differences include upstream operations.</text>
+<polyline id="stages-164" points="20,606 1100,606" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="stages-165" x="20" y="634.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Rank-local vectors are concatenated in head order. Tensors replicated by the two reductions are counted once.</text>
+</svg>

@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 642" width="1120" height="642" role="img" aria-labelledby="title desc">
+<title id="title">KV lifetime from prefill to decode</title>
+<desc id="desc">Cycle of each K and V store and the last load of the corresponding pair, taken at the local KV interface.</desc>
+<rect id="page" x="0" y="0" width="1120" height="642" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-2" x="20" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="reuse-3" x="63" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cache entries survive two later dispatches</text>
+<text id="reuse-4" x="1100" y="35.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Rank 0    /    one 16-slot ring in IPU 0</text>
+<text id="reuse-5" x="20" y="78.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Operation</text>
+<text id="reuse-6" x="441" y="79.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Layer 0    /    INT4</text>
+<text id="reuse-7" x="248" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K0</text>
+<text id="reuse-8" x="248" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<text id="reuse-9" x="303" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K1</text>
+<text id="reuse-10" x="303" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1</text>
+<text id="reuse-11" x="358" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K2</text>
+<text id="reuse-12" x="358" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2</text>
+<text id="reuse-13" x="413" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K3</text>
+<text id="reuse-14" x="413" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">3</text>
+<text id="reuse-15" x="468" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">V0</text>
+<text id="reuse-16" x="468" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4</text>
+<text id="reuse-17" x="523" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">V1</text>
+<text id="reuse-18" x="523" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">5</text>
+<text id="reuse-19" x="578" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">V2</text>
+<text id="reuse-20" x="578" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">6</text>
+<text id="reuse-21" x="633" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">V3</text>
+<text id="reuse-22" x="633" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">7</text>
+<text id="reuse-23" x="881" y="79.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Layer 1    /    E4M3</text>
+<text id="reuse-24" x="688" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K0</text>
+<text id="reuse-25" x="688" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8</text>
+<text id="reuse-26" x="743" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K1</text>
+<text id="reuse-27" x="743" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">9</text>
+<text id="reuse-28" x="798" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K2</text>
+<text id="reuse-29" x="798" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">10</text>
+<text id="reuse-30" x="853" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K3</text>
+<text id="reuse-31" x="853" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">11</text>
+<text id="reuse-32" x="908" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">V0</text>
+<text id="reuse-33" x="908" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">12</text>
+<text id="reuse-34" x="963" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">V1</text>
+<text id="reuse-35" x="963" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">13</text>
+<text id="reuse-36" x="1018" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">V2</text>
+<text id="reuse-37" x="1018" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">14</text>
+<text id="reuse-38" x="1073" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">V3</text>
+<text id="reuse-39" x="1073" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">15</text>
+<text id="reuse-40" x="20" y="116.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Key or value</text>
+<text id="reuse-41" x="20" y="143.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Slot</text>
+<text id="reuse-42" x="20" y="186.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Prefill  ·  t0</text>
+<rect id="reuse-43" x="221" y="161" width="53" height="40" rx="0" fill="#304F71" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-44" x="247.5" y="186.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<rect id="reuse-45" x="276" y="161" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-46" x="302.5" y="186.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-47" x="331" y="161" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-48" x="357.5" y="186.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-49" x="386" y="161" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-50" x="412.5" y="186.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-51" x="441" y="161" width="53" height="40" rx="0" fill="#304F71" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-52" x="467.5" y="186.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<rect id="reuse-53" x="496" y="161" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-54" x="522.5" y="186.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-55" x="551" y="161" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-56" x="577.5" y="186.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-57" x="606" y="161" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-58" x="632.5" y="186.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-59" x="661" y="161" width="53" height="40" rx="0" fill="#556443" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-60" x="687.5" y="186.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<rect id="reuse-61" x="716" y="161" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-62" x="742.5" y="186.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-63" x="771" y="161" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-64" x="797.5" y="186.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-65" x="826" y="161" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-66" x="852.5" y="186.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-67" x="881" y="161" width="53" height="40" rx="0" fill="#556443" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-68" x="907.5" y="186.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<rect id="reuse-69" x="936" y="161" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-70" x="962.5" y="186.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-71" x="991" y="161" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-72" x="1017.5" y="186.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-73" x="1046" y="161" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-74" x="1072.5" y="186.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<text id="reuse-75" x="20" y="234.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Prefill  ·  t1</text>
+<rect id="reuse-76" x="221" y="209" width="53" height="40" rx="0" fill="#DEE3E8" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-77" x="247.5" y="234.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-78" x="276" y="209" width="53" height="40" rx="0" fill="#304F71" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-79" x="302.5" y="234.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<rect id="reuse-80" x="331" y="209" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-81" x="357.5" y="234.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-82" x="386" y="209" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-83" x="412.5" y="234.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-84" x="441" y="209" width="53" height="40" rx="0" fill="#DEE3E8" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-85" x="467.5" y="234.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-86" x="496" y="209" width="53" height="40" rx="0" fill="#304F71" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-87" x="522.5" y="234.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<rect id="reuse-88" x="551" y="209" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-89" x="577.5" y="234.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-90" x="606" y="209" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-91" x="632.5" y="234.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-92" x="661" y="209" width="53" height="40" rx="0" fill="#E4E6E1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-93" x="687.5" y="234.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-94" x="716" y="209" width="53" height="40" rx="0" fill="#556443" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-95" x="742.5" y="234.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<rect id="reuse-96" x="771" y="209" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-97" x="797.5" y="234.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-98" x="826" y="209" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-99" x="852.5" y="234.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-100" x="881" y="209" width="53" height="40" rx="0" fill="#E4E6E1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-101" x="907.5" y="234.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-102" x="936" y="209" width="53" height="40" rx="0" fill="#556443" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-103" x="962.5" y="234.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<rect id="reuse-104" x="991" y="209" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-105" x="1017.5" y="234.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-106" x="1046" y="209" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-107" x="1072.5" y="234.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<text id="reuse-108" x="20" y="282.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Decode  ·  t2</text>
+<rect id="reuse-109" x="221" y="257" width="53" height="40" rx="0" fill="#DEE3E8" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-110" x="247.5" y="282.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-111" x="276" y="257" width="53" height="40" rx="0" fill="#DEE3E8" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-112" x="302.5" y="282.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-113" x="331" y="257" width="53" height="40" rx="0" fill="#304F71" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-114" x="357.5" y="282.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<rect id="reuse-115" x="386" y="257" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-116" x="412.5" y="282.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-117" x="441" y="257" width="53" height="40" rx="0" fill="#DEE3E8" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-118" x="467.5" y="282.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-119" x="496" y="257" width="53" height="40" rx="0" fill="#DEE3E8" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-120" x="522.5" y="282.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-121" x="551" y="257" width="53" height="40" rx="0" fill="#304F71" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-122" x="577.5" y="282.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<rect id="reuse-123" x="606" y="257" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-124" x="632.5" y="282.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-125" x="661" y="257" width="53" height="40" rx="0" fill="#E4E6E1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-126" x="687.5" y="282.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-127" x="716" y="257" width="53" height="40" rx="0" fill="#E4E6E1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-128" x="742.5" y="282.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-129" x="771" y="257" width="53" height="40" rx="0" fill="#556443" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-130" x="797.5" y="282.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<rect id="reuse-131" x="826" y="257" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-132" x="852.5" y="282.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<rect id="reuse-133" x="881" y="257" width="53" height="40" rx="0" fill="#E4E6E1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-134" x="907.5" y="282.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-135" x="936" y="257" width="53" height="40" rx="0" fill="#E4E6E1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-136" x="962.5" y="282.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-137" x="991" y="257" width="53" height="40" rx="0" fill="#556443" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-138" x="1017.5" y="282.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<rect id="reuse-139" x="1046" y="257" width="53" height="40" rx="0" fill="#F4F4F1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-140" x="1072.5" y="282.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">–</text>
+<text id="reuse-141" x="20" y="330.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Decode  ·  t3</text>
+<rect id="reuse-142" x="221" y="305" width="53" height="40" rx="0" fill="#DEE3E8" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-143" x="247.5" y="330.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-144" x="276" y="305" width="53" height="40" rx="0" fill="#DEE3E8" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-145" x="302.5" y="330.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-146" x="331" y="305" width="53" height="40" rx="0" fill="#DEE3E8" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-147" x="357.5" y="330.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-148" x="386" y="305" width="53" height="40" rx="0" fill="#304F71" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-149" x="412.5" y="330.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<rect id="reuse-150" x="441" y="305" width="53" height="40" rx="0" fill="#DEE3E8" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-151" x="467.5" y="330.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-152" x="496" y="305" width="53" height="40" rx="0" fill="#DEE3E8" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-153" x="522.5" y="330.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-154" x="551" y="305" width="53" height="40" rx="0" fill="#DEE3E8" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-155" x="577.5" y="330.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-156" x="606" y="305" width="53" height="40" rx="0" fill="#304F71" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-157" x="632.5" y="330.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<rect id="reuse-158" x="661" y="305" width="53" height="40" rx="0" fill="#E4E6E1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-159" x="687.5" y="330.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-160" x="716" y="305" width="53" height="40" rx="0" fill="#E4E6E1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-161" x="742.5" y="330.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-162" x="771" y="305" width="53" height="40" rx="0" fill="#E4E6E1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-163" x="797.5" y="330.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-164" x="826" y="305" width="53" height="40" rx="0" fill="#556443" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-165" x="852.5" y="330.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<rect id="reuse-166" x="881" y="305" width="53" height="40" rx="0" fill="#E4E6E1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-167" x="907.5" y="330.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-168" x="936" y="305" width="53" height="40" rx="0" fill="#E4E6E1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-169" x="962.5" y="330.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-170" x="991" y="305" width="53" height="40" rx="0" fill="#E4E6E1" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-171" x="1017.5" y="330.488" fill="#556443" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">R</text>
+<rect id="reuse-172" x="1046" y="305" width="53" height="40" rx="0" fill="#556443" stroke="#FFFFFF" stroke-width="0" stroke-dasharray="none" />
+<text id="reuse-173" x="1072.5" y="330.488" fill="#FFFFFF" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">W R</text>
+<polyline id="reuse-174" points="660,90 660,349" fill="none" stroke="#878D90" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="reuse-175" x="20" y="382.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">W R = write, then read. R = read an older entry. A dash marks an untouched slot. Each new position adds four entries.</text>
+<polyline id="reuse-176" points="20,404 1100,404" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="reuse-177" x="20" y="439.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="reuse-178" x="63" y="439.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Layer 0 at t3 reads all four K, V pairs</text>
+<text id="reuse-179" x="1100" y="437.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Read enable cycles after the IMEM reload</text>
+<text id="reuse-180" x="149" y="481.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Position 0</text>
+<rect id="reuse-181" x="20" y="496" width="259" height="64" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="reuse-182" x="149.5" y="521.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K0    C25553</text>
+<text id="reuse-183" x="149.5" y="547.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">V0    C25585</text>
+<text id="reuse-184" x="423" y="481.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Position 1</text>
+<rect id="reuse-185" x="294" y="496" width="259" height="64" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="reuse-186" x="423.5" y="521.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K1    C25600</text>
+<text id="reuse-187" x="423.5" y="547.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">V1    C25632</text>
+<text id="reuse-188" x="697" y="481.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Position 2</text>
+<rect id="reuse-189" x="568" y="496" width="259" height="64" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="reuse-190" x="697.5" y="521.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K2    C25647</text>
+<text id="reuse-191" x="697.5" y="547.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">V2    C25679</text>
+<text id="reuse-192" x="971" y="481.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Position 3</text>
+<rect id="reuse-193" x="842" y="496" width="259" height="64" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="reuse-194" x="971.5" y="521.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">K3    C25694</text>
+<text id="reuse-195" x="971.5" y="547.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">V3    C25726</text>
+<polyline id="reuse-196" points="20,595 1100,595" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="reuse-197" x="20" y="623.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The first key was stored at C1107. The same 64-bit payload returns at C25553. One rank performs 16 stores and 40 loads.</text>
+</svg>

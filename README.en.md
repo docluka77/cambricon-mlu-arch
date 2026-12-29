@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 architecture study
 
-[中文主页](README.md) · [Issue and writeback](docs/ISSUE_WRITEBACK.md) · [Memory and layout](docs/MEMORY_PHYSICAL.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
+[中文主页](README.md) · [Decoder inference](docs/DECODER_INFERENCE.md) · [Issue and writeback](docs/ISSUE_WRITEBACK.md) · [Memory and layout](docs/MEMORY_PHYSICAL.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
 
 Follow a 128-bit instruction from a Python reference model to a SystemVerilog scoreboard, banked memories and tensor writeback. A separate four-rank design lets you trace two AllReduce schedules and inspect how link replay stalls progress.
 
@@ -9,6 +9,65 @@ Follow a 128-bit instruction from a Python reference model to a SystemVerilog sc
 **Figure 1.** The [chip top](rtl/mlu_chip_top.sv) instantiates one [cluster](rtl/mlu_mtp_cluster.sv). Its four IPUs access a shared SRAM through the MPU and global memory through a separate arbiter. The inset shows two [IPU](rtl/mlu_ipu_core.sv) datapaths. Orange marks the MPU broadcast and the tensor interface.
 
 > This independent project studies `MLUarch05` and `MLUarch06`. The instruction encoding, storage dimensions and cycle behavior describe this repository. Compatibility with vendor binaries and timing on commercial silicon remain unverified.
+
+## Four-chip inference from prefill to decode
+
+**Does the first key survive an instruction page change?** Rank 0 stores `0005ff4a1ab90366` in layer 0 slot K0 at C1107. At C25553, after two feedback decisions and an IMEM reload, the same 64 bits come back.
+
+[Inference guide (Chinese)](docs/DECODER_INFERENCE.md) · [Layer measurements](docs/DECODER_INFERENCE.md#layers) · [Dispatch trace](docs/DECODER_INFERENCE.md#timeline) · [13-page PDF](docs/figures/decoder/decoder.pdf) · [Six editable diagrams](docs/figures/decoder/decoder.drawio)
+
+![Each rank owns one attention head and eight FFN channels. Two known positions lead to decisions 30, 8 and 27.](docs/figures/decoder/system.svg)
+
+The frozen R14 decoder has two layers, 32 hidden channels and four heads of width eight. Its original single-seed run generates `6 → 30 → 8 → 27`. In a separate replay, the seed and embedding 6 enter prefill together, followed by two single-position decode dispatches. All four final GDRAM dumps match the original run byte for byte.
+
+![One cumulative CP clock axis shows eight layer intervals, sixteen collective waits and the three host dispatches.](docs/figures/decoder/timeline.svg)
+
+**Prefill takes 16,015 cycles. The next two decode steps take 8,383 and 8,633.** These are active cycles on the rank 0 command processor. Host loading, selection and page replacement fall outside this counter. Each short rust mark denotes a collective wait.
+
+<details>
+<summary><strong>Follow a head through RMSNorm, RoPE, causal attention and SwiGLU</strong></summary>
+
+![Two pre-normalized residual branches and two rank sums per layer.](docs/figures/decoder/block.svg)
+
+![Measured eight-channel normalization and four rotary pairs.](docs/figures/decoder/norm.svg)
+
+![The two causal attention matrices and the logits and context of the last query.](docs/figures/decoder/attention.svg)
+
+![Gate and up inputs to SwiGLU, followed by the down projection and second sum.](docs/figures/decoder/ffn.svg)
+
+</details>
+
+<details>
+<summary><strong>Inspect INT4 and FP8 Flash-KV entries, slot reuse and the four-rank sums</strong></summary>
+
+![A packed INT4 key with its header and an eight-byte FP8 E4M3 key.](docs/figures/decoder/cache.svg)
+
+![Reads and writes to sixteen persistent slots through both decode steps.](docs/figures/decoder/reuse.svg)
+
+![Four partial SRAM words contribute to the first two INT32 sums.](docs/figures/decoder/collective.svg)
+
+Each rank performs 16 KV stores and 40 loads. Both formats encode eight Q8.8 values in one 64-bit local slot. These measurements cover on-chip storage and PCS communication. External flash latency is outside the experiment.
+
+</details>
+
+### The margin behind the final token
+
+At position 3, IDs 27 and 8 score 396 and 384 in raw Q8.8, a gap of **0.046875**. Both the RTL and independent PyTorch FP32 rollout select 27 for this seed. Each black outline marks the largest absolute error in that row.
+
+![Signed errors for all 256 layer output channels. The largest absolute error occurs at channel 28 in the final row.](docs/figures/decoder/accuracy.svg)
+
+<details>
+<summary><strong>Intermediate errors, five cache configurations and fault overhead</strong></summary>
+
+![RMSE for eight intermediate tensors at every layer and position.](docs/figures/decoder/stages.svg)
+
+![Five R14 KV format pairs in the original four-dispatch runs.](docs/figures/decoder/formats.svg)
+
+![Extra cycles during link faults and the first four collective chunks.](docs/figures/decoder/latency.svg)
+
+</details>
+
+The continuous run matches **6,400 / 6,400** fixed-point values in each link mode. Faults increase the count from 33,031 to 33,584 cycles. All 553 extra cycles appear in the collective wait state. See [protocols and evidence](docs/DECODER_INFERENCE.md#evidence) and [other seeds with FP32 disagreements](docs/MODEL_EXECUTION.md#decoder).
 
 ## From a 128-bit BANG word to writeback
 

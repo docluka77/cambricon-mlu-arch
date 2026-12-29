@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 633" width="1120" height="633" role="img" aria-labelledby="title desc">
+<title id="title">Collective wait and fault overhead</title>
+<desc id="desc">Each extra active CP cycle under injection occurs in COLL_WAIT. Reading counts are active counter deltas, excluding host time.</desc>
+<rect id="page" x="0" y="0" width="1120" height="633" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="latency-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="latency-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Which part of inference absorbs the link faults?</text>
+<text id="latency-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Two-position prefill with two decode dispatches</text>
+<rect id="latency-5" x="20" y="66" width="16" height="14" rx="0" fill="#C9D1DA" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="latency-6" x="44" y="78.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Clean COLL_WAIT</text>
+<rect id="latency-7" x="248" y="66" width="16" height="14" rx="0" fill="#E2CFC8" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="latency-8" x="272" y="78.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Additional wait under injection</text>
+<text id="latency-9" x="1100" y="78.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Active cycles per dispatch</text>
+<text id="latency-10" x="840" y="118.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Clean</text>
+<text id="latency-11" x="942" y="118.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Injected</text>
+<text id="latency-12" x="1044" y="118.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Delta</text>
+<text id="latency-13" x="185" y="118.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="latency-14" points="185,133 185,294" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-15" x="297.8" y="118.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">300</text>
+<polyline id="latency-16" points="297.8,133 297.8,294" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-17" x="410.6" y="118.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">600</text>
+<polyline id="latency-18" points="410.6,133 410.6,294" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-19" x="523.4" y="118.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">900</text>
+<polyline id="latency-20" points="523.4,133 523.4,294" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-21" x="636.2" y="118.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1200</text>
+<polyline id="latency-22" points="636.2,133 636.2,294" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-23" x="749" y="118.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1500</text>
+<polyline id="latency-24" points="749,133 749,294" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-25" x="20" y="167.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Prefill   t0, t1</text>
+<rect id="latency-26" x="185" y="145" width="463.232" height="32" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="latency-27" x="416.616" y="166.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1,232</text>
+<rect id="latency-28" x="648.232" y="145" width="102.648" height="32" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="latency-29" x="699.556" y="166.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+273</text>
+<text id="latency-30" x="840" y="167.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">16,015</text>
+<text id="latency-31" x="942" y="167.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">16,288</text>
+<text id="latency-32" x="1044" y="167.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">273</text>
+<text id="latency-33" x="20" y="222.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Decode   t2</text>
+<rect id="latency-34" x="185" y="200" width="231.616" height="32" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="latency-35" x="300.808" y="221.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">616</text>
+<rect id="latency-36" x="416.616" y="200" width="64.296" height="32" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="latency-37" x="448.764" y="221.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+171</text>
+<text id="latency-38" x="840" y="222.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8,383</text>
+<text id="latency-39" x="942" y="222.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8,554</text>
+<text id="latency-40" x="1044" y="222.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">171</text>
+<text id="latency-41" x="20" y="277.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Decode   t3</text>
+<rect id="latency-42" x="185" y="255" width="231.616" height="32" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="latency-43" x="300.808" y="276.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">616</text>
+<rect id="latency-44" x="416.616" y="255" width="40.984" height="32" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="latency-45" x="437.108" y="276.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+109</text>
+<text id="latency-46" x="840" y="277.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8,633</text>
+<text id="latency-47" x="942" y="277.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8,742</text>
+<text id="latency-48" x="1044" y="277.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">109</text>
+<text id="latency-49" x="20" y="325.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Total CP time rises from 33,031 to 33,584 cycles. The wait state alone rises from 2,464 to 3,017 cycles.</text>
+<polyline id="latency-50" points="20,349 1100,349" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-51" x="20" y="383.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="latency-52" x="63" y="383.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">The first AllReduce, one chunk at a time</text>
+<text id="latency-53" x="1100" y="381.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">From the first SRAM read response to the last write grant</text>
+<polyline id="latency-54" points="185,445 185,555" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-55" x="185" y="429.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1920</text>
+<polyline id="latency-56" points="312.5,445 312.5,555" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-57" x="312.5" y="429.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1950</text>
+<polyline id="latency-58" points="440,445 440,555" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-59" x="440" y="429.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1980</text>
+<polyline id="latency-60" points="567.5,445 567.5,555" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-61" x="567.5" y="429.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2010</text>
+<polyline id="latency-62" points="695,445 695,555" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-63" x="695" y="429.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2040</text>
+<polyline id="latency-64" points="822.5,445 822.5,555" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-65" x="822.5" y="429.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2070</text>
+<polyline id="latency-66" points="950,445 950,555" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-67" x="950" y="429.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2100</text>
+<polyline id="latency-68" points="1077.5,445 1077.5,555" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-69" x="1077.5" y="429.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2130</text>
+<text id="latency-70" x="20" y="481.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Clean</text>
+<rect id="latency-71" x="197.75" y="459" width="157.25" height="32" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.2" stroke-dasharray="none" />
+<text id="latency-72" x="276.375" y="480.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Chunk 0</text>
+<rect id="latency-73" x="359.25" y="459" width="157.25" height="32" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.2" stroke-dasharray="none" />
+<text id="latency-74" x="437.875" y="480.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Chunk 1</text>
+<rect id="latency-75" x="520.75" y="459" width="157.25" height="32" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.2" stroke-dasharray="none" />
+<text id="latency-76" x="599.375" y="480.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Chunk 2</text>
+<rect id="latency-77" x="682.25" y="459" width="157.25" height="32" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.2" stroke-dasharray="none" />
+<text id="latency-78" x="760.875" y="480.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Chunk 3</text>
+<text id="latency-79" x="20" y="536.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Injected</text>
+<rect id="latency-80" x="197.75" y="514" width="208.25" height="32" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.2" stroke-dasharray="none" />
+<text id="latency-81" x="301.875" y="535.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Chunk 0</text>
+<rect id="latency-82" x="410.25" y="514" width="199.75" height="32" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.2" stroke-dasharray="none" />
+<text id="latency-83" x="510.125" y="535.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Chunk 1</text>
+<rect id="latency-84" x="614.25" y="514" width="208.25" height="32" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.2" stroke-dasharray="none" />
+<text id="latency-85" x="718.375" y="535.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Chunk 2</text>
+<rect id="latency-86" x="826.75" y="514" width="212.5" height="32" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.2" stroke-dasharray="none" />
+<text id="latency-87" x="933" y="535.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Chunk 3</text>
+<polyline id="latency-88" points="20,586 1100,586" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="latency-89" x="20" y="614.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">This run reports 24 CRC events, 128 retries and 2,172 reset counts. All four memory dumps match the clean run.</text>
+</svg>

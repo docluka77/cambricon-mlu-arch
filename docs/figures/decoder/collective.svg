@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 636" width="1120" height="636" role="img" aria-labelledby="title desc">
+<title id="title">Four ranks contribute to one output</title>
+<desc id="desc">Every chip contributes two signed channels per SRAM word. The decoder uses two 32-channel rank sums per layer.</desc>
+<rect id="page" x="0" y="0" width="1120" height="636" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="collective-2" x="20" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="collective-3" x="63" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">First attention AllReduce</text>
+<text id="collective-4" x="1100" y="35.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Prefill    /    t0, layer 0    /    INT32 channels 0 and 1</text>
+<rect id="r0" x="20" y="69" width="255" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="collective-6" x="147.5" y="96.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Rank 0    /    head 0</text>
+<text id="collective-7" x="147.5" y="122.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">(-148, 1,371)</text>
+<rect id="r1" x="295" y="69" width="255" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="collective-9" x="422.5" y="96.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Rank 1    /    head 1</text>
+<text id="collective-10" x="422.5" y="122.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">(-824, -505)</text>
+<rect id="r2" x="570" y="69" width="255" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="collective-12" x="697.5" y="96.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Rank 2    /    head 2</text>
+<text id="collective-13" x="697.5" y="122.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">(602, -1,114)</text>
+<rect id="r3" x="845" y="69" width="255" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="collective-15" x="972.5" y="96.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Rank 3    /    head 3</text>
+<text id="collective-16" x="972.5" y="122.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">(1,854, 1,394)</text>
+<rect id="sum" x="20" y="186" width="1080" height="69" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="collective-18" x="560" y="214.017" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Collective SUM    /    first two of 32 channels</text>
+<text id="collective-19" x="560" y="240.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">−148 − 824 + 602 + 1,854 = 1,484    |    1,371 − 505 − 1,114 + 1,394 = 1,146</text>
+<rect id="o0" x="20" y="300" width="255" height="44" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-21" x="147.5" y="328.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">(1,484, 1,146)</text>
+<polyline id="collective-22" points="147,137 147,177.52" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="147,186 151.74,176.52 142.26,176.52" fill="#304F71" />
+<polyline id="collective-23" points="147,255 147,291.52" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="147,300 151.74,290.52 142.26,290.52" fill="#556443" />
+<rect id="o1" x="295" y="300" width="255" height="44" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-25" x="422.5" y="328.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">(1,484, 1,146)</text>
+<polyline id="collective-26" points="422,137 422,177.52" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="422,186 426.74,176.52 417.26,176.52" fill="#304F71" />
+<polyline id="collective-27" points="422,255 422,291.52" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="422,300 426.74,290.52 417.26,290.52" fill="#556443" />
+<rect id="o2" x="570" y="300" width="255" height="44" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-29" x="697.5" y="328.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">(1,484, 1,146)</text>
+<polyline id="collective-30" points="697,137 697,177.52" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="697,186 701.74,176.52 692.26,176.52" fill="#304F71" />
+<polyline id="collective-31" points="697,255 697,291.52" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="697,300 701.74,290.52 692.26,290.52" fill="#556443" />
+<rect id="o3" x="845" y="300" width="255" height="44" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="collective-33" x="972.5" y="328.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">(1,484, 1,146)</text>
+<polyline id="collective-34" points="972,137 972,177.52" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="972,186 976.74,176.52 967.26,176.52" fill="#304F71" />
+<polyline id="collective-35" points="972,255 972,291.52" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="972,300 976.74,290.52 967.26,290.52" fill="#556443" />
+<text id="collective-36" x="20" y="380.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C1923 reads the four partial words. At C1956 each rank receives the same low and high INT32 lanes in one SRAM word.</text>
+<polyline id="collective-37" points="20,402 1100,402" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="collective-38" x="20" y="438.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="collective-39" x="63" y="438.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One collective moves four chunks</text>
+<text id="collective-40" x="1100" y="436.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Eight INT32 channels per chunk    /    cycle of first word</text>
+<rect id="collective-41" x="20" y="472" width="261" height="67" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="collective-42" x="150.5" y="499.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Channels 0–7</text>
+<text id="collective-43" x="150.5" y="525.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Read 1923    /    write 1956</text>
+<rect id="collective-44" x="293" y="472" width="261" height="67" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="collective-45" x="423.5" y="499.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Channels 8–15</text>
+<text id="collective-46" x="423.5" y="525.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Read 1961    /    write 1994</text>
+<rect id="collective-47" x="566" y="472" width="261" height="67" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="collective-48" x="696.5" y="499.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Channels 16–23</text>
+<text id="collective-49" x="696.5" y="525.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Read 1999    /    write 2032</text>
+<rect id="collective-50" x="839" y="472" width="261" height="67" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="collective-51" x="969.5" y="499.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Channels 24–31</text>
+<text id="collective-52" x="969.5" y="525.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Read 2037    /    write 2070</text>
+<text id="collective-53" x="20" y="571.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The CP waits at PC 127 from C1921 through C2074. Repeating this check covers 16 sums × 32 channels.</text>
+<polyline id="collective-54" points="20,589 1100,589" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="collective-55" x="20" y="617.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The SUM block shows arithmetic, independent of link topology. Both clean and injected runs match all 512 reduced values.</text>
+</svg>

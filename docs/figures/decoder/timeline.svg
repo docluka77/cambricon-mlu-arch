@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 644" width="1120" height="644" role="img" aria-labelledby="title desc">
+<title id="title">Continuous prefill and decode</title>
+<desc id="desc">Positions and layers are shown on one cumulative rank-zero CP time axis. Solid marks identify the two collective waits per layer.</desc>
+<rect id="page" x="0" y="0" width="1120" height="644" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="timeline-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="timeline-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Two positions in one prefill dispatch</text>
+<text id="timeline-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Four-chip run    /    33,031 active CP cycles</text>
+<text id="timeline-5" x="284.393" y="85.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Prefill   ·   ID 30</text>
+<polyline id="timeline-6" points="27,100 541.787,100" fill="none" stroke="#222629" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timeline-7" points="25,96 25,109" fill="none" stroke="#222629" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timeline-8" points="543.787,96 543.787,109" fill="none" stroke="#222629" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeline-9" x="679.566" y="85.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Decode   ·   ID 8</text>
+<polyline id="timeline-10" points="545.787,100 813.344,100" fill="none" stroke="#222629" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timeline-11" points="543.787,96 543.787,109" fill="none" stroke="#222629" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timeline-12" points="815.344,96 815.344,109" fill="none" stroke="#222629" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeline-13" x="955.172" y="85.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Decode   ·   ID 27</text>
+<polyline id="timeline-14" points="817.344,100 1093,100" fill="none" stroke="#222629" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timeline-15" points="815.344,96 815.344,109" fill="none" stroke="#222629" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="timeline-16" points="1095,96 1095,109" fill="none" stroke="#222629" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="timeline-17" x="25" y="125" width="127.437" height="60" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<text id="timeline-18" x="88.7186" y="149.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t0  L0</text>
+<text id="timeline-19" x="88.7186" y="175.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">3,934</text>
+<rect id="timeline-20" x="87.2285" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<rect id="timeline-21" x="136.435" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<rect id="timeline-22" x="152.437" y="125" width="127.664" height="60" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<text id="timeline-23" x="216.269" y="149.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t0  L1</text>
+<text id="timeline-24" x="216.269" y="175.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">3,941</text>
+<rect id="timeline-25" x="214.893" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<rect id="timeline-26" x="264.099" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<rect id="timeline-27" x="280.101" y="125" width="131.713" height="60" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<text id="timeline-28" x="345.958" y="149.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t1  L0</text>
+<text id="timeline-29" x="345.958" y="175.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4,066</text>
+<rect id="timeline-30" x="346.606" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<rect id="timeline-31" x="395.812" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<rect id="timeline-32" x="411.815" y="125" width="131.972" height="60" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<text id="timeline-33" x="477.801" y="149.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t1  L1</text>
+<text id="timeline-34" x="477.801" y="175.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4,074</text>
+<rect id="timeline-35" x="478.319" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<rect id="timeline-36" x="527.525" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<rect id="timeline-37" x="543.787" y="125" width="135.536" height="60" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<text id="timeline-38" x="611.555" y="149.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t2  L0</text>
+<text id="timeline-39" x="611.555" y="175.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4,184</text>
+<rect id="timeline-40" x="614.114" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<rect id="timeline-41" x="663.32" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<rect id="timeline-42" x="679.323" y="125" width="136.022" height="60" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<text id="timeline-43" x="747.333" y="149.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t2  L1</text>
+<text id="timeline-44" x="747.333" y="175.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4,199</text>
+<rect id="timeline-45" x="749.876" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<rect id="timeline-46" x="799.083" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<rect id="timeline-47" x="815.344" y="125" width="139.585" height="60" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.3" stroke-dasharray="none" />
+<text id="timeline-48" x="885.137" y="149.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t3  L0</text>
+<text id="timeline-49" x="885.137" y="175.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4,309</text>
+<rect id="timeline-50" x="889.72" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<rect id="timeline-51" x="938.927" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<rect id="timeline-52" x="954.929" y="125" width="140.071" height="60" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.3" stroke-dasharray="none" />
+<text id="timeline-53" x="1024.96" y="149.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t3  L1</text>
+<text id="timeline-54" x="1024.96" y="175.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4,324</text>
+<rect id="timeline-55" x="1029.53" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<rect id="timeline-56" x="1078.74" y="187" width="4.98865" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0.4" stroke-dasharray="none" />
+<text id="timeline-57" x="25" y="229.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C0</text>
+<text id="timeline-58" x="543.787" y="229.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">C16015</text>
+<text id="timeline-59" x="815.344" y="229.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">C24398</text>
+<text id="timeline-60" x="1095" y="229.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">End   33,031</text>
+<rect id="timeline-61" x="20" y="256" width="16" height="14" rx="0" fill="#C9D1DA" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="timeline-62" x="44" y="268.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Layer 0</text>
+<rect id="timeline-63" x="160" y="256" width="16" height="14" rx="0" fill="#D3D7CE" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="timeline-64" x="184" y="268.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Layer 1</text>
+<rect id="timeline-65" x="309" y="256" width="16" height="14" rx="0" fill="#E2CFC8" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="timeline-66" x="333" y="268.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">AllReduce wait</text>
+<text id="timeline-67" x="1100" y="268.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">Cycle counter excludes host input, readout and IMEM loading.</text>
+<polyline id="timeline-68" points="20,292 1100,292" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeline-69" x="20" y="328.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="timeline-70" x="63" y="328.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Dispatch boundaries and decisions</text>
+<text id="timeline-71" x="1100" y="326.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">The second dispatch starts at PC 1077 on page 0</text>
+<polyline id="timeline-72" points="20,361 1100,361" fill="none" stroke="#222629" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeline-73" x="30" y="386.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Dispatch</text>
+<text id="timeline-74" x="237" y="386.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">CP interval</text>
+<text id="timeline-75" x="404" y="386.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Page / PC</text>
+<text id="timeline-76" x="559" y="386.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Words</text>
+<text id="timeline-77" x="678" y="386.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cycles</text>
+<text id="timeline-78" x="822" y="386.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Top ID</text>
+<text id="timeline-79" x="981" y="386.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Raw score</text>
+<polyline id="timeline-80" points="20,400 1100,400" fill="none" stroke="#878D90" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeline-81" x="30" y="430.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Prefill   t0, t1</text>
+<text id="timeline-82" x="237" y="430.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0–16014</text>
+<text id="timeline-83" x="404" y="430.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0 / 0</text>
+<text id="timeline-84" x="559" y="430.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1,077</text>
+<text id="timeline-85" x="678" y="430.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">16,015</text>
+<text id="timeline-86" x="822" y="430.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">30</text>
+<text id="timeline-87" x="981" y="430.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">514</text>
+<polyline id="timeline-88" points="20,445.5 1100,445.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeline-89" x="30" y="473.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Decode   t2</text>
+<text id="timeline-90" x="237" y="473.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">16015–24397</text>
+<text id="timeline-91" x="404" y="473.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0 / 1077</text>
+<text id="timeline-92" x="559" y="473.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">593</text>
+<text id="timeline-93" x="678" y="473.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">8,383</text>
+<text id="timeline-94" x="822" y="473.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">8</text>
+<text id="timeline-95" x="981" y="473.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">457</text>
+<polyline id="timeline-96" points="20,488.5 1100,488.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeline-97" x="30" y="516.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Decode   t3</text>
+<text id="timeline-98" x="237" y="516.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">24398–33030</text>
+<text id="timeline-99" x="404" y="516.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">1 / 0</text>
+<text id="timeline-100" x="559" y="516.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">629</text>
+<text id="timeline-101" x="678" y="516.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">8,633</text>
+<text id="timeline-102" x="822" y="516.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">27</text>
+<text id="timeline-103" x="981" y="516.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">396</text>
+<polyline id="timeline-104" points="20,531.5 1100,531.5" fill="none" stroke="#222629" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeline-105" x="20" y="569.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">The page switch loads 629 words per rank after all four HALTs. Previously stored keys and values remain live.</text>
+<polyline id="timeline-106" points="20,597 1100,597" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="timeline-107" x="20" y="625.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The host supplies embedding 6 as the second known position. No decision is needed after t0 in this two-position prefill.</text>
+</svg>

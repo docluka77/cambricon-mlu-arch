@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 605" width="1120" height="605" role="img" aria-labelledby="title desc">
+<title id="title">SwiGLU and the second rank sum</title>
+<desc id="desc">A real pair of gate and up vectors flows through the VFU and the row-parallel down projection.</desc>
+<rect id="page" x="0" y="0" width="1120" height="605" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="ffn-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="ffn-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One local SwiGLU operation</text>
+<text id="ffn-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Rank 0    /    t3, layer 0    /    C28056 → C28064</text>
+<text id="ffn-5" x="20" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">FFN channel</text>
+<text id="ffn-6" x="288" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="ffn-7" x="396" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<text id="ffn-8" x="504" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<text id="ffn-9" x="612" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<text id="ffn-10" x="720" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<text id="ffn-11" x="828" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<text id="ffn-12" x="936" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<text id="ffn-13" x="1044" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<text id="ffn-14" x="20" y="119.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Gate projection</text>
+<rect id="ffn-15" x="234" y="95" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-16" x="286.5" y="119.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-296</text>
+<rect id="ffn-17" x="342" y="95" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-18" x="394.5" y="119.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-133</text>
+<rect id="ffn-19" x="450" y="95" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-20" x="502.5" y="119.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">72</text>
+<rect id="ffn-21" x="558" y="95" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-22" x="610.5" y="119.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">98</text>
+<rect id="ffn-23" x="666" y="95" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-24" x="718.5" y="119.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-169</text>
+<rect id="ffn-25" x="774" y="95" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-26" x="826.5" y="119.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-101</text>
+<rect id="ffn-27" x="882" y="95" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-28" x="934.5" y="119.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">28</text>
+<rect id="ffn-29" x="990" y="95" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-30" x="1042.5" y="119.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-163</text>
+<text id="ffn-31" x="20" y="166.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Up projection</text>
+<rect id="ffn-32" x="234" y="142" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-33" x="286.5" y="166.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-33</text>
+<rect id="ffn-34" x="342" y="142" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-35" x="394.5" y="166.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-18</text>
+<rect id="ffn-36" x="450" y="142" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-37" x="502.5" y="166.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-73</text>
+<rect id="ffn-38" x="558" y="142" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-39" x="610.5" y="166.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-141</text>
+<rect id="ffn-40" x="666" y="142" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-41" x="718.5" y="166.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">160</text>
+<rect id="ffn-42" x="774" y="142" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-43" x="826.5" y="166.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-340</text>
+<rect id="ffn-44" x="882" y="142" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-45" x="934.5" y="166.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-65</text>
+<rect id="ffn-46" x="990" y="142" width="105" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-47" x="1042.5" y="166.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">97</text>
+<rect id="ff0" x="20" y="206" width="210" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="ffn-49" x="125" y="233.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Gate × sigmoid</text>
+<text id="ffn-50" x="125" y="259.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">piecewise linear</text>
+<rect id="ff1" x="277" y="206" width="203" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="ffn-52" x="378.5" y="233.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Shift by 8</text>
+<text id="ffn-53" x="378.5" y="259.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">SiLU in Q8.8</text>
+<polyline id="ffn-54" points="230,240 268.52,240" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="277,240 267.52,235.26 267.52,244.74" fill="#222629" />
+<rect id="ff2" x="539" y="206" width="244" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="ffn-56" x="661" y="233.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Multiply by up</text>
+<text id="ffn-57" x="661" y="259.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">lane by lane</text>
+<polyline id="ffn-58" points="480,240 530.52,240" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="539,240 529.52,235.26 529.52,244.74" fill="#222629" />
+<rect id="ff3" x="841" y="206" width="259" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="ffn-60" x="970.5" y="233.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Shift and saturate</text>
+<text id="ffn-61" x="970.5" y="259.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">signed 16-bit result</text>
+<polyline id="ffn-62" points="783,240 832.52,240" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="841,240 831.52,235.26 831.52,244.74" fill="#222629" />
+<text id="ffn-63" x="20" y="325.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SwiGLU output</text>
+<rect id="ffn-64" x="234" y="301" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-65" x="286.5" y="325.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<rect id="ffn-66" x="342" y="301" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-67" x="394.5" y="325.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="ffn-68" x="450" y="301" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-69" x="502.5" y="325.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-12</text>
+<rect id="ffn-70" x="558" y="301" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-71" x="610.5" y="325.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-32</text>
+<rect id="ffn-72" x="666" y="301" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-73" x="718.5" y="325.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-37</text>
+<rect id="ffn-74" x="774" y="301" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-75" x="826.5" y="325.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">55</text>
+<rect id="ffn-76" x="882" y="301" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-77" x="934.5" y="325.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-4</text>
+<rect id="ffn-78" x="990" y="301" width="105" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.1" stroke-dasharray="none" />
+<text id="ffn-79" x="1042.5" y="325.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-22</text>
+<polyline id="ffn-80" points="20,369 1100,369" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ffn-81" x="20" y="407.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="ffn-82" x="63" y="407.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Four local outputs form the second residual</text>
+<text id="ffn-83" x="1100" y="405.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">PC 273    /    C28213–28366 in COLL_WAIT</text>
+<rect id="out0" x="20" y="438" width="223" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="ffn-85" x="131.5" y="465.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Local 8 → 32</text>
+<text id="ffn-86" x="131.5" y="491.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">INT8 projection</text>
+<rect id="out1" x="293" y="438" width="232" height="68" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="ffn-88" x="409" y="465.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AllReduce 2</text>
+<text id="ffn-89" x="409" y="491.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 signed sums</text>
+<polyline id="ffn-90" points="243,472 284.52,472" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="293,472 283.52,467.26 283.52,476.74" fill="#222629" />
+<rect id="out2" x="594" y="438" width="217" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="ffn-92" x="702.5" y="465.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Requantize</text>
+<text id="ffn-93" x="702.5" y="491.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">return to Q8.8</text>
+<polyline id="ffn-94" points="525,472 585.52,472" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="594,472 584.52,467.26 584.52,476.74" fill="#222629" />
+<rect id="out3" x="875" y="438" width="225" height="68" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="ffn-96" x="987.5" y="465.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Add residual h</text>
+<text id="ffn-97" x="987.5" y="491.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 output channels</text>
+<polyline id="ffn-98" points="811,472 866.52,472" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="875,472 865.52,467.26 865.52,476.74" fill="#222629" />
+<text id="ffn-99" x="20" y="541.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The next layer reads this 32-channel result. The host selects a token only after the second layer and the final HALT.</text>
+<polyline id="ffn-100" points="20,558 1100,558" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="ffn-101" x="20" y="586.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Values in panel a are signed Q8.8 integers. The output matches the rank 0 SwiGLU checkpoint in GDRAM.</text>
+</svg>

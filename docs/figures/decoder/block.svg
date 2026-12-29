@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 661" width="1120" height="661" role="img" aria-labelledby="title desc">
+<title id="title">Decoder block and residual paths</title>
+<desc id="desc">Two pre-normalized sublayers, two residuals, two rank sums and ten fixed-point checkpoints per layer.</desc>
+<rect id="page" x="0" y="0" width="1120" height="661" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="block-2" x="20" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="block-3" x="63" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Causal attention on rank r</text>
+<text id="block-4" x="1100" y="32.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Each rank reads all 32 input channels</text>
+<rect id="a0" x="20" y="83" width="122" height="68" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-6" x="81" y="110.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Input x</text>
+<text id="block-7" x="81" y="136.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 lanes</text>
+<rect id="a1" x="180" y="83" width="162" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-9" x="261" y="110.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">RMSNorm</text>
+<text id="block-10" x="261" y="136.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4 × 8 lanes</text>
+<polyline id="block-11" points="142,117 171.52,117" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="180,117 170.52,112.26 170.52,121.74" fill="#222629" />
+<rect id="a2" x="383" y="83" width="189" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-13" x="477.5" y="110.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Project Q, K, V</text>
+<text id="block-14" x="477.5" y="136.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8 lanes each</text>
+<polyline id="block-15" points="342,117 374.52,117" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="383,117 373.52,112.26 373.52,121.74" fill="#222629" />
+<rect id="a3" x="621" y="83" width="192" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-17" x="717" y="110.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">RoPE on Q, K</text>
+<text id="block-18" x="717" y="136.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4 complex pairs</text>
+<polyline id="block-19" points="572,117 612.52,117" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="621,117 611.52,112.26 611.52,121.74" fill="#222629" />
+<rect id="a4" x="861" y="83" width="239" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-21" x="980.5" y="110.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Causal attention</text>
+<text id="block-22" x="980.5" y="136.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">K, V from local slots</text>
+<polyline id="block-23" points="813,117 852.52,117" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="861,117 851.52,112.26 851.52,121.74" fill="#222629" />
+<rect id="op" x="861" y="190" width="239" height="66" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-25" x="980.5" y="216.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Output projection</text>
+<text id="block-26" x="980.5" y="242.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 partial INT32 sums</text>
+<rect id="ar1" x="569" y="190" width="242" height="66" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-28" x="690" y="216.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AllReduce 1</text>
+<text id="block-29" x="690" y="242.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">SUM across ranks</text>
+<rect id="rq1" x="300" y="190" width="216" height="66" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-31" x="408" y="216.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Requantize</text>
+<text id="block-32" x="408" y="242.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">INT32 to Q8.8</text>
+<rect id="res1" x="20" y="190" width="221" height="66" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-34" x="130.5" y="216.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Residual 1</text>
+<text id="block-35" x="130.5" y="242.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">h = x + attention</text>
+<polyline id="block-36" points="980,151 980,181.52" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="980,190 984.74,180.52 975.26,180.52" fill="#222629" />
+<polyline id="block-37" points="861,223 819.48,223" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="811,223 820.48,227.74 820.48,218.26" fill="#222629" />
+<polyline id="block-38" points="569,223 524.48,223" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="516,223 525.48,227.74 525.48,218.26" fill="#222629" />
+<polyline id="block-39" points="300,223 249.48,223" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="241,223 250.48,227.74 250.48,218.26" fill="#222629" />
+<polyline id="block-40" points="81,151 81,181.52" fill="none" stroke="#565257" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="81,190 85.74,180.52 76.26,180.52" fill="#565257" />
+<text id="block-41" x="20" y="288.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Each position adds the rotated key and the projected value to this layer’s slots before it reads the causal prefix.</text>
+<polyline id="block-42" points="20,310 1100,310" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="block-43" x="20" y="346.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="block-44" x="63" y="346.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Feed-forward branch on the same rank</text>
+<text id="block-45" x="1100" y="344.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Eight local channels contribute to all 32 outputs</text>
+<rect id="b0" x="20" y="382" width="122" height="68" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-47" x="81" y="409.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Input h</text>
+<text id="block-48" x="81" y="435.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 lanes</text>
+<rect id="b1" x="180" y="382" width="162" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-50" x="261" y="409.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">RMSNorm</text>
+<text id="block-51" x="261" y="435.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4 × 8 lanes</text>
+<polyline id="block-52" points="142,416 171.52,416" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="180,416 170.52,411.26 170.52,420.74" fill="#222629" />
+<rect id="b2" x="383" y="382" width="210" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-54" x="488" y="409.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Gate and up</text>
+<text id="block-55" x="488" y="435.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">two projections</text>
+<polyline id="block-56" points="342,416 374.52,416" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="383,416 373.52,411.26 373.52,420.74" fill="#222629" />
+<rect id="b3" x="640" y="382" width="189" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-58" x="734.5" y="409.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">SwiGLU</text>
+<text id="block-59" x="734.5" y="435.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">SiLU(g) × u</text>
+<polyline id="block-60" points="593,416 631.52,416" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="640,416 630.52,411.26 630.52,420.74" fill="#222629" />
+<rect id="b4" x="871" y="382" width="229" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-62" x="985.5" y="409.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Down projection</text>
+<text id="block-63" x="985.5" y="435.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 partial INT32 sums</text>
+<polyline id="block-64" points="829,416 862.52,416" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="871,416 861.52,411.26 861.52,420.74" fill="#222629" />
+<rect id="ar2" x="737" y="492" width="363" height="66" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-66" x="918.5" y="518.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">AllReduce 2</text>
+<text id="block-67" x="918.5" y="544.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">SUM across four FFN shards</text>
+<rect id="rq2" x="398" y="492" width="269" height="66" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-69" x="532.5" y="518.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Requantize</text>
+<text id="block-70" x="532.5" y="544.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">INT32 to Q8.8</text>
+<rect id="res2" x="20" y="492" width="308" height="66" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="block-72" x="174" y="518.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Residual 2</text>
+<text id="block-73" x="174" y="544.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">y = h + FFN</text>
+<polyline id="block-74" points="984,450 984,483.52" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="984,492 988.74,482.52 979.26,482.52" fill="#222629" />
+<polyline id="block-75" points="737,525 675.48,525" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="667,525 676.48,529.74 676.48,520.26" fill="#222629" />
+<polyline id="block-76" points="398,525 336.48,525" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="328,525 337.48,529.74 337.48,520.26" fill="#222629" />
+<polyline id="block-77" points="81,450 81,483.52" fill="none" stroke="#565257" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4" />
+<polygon points="81,492 85.74,482.52 76.26,482.52" fill="#565257" />
+<text id="block-78" x="20" y="593.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Layer 1 reads the actual layer 0 output. Two residual additions per layer keep the full hidden state on every rank.</text>
+<polyline id="block-79" points="20,614 1100,614" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="block-80" x="20" y="642.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Dashed arrows carry residuals. One position contributes 10 checkpoints × 2 layers × 4 ranks = 80 checkpoint vectors.</text>
+</svg>
