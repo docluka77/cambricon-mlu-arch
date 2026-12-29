@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 625" width="1120" height="625" role="img" aria-labelledby="title desc">
+<title id="title">Where the BF16 error enters</title>
+<desc id="desc">One 64-term dot product is traced through BF16 encoding and the signed arithmetic shift. Residuals accumulate with a negative bias.</desc>
+<rect id="page" x="0" y="0" width="1120" height="625" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="rounding-2" x="20" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="rounding-3" x="63" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One BF16 dot product, term by term</text>
+<text id="rounding-4" x="1100" y="35.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">First tile    /    channel 0    /    seed 590690</text>
+<polyline id="rounding-5" points="20,69 1100,69" fill="none" stroke="#222629" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-6" x="20" y="94.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Term</text>
+<text id="rounding-7" x="183" y="94.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Original</text>
+<text id="rounding-8" x="414" y="94.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">BF16 inputs</text>
+<text id="rounding-9" x="671" y="94.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Aligned term</text>
+<text id="rounding-10" x="905" y="94.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Difference</text>
+<polyline id="rounding-11" points="20,108 1100,108" fill="none" stroke="#878D90" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-12" x="20" y="132.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0</text>
+<text id="rounding-13" x="183" y="132.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−0.186792</text>
+<text id="rounding-14" x="414" y="132.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−0.187988</text>
+<text id="rounding-15" x="671" y="132.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−0.203125</text>
+<text id="rounding-16" x="905" y="132.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−0.015137</text>
+<polyline id="rounding-17" points="20,144.5 1100,144.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-18" x="20" y="169.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1</text>
+<text id="rounding-19" x="183" y="169.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−0.047805</text>
+<text id="rounding-20" x="414" y="169.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−0.047878</text>
+<text id="rounding-21" x="671" y="169.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−0.062500</text>
+<text id="rounding-22" x="905" y="169.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−0.014622</text>
+<polyline id="rounding-23" points="20,181.5 1100,181.5" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-24" x="20" y="206.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">2</text>
+<text id="rounding-25" x="183" y="206.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0.025513</text>
+<text id="rounding-26" x="414" y="206.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0.025513</text>
+<text id="rounding-27" x="671" y="206.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0.015625</text>
+<text id="rounding-28" x="905" y="206.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−0.009888</text>
+<polyline id="rounding-29" points="20,218.5 1100,218.5" fill="none" stroke="#222629" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="rounding-30" points="20,233 1100,233" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-31" x="20" y="268.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="rounding-32" x="63" y="268.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Accumulated difference from the original dot product</text>
+<text id="rounding-33" x="1100" y="266.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Signed error in dot-product units</text>
+<polyline id="rounding-34" points="122,339 816,339" fill="none" stroke="#222629" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-35" x="104" y="344.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">0</text>
+<polyline id="rounding-36" points="122,409 816,409" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-37" x="104" y="414.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">−0.2</text>
+<polyline id="rounding-38" points="122,479 816,479" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-39" x="104" y="484.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">−0.4</text>
+<polyline id="rounding-40" points="122,549 816,549" fill="none" stroke="#C9CDCE" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-41" x="104" y="554.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">−0.6</text>
+<polyline id="rounding-42" points="122,311 122,549" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-43" x="122" y="574.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="rounding-44" points="208.75,311 208.75,549" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-45" x="208.75" y="574.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">8</text>
+<polyline id="rounding-46" points="295.5,311 295.5,549" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-47" x="295.5" y="574.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">16</text>
+<polyline id="rounding-48" points="382.25,311 382.25,549" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-49" x="382.25" y="574.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">24</text>
+<polyline id="rounding-50" points="469,311 469,549" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-51" x="469" y="574.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32</text>
+<polyline id="rounding-52" points="555.75,311 555.75,549" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-53" x="555.75" y="574.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">40</text>
+<polyline id="rounding-54" points="642.5,311 642.5,549" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-55" x="642.5" y="574.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">48</text>
+<polyline id="rounding-56" points="729.25,311 729.25,549" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-57" x="729.25" y="574.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">56</text>
+<polyline id="rounding-58" points="816,311 816,549" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-59" x="816" y="574.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">64</text>
+<text id="rounding-60" x="123" y="302.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Terms accumulated</text>
+<polyline id="rounding-61" points="122,339 132.844,339.419 143.688,339.444 154.531,339.444 165.375,339.216 176.219,339.216 187.062,339.551 197.906,338.964 208.75,338.251 219.594,338.387 230.438,338.404 241.281,338.37 252.125,338.239 262.969,338.291 273.812,338.368 284.656,338.298 295.5,338.228 306.344,338.694 317.188,338.502 328.031,338.42 338.875,338.46 349.719,338.492 360.562,338.719 371.406,338.58 382.25,338.744 393.094,339.494 403.938,340.111 414.781,339.896 425.625,339.525 436.469,339.45 447.312,339.45 458.156,339.45 469,339.45 479.844,339.778 490.688,339.66 501.531,339.781 512.375,339.781 523.219,339.897 534.062,339.897 544.906,339.957 555.75,339.969 566.594,340.527 577.438,340.722 588.281,340.722 599.125,340.569 609.969,340.775 620.812,341.087 631.656,341.331 642.5,341.109 653.344,340.977 664.188,340.441 675.031,340.375 685.875,340.577 696.719,341.001 707.562,341.114 718.406,340.646 729.25,340.623 740.094,340.962 750.938,340.962 761.781,341.456 772.625,341.389 783.469,341.241 794.312,341.326 805.156,340.944 816,340.791" fill="none" stroke="#304F71" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="816" cy="340.791" r="5" stroke="#304F71" fill="#304F71" stroke-width="1.8" />
+<polyline id="rounding-62" points="122,339 132.844,344.716 143.688,349.86 154.531,353.32 165.375,358.369 176.219,360.547 187.062,364.225 197.906,364.919 208.75,365.724 219.594,368.924 230.438,371.166 241.281,371.341 252.125,376.021 262.969,376.658 273.812,377.789 284.656,381.692 295.5,381.747 306.344,383.143 317.188,387.992 328.031,393.133 338.875,398.551 349.719,400.127 360.562,404.909 371.406,407.331 382.25,408.515 393.094,409.521 403.938,410.224 414.781,413.416 425.625,413.851 436.469,417.668 447.312,420.521 458.156,423.503 469,428.951 479.844,430.037 490.688,433.495 501.531,435.053 512.375,435.245 523.219,436.942 534.062,442.385 544.906,442.68 555.75,445.984 566.594,446.927 577.438,447.752 588.281,448.69 599.125,450.038 609.969,451.546 620.812,456.623 631.656,460.605 642.5,463.971 653.344,465.677 664.188,466.508 675.031,468.034 685.875,471.569 696.719,473.232 707.562,476.082 718.406,479.01 729.25,481.006 740.094,481.537 750.938,483.097 761.781,487.81 772.625,489.471 783.469,491.587 794.312,492.39 805.156,497.306 816,500.668" fill="none" stroke="#8E462C" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" />
+<circle cx="816" cy="500.668" r="5" stroke="#8E462C" fill="#8E462C" stroke-width="1.8" />
+<text id="rounding-63" x="875" y="334.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Original</text>
+<text id="rounding-64" x="875" y="363.203" fill="#222629" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">2.946283</text>
+<text id="rounding-65" x="875" y="412.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">BF16 inputs</text>
+<text id="rounding-66" x="875" y="441.203" fill="#304F71" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">2.941165</text>
+<text id="rounding-67" x="875" y="490.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Scaled RTL</text>
+<text id="rounding-68" x="875" y="519.203" fill="#8E462C" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">2.484375</text>
+<polyline id="rounding-69" points="20,578 1100,578" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="rounding-70" x="20" y="606.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The RTL returns 159. Dividing by 64 gives 2.484375. One arithmetic shift per product can discard a fraction on every lane.</text>
+</svg>

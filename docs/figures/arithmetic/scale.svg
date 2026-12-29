@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 601" width="1120" height="601" role="img" aria-labelledby="title desc">
+<title id="title">Dynamic scale and quantization</title>
+<desc id="desc">QUANT_STAT reduces eight signed lanes and scales their magnitudes. The IPU forwards its stored scale to the tensor path.</desc>
+<rect id="page" x="0" y="0" width="1120" height="601" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="scale-2" x="20" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="scale-3" x="63" y="37.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">QUANT_STAT reduces eight signed inputs</text>
+<text id="scale-4" x="1100" y="35.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">VFU    /    raw 16-bit lane values</text>
+<text id="scale-5" x="20" y="95.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Input</text>
+<rect id="scale-6" x="222" y="70" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-7" x="275.5" y="95.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−896</text>
+<rect id="scale-8" x="332" y="70" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-9" x="385.5" y="95.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−384</text>
+<rect id="scale-10" x="442" y="70" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-11" x="495.5" y="95.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−127</text>
+<rect id="scale-12" x="552" y="70" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-13" x="605.5" y="95.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="scale-14" x="662" y="70" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-15" x="715.5" y="95.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">128</text>
+<rect id="scale-16" x="772" y="70" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-17" x="825.5" y="95.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">383</text>
+<rect id="scale-18" x="882" y="70" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-19" x="935.5" y="95.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">640</text>
+<rect id="scale-20" x="992" y="70" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-21" x="1045.5" y="95.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">896</text>
+<rect id="s0" x="20" y="149" width="225" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scale-23" x="132.5" y="176.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Extrema</text>
+<text id="scale-24" x="132.5" y="202.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">−896 to +896</text>
+<rect id="s1" x="286" y="149" width="192" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scale-26" x="382" y="176.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Absolute max</text>
+<text id="scale-27" x="382" y="202.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">896</text>
+<polyline id="scale-28" points="245,183 277.52,183" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="286,183 276.52,178.26 276.52,187.74" fill="#222629" />
+<rect id="s2" x="528" y="149" width="251" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scale-30" x="653.5" y="176.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Scale register</text>
+<text id="scale-31" x="653.5" y="202.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">128 or 7</text>
+<polyline id="scale-32" points="478,183 519.52,183" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="528,183 518.52,178.26 518.52,187.74" fill="#222629" />
+<rect id="s3" x="826" y="149" width="274" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="scale-34" x="963" y="176.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Magnitude quotient</text>
+<text id="scale-35" x="963" y="202.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Correct, sign and saturate</text>
+<polyline id="scale-36" points="779,183 817.52,183" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="826,183 816.52,178.26 816.52,187.74" fill="#222629" />
+<polyline id="scale-37" points="20,248 1100,248" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="scale-38" x="20" y="285.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="scale-39" x="63" y="285.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">The same input yields two integer vectors</text>
+<text id="scale-40" x="1100" y="283.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Result valid after C7</text>
+<text id="scale-41" x="20" y="343.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">INT4    /    128</text>
+<rect id="scale-42" x="222" y="318" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-43" x="275.5" y="343.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−7</text>
+<rect id="scale-44" x="332" y="318" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-45" x="385.5" y="343.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−3</text>
+<rect id="scale-46" x="442" y="318" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-47" x="495.5" y="343.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="scale-48" x="552" y="318" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-49" x="605.5" y="343.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="scale-50" x="662" y="318" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-51" x="715.5" y="343.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="scale-52" x="772" y="318" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-53" x="825.5" y="343.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="scale-54" x="882" y="318" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-55" x="935.5" y="343.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">5</text>
+<rect id="scale-56" x="992" y="318" width="107" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-57" x="1045.5" y="343.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<text id="scale-58" x="20" y="402.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">INT8    /    7</text>
+<rect id="scale-59" x="222" y="377" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-60" x="275.5" y="402.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−128</text>
+<rect id="scale-61" x="332" y="377" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-62" x="385.5" y="402.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−54</text>
+<rect id="scale-63" x="442" y="377" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-64" x="495.5" y="402.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−18</text>
+<rect id="scale-65" x="552" y="377" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-66" x="605.5" y="402.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="scale-67" x="662" y="377" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-68" x="715.5" y="402.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">18</text>
+<rect id="scale-69" x="772" y="377" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-70" x="825.5" y="402.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">54</text>
+<rect id="scale-71" x="882" y="377" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-72" x="935.5" y="402.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">91</text>
+<rect id="scale-73" x="992" y="377" width="107" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="scale-74" x="1045.5" y="402.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">127</text>
+<text id="scale-75" x="20" y="457.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">INT8 lane 0</text>
+<text id="scale-76" x="219" y="457.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−896 / 7 = −128</text>
+<text id="scale-77" x="593" y="457.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">INT8 lane 7</text>
+<text id="scale-78" x="790" y="457.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">+896 / 7 = 128  →  127</text>
+<polyline id="scale-79" points="20,479 1100,479" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="scale-80" x="20" y="522.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">IPU connection</text>
+<text id="scale-81" x="220" y="522.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The latest scale feeds the TFU as unsigned Q8.8. A zero scale selects 0x0100.</text>
+<polyline id="scale-82" points="20,554 1100,554" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="scale-83" x="20" y="582.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The VFU divides by the raw scale. QUANT_MM multiplies by scale / 256. The IPU ties the tensor zero point to zero.</text>
+</svg>

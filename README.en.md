@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 architecture study
 
-[中文主页](README.md) · [Decoder inference](docs/DECODER_INFERENCE.md) · [Issue and writeback](docs/ISSUE_WRITEBACK.md) · [Memory and layout](docs/MEMORY_PHYSICAL.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
+[中文主页](README.md) · [Tensor arithmetic](docs/TENSOR_ARITHMETIC.md) · [Decoder inference](docs/DECODER_INFERENCE.md) · [Issue and writeback](docs/ISSUE_WRITEBACK.md) · [Memory and layout](docs/MEMORY_PHYSICAL.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
 
 Follow a 128-bit instruction from a Python reference model to a SystemVerilog scoreboard, banked memories and tensor writeback. A separate four-rank design lets you trace two AllReduce schedules and inspect how link replay stalls progress.
 
@@ -9,6 +9,87 @@ Follow a 128-bit instruction from a Python reference model to a SystemVerilog sc
 **Figure 1.** The [chip top](rtl/mlu_chip_top.sv) instantiates one [cluster](rtl/mlu_mtp_cluster.sv). Its four IPUs access a shared SRAM through the MPU and global memory through a separate arbiter. The inset shows two [IPU](rtl/mlu_ipu_core.sv) datapaths. Orange marks the MPU broadcast and the tensor interface.
 
 > This independent project studies `MLUarch05` and `MLUarch06`. The instruction encoding, storage dimensions and cycle behavior describe this repository. Compatibility with vendor binaries and timing on commercial silicon remain unverified.
+
+## Mixed precision in the TFU
+
+**Where does the next layer get the byte 34?** At C226 in the R14 development snapshot, 64 signed INT4 products sum to **107**. Adding 30, applying ReLU and rounding a two-bit shift gives **34**. At C520 the INT8 layer reads that byte and multiplies it by −3, contributing **−102** to the first score.
+
+![Measured INT4 to INT8 instruction trace. Channel 1 goes from 107 to 34.](docs/figures/arithmetic/mixed.svg)
+
+The second INT4 tile accepts its command at C318 and its first operand pair at C321. The single-chip replay takes 546 active command-processor cycles. All **40 checkpoint values** agree with the integer reference. The eight scores also match the PyTorch integer model.
+
+![A map of 1,024 signed products reconstructed from sixteen pairs of bus values, with cycle and sum per row.](docs/figures/arithmetic/products.svg)
+
+Each row reconstructs one dot product from the operand buses. Blue denotes negative products and brown denotes positive ones. The right margin shows the measured INT32 result. [Recompute C226 from the two bus words](docs/TENSOR_ARITHMETIC.md#model).
+
+![Five formats share a 32-lane Booth bank. INT4 also multiplies the upper nibbles.](docs/figures/arithmetic/fabric.svg)
+
+One command selects a single format. The upper-nibble multipliers double the count to 64 products per beat for INT4. INT8 and the two FP8 formats use 32 slots each, BF16 uses 16.
+
+<details>
+<summary>Inspect individual bits, a four-channel tile and every model checkpoint</summary>
+
+![One byte pair yields two integer results. Three encodings produce the same scaled floating product.](docs/figures/arithmetic/bits.svg)
+
+![Eight beats update four outputs. The next tile carries the partial sums forward.](docs/figures/arithmetic/tile.svg)
+
+![Sixteen dot products, biases and activations followed by eight integer scores.](docs/figures/arithmetic/channels.svg)
+
+In the [unit trace](docs/TENSOR_ARITHMETIC.md#array), C0 accepts the command. The final update makes the result valid after C10. A receiver samples it on the next edge. The model counts 1,280 MACs including 128 padded slots in the second layer.
+
+</details>
+
+<details>
+<summary>Trace Cambricon-S/X selection, repeated indices and block skips</summary>
+
+![Two groups of selectors and the six nonzero weights in the lower and upper halves.](docs/figures/arithmetic/gather.svg)
+
+![Four skipped commits, the single-beat shortcut and a trailing skip after two bubbles.](docs/figures/arithmetic/skip.svg)
+
+The [sparse replay](docs/TENSOR_ARITHMETIC.md#sparsity) gives 48 for both 2:4 and indexed addressing. Four suppressed commits in eight beats still take ten cycles. A single skipped beat on an empty pipeline can return after C1.
+
+</details>
+
+<details>
+<summary>Compare Cambricon-Q statistics, tensor quantization and vector requantization</summary>
+
+![Eight accumulators share one multiplier and pack eight bytes after rounding ties to even.](docs/figures/arithmetic/quant.svg)
+
+![The same eight lanes give scale codes 128 and 7 in the INT4 and INT8 modes.](docs/figures/arithmetic/scale.svg)
+
+![Four-lane requantization splits a product and a shift, then clips to three widths.](docs/figures/arithmetic/requant.svg)
+
+Halving 5 and −7 gives 2 and −4 on the tensor path. The vector path adds a positive rounding bias before an arithmetic shift, producing 3 and −3. [Inspect both rules and all output fields](docs/TENSOR_ARITHMETIC.md#quantization).
+
+</details>
+
+<details>
+<summary>Compare 5,120 paired dot products and follow a BF16 rounding error</summary>
+
+![Encoding and output RMSE plus the signed error distribution for each format.](docs/figures/arithmetic/accuracy.svg)
+
+![A 64-term BF16 dot product shows the accumulated effect of shifting every product.](docs/figures/arithmetic/rounding.svg)
+
+All five modes match their bit-level references. For these 1,024 length-64 dot products per format, BF16 input encoding alone gives an RMSE of 0.006200. The scaled RTL output gives 0.491134 after per-product alignment and truncation. [Inputs, units and signed errors](docs/TENSOR_ARITHMETIC.md#error).
+
+</details>
+
+![Three matching-output sparsity controls and a comparison of power and energy with the shared quantizer.](docs/figures/arithmetic/activity.svg)
+
+**Halving the MAC count leaves the command interval at 68 clocks.** Three INT8 runs produce identical outputs. Masking alternate beats gives an estimated 56.420 mW. Driving those weights to zero gives 50.771 mW. Dense mode with the same zeroed weights gives 50.337 mW.
+
+<details>
+<summary>Compare internal, switching and leakage power with energy per MAC</summary>
+
+![Internal, switching and leakage estimates with energy per command and per counted MAC.](docs/figures/arithmetic/energy.svg)
+
+Each command consumes 64 input beats. INT4 counts 4,096 MACs and BF16 counts 1,024. Each window covers four commands after one warm-up.
+
+</details>
+
+**Measurement scope.** The R14 RTL and A396 routed TFU come from the development worktree. OpenSTA used extracted SPEF and 12 zero-delay VCS gate traces at ASAP7 TT and 1 GHz. These are block-level power estimates. The full development snapshot remains outside the public branches.
+
+[Arithmetic and evidence](docs/TENSOR_ARITHMETIC.md) · [Power methodology](docs/TENSOR_ARITHMETIC.md#power) · [15-page PDF](docs/figures/arithmetic/arithmetic.pdf) · [Six editable figures](docs/figures/arithmetic/arithmetic.drawio)
 
 ## Four-chip inference from prefill to decode
 

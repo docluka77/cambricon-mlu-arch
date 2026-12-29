@@ -65,6 +65,8 @@ PY
 
 ## Tensor
 
+开发快照的[多精度 TFU 图解](TENSOR_ARITHMETIC.md#array)逐位拆解两种整数乘法和三种浮点对齐，再用[三组相同输出的门级活动](TENSOR_ARITHMETIC.md#power)比较位图跳过与权重清零。
+
 ![两个索引选出激活字节，INT8 点积更新累加器，256 位端口同时装载原始结果和量化值](figures/tensor.svg)
 
 **图 3　沿 [TFU](../rtl/mlu_tfu_fractal_mac.sv) 追一次写回。** 四个面板分别说明字节选择、点积、累加与输出布局。图 2 的指令选择稠密模式，会跳过图 3a 的索引选择。图 3a 单独演示切换到 `SPARSE_2_OF_4` 或 `SPARSE_INDEXED` 的效果。

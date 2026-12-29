@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-labelledby="title desc">
+<title id="title">Matched work and output controls</title>
+<desc id="desc">With alternating skips the weights may continue to toggle. The bottom comparison keeps the same input stream while adding an output quantizer.</desc>
+<rect id="page" x="0" y="0" width="1120" height="660" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="activity-2" x="20" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="activity-3" x="63" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Identical INT8 results with three ways to suppress terms</text>
+<text id="activity-4" x="1100" y="34.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">8 channels × 8 beats    /    68 clocks per command</text>
+<text id="activity-5" x="20" y="86.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Weight port</text>
+<text id="activity-6" x="247" y="86.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Mode</text>
+<text id="activity-7" x="410" y="86.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">MACs</text>
+<text id="activity-8" x="538" y="86.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Power  (mW)</text>
+<polyline id="activity-9" points="538,108 538,250" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="activity-10" x="538" y="275.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="activity-11" points="676,108 676,250" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="activity-12" x="676" y="275.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">20</text>
+<polyline id="activity-13" points="814,108 814,250" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="activity-14" x="814" y="275.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">40</text>
+<polyline id="activity-15" points="952,108 952,250" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="activity-16" x="952" y="275.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">60</text>
+<text id="activity-17" x="20" y="134.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Unchanged</text>
+<text id="activity-18" x="247" y="134.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Bitmap</text>
+<text id="activity-19" x="410" y="134.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1,024</text>
+<rect id="activity-20" x="538" y="116" width="389.297" height="24" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="activity-21" x="1100" y="134.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">56.420</text>
+<text id="activity-22" x="20" y="185.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Zero even beats</text>
+<text id="activity-23" x="247" y="185.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Block</text>
+<text id="activity-24" x="410" y="185.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1,024</text>
+<rect id="activity-25" x="538" y="167" width="350.321" height="24" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="activity-26" x="1100" y="185.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">50.771</text>
+<text id="activity-27" x="20" y="236.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Zero even beats</text>
+<text id="activity-28" x="247" y="236.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Dense</text>
+<text id="activity-29" x="410" y="236.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">2,048</text>
+<rect id="activity-30" x="538" y="218" width="347.324" height="24" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="activity-31" x="1100" y="236.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">50.337</text>
+<text id="activity-32" x="20" y="309.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Last command    /    A0 = 0x00002023 in all three runs. The bitmap alone leaves the multiplier inputs active.</text>
+<polyline id="activity-33" points="20,335 1100,335" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="activity-34" x="20" y="372.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="activity-35" x="63" y="372.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Adding the shared quantizer to a 64-beat sum</text>
+<text id="activity-36" x="1100" y="370.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Same operands    /    2,048 MACs per command</text>
+<text id="activity-37" x="20" y="421.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Operation</text>
+<text id="activity-38" x="267" y="421.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Period (clocks)</text>
+<text id="activity-39" x="477" y="421.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Average power</text>
+<text id="activity-40" x="740" y="421.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Energy per command (nJ)</text>
+<text id="activity-41" x="20" y="471.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">MATMUL</text>
+<text id="activity-42" x="267" y="471.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">68</text>
+<text id="activity-43" x="477" y="471.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">56.788 mW</text>
+<rect id="activity-44" x="740" y="452.5" width="223.974" height="25" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="activity-45" x="1100" y="471.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">3.862</text>
+<text id="activity-46" x="20" y="528.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">QUANT_MM</text>
+<text id="activity-47" x="267" y="528.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">77</text>
+<text id="activity-48" x="477" y="528.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">51.699 mW</text>
+<rect id="activity-49" x="740" y="509.5" width="230.889" height="25" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="activity-50" x="1100" y="528.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">3.981</text>
+<polyline id="activity-51" points="740,544 740,550" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="activity-52" x="740" y="572.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="activity-53" points="798,544 798,550" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="activity-54" x="798" y="572.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">1</text>
+<polyline id="activity-55" points="856,544 856,550" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="activity-56" x="856" y="572.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">2</text>
+<polyline id="activity-57" points="914,544 914,550" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="activity-58" x="914" y="572.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">3</text>
+<polyline id="activity-59" points="972,544 972,550" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="activity-60" x="972" y="572.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">4</text>
+<polyline id="activity-61" points="740,544 1030,544" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="activity-62" points="20,613 1100,613" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="activity-63" x="20" y="641.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The nine extra cycles change average power and duration. Energy is the product of both. Values are estimates for one TFU.</text>
+</svg>

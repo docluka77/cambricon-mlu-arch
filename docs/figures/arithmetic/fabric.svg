@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 670" width="1120" height="670" role="img" aria-labelledby="title desc">
+<title id="title">Shared multiplier array</title>
+<desc id="desc">One instruction selects the format. Each stream beat supplies 256 bits on each operand port. The same reduction logic commits to one of eight accumulators.</desc>
+<rect id="page" x="0" y="0" width="1120" height="670" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="fabric-2" x="20" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="fabric-3" x="63" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One command selects a format for the entire beat</text>
+<text id="fabric-4" x="1100" y="34.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">R14    /    PIPE_STAGES = 3</text>
+<rect id="operand0" x="20" y="61" width="193" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="fabric-6" x="116.5" y="88.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">NRAM   256 b</text>
+<text id="fabric-7" x="116.5" y="114.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 bytes</text>
+<rect id="operand1" x="257" y="61" width="224" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="fabric-9" x="369" y="88.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Select activation</text>
+<text id="fabric-10" x="369" y="114.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Direct or gathered</text>
+<polyline id="fabric-11" points="213,95 248.52,95" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="257,95 247.52,90.26 247.52,99.74" fill="#222629" />
+<rect id="operand2" x="531" y="61" width="246" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="fabric-13" x="654" y="88.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Decode by precision</text>
+<text id="fabric-14" x="654" y="114.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Sign, shift, significand</text>
+<polyline id="fabric-15" points="481,95 522.52,95" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="531,95 521.52,90.26 521.52,99.74" fill="#222629" />
+<rect id="operand3" x="832" y="61" width="268" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="fabric-17" x="966" y="88.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Partial products</text>
+<text id="fabric-18" x="966" y="114.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 radix-4 Booth lanes</text>
+<polyline id="fabric-19" points="777,95 823.52,95" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="832,95 822.52,90.26 822.52,99.74" fill="#222629" />
+<rect id="weights" x="257" y="168" width="224" height="66" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="fabric-21" x="369" y="194.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">WRAM   256 b</text>
+<text id="fabric-22" x="369" y="220.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Weights</text>
+<rect id="meta" x="20" y="168" width="193" height="66" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="fabric-24" x="116.5" y="194.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Metadata</text>
+<text id="fabric-25" x="116.5" y="220.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">16 selectors</text>
+<polyline id="fabric-26" points="116,168 116,148 306,148 306,137.48" fill="none" stroke="#535B60" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="306,129 301.26,138.48 310.74,138.48" fill="#535B60" />
+<polyline id="fabric-27" points="481,201 654,201 654,137.48" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="654,129 649.26,138.48 658.74,138.48" fill="#222629" />
+<rect id="odd" x="832" y="168" width="268" height="66" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="fabric-29" x="966" y="207.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">32 high nibbles  ·  INT4</text>
+<polyline id="fabric-30" points="777,112 802,112 802,201 823.52,201" fill="none" stroke="#8E462C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="832,201 822.52,196.26 822.52,205.74" fill="#8E462C" />
+<polyline id="fabric-31" points="20,259 1100,259" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="fabric-32" x="20" y="294.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="fabric-33" x="63" y="294.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Products used in one accepted beat</text>
+<text id="fabric-34" x="1100" y="292.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Each small cell represents one product</text>
+<text id="fabric-35" x="20" y="337.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">INT4</text>
+<rect id="fabric-36" x="139" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-37" x="153" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-38" x="167" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-39" x="181" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-40" x="195" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-41" x="209" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-42" x="223" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-43" x="237" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-44" x="251" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-45" x="265" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-46" x="279" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-47" x="293" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-48" x="307" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-49" x="321" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-50" x="335" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-51" x="349" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-52" x="363" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-53" x="377" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-54" x="391" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-55" x="405" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-56" x="419" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-57" x="433" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-58" x="447" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-59" x="461" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-60" x="475" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-61" x="489" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-62" x="503" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-63" x="517" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-64" x="531" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-65" x="545" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-66" x="559" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-67" x="573" y="322" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-68" x="623" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-69" x="634" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-70" x="645" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-71" x="656" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-72" x="667" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-73" x="678" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-74" x="689" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-75" x="700" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-76" x="711" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-77" x="722" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-78" x="733" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-79" x="744" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-80" x="755" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-81" x="766" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-82" x="777" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-83" x="788" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-84" x="799" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-85" x="810" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-86" x="821" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-87" x="832" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-88" x="843" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-89" x="854" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-90" x="865" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-91" x="876" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-92" x="887" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-93" x="898" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-94" x="909" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-95" x="920" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-96" x="931" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-97" x="942" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-98" x="953" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-99" x="964" y="322" width="8" height="18" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="fabric-100" x="1100" y="337.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">64 MACs</text>
+<text id="fabric-101" x="20" y="370.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">INT8</text>
+<rect id="fabric-102" x="139" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-103" x="153" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-104" x="167" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-105" x="181" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-106" x="195" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-107" x="209" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-108" x="223" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-109" x="237" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-110" x="251" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-111" x="265" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-112" x="279" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-113" x="293" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-114" x="307" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-115" x="321" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-116" x="335" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-117" x="349" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-118" x="363" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-119" x="377" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-120" x="391" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-121" x="405" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-122" x="419" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-123" x="433" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-124" x="447" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-125" x="461" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-126" x="475" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-127" x="489" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-128" x="503" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-129" x="517" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-130" x="531" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-131" x="545" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-132" x="559" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-133" x="573" y="355" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fabric-134" x="623" y="369.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Signed bytes</text>
+<text id="fabric-135" x="1100" y="370.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">32 MACs</text>
+<text id="fabric-136" x="20" y="403.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">E4M3</text>
+<rect id="fabric-137" x="139" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-138" x="153" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-139" x="167" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-140" x="181" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-141" x="195" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-142" x="209" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-143" x="223" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-144" x="237" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-145" x="251" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-146" x="265" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-147" x="279" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-148" x="293" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-149" x="307" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-150" x="321" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-151" x="335" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-152" x="349" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-153" x="363" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-154" x="377" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-155" x="391" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-156" x="405" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-157" x="419" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-158" x="433" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-159" x="447" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-160" x="461" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-161" x="475" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-162" x="489" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-163" x="503" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-164" x="517" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-165" x="531" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-166" x="545" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-167" x="559" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-168" x="573" y="388" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fabric-169" x="623" y="402.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">4-bit significands</text>
+<text id="fabric-170" x="1100" y="403.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">32 MACs</text>
+<text id="fabric-171" x="20" y="436.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">E5M2</text>
+<rect id="fabric-172" x="139" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-173" x="153" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-174" x="167" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-175" x="181" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-176" x="195" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-177" x="209" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-178" x="223" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-179" x="237" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-180" x="251" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-181" x="265" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-182" x="279" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-183" x="293" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-184" x="307" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-185" x="321" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-186" x="335" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-187" x="349" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-188" x="363" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-189" x="377" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-190" x="391" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-191" x="405" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-192" x="419" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-193" x="433" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-194" x="447" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-195" x="461" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-196" x="475" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-197" x="489" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-198" x="503" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-199" x="517" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-200" x="531" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-201" x="545" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-202" x="559" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-203" x="573" y="421" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="fabric-204" x="623" y="435.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">3-bit significands</text>
+<text id="fabric-205" x="1100" y="436.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">32 MACs</text>
+<text id="fabric-206" x="20" y="469.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">BF16</text>
+<rect id="fabric-207" x="139" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-208" x="153" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-209" x="167" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-210" x="181" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-211" x="195" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-212" x="209" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-213" x="223" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-214" x="237" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-215" x="251" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-216" x="265" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-217" x="279" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-218" x="293" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-219" x="307" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-220" x="321" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-221" x="335" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-222" x="349" y="454" width="11" height="18" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-223" x="363" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-224" x="377" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-225" x="391" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-226" x="405" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-227" x="419" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-228" x="433" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-229" x="447" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-230" x="461" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-231" x="475" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-232" x="489" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-233" x="503" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-234" x="517" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-235" x="531" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-236" x="545" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-237" x="559" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<rect id="fabric-238" x="573" y="454" width="11" height="18" rx="0" fill="#FFFFFF" stroke="#C9CDCE" stroke-width="1" stroke-dasharray="none" />
+<text id="fabric-239" x="623" y="468.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">8-bit significands</text>
+<text id="fabric-240" x="1100" y="469.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">16 MACs</text>
+<polyline id="fabric-241" points="20,492 1100,492" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="fabric-242" x="20" y="527.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(c)</text>
+<text id="fabric-243" x="63" y="527.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">From a beat to a tile</text>
+<text id="fabric-244" x="1100" y="525.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">GEMM_TILE    /    eight 32-bit accumulators</text>
+<rect id="pipe0" x="20" y="548" width="223" height="59" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="fabric-246" x="131.5" y="571.017" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">P0   ·   multiply</text>
+<text id="fabric-247" x="131.5" y="597.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Products + sidebands</text>
+<rect id="pipe1" x="296" y="548" width="222" height="59" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="fabric-249" x="407" y="571.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">P1   ·   align</text>
+<text id="fabric-250" x="407" y="597.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">16 pair sums</text>
+<polyline id="fabric-251" points="243,577.5 287.52,577.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="296,577.5 286.52,572.76 286.52,582.24" fill="#222629" />
+<rect id="pipe2" x="590" y="548" width="218" height="59" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="fabric-253" x="699" y="571.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Commit</text>
+<text id="fabric-254" x="699" y="597.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Reduce and add</text>
+<polyline id="fabric-255" points="518,577.5 581.52,577.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="590,577.5 580.52,572.76 580.52,582.24" fill="#222629" />
+<rect id="pipe3" x="883" y="548" width="217" height="59" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="fabric-257" x="991.5" y="571.017" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">A[0…7]</text>
+<text id="fabric-258" x="991.5" y="597.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Select by channel</text>
+<polyline id="fabric-259" points="808,577.5 874.52,577.5" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="883,577.5 873.52,572.76 873.52,582.24" fill="#222629" />
+<polyline id="fabric-260" points="20,623 1100,623" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="fabric-261" x="20" y="651.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">INT4 uses both banks. The gray outlines mark unused BF16 lanes. A block skip suppresses the accumulator update.</text>
+</svg>

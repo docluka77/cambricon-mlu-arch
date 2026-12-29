@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 615" width="1120" height="615" role="img" aria-labelledby="title desc">
+<title id="title">Block skip and pipeline drain</title>
+<desc id="desc">Skipping alternate beats lowers the count without shortening the stream. An isolated skipped block bypasses the drain.</desc>
+<rect id="page" x="0" y="0" width="1120" height="615" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="skip-2" x="20" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="skip-3" x="63" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Eight beats occupy the same ten cycles</text>
+<text id="skip-4" x="1100" y="34.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">SPARSE_MM    /    INT8    /    low bitmap byte 0x55</text>
+<text id="skip-5" x="20" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Rising edge</text>
+<text id="skip-6" x="239" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C0</text>
+<text id="skip-7" x="321" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1</text>
+<text id="skip-8" x="403" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C2</text>
+<text id="skip-9" x="485" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C3</text>
+<text id="skip-10" x="567" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C4</text>
+<text id="skip-11" x="649" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C5</text>
+<text id="skip-12" x="731" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C6</text>
+<text id="skip-13" x="813" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C7</text>
+<text id="skip-14" x="895" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C8</text>
+<text id="skip-15" x="977" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C9</text>
+<text id="skip-16" x="1059" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C10</text>
+<text id="skip-17" x="20" y="126.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Input terms</text>
+<rect id="skip-18" x="280" y="101" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-19" x="319.5" y="126.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<rect id="skip-20" x="362" y="101" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-21" x="401.5" y="126.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">4</text>
+<rect id="skip-22" x="444" y="101" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-23" x="483.5" y="126.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">3</text>
+<rect id="skip-24" x="526" y="101" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-25" x="565.5" y="126.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="skip-26" x="608" y="101" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-27" x="647.5" y="126.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8</text>
+<rect id="skip-28" x="690" y="101" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-29" x="729.5" y="126.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">9</text>
+<rect id="skip-30" x="772" y="101" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-31" x="811.5" y="126.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6</text>
+<rect id="skip-32" x="854" y="101" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-33" x="893.5" y="126.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">10</text>
+<text id="skip-34" x="20" y="173.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Bitmap bit</text>
+<rect id="skip-35" x="280" y="148" width="79" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-36" x="319.5" y="173.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="skip-37" x="362" y="148" width="79" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-38" x="401.5" y="173.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="skip-39" x="444" y="148" width="79" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-40" x="483.5" y="173.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="skip-41" x="526" y="148" width="79" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-42" x="565.5" y="173.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="skip-43" x="608" y="148" width="79" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-44" x="647.5" y="173.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="skip-45" x="690" y="148" width="79" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-46" x="729.5" y="173.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="skip-47" x="772" y="148" width="79" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-48" x="811.5" y="173.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="skip-49" x="854" y="148" width="79" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-50" x="893.5" y="173.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="skip-51" x="20" y="220.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Dense   A0</text>
+<rect id="skip-52" x="444" y="195" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-53" x="483.5" y="220.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<rect id="skip-54" x="526" y="195" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-55" x="565.5" y="220.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">11</text>
+<rect id="skip-56" x="608" y="195" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-57" x="647.5" y="220.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">14</text>
+<rect id="skip-58" x="690" y="195" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-59" x="729.5" y="220.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">16</text>
+<rect id="skip-60" x="772" y="195" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-61" x="811.5" y="220.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">24</text>
+<rect id="skip-62" x="854" y="195" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-63" x="893.5" y="220.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">33</text>
+<rect id="skip-64" x="936" y="195" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-65" x="975.5" y="220.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">39</text>
+<rect id="skip-66" x="1018" y="195" width="79" height="38" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-67" x="1057.5" y="220.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">49</text>
+<text id="skip-68" x="20" y="267.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Block   A0</text>
+<rect id="skip-69" x="444" y="242" width="79" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-70" x="483.5" y="267.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<rect id="skip-71" x="526" y="242" width="79" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-72" x="565.5" y="267.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7</text>
+<rect id="skip-73" x="608" y="242" width="79" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-74" x="647.5" y="267.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">10</text>
+<rect id="skip-75" x="690" y="242" width="79" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-76" x="729.5" y="267.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">10</text>
+<rect id="skip-77" x="772" y="242" width="79" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-78" x="811.5" y="267.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">18</text>
+<rect id="skip-79" x="854" y="242" width="79" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-80" x="893.5" y="267.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">18</text>
+<rect id="skip-81" x="936" y="242" width="79" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-82" x="975.5" y="267.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">24</text>
+<rect id="skip-83" x="1018" y="242" width="79" height="38" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-84" x="1057.5" y="267.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">24</text>
+<rect id="skip-85" x="198" y="101" width="79" height="38" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.7" stroke-dasharray="none" />
+<text id="skip-86" x="237.5" y="126.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">GO</text>
+<rect id="skip-87" x="1018" y="101" width="79" height="38" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="skip-88" x="1057.5" y="126.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Valid</text>
+<text id="skip-89" x="20" y="323.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Rust cells hold the previous sum. The four suppressed commits leave 128 counted MACs out of 256.</text>
+<polyline id="skip-90" points="20,346 1100,346" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="skip-91" x="20" y="380.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="skip-92" x="63" y="380.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">The last beat depends on what is still in flight</text>
+<text id="skip-93" x="1100" y="378.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">QUANT_MM    /    scale 0.5    /    zero point −5</text>
+<text id="skip-94" x="20" y="444.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Single skip</text>
+<rect id="skip-95" x="198" y="417" width="66" height="42" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-96" x="231" y="444.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">GO</text>
+<rect id="skip-97" x="267" y="417" width="66" height="42" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-98" x="300" y="444.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Skip</text>
+<text id="skip-99" x="20" y="509.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">After a gap</text>
+<rect id="skip-100" x="198" y="482" width="66" height="42" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-101" x="231" y="509.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">GO</text>
+<rect id="skip-102" x="267" y="482" width="66" height="42" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-103" x="300" y="509.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<rect id="skip-104" x="336" y="482" width="66" height="42" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-105" x="369" y="509.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Gap</text>
+<rect id="skip-106" x="405" y="482" width="66" height="42" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-107" x="438" y="509.174" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Gap</text>
+<rect id="skip-108" x="474" y="482" width="66" height="42" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="skip-109" x="507" y="509.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Skip</text>
+<rect id="skip-110" x="372" y="417" width="290" height="42" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="skip-111" x="517" y="444.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C1    all bytes = −5</text>
+<text id="skip-112" x="699" y="444.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">No older result to preserve</text>
+<rect id="skip-113" x="564" y="482" width="262" height="42" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="skip-114" x="695" y="509.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C5…13    quantize</text>
+<text id="skip-115" x="853" y="509.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">C13    q0 = 3</text>
+<polyline id="skip-116" points="20,568 1100,568" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="skip-117" x="20" y="596.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">After two bubbles, A0 still holds 15. Rounding 7.5 to 8 and adding −5 preserves its contribution to byte 0.</text>
+</svg>

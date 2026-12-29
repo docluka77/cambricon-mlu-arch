@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 651" width="1120" height="651" role="img" aria-labelledby="title desc">
+<title id="title">Error and direction by format</title>
+<desc id="desc">For each mode 128 tiles use the same 1,024 real dot products. Input encoding and arithmetic are compared separately with the original sums.</desc>
+<rect id="page" x="0" y="0" width="1120" height="651" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-2" x="20" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="accuracy-3" x="63" y="36.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Root mean square error against the original dot product</text>
+<text id="accuracy-4" x="1100" y="34.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">K = 64    /    1,024 outputs per mode</text>
+<rect id="accuracy-5" x="187" y="65" width="16" height="16" rx="0" fill="#304F71" stroke="#304F71" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-6" x="213" y="79.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Encoded inputs, exact sum</text>
+<rect id="accuracy-7" x="548" y="65" width="16" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-8" x="574" y="79.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Scaled RTL output</text>
+<polyline id="accuracy-9" points="188,101 188,351" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-10" x="188" y="374.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0.0</text>
+<polyline id="accuracy-11" points="341,101 341,351" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-12" x="341" y="374.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0.1</text>
+<polyline id="accuracy-13" points="494,101 494,351" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-14" x="494" y="374.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0.2</text>
+<polyline id="accuracy-15" points="647,101 647,351" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-16" x="647" y="374.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0.3</text>
+<polyline id="accuracy-17" points="800,101 800,351" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-18" x="800" y="374.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0.4</text>
+<polyline id="accuracy-19" points="953,101 953,351" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-20" x="953" y="374.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0.5</text>
+<text id="accuracy-21" x="20" y="130.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">INT4</text>
+<rect id="accuracy-22" x="188" y="109" width="415.155" height="12" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-23" x="613.155" y="120.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0.271343</text>
+<rect id="accuracy-24" x="188" y="128" width="415.155" height="12" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-25" x="613.155" y="139.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0.271343</text>
+<text id="accuracy-26" x="20" y="180.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">INT8</text>
+<rect id="accuracy-27" x="188" y="159" width="22.022" height="12" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-28" x="220.022" y="170.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0.014393</text>
+<rect id="accuracy-29" x="188" y="178" width="22.022" height="12" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-30" x="220.022" y="189.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0.014393</text>
+<text id="accuracy-31" x="20" y="230.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">E4M3</text>
+<rect id="accuracy-32" x="188" y="209" width="134.85" height="12" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-33" x="332.85" y="220.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0.088137</text>
+<rect id="accuracy-34" x="188" y="228" width="585.551" height="12" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-35" x="783.551" y="239.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0.382713</text>
+<text id="accuracy-36" x="20" y="280.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">E5M2</text>
+<rect id="accuracy-37" x="188" y="259" width="280.716" height="12" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-38" x="478.716" y="270.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0.183475</text>
+<rect id="accuracy-39" x="188" y="278" width="420.839" height="12" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-40" x="618.839" y="289.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0.275058</text>
+<text id="accuracy-41" x="20" y="330.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">BF16</text>
+<rect id="accuracy-42" x="188" y="309" width="9.48526" height="12" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-43" x="207.485" y="320.488" fill="#304F71" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0.006200</text>
+<rect id="accuracy-44" x="188" y="328" width="751.435" height="12" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-45" x="949.435" y="339.488" fill="#8E462C" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0.491134</text>
+<polyline id="accuracy-46" points="20,393 1100,393" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-47" x="20" y="427.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="accuracy-48" x="63" y="427.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Signed error    ·    scaled RTL minus original</text>
+<text id="accuracy-49" x="1100" y="425.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Line = 5th to 95th percentile    /    square = mean</text>
+<polyline id="accuracy-50" points="167,446 167,564" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-51" x="167" y="587.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">−0.6</text>
+<polyline id="accuracy-52" points="239,446 239,564" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-53" x="239" y="587.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">−0.5</text>
+<polyline id="accuracy-54" points="311,446 311,564" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-55" x="311" y="587.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">−0.4</text>
+<polyline id="accuracy-56" points="383,446 383,564" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-57" x="383" y="587.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">−0.3</text>
+<polyline id="accuracy-58" points="455,446 455,564" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-59" x="455" y="587.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">−0.2</text>
+<polyline id="accuracy-60" points="527,446 527,564" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-61" x="527" y="587.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">−0.1</text>
+<polyline id="accuracy-62" points="599,446 599,564" fill="none" stroke="#222629" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-63" x="599" y="587.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0.0</text>
+<polyline id="accuracy-64" points="671,446 671,564" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-65" x="671" y="587.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0.1</text>
+<polyline id="accuracy-66" points="743,446 743,564" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-67" x="743" y="587.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0.2</text>
+<polyline id="accuracy-68" points="815,446 815,564" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-69" x="815" y="587.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0.3</text>
+<polyline id="accuracy-70" points="887,446 887,564" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-71" x="887" y="587.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0.4</text>
+<polyline id="accuracy-72" points="959,446 959,564" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-73" x="959" y="587.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0.5</text>
+<text id="accuracy-74" x="20" y="460.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">INT4</text>
+<polyline id="accuracy-75" points="273.047,455 924.413,455" fill="none" stroke="#304F71" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="accuracy-76" points="273.047,449 273.047,461" fill="none" stroke="#304F71" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="accuracy-77" points="924.413,449 924.413,461" fill="none" stroke="#304F71" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="accuracy-78" x="593.119" y="450" width="10" height="10" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-79" x="1100" y="460.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">−0.001223</text>
+<text id="accuracy-80" x="20" y="485.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">INT8</text>
+<polyline id="accuracy-81" points="582.639,480 616.804,480" fill="none" stroke="#304F71" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="accuracy-82" points="582.639,474 582.639,486" fill="none" stroke="#304F71" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="accuracy-83" points="616.804,474 616.804,486" fill="none" stroke="#304F71" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="accuracy-84" x="594.368" y="475" width="10" height="10" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-85" x="1100" y="485.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">+0.000511</text>
+<text id="accuracy-86" x="20" y="510.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">E4M3</text>
+<polyline id="accuracy-87" points="216.089,505 453.894,505" fill="none" stroke="#8E462C" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="accuracy-88" points="216.089,499 216.089,511" fill="none" stroke="#8E462C" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="accuracy-89" points="453.894,499 453.894,511" fill="none" stroke="#8E462C" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="accuracy-90" x="327.4" y="500" width="10" height="10" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-91" x="1100" y="510.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">−0.370278</text>
+<text id="accuracy-92" x="20" y="535.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">E5M2</text>
+<polyline id="accuracy-93" points="230.64,530 669.674,530" fill="none" stroke="#8E462C" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="accuracy-94" points="230.64,524 230.64,536" fill="none" stroke="#8E462C" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="accuracy-95" points="669.674,524 669.674,536" fill="none" stroke="#8E462C" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="accuracy-96" x="448.469" y="525" width="10" height="10" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-97" x="1100" y="535.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">−0.202126</text>
+<text id="accuracy-98" x="20" y="560.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">BF16</text>
+<polyline id="accuracy-99" points="201.186,555 291.896,555" fill="none" stroke="#8E462C" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="accuracy-100" points="201.186,549 201.186,561" fill="none" stroke="#8E462C" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="accuracy-101" points="291.896,549 291.896,561" fill="none" stroke="#8E462C" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="accuracy-102" x="241.421" y="550" width="10" height="10" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="accuracy-103" x="1100" y="560.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">−0.489693</text>
+<polyline id="accuracy-104" points="20,604 1100,604" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="accuracy-105" x="20" y="632.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Inputs are paired across formats. The two RMSEs share a reference and cannot be added. The range bars describe samples.</text>
+</svg>

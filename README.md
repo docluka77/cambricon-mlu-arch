@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 架构复现
 
-[English](README.en.md) · [Decoder 推理](docs/DECODER_INFERENCE.md) · [指令与写回](docs/ISSUE_WRITEBACK.md) · [存储与物理实现](docs/MEMORY_PHYSICAL.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
+[English](README.en.md) · [多精度计算](docs/TENSOR_ARITHMETIC.md) · [Decoder 推理](docs/DECODER_INFERENCE.md) · [指令与写回](docs/ISSUE_WRITEBACK.md) · [存储与物理实现](docs/MEMORY_PHYSICAL.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
 
 这个项目用 **SystemVerilog 和 Python** 研究寒武纪思元系列可编程 AI 加速器。你可以从一条 128 位指令出发，沿着记分牌、片上存储和计算单元追到写回，也可以用四个输入值逐步复算两种 AllReduce。
 
@@ -9,6 +9,87 @@
 **图 1　从芯片到计算核。** 左图是 [芯片顶层](rtl/mlu_chip_top.sv) 的默认实例，右图选取 [IPU](rtl/mlu_ipu_core.sv) 的两条计算通路。橙色向上箭头表示 MPU 广播，右侧橙色双向箭头表示张量读写。方格示意并行结构，实际容量见[存储表](docs/ARCHITECTURE.md#memory)。
 
 > **复现范围**　本项目由社区独立实现。`MLUarch05` 和 `MLUarch06` 是研究目标。下文的指令编码、存储规模与时序行为均以仓库代码为准，尚未验证原厂二进制兼容性、逐周期一致性或商用芯片性能。
+
+## 多精度 TFU 与量化推理
+
+**一个 INT4 点积怎样成为下一层的 INT8 输入？** 在开发分支 R14 的单芯片 `quant_int4` 重放中，C226 读入的 64 对半字节相乘求和得到 **107**。VFU 加偏置 30，做 ReLU 和带舍入的右移，输出 **34**。C520 的第二层读到这个字节，乘以 −3，给第一个输出贡献 **−102**。
+
+![INT4 到 INT8 的真实指令轨迹，追踪通道 1 怎样从 107 变成 34。](docs/figures/arithmetic/mixed.svg)
+
+**图中周期取自命令处理器。** 第二个 INT4 分块在 C318 接受指令，C321 收到首拍数据。两层共用 546 个活动周期，GDRAM 的 **40 / 40** 个检查值匹配，最后八个分数与 PyTorch 整数计算一致。
+
+![由十六对端口操作数重建的 1,024 个 INT4 乘积，按通道列出对应采样周期。](docs/figures/arithmetic/products.svg)
+
+**每一行来自一次真实的输入握手。** 蓝色代表负乘积，棕色代表正乘积。右侧列出对应的 32 位结果。[从原始字节复算 C226](docs/TENSOR_ARITHMETIC.md#model) 可以检查两个字节中高低半字节的顺序。
+
+![五种格式如何共享 32 路 Booth 乘法器，INT4 另用高半字节阵列。](docs/figures/arithmetic/fabric.svg)
+
+**同一组 32 路乘法器。** INT4 同时利用高半字节小乘法器，每拍计 64 项。INT8 和两种 FP8 每拍计 32 项，BF16 计 16 项。格式随指令切换。
+
+<details>
+<summary>展开逐位计算、四通道分块时序与全部 40 个检查值</summary>
+
+![D6 和 2B 在两种整数格式中的乘积，以及三种浮点编码的等值计算。](docs/figures/arithmetic/bits.svg)
+
+![八拍分成四个输出通道，后一条命令保留累加值。](docs/figures/arithmetic/tile.svg)
+
+![两层模型的 16 个点积、偏置、激活和 8 个整数分数。](docs/figures/arithmetic/channels.svg)
+
+[分块累积](docs/TENSOR_ARITHMETIC.md#array)从单元接受命令的边沿 C0 起算。C10 更新结果，下一上升沿才能在端口采到它。模型中第二层的 32 个槽只有 16 个有效，另 16 个填零。全程计数 1,280 MAC，其中 128 项来自填充。
+
+</details>
+
+<details>
+<summary>展开 Cambricon-S/X 的 2:4 取数、索引复用和块跳过</summary>
+
+![两组四选二的索引位和上下半区六个非零权重的贡献。](docs/figures/arithmetic/gather.svg)
+
+![位图跳过四拍时的累加值，以及单拍旁路与末拍气泡的差异。](docs/figures/arithmetic/skip.svg)
+
+[稀疏对照](docs/TENSOR_ARITHMETIC.md#sparsity)中，2:4 和索引模式从相同的激活组得到 48。块模式可屏蔽提交。八拍中跳过四拍仍在 C10 完成，孤立的全零拍可在 C1 返回。
+
+</details>
+
+<details>
+<summary>展开 Cambricon-Q 动态统计、共享量化器和 VREQUANT 重量化</summary>
+
+![八个累加器轮流使用共享乘法器，最近偶数舍入后打包到低 64 位。](docs/figures/arithmetic/quant.svg)
+
+![相同的八个输入在 INT4 与 INT8 下得出比例码 128 和 7。](docs/figures/arithmetic/scale.svg)
+
+![四路重量化中的高低半乘法、分段移位和三档饱和。](docs/figures/arithmetic/requant.svg)
+
+**两种舍入会给出不同的字节。** 取 5 和 −7 同时缩小一半，张量路径按最近偶数得到 2 和 −4，向量路径先加正偏置再算术右移，得到 3 和 −3。[核对配置、移位和输出位域](docs/TENSOR_ARITHMETIC.md#quantization)
+
+</details>
+
+<details>
+<summary>展开 5,120 个配对点积的精度误差和 BF16 逐项截位</summary>
+
+![五种格式的输入编码误差、硬件输出误差和有符号误差区间。](docs/figures/arithmetic/accuracy.svg)
+
+![同一个 BF16 点积逐项移位后，误差如何随 64 项累积。](docs/figures/arithmetic/rounding.svg)
+
+五种格式各运行 1,024 个 64 项点积，全部符合位级参考。在本组输入下，BF16 只计输入编码的 RMSE 为 0.006200，经过每项乘积的对齐与算术移位，输出 RMSE 为 0.491134。[查看样本、比例与有符号误差](docs/TENSOR_ARITHMETIC.md#error)
+
+</details>
+
+![相同输出的三种零跳过对照，以及增加共享量化器前后的功耗和能量。](docs/figures/arithmetic/activity.svg)
+
+**MAC 计数减半，周期没有缩短。** 三组 INT8 结果逐位相同，每条指令都占 68 拍。仅用位图屏蔽时，门级活动对应的平均功耗估计为 **56.420 mW**。把被跳过的权重实际清零，估计降至 **50.771 mW**。同样的零权重交给稠密模式，估计为 **50.337 mW**。
+
+<details>
+<summary>展开 INT4、INT8、E4M3、E5M2 和 BF16 的功耗组成及每 MAC 能量</summary>
+
+![五种精度的单元内部、网络开关和漏电功耗估计，以及每命令和每 MAC 能耗。](docs/figures/arithmetic/energy.svg)
+
+固定每条命令 64 个数据拍，INT4 和 BF16 分别计 4,096 和 1,024 个 MAC。每个数字来自一组预热后的四条指令，不能据此推算整片能效。
+
+</details>
+
+**数据范围。** 开发工作树 R14 的 RTL 与 A396 单元级网表。12 组 VCS 零延迟门级活动配合布线后 SPEF，由 OpenSTA 在 ASAP7 TT、1 GHz 下估算功耗。公开分支尚未包含完整快照，这些数字不代表商用硅片。
+
+[逐位计算和测量依据](docs/TENSOR_ARITHMETIC.md) · [功耗与计数口径](docs/TENSOR_ARITHMETIC.md#power) · [15 页 PDF](docs/figures/arithmetic/arithmetic.pdf) · [6 张可编辑图](docs/figures/arithmetic/arithmetic.drawio)
 
 ## 四芯片自回归推理，从 Prefill 到 Decode
 

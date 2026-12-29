@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-labelledby="title desc">
+<title id="title">Bit fields and products</title>
+<desc id="desc">Identical input bytes yield distinct signed integer sums. Three floating encodings of the same pair produce the same integer result.</desc>
+<rect id="page" x="0" y="0" width="1120" height="680" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="bits-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="bits-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">The same two bytes in two integer modes</text>
+<text id="bits-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Lane 0    /    all other bytes zero</text>
+<text id="bits-5" x="20" y="71.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0xD6</text>
+<rect id="bits-6" x="105" y="62" width="40" height="41" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-7" x="125" y="89.36" fill="#8E462C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="bits-8" x="148" y="62" width="40" height="41" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-9" x="168" y="89.36" fill="#8E462C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="bits-10" x="191" y="62" width="40" height="41" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-11" x="211" y="89.36" fill="#8E462C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="bits-12" x="234" y="62" width="40" height="41" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-13" x="254" y="89.36" fill="#8E462C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="bits-14" x="277" y="62" width="40" height="41" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-15" x="297" y="89.36" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="bits-16" x="320" y="62" width="40" height="41" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-17" x="340" y="89.36" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="bits-18" x="363" y="62" width="40" height="41" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-19" x="383" y="89.36" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="bits-20" x="406" y="62" width="40" height="41" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-21" x="426" y="89.36" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="bits-22" x="20" y="128.86" fill="#222629" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">0x2B</text>
+<rect id="bits-23" x="105" y="119" width="40" height="41" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-24" x="125" y="146.36" fill="#8E462C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="bits-25" x="148" y="119" width="40" height="41" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-26" x="168" y="146.36" fill="#8E462C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="bits-27" x="191" y="119" width="40" height="41" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-28" x="211" y="146.36" fill="#8E462C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="bits-29" x="234" y="119" width="40" height="41" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-30" x="254" y="146.36" fill="#8E462C" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="bits-31" x="277" y="119" width="40" height="41" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-32" x="297" y="146.36" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="bits-33" x="320" y="119" width="40" height="41" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-34" x="340" y="146.36" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="bits-35" x="363" y="119" width="40" height="41" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-36" x="383" y="146.36" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="bits-37" x="406" y="119" width="40" height="41" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-38" x="426" y="146.36" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<text id="bits-39" x="105" y="182.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">High nibble</text>
+<text id="bits-40" x="277" y="182.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Low nibble</text>
+<text id="bits-41" x="491" y="88.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">INT4</text>
+<text id="bits-42" x="591" y="88.86" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(−3 × 2) + (6 × −5)</text>
+<text id="bits-43" x="839" y="89.546" fill="#222629" font-size="22" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">=</text>
+<rect id="bits-44" x="876" y="61" width="109" height="42" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="bits-45" x="930.5" y="88.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−36</text>
+<text id="bits-46" x="1100" y="88.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">FFFFFFDC</text>
+<text id="bits-47" x="491" y="148.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">INT8</text>
+<text id="bits-48" x="591" y="148.86" fill="#304F71" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">−42 × 43</text>
+<text id="bits-49" x="839" y="149.546" fill="#222629" font-size="22" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">=</text>
+<rect id="bits-50" x="876" y="121" width="109" height="42" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="bits-51" x="930.5" y="148.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−1,806</text>
+<text id="bits-52" x="1100" y="148.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">FFFFF8F2</text>
+<polyline id="bits-53" points="20,208 1100,208" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="bits-54" x="20" y="243.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="bits-55" x="63" y="243.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Radix-4 recoding of 43</text>
+<text id="bits-56" x="1100" y="241.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Overlapping triplets of the sign-extended weight, least significant first</text>
+<text id="bits-57" x="20" y="289.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Weight bits</text>
+<rect id="bits-58" x="220" y="265" width="142" height="37" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-59" x="291" y="289.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">110</text>
+<rect id="bits-60" x="365" y="265" width="142" height="37" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-61" x="436" y="289.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">101</text>
+<rect id="bits-62" x="510" y="265" width="142" height="37" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-63" x="581" y="289.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">101</text>
+<rect id="bits-64" x="655" y="265" width="142" height="37" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-65" x="726" y="289.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">001</text>
+<rect id="bits-66" x="800" y="265" width="142" height="37" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-67" x="871" y="289.674" fill="#565257" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">000</text>
+<text id="bits-68" x="20" y="332.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Booth digits</text>
+<rect id="bits-69" x="220" y="308" width="142" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-70" x="291" y="332.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−1</text>
+<rect id="bits-71" x="365" y="308" width="142" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-72" x="436" y="332.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−1</text>
+<rect id="bits-73" x="510" y="308" width="142" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-74" x="581" y="332.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−1</text>
+<rect id="bits-75" x="655" y="308" width="142" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-76" x="726" y="332.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+1</text>
+<rect id="bits-77" x="800" y="308" width="142" height="37" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-78" x="871" y="332.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="bits-79" x="20" y="375.674" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Weighted terms</text>
+<rect id="bits-80" x="220" y="351" width="142" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-81" x="291" y="375.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+42</text>
+<rect id="bits-82" x="365" y="351" width="142" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-83" x="436" y="375.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+168</text>
+<rect id="bits-84" x="510" y="351" width="142" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-85" x="581" y="375.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+672</text>
+<rect id="bits-86" x="655" y="351" width="142" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-87" x="726" y="375.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">−2,688</text>
+<rect id="bits-88" x="800" y="351" width="142" height="37" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1" stroke-dasharray="none" />
+<text id="bits-89" x="871" y="375.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="bits-90" x="1100" y="374.203" fill="#556443" font-size="21" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Σ = −1,806</text>
+<polyline id="bits-91" points="20,411 1100,411" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="bits-92" x="20" y="446.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(c)</text>
+<text id="bits-93" x="63" y="446.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Floating inputs    −1.25 × 0.75</text>
+<text id="bits-94" x="1100" y="444.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">The final signed term equals −60 in units of 1/64</text>
+<polyline id="bits-95" points="20,475 1100,475" fill="none" stroke="#222629" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="bits-96" x="20" y="500.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Mode</text>
+<text id="bits-97" x="157" y="500.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">A × B  (hex)</text>
+<text id="bits-98" x="342" y="500.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Significands</text>
+<text id="bits-99" x="526" y="500.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Left shift</text>
+<text id="bits-100" x="673" y="500.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Right shift</text>
+<text id="bits-101" x="818" y="500.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Term</text>
+<text id="bits-102" x="963" y="500.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Word (hex)</text>
+<polyline id="bits-103" points="20,514 1100,514" fill="none" stroke="#878D90" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="bits-104" x="20" y="537.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">E4M3</text>
+<text id="bits-105" x="157" y="537.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">BA × 34</text>
+<text id="bits-106" x="342" y="537.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">10 × 12</text>
+<text id="bits-107" x="526" y="537.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">11</text>
+<text id="bits-108" x="673" y="537.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">12</text>
+<text id="bits-109" x="818" y="537.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−60</text>
+<text id="bits-110" x="963" y="537.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">FFFFFFC4</text>
+<polyline id="bits-111" points="20,549 1100,549" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="bits-112" x="20" y="573.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">E5M2</text>
+<text id="bits-113" x="157" y="573.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">BD × 3A</text>
+<text id="bits-114" x="342" y="573.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">5 × 6</text>
+<text id="bits-115" x="526" y="573.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">15</text>
+<text id="bits-116" x="673" y="573.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">14</text>
+<text id="bits-117" x="818" y="573.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−60</text>
+<text id="bits-118" x="963" y="573.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">FFFFFFC4</text>
+<polyline id="bits-119" points="20,585 1100,585" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="bits-120" x="20" y="609.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">BF16</text>
+<text id="bits-121" x="157" y="609.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">BFA0 × 3F40</text>
+<text id="bits-122" x="342" y="609.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">160 × 192</text>
+<text id="bits-123" x="526" y="609.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">13</text>
+<text id="bits-124" x="673" y="609.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">22</text>
+<text id="bits-125" x="818" y="609.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">−60</text>
+<text id="bits-126" x="963" y="609.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">FFFFFFC4</text>
+<polyline id="bits-127" points="20,621 1100,621" fill="none" stroke="#222629" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="bits-128" points="20,633 1100,633" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="bits-129" x="20" y="661.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The three rows use exact inputs in range. Each integer word gives a scaled product.</text>
+</svg>
