@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 490" width="1120" height="490" role="img" aria-labelledby="title desc">
+<title id="title">A controlled one-cycle phase sweep</title>
+<desc id="desc">Delay IPU3 alone while IPUs 0–2 issue together. Every column is a separate VCS run of the four-core design.</desc>
+<rect id="page" x="0" y="0" width="1120" height="490" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-2" x="20" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="phase-3" x="63" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Shift only the start of IPU3</text>
+<text id="phase-4" x="1100" y="32.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">B0     •     two words per IPU     •     same eight addresses</text>
+<text id="phase-5" x="20" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">IPU3 offset</text>
+<text id="phase-6" x="273.273" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+0</text>
+<text id="phase-7" x="351.818" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+1</text>
+<text id="phase-8" x="430.364" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+2</text>
+<text id="phase-9" x="508.909" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+3</text>
+<text id="phase-10" x="587.455" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+4</text>
+<text id="phase-11" x="666" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+5</text>
+<text id="phase-12" x="744.545" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+6</text>
+<text id="phase-13" x="823.091" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+7</text>
+<text id="phase-14" x="901.636" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+8</text>
+<text id="phase-15" x="980.182" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+9</text>
+<text id="phase-16" x="1058.73" y="81.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+10</text>
+<text id="phase-17" x="20" y="126.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Second word at</text>
+<rect id="phase-18" x="235" y="103" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-19" x="273.273" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">15</text>
+<rect id="phase-20" x="313.545" y="103" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-21" x="351.818" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">16</text>
+<rect id="phase-22" x="392.091" y="103" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-23" x="430.364" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">17</text>
+<rect id="phase-24" x="470.636" y="103" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-25" x="508.909" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">18</text>
+<rect id="phase-26" x="549.182" y="103" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-27" x="587.455" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">19</text>
+<rect id="phase-28" x="627.727" y="103" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-29" x="666" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">20</text>
+<rect id="phase-30" x="706.273" y="103" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-31" x="744.545" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">21</text>
+<rect id="phase-32" x="784.818" y="103" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-33" x="823.091" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">22</text>
+<rect id="phase-34" x="863.364" y="103" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-35" x="901.636" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">23</text>
+<rect id="phase-36" x="941.909" y="103" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-37" x="980.182" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">24</text>
+<rect id="phase-38" x="1020.45" y="103" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-39" x="1058.73" y="125.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">25</text>
+<text id="phase-40" x="20" y="169.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Retry occupied</text>
+<rect id="phase-41" x="235" y="146" width="76.5455" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-42" x="273.273" y="168.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="phase-43" x="313.545" y="146" width="76.5455" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-44" x="351.818" y="168.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="phase-45" x="392.091" y="146" width="76.5455" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-46" x="430.364" y="168.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="phase-47" x="470.636" y="146" width="76.5455" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-48" x="508.909" y="168.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="phase-49" x="549.182" y="146" width="76.5455" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-50" x="587.455" y="168.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="phase-51" x="627.727" y="146" width="76.5455" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-52" x="666" y="168.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="phase-53" x="706.273" y="146" width="76.5455" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-54" x="744.545" y="168.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="phase-55" x="784.818" y="146" width="76.5455" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-56" x="823.091" y="168.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="phase-57" x="863.364" y="146" width="76.5455" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-58" x="901.636" y="168.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="phase-59" x="941.909" y="146" width="76.5455" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-60" x="980.182" y="168.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<rect id="phase-61" x="1020.45" y="146" width="76.5455" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-62" x="1058.73" y="168.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0</text>
+<text id="phase-63" x="20" y="212.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Port selects</text>
+<rect id="phase-64" x="235" y="189" width="76.5455" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-65" x="273.273" y="211.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">086</text>
+<rect id="phase-66" x="313.545" y="189" width="76.5455" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-67" x="351.818" y="211.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">086</text>
+<rect id="phase-68" x="392.091" y="189" width="76.5455" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-69" x="430.364" y="211.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">086</text>
+<rect id="phase-70" x="470.636" y="189" width="76.5455" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-71" x="508.909" y="211.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">086</text>
+<rect id="phase-72" x="549.182" y="189" width="76.5455" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-73" x="587.455" y="211.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">087</text>
+<rect id="phase-74" x="627.727" y="189" width="76.5455" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-75" x="666" y="211.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">087</text>
+<rect id="phase-76" x="706.273" y="189" width="76.5455" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-77" x="744.545" y="211.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">087</text>
+<rect id="phase-78" x="784.818" y="189" width="76.5455" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-79" x="823.091" y="211.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">087</text>
+<rect id="phase-80" x="863.364" y="189" width="76.5455" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-81" x="901.636" y="211.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">087</text>
+<rect id="phase-82" x="941.909" y="189" width="76.5455" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-83" x="980.182" y="211.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">087</text>
+<rect id="phase-84" x="1020.45" y="189" width="76.5455" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-85" x="1058.73" y="211.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">087</text>
+<text id="phase-86" x="20" y="255.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Correct words</text>
+<rect id="phase-87" x="235" y="232" width="76.5455" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-88" x="273.273" y="254.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7/8</text>
+<rect id="phase-89" x="313.545" y="232" width="76.5455" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-90" x="351.818" y="254.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7/8</text>
+<rect id="phase-91" x="392.091" y="232" width="76.5455" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-92" x="430.364" y="254.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7/8</text>
+<rect id="phase-93" x="470.636" y="232" width="76.5455" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-94" x="508.909" y="254.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">7/8</text>
+<rect id="phase-95" x="549.182" y="232" width="76.5455" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-96" x="587.455" y="254.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8/8</text>
+<rect id="phase-97" x="627.727" y="232" width="76.5455" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-98" x="666" y="254.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8/8</text>
+<rect id="phase-99" x="706.273" y="232" width="76.5455" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-100" x="744.545" y="254.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8/8</text>
+<rect id="phase-101" x="784.818" y="232" width="76.5455" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-102" x="823.091" y="254.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8/8</text>
+<rect id="phase-103" x="863.364" y="232" width="76.5455" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-104" x="901.636" y="254.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8/8</text>
+<rect id="phase-105" x="941.909" y="232" width="76.5455" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-106" x="980.182" y="254.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8/8</text>
+<rect id="phase-107" x="1020.45" y="232" width="76.5455" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-108" x="1058.73" y="254.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">8/8</text>
+<text id="phase-109" x="20" y="298.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Total cycles</text>
+<rect id="phase-110" x="235" y="275" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-111" x="273.273" y="297.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">19</text>
+<rect id="phase-112" x="313.545" y="275" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-113" x="351.818" y="297.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">20</text>
+<rect id="phase-114" x="392.091" y="275" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-115" x="430.364" y="297.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">21</text>
+<rect id="phase-116" x="470.636" y="275" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-117" x="508.909" y="297.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">22</text>
+<rect id="phase-118" x="549.182" y="275" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-119" x="587.455" y="297.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">23</text>
+<rect id="phase-120" x="627.727" y="275" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-121" x="666" y="297.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">24</text>
+<rect id="phase-122" x="706.273" y="275" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-123" x="744.545" y="297.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">25</text>
+<rect id="phase-124" x="784.818" y="275" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-125" x="823.091" y="297.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">26</text>
+<rect id="phase-126" x="863.364" y="275" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-127" x="901.636" y="297.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">27</text>
+<rect id="phase-128" x="941.909" y="275" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-129" x="980.182" y="297.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">28</text>
+<rect id="phase-130" x="1020.45" y="275" width="76.5455" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="phase-131" x="1058.73" y="297.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">29</text>
+<text id="phase-132" x="20" y="358.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="phase-133" x="63" y="358.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Boundary between the two observed outcomes</text>
+<text id="phase-134" x="1100" y="356.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Word addresses in hex</text>
+<text id="phase-135" x="20" y="397.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+3 cycles</text>
+<text id="phase-136" x="189" y="397.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">At t18 the grant consumes the held word while the next word arrives. The sentinel survives.</text>
+<text id="phase-137" x="20" y="431.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">+4 cycles</text>
+<text id="phase-138" x="189" y="431.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The next word arrives at t19 after the slot clears. The readback matches all eight words.</text>
+<polyline id="phase-139" points="20,443 1100,443" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="phase-140" x="20" y="471.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">The transition is specific to this transfer length, launch pattern and bank mapping.</text>
+</svg>

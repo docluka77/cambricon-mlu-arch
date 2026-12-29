@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 564" width="1120" height="564" role="img" aria-labelledby="title desc">
+<title id="title">Four banks fan out to four memories</title>
+<desc id="desc">Each broadcast beat reads four 64-bit banks. Its four words write NRAM banks 0 to 3 in every IPU.</desc>
+<rect id="page" x="0" y="0" width="1120" height="564" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="broadcast-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="broadcast-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">A 256-bit broadcast from the lower half</text>
+<text id="broadcast-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">First read at t1     •     source row 9</text>
+<rect id="broadcast-5" x="20" y="66" width="255" height="73" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="broadcast-6" x="147.5" y="96.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">B0    ·    row 9</text>
+<text id="broadcast-7" x="147.5" y="122.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">B000000000000000</text>
+<rect id="broadcast-8" x="295" y="66" width="255" height="73" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="broadcast-9" x="422.5" y="96.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">B1    ·    row 9</text>
+<text id="broadcast-10" x="422.5" y="122.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">B000000000000001</text>
+<rect id="broadcast-11" x="570" y="66" width="255" height="73" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="broadcast-12" x="697.5" y="96.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">B2    ·    row 9</text>
+<text id="broadcast-13" x="697.5" y="122.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">B000000000000002</text>
+<rect id="broadcast-14" x="845" y="66" width="255" height="73" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="broadcast-15" x="972.5" y="96.017" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">B3    ·    row 9</text>
+<text id="broadcast-16" x="972.5" y="122.331" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">B000000000000003</text>
+<rect id="broadcast-17" x="20" y="197" width="1080" height="76" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="broadcast-18" x="560" y="228.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Registered bank selection and broadcast mux</text>
+<text id="broadcast-19" x="560" y="254.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">[255:192]  B3        [191:128]  B2        [127:64]  B1        [63:0]  B0</text>
+<polyline id="broadcast-20" points="147.5,139 147.5,188.52" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="147.5,197 152.24,187.52 142.76,187.52" fill="#304F71" />
+<rect id="broadcast-21" x="20" y="332" width="255" height="72" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="broadcast-22" x="147.5" y="361.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU0    ·    row 40</text>
+<text id="broadcast-23" x="147.5" y="387.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">NRAM banks 0 to 3</text>
+<polyline id="broadcast-24" points="147.5,273 147.5,323.52" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="147.5,332 152.24,322.52 142.76,322.52" fill="#556443" />
+<polyline id="broadcast-25" points="422.5,139 422.5,188.52" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="422.5,197 427.24,187.52 417.76,187.52" fill="#304F71" />
+<rect id="broadcast-26" x="295" y="332" width="255" height="72" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="broadcast-27" x="422.5" y="361.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU1    ·    row 40</text>
+<text id="broadcast-28" x="422.5" y="387.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">NRAM banks 0 to 3</text>
+<polyline id="broadcast-29" points="422.5,273 422.5,323.52" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="422.5,332 427.24,322.52 417.76,322.52" fill="#556443" />
+<polyline id="broadcast-30" points="697.5,139 697.5,188.52" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="697.5,197 702.24,187.52 692.76,187.52" fill="#304F71" />
+<rect id="broadcast-31" x="570" y="332" width="255" height="72" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="broadcast-32" x="697.5" y="361.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU2    ·    row 40</text>
+<text id="broadcast-33" x="697.5" y="387.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">NRAM banks 0 to 3</text>
+<polyline id="broadcast-34" points="697.5,273 697.5,323.52" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="697.5,332 702.24,322.52 692.76,322.52" fill="#556443" />
+<polyline id="broadcast-35" points="972.5,139 972.5,188.52" fill="none" stroke="#304F71" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="972.5,197 977.24,187.52 967.76,187.52" fill="#304F71" />
+<rect id="broadcast-36" x="845" y="332" width="255" height="72" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="broadcast-37" x="972.5" y="361.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU3    ·    row 40</text>
+<text id="broadcast-38" x="972.5" y="387.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">NRAM banks 0 to 3</text>
+<polyline id="broadcast-39" points="972.5,273 972.5,323.52" fill="none" stroke="#556443" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="972.5,332 977.24,322.52 967.76,322.52" fill="#556443" />
+<text id="broadcast-40" x="20" y="451.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Both bank halves</text>
+<text id="broadcast-41" x="257" y="451.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Address bit 8 selects B0–B3 or B4–B7. The low eight bits select the row.</text>
+<text id="broadcast-42" x="20" y="489.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Per experiment</text>
+<text id="broadcast-43" x="257" y="489.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">6 beats × 4 source words × 4 IPUs = 96 verified NRAM words.</text>
+<polyline id="broadcast-44" points="20,517 1100,517" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="broadcast-45" x="20" y="545.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Each IPU also forwards the low 64 bits to its WRAM shadow port. The readback checks use the NRAM path.</text>
+</svg>

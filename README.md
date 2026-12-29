@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 架构复现
 
-[English](README.en.md) · [主机与 AXI](docs/HOST_AXI.md) · [互连与重传](docs/LINK_RECOVERY.md) · [向量与特殊函数](docs/VECTOR_FUNCTIONS.md) · [多精度计算](docs/TENSOR_ARITHMETIC.md) · [Decoder 推理](docs/DECODER_INFERENCE.md) · [指令与写回](docs/ISSUE_WRITEBACK.md) · [存储与物理实现](docs/MEMORY_PHYSICAL.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
+[English](README.en.md) · [四核协同](docs/MTP_CLUSTER.md) · [主机与 AXI](docs/HOST_AXI.md) · [互连与重传](docs/LINK_RECOVERY.md) · [向量与特殊函数](docs/VECTOR_FUNCTIONS.md) · [多精度计算](docs/TENSOR_ARITHMETIC.md) · [Decoder 推理](docs/DECODER_INFERENCE.md) · [指令与写回](docs/ISSUE_WRITEBACK.md) · [存储与物理实现](docs/MEMORY_PHYSICAL.md) · [验证图解](docs/VERIFICATION.md) · [模型与容错](docs/MODEL_EXECUTION.md) · [Phase 4A 实测](docs/PHASE4A.md) · [架构图解](docs/ARCHITECTURE.md) · [六页图册 PDF](docs/figures/architecture.pdf) · [可编辑图源](docs/figures/architecture.drawio) · [验证记录](results/master_audit_summary.json)
 
 这个项目用 **SystemVerilog 和 Python** 研究寒武纪思元系列可编程 AI 加速器。你可以从一条 128 位指令出发，沿着记分牌、片上存储和计算单元追到写回，也可以用四个输入值逐步复算两种 AllReduce。
 
@@ -9,6 +9,80 @@
 **图 1　从芯片到计算核。** 左图是 [芯片顶层](rtl/mlu_chip_top.sv) 的默认实例，右图选取 [IPU](rtl/mlu_ipu_core.sv) 的两条计算通路。橙色向上箭头表示 MPU 广播，右侧橙色双向箭头表示张量读写。方格示意并行结构，实际容量见[存储表](docs/ARCHITECTURE.md#memory)。
 
 > **复现范围**　本项目由社区独立实现。`MLUarch05` 和 `MLUarch06` 是研究目标。下文的指令编码、存储规模与时序行为均以仓库代码为准，尚未验证原厂二进制兼容性、逐周期一致性或商用芯片性能。
+
+## MTP 四核协同与共享 SRAM
+
+**同样的 16 个点积，四核为什么有时要多等 48 拍？** 开发分支 R14 的 VCS 簇级实验固定 512 次 INT8 MAC。单核用 467 拍。四核把输入分散到 B0–B3、输出分散到 B4–B7，用 **134 拍，加速 3.485 倍**。输入集中在 B0、输出集中在 B4 时，用 182 拍。两种布局都用 22 拍装载权重，差异出在后续四组任务，每组相差 12 拍。
+
+![同一组 16 个点积按四核划分，首组在 t41 得到 320、432、544 和 656，t46 写入四个 Bank。](docs/figures/mtp/overview.svg)
+
+**谁在发指令？** 原始 UVM 和扩展用例通过命令处理器验证 Union Task 发射与同步。上面的等工作量实验直接驱动四个指令端口，为每个核提供不同的数据地址。计时从装载私有权重开始，到最后一次 Barrier 确认为止。
+
+<details>
+<summary>查看 MTP Cluster、Union Task 分批发射与逐拍 Barrier</summary>
+
+![命令处理器、四个 IPU 的独立指令端口与私有存储、一个 MPU 和八个共享 SRAM Bank。](docs/figures/mtp/topology.svg)
+
+![PC 92 向四个核分批发射，C722 到 C725 逐个握手，已接收的核不再重复接收。](docs/figures/mtp/dispatch.svg)
+
+PC 92 在 C722–C725 分四拍发给四个核。PC 93 等待所有选中核的本地队列排空。C730 请求到齐，C731 确认，C732 可见新增四次退休。
+
+![PC 93 的请求从 0001 累积至 1111，C731 收到确认，C732 观察到新增四次退休。](docs/figures/mtp/barrier.svg)
+
+![分散放置时第一组四核指令的 28 拍轨迹，包含读授权、TFU 发射、写入和同步。](docs/figures/mtp/beat.svg)
+
+</details>
+
+**最后一个核决定了等待时间。** 单独让四核各读 16 个字，同一 Bank 下 IPU0 在 t50 到达 Barrier，IPU3 到 t98 才到达。把请求分散至四个 Bank，四核都在 t50 到达。整轮由 100 拍缩至 52 拍。
+
+![单 Bank 争用的 100 拍授权和等待栅格，以及 1、2、4 个 Bank 的逐拍授权对比。](docs/figures/mtp/arbitration.svg)
+
+<details>
+<summary>查看地址映射、外部访问优先级、MPU 广播与同步重叠</summary>
+
+![相同数据的两种放置方法，集中使用 B0 和 B4，或在八个 Bank 中按任务编号分散。](docs/figures/mtp/banks.svg)
+
+![64 个读请求在四种工况下的各核到达时刻、等待和有效带宽。](docs/figures/mtp/service.svg)
+
+![MPU 从四个 Bank 拼出 256 位，送至四核 NRAM 的低四个 Bank。](docs/figures/mtp/broadcast.svg)
+
+掩码 `0101` 只等待 IPU0 和 IPU2。t2 的确认脉冲送到四个端口，MPU 到 t7 才报告完成。两轮广播从四核 NRAM 共读回 192 个字，全部吻合。
+
+![掩码 0101 的 Barrier 在 t2 确认，MPU 的六拍广播到 t7 才完成。](docs/figures/mtp/fanout.svg)
+
+</details>
+
+**一次同址读回可能掩盖少写的字。** 原始 UVM 用例最终读值正确，但四核的八个写入意图只产生七次授权。独立实验给每个字安排不同地址并预置哨兵值，复现了 IPU3 第二个字未落入 SRAM 的情况。这个压力用例单独列出，不计入加速比。
+
+<details>
+<summary>查看重试槽、缺失字和 11 个启动偏移的对照</summary>
+
+![IPU3 重试槽仍持有 0x086 时，新字 0x087 未进入端口，最终读回预置值。](docs/figures/mtp/retry.svg)
+
+![单独改变 IPU3 的发射偏移。0 至 3 拍读对 7 个字，4 至 10 拍读对 8 个字。](docs/figures/mtp/phase.svg)
+
+</details>
+
+**六轮性能对照都核过输出。** 每轮 16 个结果在 TFU 输出端及共享 SRAM 读回端分别检查。四核分散布局的并行效率为 87.13%，集中布局为 64.15%。
+
+![固定 512 次 MAC，单核 467 拍，四核分散 134 拍，四核集中 182 拍。](docs/figures/mtp/scaling.svg)
+
+<details>
+<summary>查看引擎利用率、96 个结果的核对、控制逻辑布局和 13 组功耗估计</summary>
+
+![六组实验的 TFU 和 MFU 忙碌比例，以及有效授权与未获授权的端口拍数。](docs/figures/mtp/occupancy.svg)
+
+![16 个点积的写回字地址、TFU 结果和逐项复算方法。](docs/figures/mtp/results.svg)
+
+![仲裁与同步控制逻辑的 2801 个 DEF 位置及 SS、TT、FF 的时序裕量。](docs/figures/mtp/placement.svg)
+
+![13 个时钟树网表活动窗口中的仲裁与同步控制逻辑平均功耗和能耗。](docs/figures/mtp/energy.svg)
+
+ASAP7 时钟树综合后的门级活动覆盖共享 SRAM 仲裁、行地址选择、响应跟踪和 Barrier。四核分散布局的这部分逻辑在 134 拍内估算消耗 20.4520 pJ。计算阵列、数据通路与存储阵列均在估算范围之外。
+
+</details>
+
+[完整实验与逐拍数据](docs/MTP_CLUSTER.md) · [17 页矢量图册](docs/figures/mtp/mtp.pdf) · [6 页可编辑图源](docs/figures/mtp/mtp.drawio)
 
 ## Arm 主机与 AXI 总线
 

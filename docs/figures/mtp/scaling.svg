@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 598" width="1120" height="598" role="img" aria-labelledby="title desc">
+<title id="title">Fixed-work scaling with two layouts</title>
+<desc id="desc">Each row executes 16 dots and includes weight distribution, output stores and barrier release.</desc>
+<rect id="page" x="0" y="0" width="1120" height="598" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="scaling-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="scaling-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cycles from weight loading to final ACK</text>
+<text id="scaling-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">16 tiles     •     lower is faster</text>
+<rect id="scaling-5" x="20" y="66" width="16" height="16" rx="0" fill="#8E462C" stroke="#8E462C" stroke-width="1.2" stroke-dasharray="none" />
+<text id="scaling-6" x="46" y="79.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Weight setup</text>
+<rect id="scaling-7" x="289" y="66" width="16" height="16" rx="0" fill="#304F71" stroke="#304F71" stroke-width="1.2" stroke-dasharray="none" />
+<text id="scaling-8" x="315" y="79.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Even wave</text>
+<rect id="scaling-9" x="545" y="66" width="16" height="16" rx="0" fill="#556443" stroke="#556443" stroke-width="1.2" stroke-dasharray="none" />
+<text id="scaling-10" x="571" y="79.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Odd wave</text>
+<text id="scaling-11" x="20" y="126.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Striped / 1</text>
+<rect id="scaling-12" x="198" y="109" width="28.12" height="22" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-13" x="227.12" y="109" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-14" x="268.56" y="109" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-15" x="310" y="109" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-16" x="351.44" y="109" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-17" x="392.88" y="109" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-18" x="434.32" y="109" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-19" x="475.76" y="109" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-20" x="517.2" y="109" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-21" x="558.64" y="109" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-22" x="600.08" y="109" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-23" x="641.52" y="109" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-24" x="682.96" y="109" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-25" x="724.4" y="109" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-26" x="765.84" y="109" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-27" x="807.28" y="109" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-28" x="848.72" y="109" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="scaling-29" x="904.16" y="126.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">467</text>
+<text id="scaling-30" x="1090" y="126.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1.000×</text>
+<text id="scaling-31" x="20" y="174.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Striped / 2</text>
+<rect id="scaling-32" x="198" y="157" width="29.6" height="22" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-33" x="228.6" y="157" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-34" x="270.04" y="157" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-35" x="311.48" y="157" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-36" x="352.92" y="157" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-37" x="394.36" y="157" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-38" x="435.8" y="157" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-39" x="477.24" y="157" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-40" x="518.68" y="157" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="scaling-41" x="574.12" y="174.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">244</text>
+<text id="scaling-42" x="1090" y="174.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1.914×</text>
+<text id="scaling-43" x="20" y="222.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Striped / 4</text>
+<rect id="scaling-44" x="198" y="205" width="32.56" height="22" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-45" x="231.56" y="205" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-46" x="273" y="205" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-47" x="314.44" y="205" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-48" x="355.88" y="205" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="scaling-49" x="411.32" y="222.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">134</text>
+<text id="scaling-50" x="1090" y="222.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">3.485×</text>
+<polyline id="scaling-51" points="20,240 1100,240" fill="none" stroke="#878D90" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="scaling-52" x="20" y="270.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Packed / 1</text>
+<rect id="scaling-53" x="198" y="253" width="28.12" height="22" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-54" x="227.12" y="253" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-55" x="268.56" y="253" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-56" x="310" y="253" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-57" x="351.44" y="253" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-58" x="392.88" y="253" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-59" x="434.32" y="253" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-60" x="475.76" y="253" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-61" x="517.2" y="253" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-62" x="558.64" y="253" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-63" x="600.08" y="253" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-64" x="641.52" y="253" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-65" x="682.96" y="253" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-66" x="724.4" y="253" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-67" x="765.84" y="253" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-68" x="807.28" y="253" width="39.64" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-69" x="848.72" y="253" width="39.64" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="scaling-70" x="904.16" y="270.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">467</text>
+<text id="scaling-71" x="1090" y="270.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1.000×</text>
+<text id="scaling-72" x="20" y="318.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Packed / 2</text>
+<rect id="scaling-73" x="198" y="301" width="29.6" height="22" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-74" x="228.6" y="301" width="41.12" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-75" x="271.52" y="301" width="41.12" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-76" x="314.44" y="301" width="41.12" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-77" x="357.36" y="301" width="41.12" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-78" x="400.28" y="301" width="41.12" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-79" x="443.2" y="301" width="41.12" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-80" x="486.12" y="301" width="41.12" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-81" x="529.04" y="301" width="41.12" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="scaling-82" x="585.96" y="318.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">252</text>
+<text id="scaling-83" x="1090" y="318.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">1.853×</text>
+<text id="scaling-84" x="20" y="366.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Packed / 4</text>
+<rect id="scaling-85" x="198" y="349" width="32.56" height="22" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-86" x="231.56" y="349" width="57.4" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-87" x="290.76" y="349" width="57.4" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-88" x="349.96" y="349" width="57.4" height="22" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<rect id="scaling-89" x="409.16" y="349" width="57.4" height="22" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="scaling-90" x="482.36" y="366.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">182</text>
+<text id="scaling-91" x="1090" y="366.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">2.566×</text>
+<text id="scaling-92" x="20" y="426.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="scaling-93" x="63" y="426.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Where the 48-cycle gap opens</text>
+<text id="scaling-94" x="1100" y="424.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Four IPUs     •     same 22-cycle weight phase</text>
+<text id="scaling-95" x="20" y="471.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Striped</text>
+<text id="scaling-96" x="201" y="471.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">22 + 4 × 28 = 134 cycles</text>
+<text id="scaling-97" x="613" y="471.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">6 denied port-cycles</text>
+<text id="scaling-98" x="1095" y="471.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">87.13% efficient</text>
+<text id="scaling-99" x="20" y="515.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Packed</text>
+<text id="scaling-100" x="201" y="515.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">22 + 4 × 40 = 182 cycles</text>
+<text id="scaling-101" x="613" y="515.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">90 denied port-cycles</text>
+<text id="scaling-102" x="1095" y="515.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">64.15% efficient</text>
+<polyline id="scaling-103" points="20,551 1100,551" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="scaling-104" x="20" y="579.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Speedup uses 467 cycles on one IPU. Efficiency is speedup divided by the number of participating IPUs.</text>
+</svg>

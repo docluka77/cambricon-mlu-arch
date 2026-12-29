@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 509" width="1120" height="509" role="img" aria-labelledby="title desc">
+<title id="title">Output validation by tile</title>
+<desc id="desc">Every value is read through the external SRAM port and also observed at TFU result valid.</desc>
+<rect id="page" x="0" y="0" width="1120" height="509" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="results-2" x="20" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="results-3" x="63" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Sixteen independently addressed results</text>
+<text id="results-4" x="1100" y="32.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Four IPUs     •     striped layout     •     decimal INT32</text>
+<text id="results-5" x="20" y="81.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Wave</text>
+<text id="results-6" x="224" y="81.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">IPU0 / B4</text>
+<text id="results-7" x="439" y="81.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">IPU1 / B5</text>
+<text id="results-8" x="656" y="81.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">IPU2 / B6</text>
+<text id="results-9" x="870" y="81.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">IPU3 / B7</text>
+<text id="results-10" x="20" y="138.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">t41</text>
+<rect id="results-11" x="20" y="106" width="202" height="54" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-12" x="121" y="126.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">320</text>
+<text id="results-13" x="121" y="152.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x400</text>
+<rect id="results-14" x="224" y="106" width="202" height="54" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-15" x="325" y="126.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">432</text>
+<text id="results-16" x="325" y="152.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x500</text>
+<rect id="results-17" x="439" y="106" width="202" height="54" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-18" x="540" y="126.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">544</text>
+<text id="results-19" x="540" y="152.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x600</text>
+<rect id="results-20" x="656" y="106" width="202" height="54" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-21" x="757" y="126.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">656</text>
+<text id="results-22" x="757" y="152.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x700</text>
+<text id="results-23" x="20" y="198.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">t69</text>
+<rect id="results-24" x="20" y="166" width="202" height="54" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-25" x="121" y="186.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">768</text>
+<text id="results-26" x="121" y="212.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x401</text>
+<rect id="results-27" x="224" y="166" width="202" height="54" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-28" x="325" y="186.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">880</text>
+<text id="results-29" x="325" y="212.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x501</text>
+<rect id="results-30" x="439" y="166" width="202" height="54" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-31" x="540" y="186.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">992</text>
+<text id="results-32" x="540" y="212.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x601</text>
+<rect id="results-33" x="656" y="166" width="202" height="54" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-34" x="757" y="186.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1104</text>
+<text id="results-35" x="757" y="212.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x701</text>
+<text id="results-36" x="20" y="258.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">t97</text>
+<rect id="results-37" x="20" y="226" width="202" height="54" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-38" x="121" y="246.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1216</text>
+<text id="results-39" x="121" y="272.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x402</text>
+<rect id="results-40" x="224" y="226" width="202" height="54" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-41" x="325" y="246.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1328</text>
+<text id="results-42" x="325" y="272.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x502</text>
+<rect id="results-43" x="439" y="226" width="202" height="54" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-44" x="540" y="246.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1440</text>
+<text id="results-45" x="540" y="272.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x602</text>
+<rect id="results-46" x="656" y="226" width="202" height="54" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-47" x="757" y="246.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1552</text>
+<text id="results-48" x="757" y="272.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x702</text>
+<text id="results-49" x="20" y="318.517" fill="#222629" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">t125</text>
+<rect id="results-50" x="20" y="286" width="202" height="54" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-51" x="121" y="306.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1664</text>
+<text id="results-52" x="121" y="332.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x403</text>
+<rect id="results-53" x="224" y="286" width="202" height="54" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-54" x="325" y="306.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1776</text>
+<text id="results-55" x="325" y="332.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x503</text>
+<rect id="results-56" x="439" y="286" width="202" height="54" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-57" x="540" y="306.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1888</text>
+<text id="results-58" x="540" y="332.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x603</text>
+<rect id="results-59" x="656" y="286" width="202" height="54" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="results-60" x="757" y="306.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2000</text>
+<text id="results-61" x="757" y="332.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Word 0x703</text>
+<text id="results-62" x="20" y="383.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="results-63" x="63" y="383.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Recompute tile 0</text>
+<text id="results-64" x="1100" y="381.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Four 64-bit activation words    •    eight lanes per word</text>
+<text id="results-65" x="20" y="434.546" fill="#222629" font-size="22" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">8 × (1 × 2 + 2 × 3 + 3 × 4 + 4 × 5) = 320</text>
+<text id="results-66" x="1099" y="433.86" fill="#556443" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">6 runs × 16 outputs = 96 matches</text>
+<polyline id="results-67" points="20,462 1100,462" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="results-68" x="20" y="490.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Cycle labels mark TFU result valid. The bank and word address identify the later external readback.</text>
+</svg>

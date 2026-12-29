@@ -1,6 +1,6 @@
 # Cambricon MLU590 / MLU690 architecture study
 
-[中文主页](README.md) · [Host and AXI](docs/HOST_AXI.md) · [Links and replay](docs/LINK_RECOVERY.md) · [Vector functions](docs/VECTOR_FUNCTIONS.md) · [Tensor arithmetic](docs/TENSOR_ARITHMETIC.md) · [Decoder inference](docs/DECODER_INFERENCE.md) · [Issue and writeback](docs/ISSUE_WRITEBACK.md) · [Memory and layout](docs/MEMORY_PHYSICAL.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
+[中文主页](README.md) · [MTP cluster](docs/MTP_CLUSTER.md) · [Host and AXI](docs/HOST_AXI.md) · [Links and replay](docs/LINK_RECOVERY.md) · [Vector functions](docs/VECTOR_FUNCTIONS.md) · [Tensor arithmetic](docs/TENSOR_ARITHMETIC.md) · [Decoder inference](docs/DECODER_INFERENCE.md) · [Issue and writeback](docs/ISSUE_WRITEBACK.md) · [Memory and layout](docs/MEMORY_PHYSICAL.md) · [Verification atlas](docs/VERIFICATION.md) · [Models and recovery](docs/MODEL_EXECUTION.md) · [Phase 4A](docs/PHASE4A.md) · [Illustrated guide in Chinese](docs/ARCHITECTURE.md) · [Six figures in PDF](docs/figures/architecture.pdf) · [Editable draw.io source](docs/figures/architecture.drawio) · [Verification records](results/master_audit_summary.json)
 
 Follow a 128-bit instruction from a Python reference model to a SystemVerilog scoreboard, banked memories and tensor writeback. A separate four-rank design lets you trace two AllReduce schedules and inspect how link replay stalls progress.
 
@@ -9,6 +9,80 @@ Follow a 128-bit instruction from a Python reference model to a SystemVerilog sc
 **Figure 1.** The [chip top](rtl/mlu_chip_top.sv) instantiates one [cluster](rtl/mlu_mtp_cluster.sv). Its four IPUs access a shared SRAM through the MPU and global memory through a separate arbiter. The inset shows two [IPU](rtl/mlu_ipu_core.sv) datapaths. Orange marks the MPU broadcast and the tensor interface.
 
 > This independent project studies `MLUarch05` and `MLUarch06`. The instruction encoding, storage dimensions and cycle behavior describe this repository. Compatibility with vendor binaries and timing on commercial silicon remain unverified.
+
+## MTP cluster and shared SRAM
+
+**Why do four IPUs sometimes need 48 more cycles for the same 16 dot products?** The R14 cluster experiment fixes the work at 512 INT8 MACs. One IPU takes 467 cycles. Four IPUs finish in **134 cycles for a 3.485× speedup** when inputs occupy B0–B3 and outputs occupy B4–B7. Packing inputs in B0 and outputs in B4 takes 182 cycles. Both layouts spend 22 cycles loading weights. The difference is 12 cycles in each of four waves.
+
+![Four workers calculate 16 dots. The first four results are ready at t41 and stored at t46.](docs/figures/mtp/overview.svg)
+
+**Who issues the instructions?** The original and extended UVM tests use the command processor to exercise Union Task dispatch and barriers. The fixed-work experiment drives the four instruction ports directly to supply distinct addresses. Timing starts with private weight loading and ends with the final barrier acknowledgement.
+
+<details>
+<summary>Inspect the MTP cluster, partial issue and barrier timing</summary>
+
+![A command processor feeds four IPU instruction ports and a separate MPU with eight SRAM banks.](docs/figures/mtp/topology.svg)
+
+![At PC 92 the four ports accept the same instruction on successive edges C722 through C725.](docs/figures/mtp/dispatch.svg)
+
+PC 92 reaches the four IPUs at C722–C725. PC 93 waits for the selected local queues to drain. All requests are present at C730, ACK arrives at C731 and four new retirements are visible at C732.
+
+![At PC 93 the sync mask grows from 0001 to 1111. ACK arrives at C731 and four retirements are visible at C732.](docs/figures/mtp/barrier.svg)
+
+![All 28 cycles of the first striped wave, including memory grants, TFU inputs, results and barrier.](docs/figures/mtp/beat.svg)
+
+</details>
+
+**The last arrival sets the pace.** With 16 reads per IPU and one shared bank, IPU0 reaches the barrier at t50 and IPU3 at t98. Four banks bring every IPU to the barrier at t50. The run drops from 100 to 52 cycles.
+
+![One hundred cycles of grants, stalls and barrier arrivals plus the grant order with one, two or four banks.](docs/figures/mtp/arbitration.svg)
+
+<details>
+<summary>Inspect bank mapping, external priority and the overlap between broadcast and synchronization</summary>
+
+![Two placements of the same tiles, packed in B0 and B4 or striped across the eight banks.](docs/figures/mtp/banks.svg)
+
+![Per-core arrival times, common ACK and useful bandwidth for four 64-word read workloads.](docs/figures/mtp/service.svg)
+
+![The MPU assembles four 64-bit words and replicates the 256-bit value to all four NRAMs.](docs/figures/mtp/broadcast.svg)
+
+Mask `0101` waits for IPU0 and IPU2. The ACK reaches all four ports at t2. The MPU finishes at t7. All 192 words read back from the four NRAMs match across the two broadcasts.
+
+![The barrier for mask 0101 acknowledges at t2 while the six-beat broadcast finishes at t7.](docs/figures/mtp/fanout.svg)
+
+</details>
+
+**A shared destination can hide a missing store.** In the original UVM test the final values match, but eight intended writes produce seven grants. Distinct destinations and sentinel values expose the missing second word from IPU3. This stress case is excluded from the speedup comparison.
+
+<details>
+<summary>Inspect the retry slot, the missing word and an eleven-point phase sweep</summary>
+
+![IPU3 retains 0x086 in its retry slot and the sentinel remains at 0x087.](docs/figures/mtp/retry.svg)
+
+![With the other ports fixed, offsets 0–3 leave one mismatch. All eight words match at offsets 4–10.](docs/figures/mtp/phase.svg)
+
+</details>
+
+**All six scaling runs check every output.** Each run compares 16 TFU results and the corresponding SRAM readbacks. At four IPUs the striped layout reaches 87.13% parallel efficiency and the packed layout reaches 64.15%.
+
+![The same 512 MACs take 467 cycles with one IPU and 134 or 182 cycles with four.](docs/figures/mtp/scaling.svg)
+
+<details>
+<summary>Inspect utilization, result checks, placement and 13 control-power estimates</summary>
+
+![TFU and MFU busy fractions, granted accesses and denied port cycles for the two layouts.](docs/figures/mtp/occupancy.svg)
+
+![All sixteen dot products with result cycles, SRAM addresses and a worked arithmetic check.](docs/figures/mtp/results.svg)
+
+![All 2,801 placed control instances and timing slack at three corners.](docs/figures/mtp/placement.svg)
+
+![Estimated arbitration and synchronization power and energy from 13 post-CTS activity windows.](docs/figures/mtp/energy.svg)
+
+Post-CTS activity on ASAP7 covers SRAM arbitration, row selection, response tracking and the barrier. This logic consumes an estimated 20.4520 pJ over 134 cycles in the striped four-IPU run. Compute engines, data paths and memory arrays are outside this estimate.
+
+</details>
+
+[Full traces and experiment details](docs/MTP_CLUSTER.md) · [17-page vector atlas](docs/figures/mtp/mtp.pdf) · [Six editable diagrams](docs/figures/mtp/mtp.drawio)
 
 ## Arm host and AXI buses
 

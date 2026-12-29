@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 574" width="1120" height="574" role="img" aria-labelledby="title desc">
+<title id="title">Sixteen dot products on four IPUs</title>
+<desc id="desc">Each worker consumes a separate activation tile. The retry path and barrier are included in the measured interval.</desc>
+<rect id="page" x="0" y="0" width="1120" height="574" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="overview-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="overview-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Four IPUs process sixteen tiles</text>
+<text id="overview-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Fixed work     •     512 INT8 MACs     •     100 MHz</text>
+<text id="overview-5" x="20" y="80.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Input bank</text>
+<text id="overview-6" x="282" y="80.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Private path</text>
+<text id="overview-7" x="626" y="80.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Output bank</text>
+<text id="overview-8" x="898" y="80.174" fill="#535B60" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Dot products</text>
+<rect id="overview-9" x="20" y="98" width="209" height="60" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-10" x="124.5" y="121.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">B0    ·    tile 0</text>
+<text id="overview-11" x="124.5" y="147.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 INT8 elements</text>
+<rect id="overview-12" x="282" y="98" width="290" height="60" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-13" x="427" y="121.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU 0</text>
+<text id="overview-14" x="427" y="147.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Move DMA   →   TFU   →   DMA</text>
+<rect id="overview-15" x="626" y="98" width="216" height="60" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-16" x="734" y="121.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">B4    ·    row 0</text>
+<text id="overview-17" x="734" y="147.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">64-bit store</text>
+<rect id="overview-18" x="898" y="98" width="202" height="60" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-19" x="999" y="121.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">320</text>
+<text id="overview-20" x="999" y="147.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Store at t46</text>
+<polyline id="overview-21" points="229,128 273.52,128" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="282,128 272.52,123.26 272.52,132.74" fill="#222629" />
+<polyline id="overview-22" points="572,128 617.52,128" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="626,128 616.52,123.26 616.52,132.74" fill="#222629" />
+<polyline id="overview-23" points="842,128 889.52,128" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="898,128 888.52,123.26 888.52,132.74" fill="#222629" />
+<rect id="overview-24" x="20" y="174" width="209" height="60" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-25" x="124.5" y="197.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">B1    ·    tile 1</text>
+<text id="overview-26" x="124.5" y="223.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 INT8 elements</text>
+<rect id="overview-27" x="282" y="174" width="290" height="60" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-28" x="427" y="197.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU 1</text>
+<text id="overview-29" x="427" y="223.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Move DMA   →   TFU   →   DMA</text>
+<rect id="overview-30" x="626" y="174" width="216" height="60" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-31" x="734" y="197.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">B5    ·    row 0</text>
+<text id="overview-32" x="734" y="223.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">64-bit store</text>
+<rect id="overview-33" x="898" y="174" width="202" height="60" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-34" x="999" y="197.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">432</text>
+<text id="overview-35" x="999" y="223.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Store at t46</text>
+<polyline id="overview-36" points="229,204 273.52,204" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="282,204 272.52,199.26 272.52,208.74" fill="#222629" />
+<polyline id="overview-37" points="572,204 617.52,204" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="626,204 616.52,199.26 616.52,208.74" fill="#222629" />
+<polyline id="overview-38" points="842,204 889.52,204" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="898,204 888.52,199.26 888.52,208.74" fill="#222629" />
+<rect id="overview-39" x="20" y="250" width="209" height="60" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-40" x="124.5" y="273.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">B2    ·    tile 2</text>
+<text id="overview-41" x="124.5" y="299.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 INT8 elements</text>
+<rect id="overview-42" x="282" y="250" width="290" height="60" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-43" x="427" y="273.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU 2</text>
+<text id="overview-44" x="427" y="299.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Move DMA   →   TFU   →   DMA</text>
+<rect id="overview-45" x="626" y="250" width="216" height="60" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-46" x="734" y="273.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">B6    ·    row 0</text>
+<text id="overview-47" x="734" y="299.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">64-bit store</text>
+<rect id="overview-48" x="898" y="250" width="202" height="60" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-49" x="999" y="273.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">544</text>
+<text id="overview-50" x="999" y="299.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Store at t46</text>
+<polyline id="overview-51" points="229,280 273.52,280" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="282,280 272.52,275.26 272.52,284.74" fill="#222629" />
+<polyline id="overview-52" points="572,280 617.52,280" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="626,280 616.52,275.26 616.52,284.74" fill="#222629" />
+<polyline id="overview-53" points="842,280 889.52,280" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="898,280 888.52,275.26 888.52,284.74" fill="#222629" />
+<rect id="overview-54" x="20" y="326" width="209" height="60" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-55" x="124.5" y="349.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">B3    ·    tile 3</text>
+<text id="overview-56" x="124.5" y="375.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">32 INT8 elements</text>
+<rect id="overview-57" x="282" y="326" width="290" height="60" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-58" x="427" y="349.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU 3</text>
+<text id="overview-59" x="427" y="375.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Move DMA   →   TFU   →   DMA</text>
+<rect id="overview-60" x="626" y="326" width="216" height="60" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-61" x="734" y="349.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">B7    ·    row 0</text>
+<text id="overview-62" x="734" y="375.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">64-bit store</text>
+<rect id="overview-63" x="898" y="326" width="202" height="60" rx="0" fill="#F4F4F1" stroke="#565257" stroke-width="1.4" stroke-dasharray="none" />
+<text id="overview-64" x="999" y="349.517" fill="#565257" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">656</text>
+<text id="overview-65" x="999" y="375.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Store at t46</text>
+<polyline id="overview-66" points="229,356 273.52,356" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="282,356 272.52,351.26 272.52,360.74" fill="#222629" />
+<polyline id="overview-67" points="572,356 617.52,356" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="626,356 616.52,351.26 616.52,360.74" fill="#222629" />
+<polyline id="overview-68" points="842,356 889.52,356" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="898,356 888.52,351.26 888.52,360.74" fill="#222629" />
+<text id="overview-69" x="20" y="433.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="overview-70" x="63" y="433.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">The first four tiles</text>
+<text id="overview-71" x="1100" y="431.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Striped layout     •     22 cycles of weight setup precede this wave</text>
+<rect id="overview-72" x="20" y="456" width="202" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="overview-73" x="121" y="481.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t22   Load</text>
+<rect id="overview-74" x="238" y="456" width="202" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="overview-75" x="339" y="481.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t37   Launch</text>
+<rect id="overview-76" x="456" y="456" width="202" height="39" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.7" stroke-dasharray="none" />
+<text id="overview-77" x="557" y="481.674" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t41   Results</text>
+<rect id="overview-78" x="674" y="456" width="202" height="39" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="overview-79" x="775" y="481.674" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t46   Store</text>
+<rect id="overview-80" x="892" y="456" width="202" height="39" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="overview-81" x="993" y="481.674" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">t49   ACK</text>
+<polyline id="overview-82" points="20,527 1100,527" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="overview-83" x="20" y="555.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">One IPU takes 467 cycles. Four take 134 with striped banks and 182 with packed banks. All sixteen outputs match.</text>
+</svg>

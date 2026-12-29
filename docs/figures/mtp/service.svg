@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 631" width="1120" height="631" role="img" aria-labelledby="title desc">
+<title id="title">Arrival skew and service time</title>
+<desc id="desc">First sync request by IPU and the common ACK. All workloads return the same 64 IPU words.</desc>
+<rect id="page" x="0" y="0" width="1120" height="631" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="service-2" x="20" y="33.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="service-3" x="63" y="33.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">How long does each IPU wait for the last arrival?</text>
+<text id="service-4" x="1100" y="31.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">First arrival = square    •    ACK = vertical line</text>
+<text id="service-5" x="239" y="73.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">45</text>
+<polyline id="service-6" points="239,84 239,321" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-7" x="303.5" y="73.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">50</text>
+<polyline id="service-8" points="303.5,84 303.5,321" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-9" x="368" y="73.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">55</text>
+<polyline id="service-10" points="368,84 368,321" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-11" x="432.5" y="73.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">60</text>
+<polyline id="service-12" points="432.5,84 432.5,321" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-13" x="497" y="73.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">65</text>
+<polyline id="service-14" points="497,84 497,321" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-15" x="561.5" y="73.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">70</text>
+<polyline id="service-16" points="561.5,84 561.5,321" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-17" x="626" y="73.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">75</text>
+<polyline id="service-18" points="626,84 626,321" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-19" x="690.5" y="73.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">80</text>
+<polyline id="service-20" points="690.5,84 690.5,321" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-21" x="755" y="73.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">85</text>
+<polyline id="service-22" points="755,84 755,321" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-23" x="819.5" y="73.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">90</text>
+<polyline id="service-24" points="819.5,84 819.5,321" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-25" x="884" y="73.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">95</text>
+<polyline id="service-26" points="884,84 884,321" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-27" x="948.5" y="73.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">100</text>
+<polyline id="service-28" points="948.5,84 948.5,321" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-29" x="1013" y="73.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">105</text>
+<polyline id="service-30" points="1013,84 1013,321" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-31" x="1077.5" y="73.488" fill="#535B60" font-size="16" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">110</text>
+<polyline id="service-32" points="1077.5,84 1077.5,321" fill="none" stroke="#C9CDCE" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-33" x="20" y="115.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One bank</text>
+<polyline id="service-34" points="303.5,91 935.6,91" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-35" x="300" y="87.5" width="7" height="7" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-36" points="316.4,101 935.6,101" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-37" x="312.9" y="97.5" width="7" height="7" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-38" points="329.3,111 935.6,111" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-39" x="325.8" y="107.5" width="7" height="7" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-40" points="922.7,121 935.6,121" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-41" x="919.2" y="117.5" width="7" height="7" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-42" points="935.6,84 935.6,127" fill="none" stroke="#222629" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-43" x="20" y="175.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Two banks</text>
+<polyline id="service-44" points="303.5,151 329.3,151" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-45" x="300" y="147.5" width="7" height="7" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-46" points="303.5,161 329.3,161" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-47" x="300" y="157.5" width="7" height="7" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-48" points="316.4,171 329.3,171" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-49" x="312.9" y="167.5" width="7" height="7" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-50" points="316.4,181 329.3,181" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-51" x="312.9" y="177.5" width="7" height="7" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-52" points="329.3,144 329.3,187" fill="none" stroke="#222629" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-53" x="20" y="235.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Four banks</text>
+<polyline id="service-54" points="303.5,211 316.4,211" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-55" x="300" y="207.5" width="7" height="7" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-56" points="303.5,221 316.4,221" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-57" x="300" y="217.5" width="7" height="7" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-58" points="303.5,231 316.4,231" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-59" x="300" y="227.5" width="7" height="7" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-60" points="303.5,241 316.4,241" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-61" x="300" y="237.5" width="7" height="7" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-62" points="316.4,204 316.4,247" fill="none" stroke="#222629" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-63" x="20" y="295.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">One bank + DMA</text>
+<polyline id="service-64" points="406.7,271 1038.8,271" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-65" x="403.2" y="267.5" width="7" height="7" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-66" points="419.6,281 1038.8,281" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-67" x="416.1" y="277.5" width="7" height="7" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-68" points="432.5,291 1038.8,291" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-69" x="429" y="287.5" width="7" height="7" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-70" points="1025.9,301 1038.8,301" fill="none" stroke="#92AFC4" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<rect id="service-71" x="1022.4" y="297.5" width="7" height="7" rx="0" fill="#8E462C" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<polyline id="service-72" points="1038.8,264 1038.8,307" fill="none" stroke="#222629" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-73" x="20" y="361.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="service-74" x="63" y="361.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">All runs transfer 512 useful bytes</text>
+<text id="service-75" x="1100" y="359.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Arrival order in the table is IPU0 to IPU3</text>
+<polyline id="service-76" points="20,375 1100,375" fill="none" stroke="#222629" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-77" x="20" y="400.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Banks</text>
+<text id="service-78" x="260" y="400.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">First requests</text>
+<text id="service-79" x="564" y="400.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">ACK</text>
+<text id="service-80" x="695" y="400.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Denials</text>
+<text id="service-81" x="839" y="400.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Cycles</text>
+<text id="service-82" x="990" y="400.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">MB/s</text>
+<polyline id="service-83" points="20,414 1100,414" fill="none" stroke="#878D90" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-84" x="20" y="437.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1</text>
+<text id="service-85" x="260" y="437.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">50 / 51 / 52 / 98</text>
+<text id="service-86" x="564" y="437.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">99</text>
+<text id="service-87" x="695" y="437.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">51</text>
+<text id="service-88" x="839" y="437.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">100</text>
+<text id="service-89" x="990" y="437.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">512.00</text>
+<polyline id="service-90" points="20,449 1100,449" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-91" x="20" y="473.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">2</text>
+<text id="service-92" x="260" y="473.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">50 / 50 / 51 / 51</text>
+<text id="service-93" x="564" y="473.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">52</text>
+<text id="service-94" x="695" y="473.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">2</text>
+<text id="service-95" x="839" y="473.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">53</text>
+<text id="service-96" x="990" y="473.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">966.04</text>
+<polyline id="service-97" points="20,485 1100,485" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-98" x="20" y="509.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">4</text>
+<text id="service-99" x="260" y="509.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">50 / 50 / 50 / 50</text>
+<text id="service-100" x="564" y="509.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">51</text>
+<text id="service-101" x="695" y="509.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">0</text>
+<text id="service-102" x="839" y="509.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">52</text>
+<text id="service-103" x="990" y="509.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">984.62</text>
+<polyline id="service-104" points="20,521 1100,521" fill="none" stroke="#C9CDCE" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-105" x="20" y="545.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">1 + external</text>
+<text id="service-106" x="260" y="545.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">58 / 59 / 60 / 106</text>
+<text id="service-107" x="564" y="545.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">107</text>
+<text id="service-108" x="695" y="545.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">83</text>
+<text id="service-109" x="839" y="545.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">108</text>
+<text id="service-110" x="990" y="545.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">474.07</text>
+<polyline id="service-111" points="20,557 1100,557" fill="none" stroke="#222629" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<polyline id="service-112" points="20,584 1100,584" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="service-113" x="20" y="612.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Each group of four tracks is ordered IPU0 to IPU3. The external port takes B0 at t1–8. The ACK moves from t99 to t107.</text>
+</svg>

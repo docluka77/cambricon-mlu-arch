@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 581" width="1120" height="581" role="img" aria-labelledby="title desc">
+<title id="title">Busy time versus useful transfers</title>
+<desc id="desc">Engine occupancy uses participant cycles. Denials are summed over IPU ports and can overlap in time.</desc>
+<rect id="page" x="0" y="0" width="1120" height="581" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="occupancy-2" x="20" y="33.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="occupancy-3" x="63" y="33.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Time spent in the engines</text>
+<text id="occupancy-4" x="1100" y="31.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">TFU and MFU busy fractions per participating IPU</text>
+<text id="occupancy-5" x="227" y="80.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">TFU busy</text>
+<polyline id="occupancy-6" points="227,100 227,360" fill="none" stroke="#C9CDCE" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="occupancy-7" x="227" y="96.145" fill="#535B60" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="occupancy-8" points="349.5,100 349.5,360" fill="none" stroke="#C9CDCE" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="occupancy-9" x="349.5" y="96.145" fill="#535B60" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">50</text>
+<polyline id="occupancy-10" points="472,100 472,360" fill="none" stroke="#C9CDCE" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="occupancy-11" x="472" y="96.145" fill="#535B60" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">100</text>
+<text id="occupancy-12" x="615" y="80.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">MFU busy</text>
+<polyline id="occupancy-13" points="615,100 615,360" fill="none" stroke="#C9CDCE" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="occupancy-14" x="615" y="96.145" fill="#535B60" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<polyline id="occupancy-15" points="737.5,100 737.5,360" fill="none" stroke="#C9CDCE" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="occupancy-16" x="737.5" y="96.145" fill="#535B60" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">50</text>
+<polyline id="occupancy-17" points="860,100 860,360" fill="none" stroke="#C9CDCE" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="occupancy-18" x="860" y="96.145" fill="#535B60" font-size="15" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">100</text>
+<text id="occupancy-19" x="20" y="128.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Striped / 1</text>
+<rect id="occupancy-20" x="227" y="114.5" width="33.576" height="15" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="occupancy-21" x="490" y="128.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">13.70%</text>
+<rect id="occupancy-22" x="615" y="114.5" width="132.206" height="15" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="occupancy-23" x="878" y="128.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">53.96%</text>
+<text id="occupancy-24" x="20" y="171.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Striped / 2</text>
+<rect id="occupancy-25" x="227" y="157.5" width="32.1311" height="15" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="occupancy-26" x="490" y="171.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">13.11%</text>
+<rect id="occupancy-27" x="615" y="157.5" width="133.043" height="15" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="occupancy-28" x="878" y="171.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">54.30%</text>
+<text id="occupancy-29" x="20" y="214.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Striped / 4</text>
+<rect id="occupancy-30" x="227" y="200.5" width="29.2537" height="15" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="occupancy-31" x="490" y="214.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">11.94%</text>
+<rect id="occupancy-32" x="615" y="200.5" width="134.384" height="15" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="occupancy-33" x="878" y="214.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">54.85%</text>
+<text id="occupancy-34" x="20" y="257.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Packed / 1</text>
+<rect id="occupancy-35" x="227" y="243.5" width="33.576" height="15" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="occupancy-36" x="490" y="257.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">13.70%</text>
+<rect id="occupancy-37" x="615" y="243.5" width="132.206" height="15" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="occupancy-38" x="878" y="257.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">53.96%</text>
+<text id="occupancy-39" x="20" y="300.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Packed / 2</text>
+<rect id="occupancy-40" x="227" y="286.5" width="31.1111" height="15" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="occupancy-41" x="490" y="300.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">12.70%</text>
+<rect id="occupancy-42" x="615" y="286.5" width="136.597" height="15" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="occupancy-43" x="878" y="300.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">55.75%</text>
+<text id="occupancy-44" x="20" y="343.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Packed / 4</text>
+<rect id="occupancy-45" x="227" y="329.5" width="21.5385" height="15" rx="0" fill="#556443" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="occupancy-46" x="490" y="343.174" fill="#556443" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">8.79%</text>
+<rect id="occupancy-47" x="615" y="329.5" width="127.212" height="15" rx="0" fill="#304F71" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="occupancy-48" x="878" y="343.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">51.92%</text>
+<text id="occupancy-49" x="20" y="407.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="occupancy-50" x="63" y="407.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Sixteen TFU input handshakes in every run</text>
+<text id="occupancy-51" x="1100" y="405.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">One handshake per dot     •     32 MACs per dot</text>
+<text id="occupancy-52" x="20" y="454.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Striped / 4</text>
+<rect id="occupancy-53" x="226" y="431" width="204" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="occupancy-54" x="328" y="454.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">96 grants</text>
+<rect id="occupancy-55" x="445" y="431" width="204" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="occupancy-56" x="547" y="454.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">6 denials</text>
+<rect id="occupancy-57" x="664" y="431" width="204" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="occupancy-58" x="766" y="454.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">294 MFU cycles</text>
+<rect id="occupancy-59" x="883" y="431" width="204" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="occupancy-60" x="985" y="454.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">64 TFU cycles</text>
+<text id="occupancy-61" x="20" y="498.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Packed / 4</text>
+<rect id="occupancy-62" x="226" y="475" width="204" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="occupancy-63" x="328" y="498.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">96 grants</text>
+<rect id="occupancy-64" x="445" y="475" width="204" height="34" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.7" stroke-dasharray="none" />
+<text id="occupancy-65" x="547" y="498.174" fill="#8E462C" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">90 denials</text>
+<rect id="occupancy-66" x="664" y="475" width="204" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="occupancy-67" x="766" y="498.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">378 MFU cycles</text>
+<rect id="occupancy-68" x="883" y="475" width="204" height="34" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.7" stroke-dasharray="none" />
+<text id="occupancy-69" x="985" y="498.174" fill="#304F71" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">64 TFU cycles</text>
+<polyline id="occupancy-70" points="20,534 1100,534" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="occupancy-71" x="20" y="562.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">MFU busy includes held retries. A busy TFU may be draining its pipeline. Neither signal counts accepted operands.</text>
+</svg>

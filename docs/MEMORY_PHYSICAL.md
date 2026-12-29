@@ -47,6 +47,8 @@ R14 和 B 系列编号标识后续冻结实验。相关工程代码、网表与�
 
 ## DMA
 
+[共享 SRAM 仲裁实测](MTP_CLUSTER.md#arbitration)记录四核各读 16 字时的逐拍授权和等待。[独立地址压力测试](MTP_CLUSTER.md#retry)给每个核各自的写回位置，用于检验同址读回可能遗漏的写入。
+
 [主机与 HBM 接口实测](HOST_AXI.md#transfers)追踪另外一组程序中 PC 4 的八个字，列出每次 AR 与 R 的时刻。[队列上限](HOST_AXI.md#limits)记录写端持续背压时的两个边界条件。
 
 ![MFU 四态传输过程及相同二维数据使用不同源、目的行距的地址推演。](figures/memory/dma.svg)

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 533" width="1120" height="533" role="img" aria-labelledby="title desc">
+<title id="title">Arrival, release and retirement</title>
+<desc id="desc">The mask is applied to requests. ACK is a registered pulse, replicated across all four lanes.</desc>
+<rect id="page" x="0" y="0" width="1120" height="533" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-2" x="20" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="barrier-3" x="63" y="34.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Local readiness and global release</text>
+<text id="barrier-4" x="1100" y="32.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Masked all-of test</text>
+<rect id="a0" x="20" y="62" width="224" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="barrier-6" x="132" y="89.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">ICU request</text>
+<text id="barrier-7" x="132" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">SYNC + empty queues</text>
+<rect id="a1" x="288" y="62" width="244" height="68" rx="0" fill="#E6EDF3" stroke="#304F71" stroke-width="1.4" stroke-dasharray="none" />
+<text id="barrier-9" x="410" y="89.517" fill="#304F71" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Selected arrivals</text>
+<text id="barrier-10" x="410" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">(req &amp; mask) = mask</text>
+<polyline id="barrier-11" points="244,96 279.52,96" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="288,96 278.52,91.26 278.52,100.74" fill="#222629" />
+<rect id="a2" x="578" y="62" width="230" height="68" rx="0" fill="#F5EAE0" stroke="#8E462C" stroke-width="1.4" stroke-dasharray="none" />
+<text id="barrier-13" x="693" y="89.517" fill="#8E462C" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Registered pulse</text>
+<text id="barrier-14" x="693" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Block back-to-back ACK</text>
+<polyline id="barrier-15" points="532,96 569.52,96" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="578,96 568.52,91.26 568.52,100.74" fill="#222629" />
+<rect id="a3" x="850" y="62" width="250" height="68" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="barrier-17" x="975" y="89.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">Local retirement</text>
+<text id="barrier-18" x="975" y="115.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">SYNC held until ACK</text>
+<polyline id="barrier-19" points="808,96 841.52,96" fill="none" stroke="#222629" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" />
+<polygon points="850,96 840.52,91.26 840.52,100.74" fill="#222629" />
+<text id="barrier-20" x="20" y="184.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="barrier-21" x="63" y="184.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Four requests converge at PC 93</text>
+<text id="barrier-22" x="1100" y="182.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Seed 9610     •     cluster count starts at one</text>
+<text id="barrier-23" x="20" y="227.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Rising edge</text>
+<text id="barrier-24" x="254.643" y="227.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C726</text>
+<text id="barrier-25" x="383.929" y="227.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C727</text>
+<text id="barrier-26" x="513.214" y="227.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C728</text>
+<text id="barrier-27" x="642.5" y="227.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C729</text>
+<text id="barrier-28" x="771.786" y="227.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C730</text>
+<text id="barrier-29" x="901.071" y="227.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C731</text>
+<text id="barrier-30" x="1030.36" y="227.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C732</text>
+<text id="barrier-31" x="20" y="266.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">IPU sync request</text>
+<rect id="barrier-32" x="191" y="243" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-33" x="254.643" y="265.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="barrier-34" x="320.286" y="243" width="127.286" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-35" x="383.929" y="265.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0001</text>
+<rect id="barrier-36" x="449.571" y="243" width="127.286" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-37" x="513.214" y="265.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0011</text>
+<rect id="barrier-38" x="578.857" y="243" width="127.286" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-39" x="642.5" y="265.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0111</text>
+<rect id="barrier-40" x="708.143" y="243" width="127.286" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-41" x="771.786" y="265.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<rect id="barrier-42" x="837.429" y="243" width="127.286" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-43" x="901.071" y="265.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<rect id="barrier-44" x="966.714" y="243" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-45" x="1030.36" y="265.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<text id="barrier-46" x="20" y="308.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">ACK to all IPUs</text>
+<rect id="barrier-47" x="191" y="285" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-48" x="254.643" y="307.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="barrier-49" x="320.286" y="285" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-50" x="383.929" y="307.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="barrier-51" x="449.571" y="285" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-52" x="513.214" y="307.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="barrier-53" x="578.857" y="285" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-54" x="642.5" y="307.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="barrier-55" x="708.143" y="285" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-56" x="771.786" y="307.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="barrier-57" x="837.429" y="285" width="127.286" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-58" x="901.071" y="307.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<rect id="barrier-59" x="966.714" y="285" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-60" x="1030.36" y="307.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<text id="barrier-61" x="20" y="350.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Ready ports</text>
+<rect id="barrier-62" x="191" y="327" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-63" x="254.643" y="349.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="barrier-64" x="320.286" y="327" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-65" x="383.929" y="349.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="barrier-66" x="449.571" y="327" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-67" x="513.214" y="349.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="barrier-68" x="578.857" y="327" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-69" x="642.5" y="349.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="barrier-70" x="708.143" y="327" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-71" x="771.786" y="349.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="barrier-72" x="837.429" y="327" width="127.286" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-73" x="901.071" y="349.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<rect id="barrier-74" x="966.714" y="327" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-75" x="1030.36" y="349.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<text id="barrier-76" x="20" y="392.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Barrier count</text>
+<rect id="barrier-77" x="191" y="369" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-78" x="254.643" y="391.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="barrier-79" x="320.286" y="369" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-80" x="383.929" y="391.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="barrier-81" x="449.571" y="369" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-82" x="513.214" y="391.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="barrier-83" x="578.857" y="369" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-84" x="642.5" y="391.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="barrier-85" x="708.143" y="369" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-86" x="771.786" y="391.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1</text>
+<rect id="barrier-87" x="837.429" y="369" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-88" x="901.071" y="391.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<rect id="barrier-89" x="966.714" y="369" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-90" x="1030.36" y="391.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">2</text>
+<text id="barrier-91" x="20" y="434.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Total retired</text>
+<rect id="barrier-92" x="191" y="411" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-93" x="254.643" y="433.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">43</text>
+<rect id="barrier-94" x="320.286" y="411" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-95" x="383.929" y="433.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">44</text>
+<rect id="barrier-96" x="449.571" y="411" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-97" x="513.214" y="433.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">45</text>
+<rect id="barrier-98" x="578.857" y="411" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-99" x="642.5" y="433.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">46</text>
+<rect id="barrier-100" x="708.143" y="411" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-101" x="771.786" y="433.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">47</text>
+<rect id="barrier-102" x="837.429" y="411" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-103" x="901.071" y="433.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">47</text>
+<rect id="barrier-104" x="966.714" y="411" width="127.286" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="barrier-105" x="1030.36" y="433.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">51</text>
+<polyline id="barrier-106" points="20,486 1100,486" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="barrier-107" x="20" y="514.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">All requests are high at C730. ACK is sampled at C731. The four additional retirements are visible at C732.</text>
+</svg>

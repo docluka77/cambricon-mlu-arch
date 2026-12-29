@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 536" width="1120" height="536" role="img" aria-labelledby="title desc">
+<title id="title">One instruction, four acceptance edges</title>
+<desc id="desc">At PC 92 the mask retains only the IPUs that have not taken the instruction. Successive cores unblock after their prior DMA.</desc>
+<rect id="page" x="0" y="0" width="1120" height="536" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-2" x="20" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(a)</text>
+<text id="dispatch-3" x="63" y="35.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Partial issue at PC 92</text>
+<text id="dispatch-4" x="1100" y="33.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">VCS / UVM     •     seed 9610     •     bit 0 = IPU0</text>
+<text id="dispatch-5" x="20" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Rising edge</text>
+<text id="dispatch-6" x="235.25" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C717</text>
+<text id="dispatch-7" x="325.75" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C718</text>
+<text id="dispatch-8" x="416.25" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C719</text>
+<text id="dispatch-9" x="506.75" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C720</text>
+<text id="dispatch-10" x="597.25" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C721</text>
+<text id="dispatch-11" x="687.75" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C722</text>
+<text id="dispatch-12" x="778.25" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C723</text>
+<text id="dispatch-13" x="868.75" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C724</text>
+<text id="dispatch-14" x="959.25" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C725</text>
+<text id="dispatch-15" x="1049.75" y="79.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">C726</text>
+<text id="dispatch-16" x="20" y="120.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Program counter</text>
+<rect id="dispatch-17" x="191" y="97" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-18" x="235.25" y="119.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">91</text>
+<rect id="dispatch-19" x="281.5" y="97" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-20" x="325.75" y="119.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">92</text>
+<rect id="dispatch-21" x="372" y="97" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-22" x="416.25" y="119.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">92</text>
+<rect id="dispatch-23" x="462.5" y="97" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-24" x="506.75" y="119.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">92</text>
+<rect id="dispatch-25" x="553" y="97" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-26" x="597.25" y="119.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">92</text>
+<rect id="dispatch-27" x="643.5" y="97" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-28" x="687.75" y="119.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">92</text>
+<rect id="dispatch-29" x="734" y="97" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-30" x="778.25" y="119.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">92</text>
+<rect id="dispatch-31" x="824.5" y="97" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-32" x="868.75" y="119.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">92</text>
+<rect id="dispatch-33" x="915" y="97" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-34" x="959.25" y="119.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">92</text>
+<rect id="dispatch-35" x="1005.5" y="97" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-36" x="1049.75" y="119.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">93</text>
+<text id="dispatch-37" x="20" y="162.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Valid targets</text>
+<rect id="dispatch-38" x="191" y="139" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-39" x="235.25" y="161.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<rect id="dispatch-40" x="281.5" y="139" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-41" x="325.75" y="161.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<rect id="dispatch-42" x="372" y="139" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-43" x="416.25" y="161.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<rect id="dispatch-44" x="462.5" y="139" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-45" x="506.75" y="161.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<rect id="dispatch-46" x="553" y="139" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-47" x="597.25" y="161.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<rect id="dispatch-48" x="643.5" y="139" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-49" x="687.75" y="161.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<rect id="dispatch-50" x="734" y="139" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-51" x="778.25" y="161.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1110</text>
+<rect id="dispatch-52" x="824.5" y="139" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-53" x="868.75" y="161.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1100</text>
+<rect id="dispatch-54" x="915" y="139" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-55" x="959.25" y="161.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1000</text>
+<rect id="dispatch-56" x="1005.5" y="139" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-57" x="1049.75" y="161.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<text id="dispatch-58" x="20" y="204.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Ready ports</text>
+<rect id="dispatch-59" x="191" y="181" width="88.5" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-60" x="235.25" y="203.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<rect id="dispatch-61" x="281.5" y="181" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-62" x="325.75" y="203.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="dispatch-63" x="372" y="181" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-64" x="416.25" y="203.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="dispatch-65" x="462.5" y="181" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-66" x="506.75" y="203.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="dispatch-67" x="553" y="181" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-68" x="597.25" y="203.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="dispatch-69" x="643.5" y="181" width="88.5" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-70" x="687.75" y="203.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0001</text>
+<rect id="dispatch-71" x="734" y="181" width="88.5" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-72" x="778.25" y="203.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0010</text>
+<rect id="dispatch-73" x="824.5" y="181" width="88.5" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-74" x="868.75" y="203.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0100</text>
+<rect id="dispatch-75" x="915" y="181" width="88.5" height="34" rx="0" fill="#EDF0E7" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-76" x="959.25" y="203.831" fill="#556443" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1000</text>
+<rect id="dispatch-77" x="1005.5" y="181" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-78" x="1049.75" y="203.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<text id="dispatch-79" x="20" y="246.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Still pending</text>
+<rect id="dispatch-80" x="191" y="223" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-81" x="235.25" y="245.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="dispatch-82" x="281.5" y="223" width="88.5" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-83" x="325.75" y="245.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<rect id="dispatch-84" x="372" y="223" width="88.5" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-85" x="416.25" y="245.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<rect id="dispatch-86" x="462.5" y="223" width="88.5" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-87" x="506.75" y="245.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<rect id="dispatch-88" x="553" y="223" width="88.5" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-89" x="597.25" y="245.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<rect id="dispatch-90" x="643.5" y="223" width="88.5" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-91" x="687.75" y="245.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1110</text>
+<rect id="dispatch-92" x="734" y="223" width="88.5" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-93" x="778.25" y="245.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1100</text>
+<rect id="dispatch-94" x="824.5" y="223" width="88.5" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-95" x="868.75" y="245.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1000</text>
+<rect id="dispatch-96" x="915" y="223" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-97" x="959.25" y="245.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="dispatch-98" x="1005.5" y="223" width="88.5" height="34" rx="0" fill="#F5EAE0" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-99" x="1049.75" y="245.831" fill="#8E462C" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1111</text>
+<text id="dispatch-100" x="20" y="288.174" fill="#222629" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">SRAM grants</text>
+<rect id="dispatch-101" x="191" y="265" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-102" x="235.25" y="287.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="dispatch-103" x="281.5" y="265" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-104" x="325.75" y="287.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0001</text>
+<rect id="dispatch-105" x="372" y="265" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-106" x="416.25" y="287.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0010</text>
+<rect id="dispatch-107" x="462.5" y="265" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-108" x="506.75" y="287.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0100</text>
+<rect id="dispatch-109" x="553" y="265" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-110" x="597.25" y="287.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1000</text>
+<rect id="dispatch-111" x="643.5" y="265" width="88.5" height="34" rx="0" fill="#F4F4F1" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-112" x="687.75" y="287.831" fill="#565257" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0000</text>
+<rect id="dispatch-113" x="734" y="265" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-114" x="778.25" y="287.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0001</text>
+<rect id="dispatch-115" x="824.5" y="265" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-116" x="868.75" y="287.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0010</text>
+<rect id="dispatch-117" x="915" y="265" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-118" x="959.25" y="287.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">0100</text>
+<rect id="dispatch-119" x="1005.5" y="265" width="88.5" height="34" rx="0" fill="#E6EDF3" stroke="none" stroke-width="0" stroke-dasharray="none" />
+<text id="dispatch-120" x="1049.75" y="287.831" fill="#304F71" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">1000</text>
+<text id="dispatch-121" x="20" y="344.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">(b)</text>
+<text id="dispatch-122" x="63" y="344.889" fill="#222629" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">The first DMA staggers completion</text>
+<text id="dispatch-123" x="1100" y="342.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="700">Next mask = valid targets AND NOT ready</text>
+<rect id="dispatch-124" x="20" y="372" width="257" height="80" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="dispatch-125" x="148.5" y="405.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU0    ·    C722</text>
+<text id="dispatch-126" x="148.5" y="431.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">First grant at C718</text>
+<rect id="dispatch-127" x="294" y="372" width="257" height="80" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="dispatch-128" x="422.5" y="405.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU1    ·    C723</text>
+<text id="dispatch-129" x="422.5" y="431.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">First grant at C719</text>
+<rect id="dispatch-130" x="568" y="372" width="257" height="80" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="dispatch-131" x="696.5" y="405.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU2    ·    C724</text>
+<text id="dispatch-132" x="696.5" y="431.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">First grant at C720</text>
+<rect id="dispatch-133" x="842" y="372" width="257" height="80" rx="0" fill="#EDF0E7" stroke="#556443" stroke-width="1.4" stroke-dasharray="none" />
+<text id="dispatch-134" x="970.5" y="405.517" fill="#556443" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">IPU3    ·    C725</text>
+<text id="dispatch-135" x="970.5" y="431.831" fill="#222629" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">First grant at C721</text>
+<polyline id="dispatch-136" points="20,489 1100,489" fill="none" stroke="#878D90" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="none" />
+<text id="dispatch-137" x="20" y="517.831" fill="#535B60" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">C717 issues PC 91 to all four cores. PC 92 stays at the head until C725. The processor presents PC 93 at C726.</text>
+</svg>

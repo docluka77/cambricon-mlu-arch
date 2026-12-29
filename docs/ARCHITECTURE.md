@@ -10,6 +10,8 @@
 
 ## Cluster
 
+[四核 MTP 执行轨迹](MTP_CLUSTER.md#dispatch)沿着一条命令追到四个 IPU 的接收时刻，再看[同步请求与确认](MTP_CLUSTER.md#barrier)。[固定工作量实验](MTP_CLUSTER.md#scaling)使用独立指令端口给各核分配不同地址。
+
 ![单簇顶层、共享端口与单核的张量和向量计算接口](figures/chip.svg)
 
 **图 1　从 `mlu_chip_top` 放大到 `mlu_ipu_core`。** 蓝色框表示计算或路由逻辑，青色框表示存储接口，虚线箭头表示指令控制。实线箭头表示接口的数据方向，方格用于提示并行性。图中不表示物理位置、布线长度或时钟周期。
