@@ -744,4 +744,10 @@ Run `make lint` with Verilator. Check the [Makefile](Makefile) and the suite scr
 
 The [published development snapshot](https://github.com/docluka77/cambricon-mlu-arch/tree/70f711c300210c177a104e925f57156d987294d9) includes PyTorch FX, AXI, asynchronous FIFOs and [additional model runs](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/scripts/run_all_models_and_fx_vcs.sh). Its build targets and results are separate from `main`.
 
-[Sources and figure notes](docs/ARCHITECTURE.md#references) · [Apache License 2.0](LICENSE)
+[Sources and figure notes](docs/ARCHITECTURE.md#references)
+
+## Copyright and license
+
+Copyright 2026 docluka77 & Contributors
+
+The project's original code and documentation are licensed under the [Apache License 2.0](LICENSE). Cited papers, vendor materials, third-party figures and external tools remain subject to their respective terms.

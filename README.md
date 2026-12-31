@@ -825,4 +825,10 @@ PY
 
 - **`main`** 收录单簇芯片、独立四路节点、参考模型及验证归档。早期[架构规格](docs/CAMBRICON_MLU590_690_ARCH_SPEC.md)和[性能对照](docs/BENCHMARK_SIMULATION_PARITY_REPORT.md)中包含目标参数与模型估计。实例化规模请查 RTL。
 - **[开发分支的公开快照 `70f711c`](https://github.com/docluka77/cambricon-mlu-arch/tree/70f711c300210c177a104e925f57156d987294d9)** 扩展了 FX 编译、AXI、异步 FIFO 与多芯片实验。[模型运行脚本](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/scripts/run_all_models_and_fx_vcs.sh) 和 `make fx-models` 属于这个版本。
-- [公开参考资料与插图说明](docs/ARCHITECTURE.md#references) · [前一版主页](https://github.com/docluka77/cambricon-mlu-arch/blob/da2808bcedd3018f58edff1403f7a40e40a571cb/README.md) · [Apache License 2.0](LICENSE)
+- [公开参考资料与插图说明](docs/ARCHITECTURE.md#references) · [前一版主页](https://github.com/docluka77/cambricon-mlu-arch/blob/da2808bcedd3018f58edff1403f7a40e40a571cb/README.md)
+
+## 版权与许可
+
+Copyright 2026 docluka77 & Contributors
+
+本项目的原创代码与文档采用 [Apache License 2.0](LICENSE)。引用的论文、厂商资料、第三方插图和外部工具仍受各自条款约束。
