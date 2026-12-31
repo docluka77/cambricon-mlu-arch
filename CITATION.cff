@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite this implementation with the commit used. Cite the original architecture sources for vendor specifications."
+type: software
+title: "Cambricon MLU590 / MLU690: Independent Architecture Study and SystemVerilog Implementation"
+authors:
+  - name: "docluka77 & Contributors"
+repository-code: "https://github.com/docluka77/cambricon-mlu-arch"
+license: Apache-2.0
+keywords:
+  - MLU
+  - SystemVerilog
+  - UVM
+  - formal verification
+  - accelerator architecture

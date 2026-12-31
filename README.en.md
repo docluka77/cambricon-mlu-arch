@@ -746,6 +746,10 @@ The [published development snapshot](https://github.com/docluka77/cambricon-mlu-
 
 [Sources and figure notes](docs/ARCHITECTURE.md#references)
 
+## Citing this implementation
+
+Use [CITATION.cff](CITATION.cff) for this implementation. When reporting measurements, include the commit, workload and process corner. See [third-party notices](THIRD_PARTY_NOTICES.md) for architecture references, cell models and process libraries.
+
 ## Copyright and license
 
 Copyright 2026 docluka77 & Contributors

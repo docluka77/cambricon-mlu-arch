@@ -827,6 +827,10 @@ PY
 - **[开发分支的公开快照 `70f711c`](https://github.com/docluka77/cambricon-mlu-arch/tree/70f711c300210c177a104e925f57156d987294d9)** 扩展了 FX 编译、AXI、异步 FIFO 与多芯片实验。[模型运行脚本](https://github.com/docluka77/cambricon-mlu-arch/blob/70f711c300210c177a104e925f57156d987294d9/scripts/run_all_models_and_fx_vcs.sh) 和 `make fx-models` 属于这个版本。
 - [公开参考资料与插图说明](docs/ARCHITECTURE.md#references) · [前一版主页](https://github.com/docluka77/cambricon-mlu-arch/blob/da2808bcedd3018f58edff1403f7a40e40a571cb/README.md)
 
+## 引用本实现
+
+[引用信息](CITATION.cff)对应本项目的独立实现。引用实验结果时，请注明提交号、工作负载与工艺角。架构资料、仿真单元和工艺库的来源见[第三方声明](THIRD_PARTY_NOTICES.md)。
+
 ## 版权与许可
 
 Copyright 2026 docluka77 & Contributors
